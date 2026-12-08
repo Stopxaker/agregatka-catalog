@@ -106,13 +106,13 @@
 
                     <!-- Quick VIN / Code Search Bar -->
                     <div class="p-2 rounded-2xl bg-white/95 border border-slate-300 shadow-2xl max-w-2xl">
-                        <div class="flex flex-col sm:flex-row gap-2">
+                        <form onsubmit="event.preventDefault(); jumpToCatalogSearch()" class="flex flex-col sm:flex-row gap-2">
                             <input type="text" id="heroSearchInput" placeholder="Введите код мотора (например: 2AZ-FE, N20B20, G4KD)..." class="flex-1 bg-transparent px-4 py-3 text-[#142338] placeholder-slate-500 focus:outline-none text-sm">
-                            <button onclick="jumpToCatalogSearch()" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                            <button type="submit" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
                                 <span>Найти в наличии</span>
                                 <span>→</span>
                             </button>
-                        </div>
+                        </form>
                     </div>
 
                     <!-- Trust Metrics -->
@@ -142,14 +142,15 @@
                         <p class="text-sm text-slate-600 mb-6">Подберем двигатель с нужной ревизией и навесным, пришлем фото в WhatsApp, Telegram или MAX.</p>
                         
                         <form id="vinRequestForm" onsubmit="handleVinSubmit(event)" class="space-y-4">
+                            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                             <div>
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">VIN-код или Frame номер</label>
-                                <input type="text" required placeholder="Например: JTMZD33V105089412" class="w-full bg-white/95 border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none uppercase">
+                                <input type="text" name="VIN или Frame номер" required placeholder="Например: JTMZD33V105089412" class="w-full bg-white/95 border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none uppercase">
                             </div>
                             <div class="grid grid-cols-2 gap-3">
                                 <div>
                                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Комплектация</label>
-                                    <select class="w-full bg-white/95 border border-slate-300 rounded-xl px-3 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
+                                    <select name="Комплектация" class="w-full bg-white/95 border border-slate-300 rounded-xl px-3 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
                                         <option>В сборе с навесным</option>
                                         <option>Столбик (без навесного)</option>
                                         <option>Рассмотрю оба варианта</option>
@@ -157,7 +158,7 @@
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Ваш телефон</label>
-                                    <input type="tel" required placeholder="+7 (___) ___-__-__" class="w-full bg-white/95 border border-slate-300 rounded-xl px-3 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none">
+                                    <input type="tel" name="Телефон" required placeholder="+7 (___) ___-__-__" class="w-full bg-white/95 border border-slate-300 rounded-xl px-3 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none">
                                 </div>
                             </div>
                             <button type="submit" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
@@ -422,7 +423,7 @@
     </footer>
 
     <!-- Modal: Engine Diagnostic Passport & Order -->
-    <div id="engineModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="engineModal" onclick="if (event.target === this) closeEngineModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="bg-[#FFFFFF] border border-slate-300 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
             <button onclick="closeEngineModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
             <div id="modalContent">
@@ -438,17 +439,18 @@
             <h3 id="callbackTitle" class="text-xl font-bold text-[#142338] mb-2">Заказать звонок специалиста</h3>
             <p class="text-sm text-slate-600 mb-5">Оставьте контакты — инженер свяжется с вами в течение 10 минут и отправит видеоотчет.</p>
             <form onsubmit="handleCallbackSubmit(event)" class="space-y-4">
+                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Ваше имя</label>
-                    <input type="text" required placeholder="Иван" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
+                    <input type="text" name="Имя" required placeholder="Иван" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Телефон / WhatsApp / Telegram</label>
-                    <input type="tel" required placeholder="+7 (999) 123-45-67" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
+                    <input type="tel" name="Телефон" required placeholder="+7 (999) 123-45-67" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Комментарий или VIN</label>
-                    <input type="text" id="callbackNote" placeholder="Например: нужен 2AZ-FE в сборе" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
+                    <input type="text" id="callbackNote" name="Комментарий или VIN" placeholder="Например: нужен 2AZ-FE в сборе" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
                 </div>
                 <button type="submit" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition cursor-pointer">
                     Отправить заявку
@@ -761,7 +763,7 @@
                         ` : ''}
                         <div class="mb-3">
                             <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">${engine.brand}</div>
-                            <h3 class="text-xl sm:text-2xl font-black text-[#142338] group-hover:text-[#1D4ED8] transition">${isTransmission ? 'Вариатор' : 'ДВС'} ${engine.code}</h3>
+                            <h3 class="text-xl sm:text-2xl font-black text-[#142338] group-hover:text-[#1D4ED8] transition"><button type="button" onclick="openEngineModal('${engine.id}')" class="text-left cursor-pointer">${isTransmission ? 'Вариатор' : 'ДВС'} ${engine.code}</button></h3>
                             <p class="text-sm text-slate-700 mt-1 line-clamp-1">${engine.models}</p>
                         </div>
 
@@ -995,8 +997,17 @@
         }
 
         // Form Submissions & Toast
-        function showToast(msg) {
+        function showToast(msg, type = 'success') {
             const toast = document.getElementById('toast');
+            const isError = type === 'error';
+            toast.querySelector('span').textContent = isError ? '!' : '✓';
+            toast.querySelector('.font-bold').textContent = isError ? 'Не удалось отправить заявку' : 'Заявка отправлена';
+            toast.classList.toggle('bg-emerald-600', !isError);
+            toast.classList.toggle('bg-rose-600', isError);
+            toast.classList.toggle('text-[#142338]', !isError);
+            toast.classList.toggle('text-white', isError);
+            document.getElementById('toastMessage').classList.toggle('text-emerald-100', !isError);
+            document.getElementById('toastMessage').classList.toggle('text-rose-100', isError);
             document.getElementById('toastMessage').textContent = msg;
             toast.classList.remove('hidden');
             setTimeout(() => {
@@ -1004,19 +1015,57 @@
             }, 4500);
         }
 
-        function handleVinSubmit(e) {
-            e.preventDefault();
-            const orderNum = Math.floor(1000 + Math.random() * 9000);
-            showToast(`Обращение №${orderNum} зарегистрировано. Подбираем варианты по базе склада.`);
-            e.target.reset();
+        async function sendLeadForm(form, subject, successMessage) {
+            const submitButton = form.querySelector('button[type="submit"]');
+            const originalButtonContent = submitButton.innerHTML;
+            submitButton.disabled = true;
+            submitButton.textContent = 'Отправляем…';
+
+            try {
+                const payload = Object.fromEntries(new FormData(form).entries());
+                payload._subject = subject;
+                payload._template = 'table';
+
+                const response = await fetch('https://formsubmit.co/ajax/agregatka77@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+                const result = await response.json();
+
+                if (!response.ok || String(result.success) !== 'true') {
+                    const activationPending = /activat|confirm/i.test(result.message || '');
+                    throw new Error(activationPending
+                        ? 'Подтвердите адрес получателя по ссылке в письме от FormSubmit.'
+                        : 'Сервис не подтвердил отправку. Попробуйте ещё раз или позвоните нам.');
+                }
+
+                form.reset();
+                showToast(successMessage);
+                return true;
+            } catch (error) {
+                console.error('Ошибка отправки заявки:', error);
+                showToast(error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.', 'error');
+                return false;
+            } finally {
+                submitButton.disabled = false;
+                submitButton.innerHTML = originalButtonContent;
+            }
         }
 
-        function handleCallbackSubmit(e) {
+        async function handleVinSubmit(e) {
             e.preventDefault();
-            const orderNum = Math.floor(1000 + Math.random() * 9000);
-            closeCallbackModal();
-            showToast(`Заявка №${orderNum} принята! Отправим видео эндоскопии в мессенджер.`);
-            e.target.reset();
+            await sendLeadForm(e.target, 'Подбор двигателя по VIN — agregatka77.ru', 'Получили VIN. Подготовим подбор и свяжемся с вами.');
+        }
+
+        async function handleCallbackSubmit(e) {
+            e.preventDefault();
+            const subject = document.getElementById('callbackTitle').textContent;
+            const sent = await sendLeadForm(e.target, `${subject} — agregatka77.ru`, 'Заявка отправлена. Мы свяжемся с вами.');
+            if (sent) closeCallbackModal();
         }
 
         // Initial render

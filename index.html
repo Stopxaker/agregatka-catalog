@@ -464,7 +464,7 @@
         <span class="text-xl">✓</span>
         <div>
             <div class="font-bold text-sm">Заявка принята!</div>
-            <div id="toastMessage" class="text-xs text-emerald-100">Менеджер свяжется с вами в ближайшее время.</div>
+            <div id="toastMessage" class="text-xs text-emerald-100">Подбираем варианты по базе склада.</div>
         </div>
     </div>
 
@@ -1001,21 +1001,23 @@
             const toast = document.getElementById('toast');
             const isError = type === 'error';
             toast.querySelector('span').textContent = isError ? '!' : '✓';
-            toast.querySelector('.font-bold').textContent = isError ? 'Не удалось отправить заявку' : 'Заявка отправлена';
+            toast.querySelector('.font-bold').textContent = isError ? 'Не удалось отправить заявку' : 'Заявка принята!';
             toast.classList.toggle('bg-emerald-600', !isError);
             toast.classList.toggle('bg-rose-600', isError);
             toast.classList.toggle('text-[#142338]', !isError);
             toast.classList.toggle('text-white', isError);
-            document.getElementById('toastMessage').classList.toggle('text-emerald-100', !isError);
-            document.getElementById('toastMessage').classList.toggle('text-rose-100', isError);
-            document.getElementById('toastMessage').textContent = msg;
+            const toastMessage = document.getElementById('toastMessage');
+            toastMessage.classList.remove('hidden');
+            toastMessage.classList.toggle('text-emerald-100', !isError);
+            toastMessage.classList.toggle('text-rose-100', isError);
+            toastMessage.textContent = msg;
             toast.classList.remove('hidden');
             setTimeout(() => {
                 toast.classList.add('hidden');
             }, 4500);
         }
 
-        async function sendLeadForm(form, subject, successMessage) {
+        async function sendLeadForm(form, subject) {
             const submitButton = form.querySelector('button[type="submit"]');
             const originalButtonContent = submitButton.innerHTML;
             submitButton.disabled = true;
@@ -1044,7 +1046,8 @@
                 }
 
                 form.reset();
-                showToast(successMessage);
+                const orderNum = Math.floor(1000 + Math.random() * 9000);
+                showToast(`Обращение №${orderNum} зарегистрировано. Подбираем варианты по базе склада.`);
                 return true;
             } catch (error) {
                 console.error('Ошибка отправки заявки:', error);
@@ -1058,13 +1061,13 @@
 
         async function handleVinSubmit(e) {
             e.preventDefault();
-            await sendLeadForm(e.target, 'Подбор двигателя по VIN — agregatka77.ru', 'Получили VIN. Подготовим подбор и свяжемся с вами.');
+            await sendLeadForm(e.target, 'Подбор двигателя по VIN — agregatka77.ru');
         }
 
         async function handleCallbackSubmit(e) {
             e.preventDefault();
             const subject = document.getElementById('callbackTitle').textContent;
-            const sent = await sendLeadForm(e.target, `${subject} — agregatka77.ru`, 'Заявка отправлена. Мы свяжемся с вами.');
+            const sent = await sendLeadForm(e.target, `${subject} — agregatka77.ru`);
             if (sent) closeCallbackModal();
         }
 

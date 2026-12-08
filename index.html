@@ -19,6 +19,8 @@
             backdrop-filter: blur(12px);
             border: 1px solid #D8E0EA;
         }
+        .catalog-carousel-viewport { scrollbar-width: none; }
+        .catalog-carousel-viewport::-webkit-scrollbar { display: none; }
         .blue-glow {
             box-shadow: 0 0 25px rgba(37, 99, 235, 0.18);
         }
@@ -51,7 +53,7 @@
                     </div>
                     <div>
                         <span class="text-xl font-extrabold tracking-tight text-[#142338]"><span class="text-[#1D4ED8]">Agregatka</span></span>
-                        <span class="block text-[11px] uppercase tracking-widest text-slate-600">Контрактные ДВС • Склад РФ</span>
+                        <span class="block text-[11px] uppercase tracking-widest text-slate-600">• Контрактные ДВС<br>• Склады РФ/РБ/KZ</span>
                     </div>
                 </a>
 
@@ -225,9 +227,17 @@
                 </div>
             </div>
 
-            <!-- Engine Cards Grid -->
-            <div id="enginesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div id="catalogCarouselControls" class="hidden items-center justify-end gap-3 mb-4">
+                <button type="button" onclick="moveCatalogSlide(-1)" id="catalogPrev" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-[#142338] transition disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Предыдущая страница каталога">← Назад</button>
+                <span id="catalogSlideStatus" class="min-w-24 text-center text-sm font-medium text-slate-600" aria-live="polite"></span>
+                <button type="button" onclick="moveCatalogSlide(1)" id="catalogNext" class="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-sm font-semibold text-white transition disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Следующая страница каталога">Вперёд →</button>
+            </div>
+
+            <!-- Engine Cards Carousel: six cards per slide, two rows of three on desktop -->
+            <div id="catalogCarouselViewport" class="catalog-carousel-viewport overflow-x-auto snap-x snap-mandatory scroll-smooth">
+            <div id="enginesGrid" class="flex w-full">
                 <!-- Populated dynamically by JS -->
+            </div>
             </div>
 
             <!-- Empty State -->
@@ -254,7 +264,7 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
                 <div class="glass-card rounded-2xl p-6">
                     <div class="w-12 h-12 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[#1D4ED8] flex items-center justify-center font-black text-lg mb-4">01</div>
-                    <h3 class="text-lg font-bold text-[#142338] mb-2">Видеоэндоскопия ЦПГ</h3>
+                    <h3 class="text-lg font-bold text-[#142338] mb-2">Эндоскопия ЦПГ</h3>
                     <p class="text-sm text-slate-600 leading-relaxed">Осматриваем стенки цилиндров поворотным HD-эндоскопом на предмет задиров, сетки хона, состояния клапанов и нагара на поршнях.</p>
                 </div>
 
@@ -395,11 +405,18 @@
                 <p class="text-xs leading-relaxed text-slate-700 mt-2">г. Видное, д. Калиновка 85с3 (Оптовый склад)</p><p class="text-xs leading-relaxed text-slate-700 mt-1">г. Москва, ул. Бусиновская горка 2Ас3 (Розничный склад)</p><p class="text-xs leading-relaxed text-slate-700 mt-1">г. Владивосток, ул. Нейбута, д. 125с3 (Оптовый склад и цех дефектовки)</p>
                 
             </div>
-            <div class="flex flex-wrap gap-6 text-sm text-slate-600">
-                <a href="#catalog" class="hover:text-[#142338] transition">Каталог</a>
-                <a href="#diagnostics" class="hover:text-[#142338] transition">Гарантия до 180 дней</a>
-                <a href="#delivery" class="hover:text-[#142338] transition">Доставка и оплата</a>
-                <a href="tel:+79850461219" class="text-[#1D4ED8] font-bold">+7 (985) 046-12-19</a><a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="inline-flex items-center px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-[#073B1E] font-bold transition shadow-sm">WhatsApp</a><a href="https://t.me/+79850461219" target="_blank" rel="noopener" class="inline-flex items-center px-4 py-2 rounded-xl bg-[#0875B9] hover:bg-[#08649E] text-white font-bold transition shadow-sm">Telegram</a><a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="inline-flex items-center px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold transition shadow-sm">MAX</a>
+            <div class="w-full md:w-auto flex flex-col gap-5 text-sm text-slate-600">
+                <nav class="flex flex-wrap gap-6">
+                    <a href="#catalog" class="hover:text-[#142338] transition">Каталог</a>
+                    <a href="#diagnostics" class="hover:text-[#142338] transition">Гарантия до 180 дней</a>
+                    <a href="#delivery" class="hover:text-[#142338] transition">Доставка и оплата</a>
+                </nav>
+                <div class="grid w-full grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+                    <a href="tel:+79850461219" class="col-span-3 text-[#1D4ED8] font-bold sm:col-span-1">+7 (985) 046-12-19</a>
+                    <a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-2 py-2 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-xs sm:text-sm text-[#073B1E] font-bold transition shadow-sm sm:px-4">WhatsApp</a>
+                    <a href="https://t.me/+79850461219" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-2 py-2 rounded-xl bg-[#0875B9] hover:bg-[#08649E] text-xs sm:text-sm text-white font-bold transition shadow-sm sm:px-4">Telegram</a>
+                    <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-2 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm text-white font-bold transition shadow-sm sm:px-4">MAX</a>
+                </div>
             </div>
         </div>
     </footer>
@@ -452,6 +469,56 @@
     <script>
         const enginesData = [
             {
+                id: "MP-1152",
+                code: "MR20DE",
+                photos: [
+                    "assets/mr20de/mr20de-1.jpg",
+                    "assets/mr20de/mr20de-2.jpg",
+                    "assets/mr20de/mr20de-3.jpg",
+                    "assets/mr20de/mr20de-4.jpg",
+                    "assets/mr20de/mr20de-5.jpg",
+                    "assets/mr20de/mr20de-6.jpg"
+                ],
+                thumbnail: "assets/mr20de/mr20de-thumb.jpg",
+
+                brand: "Nissan / Infiniti",
+                models: "Nissan Qashqai J10, X-Trail T31, Sentra",
+                volume: "2.0 л (141 л.с.)",
+                fuel: "Бензин",
+                mileage: "66 000 км",
+                origin: "Япония",
+                price: 84000,
+                status: "В наличии",
+                warehouse: "Москва",
+                compression: ["13.4", "13.3", "13.4", "13.5"],
+                endoscopy: "Свечные колодцы опрессованы, микротрещин в ГБЦ нет, хон по всей высоте цилиндра.",
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
+            },
+            {
+                id: "JF011E",
+                type: "transmission",
+                code: "JF011E",
+                thumbnail: "assets/jf011e/jf011e-1.png",
+                photos: [
+                    "assets/jf011e/jf011e-1.png",
+                    "assets/jf011e/jf011e-2.png",
+                    "assets/jf011e/jf011e-3.png",
+                    "assets/jf011e/jf011e-4.png",
+                    "assets/jf011e/jf011e-5.png",
+                    "assets/jf011e/jf011e-6.png",
+                    "assets/jf011e/jf011e-7.png"
+                ],
+                brand: "Nissan / Infiniti",
+                models: "Nissan Qashqai, X-Trail, Serena",
+                fitment: "MR20DE, 2.0 л (141 л.с.)",
+                fuel: "Бензин",
+                mileage: "62 000 км",
+                status: "В наличии",
+                warehouse: "Москва",
+                price: 87000
+            },
+            {
                 id: "MP-1042",
                 code: "2AZ-FE",
                 photos: [
@@ -473,23 +540,6 @@
                 warehouse: "Москва",
                 compression: ["13.2", "13.1", "13.3", "13.2"],
                 endoscopy: "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют. Резьбы в блоке целые (проверены калибром).",
-                completeness: "Комплектацию уточняйте у менеджера",
-                docs: "ГТД РФ, гарантия 30 дней"
-            },
-            {
-                id: "MP-1089",
-                code: "N20B20A",
-                brand: "BMW",
-                models: "BMW 320i/328i F30, 520i F10, X3 F25",
-                volume: "2.0 л Turbo (184–245 л.с.)",
-                fuel: "Бензин",
-                mileage: "68 500 км",
-                origin: "Япония (левый руль)",
-                price: 235000,
-                status: "В наличии",
-                warehouse: "Москва",
-                compression: ["12.5", "12.4", "12.6", "12.5"],
-                endoscopy: "Стенки цилиндров без задиров, цепь ГРМ и цепь маслонасоса без вытяжки (ревизия натяжителя нового образца).",
                 completeness: "Комплектацию уточняйте у менеджера",
                 docs: "ГТД РФ, гарантия 30 дней"
             },
@@ -562,29 +612,19 @@
                 docs: "ГТД РФ, гарантия 30 дней"
             },
             {
-                id: "MP-1152",
-                code: "MR20DE",
-                photos: [
-                    "assets/mr20de/mr20de-1.jpg",
-                    "assets/mr20de/mr20de-2.jpg",
-                    "assets/mr20de/mr20de-3.jpg",
-                    "assets/mr20de/mr20de-4.jpg",
-                    "assets/mr20de/mr20de-5.jpg",
-                    "assets/mr20de/mr20de-6.jpg"
-                ],
-                thumbnail: "assets/mr20de/mr20de-thumb.jpg",
-
-                brand: "Nissan / Infiniti",
-                models: "Nissan Qashqai J10, X-Trail T31, Sentra",
-                volume: "2.0 л (141 л.с.)",
+                id: "MP-1089",
+                code: "N20B20A",
+                brand: "BMW",
+                models: "BMW 320i/328i F30, 520i F10, X3 F25",
+                volume: "2.0 л Turbo (184–245 л.с.)",
                 fuel: "Бензин",
-                mileage: "66 000 км",
-                origin: "Япония",
-                price: 84000,
+                mileage: "68 500 км",
+                origin: "Япония (левый руль)",
+                price: 235000,
                 status: "В наличии",
                 warehouse: "Москва",
-                compression: ["13.4", "13.3", "13.4", "13.5"],
-                endoscopy: "Свечные колодцы опрессованы, микротрещин в ГБЦ нет, хон по всей высоте цилиндра.",
+                compression: ["12.5", "12.4", "12.6", "12.5"],
+                endoscopy: "Стенки цилиндров без задиров, цепь ГРМ и цепь маслонасоса без вытяжки (ревизия натяжителя нового образца).",
                 completeness: "Комплектацию уточняйте у менеджера",
                 docs: "ГТД РФ, гарантия 30 дней"
             },
@@ -642,6 +682,30 @@
         ];
 
         let currentCarrierMultiplier = 1.0;
+        const catalogCardsPerSlide = () => window.matchMedia('(min-width: 1024px)').matches ? 6 : window.matchMedia('(min-width: 768px)').matches ? 4 : 1;
+        let currentCatalogSlide = 0;
+        let catalogSlideCount = 0;
+        let currentCatalogItems = [];
+        let renderedCardsPerSlide = catalogCardsPerSlide();
+
+        function updateCatalogCarouselControls() {
+            const controls = document.getElementById('catalogCarouselControls');
+            const status = document.getElementById('catalogSlideStatus');
+            const prev = document.getElementById('catalogPrev');
+            const next = document.getElementById('catalogNext');
+            controls.classList.toggle('hidden', catalogSlideCount <= 1);
+            controls.classList.toggle('flex', catalogSlideCount > 1);
+            status.textContent = `Страница ${currentCatalogSlide + 1} из ${catalogSlideCount}`;
+            prev.disabled = currentCatalogSlide === 0;
+            next.disabled = currentCatalogSlide >= catalogSlideCount - 1;
+        }
+
+        function moveCatalogSlide(direction) {
+            const viewport = document.getElementById('catalogCarouselViewport');
+            currentCatalogSlide = Math.max(0, Math.min(catalogSlideCount - 1, currentCatalogSlide + direction));
+            viewport.scrollTo({ left: currentCatalogSlide * viewport.clientWidth, behavior: 'smooth' });
+            updateCatalogCarouselControls();
+        }
 
         function formatPrice(num) {
             return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
@@ -649,29 +713,38 @@
 
         function renderEngines(list) {
             const grid = document.getElementById('enginesGrid');
+            const viewport = document.getElementById('catalogCarouselViewport');
             const emptyState = document.getElementById('emptyState');
             const countEl = document.getElementById('catalogCount');
+            const cardsPerSlide = catalogCardsPerSlide();
 
+            currentCatalogItems = list;
+            renderedCardsPerSlide = cardsPerSlide;
             countEl.textContent = list.length;
             grid.innerHTML = '';
+            currentCatalogSlide = 0;
+            catalogSlideCount = Math.ceil(list.length / cardsPerSlide);
+            viewport.scrollLeft = 0;
 
             if (list.length === 0) {
-                grid.classList.add('hidden');
+                viewport.classList.add('hidden');
                 emptyState.classList.remove('hidden');
+                updateCatalogCarouselControls();
                 return;
             }
 
-            grid.classList.remove('hidden');
+            viewport.classList.remove('hidden');
             emptyState.classList.add('hidden');
 
-            list.forEach(engine => {
+            const cards = list.map(engine => {
+                const isTransmission = engine.type === 'transmission';
                 const isAvailable = engine.status === "В наличии";
                 const badgeClass = isAvailable 
                     ? "bg-emerald-500/15 text-emerald-700 border-emerald-500/30" 
                     : "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]";
 
                 const card = document.createElement('div');
-                card.className = "glass-card rounded-3xl p-6 flex flex-col justify-between hover:border-[#93C5FD] transition duration-300 group";
+                card.className = "glass-card min-w-0 rounded-3xl p-4 sm:p-6 flex flex-col justify-between hover:border-[#93C5FD] transition duration-300 group";
                 card.innerHTML = `
                     <div>
                         <div class="flex items-center justify-between gap-2 mb-4">
@@ -683,54 +756,68 @@
 
                         ${engine.thumbnail ? `
                             <div class="mb-5 overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-                                <img src="${engine.thumbnail}" alt="Двигатель ${engine.code}" loading="lazy" class="h-40 w-full object-cover object-center">
+                                <img src="${engine.thumbnail}" alt="${isTransmission ? 'Вариатор' : 'Двигатель'} ${engine.code}" loading="lazy" class="h-40 w-full object-cover object-center">
                             </div>
                         ` : ''}
                         <div class="mb-3">
                             <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">${engine.brand}</div>
-                            <h3 class="text-2xl font-black text-[#142338] group-hover:text-[#1D4ED8] transition">ДВС ${engine.code}</h3>
+                            <h3 class="text-xl sm:text-2xl font-black text-[#142338] group-hover:text-[#1D4ED8] transition">${isTransmission ? 'Вариатор' : 'ДВС'} ${engine.code}</h3>
                             <p class="text-sm text-slate-700 mt-1 line-clamp-1">${engine.models}</p>
                         </div>
 
                         <!-- Specs list -->
-                        <div class="grid grid-cols-2 gap-2.5 my-5 p-3.5 rounded-2xl bg-white/70 border border-slate-200 text-xs">
-                            <div>
-                                <span class="text-slate-600 block">Объем / Тип</span>
-                                <span class="text-slate-700 font-semibold">${engine.volume}</span>
+                        ${isTransmission ? `
+                            <div class="grid grid-cols-2 gap-2.5 my-5 p-3.5 rounded-2xl bg-white/70 border border-slate-200 text-xs">
+                                <div><span class="text-slate-600 block">Тип агрегата</span><span class="text-slate-700 font-semibold">Вариатор</span></div>
+                                <div><span class="text-slate-600 block">Пробег</span><span class="text-emerald-700 font-bold">${engine.mileage}</span></div>
+                                <div class="col-span-2"><span class="text-slate-600 block">Для двигателя</span><span class="text-[#1D4ED8] font-bold">${engine.fitment}</span></div>
                             </div>
-                            <div>
-                                <span class="text-slate-600 block">Пробег</span>
-                                <span class="text-emerald-700 font-bold">${engine.mileage}</span>
+                        ` : `
+                            <div class="grid grid-cols-2 gap-2.5 my-5 p-3.5 rounded-2xl bg-white/70 border border-slate-200 text-xs">
+                                <div><span class="text-slate-600 block">Объем / Тип</span><span class="text-slate-700 font-semibold">${engine.volume}</span></div>
+                                <div><span class="text-slate-600 block">Пробег</span><span class="text-emerald-700 font-bold">${engine.mileage}</span></div>
+                                <div><span class="text-slate-600 block">Откуда ввезен</span><span class="text-slate-700 font-medium">${engine.origin}</span></div>
+                                <div><span class="text-slate-600 block">Компрессия</span><span class="text-[#1D4ED8] font-bold">${engine.compression.join(' / ')} бар</span></div>
                             </div>
-                            <div>
-                                <span class="text-slate-600 block">Откуда ввезен</span>
-                                <span class="text-slate-700 font-medium">${engine.origin}</span>
-                            </div>
-                            <div>
-                                <span class="text-slate-600 block">Компрессия</span>
-                                <span class="text-[#1D4ED8] font-bold">${engine.compression.join(' / ')} бар</span>
-                            </div>
-                        </div>
+                        `}
                     </div>
 
-                    <div class="pt-4 border-t border-slate-200 flex items-center justify-between gap-3">
-                        <div>
+                    <div class="pt-4 border-t border-slate-200 flex min-w-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                        <div class="min-w-0">
                             <div class="text-[11px] text-slate-600">${engine.warehouse}</div>
-                            <div class="text-xl font-black text-[#142338]">${formatPrice(engine.price)}</div>
+                            <div class="text-xl font-black text-[#142338]">${typeof engine.price === 'number' ? formatPrice(engine.price) : 'Цена по запросу'}</div>
                         </div>
-                        <div class="flex gap-2">
-                            <button onclick="openEngineModal('${engine.id}')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-700 text-slate-700 text-xs font-semibold transition cursor-pointer" title="Карта диагностики">
-                                Эндоскопия
+                        <div class="grid grid-cols-2 sm:flex gap-2 w-full min-w-0 sm:w-auto">
+                            <button onclick="openEngineModal('${engine.id}')" class="min-w-0 w-full sm:w-auto px-2.5 sm:px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-700 text-slate-700 text-xs font-semibold transition cursor-pointer whitespace-normal break-words" title="${isTransmission ? 'Фото вариатора' : 'Карта диагностики'}">
+                                Фото
                             </button>
-                            <button onclick="openCallbackModal('Бронь ДВС ${engine.code} (${engine.id})')" class="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-extrabold transition cursor-pointer">
-                                Заказать
+                            <button onclick="openCallbackModal('${isTransmission ? 'Запрос по вариатору' : 'Бронь ДВС'} ${engine.code} (${engine.id})')" class="min-w-0 w-full sm:w-auto px-2.5 sm:px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-extrabold transition cursor-pointer whitespace-normal break-words">
+                                ${isTransmission ? 'Уточнить' : 'Заказать'}
                             </button>
                         </div>
                     </div>
                 `;
-                grid.appendChild(card);
+                return card;
             });
+
+            for (let start = 0; start < cards.length; start += cardsPerSlide) {
+                const slide = document.createElement('div');
+                slide.className = 'w-full flex-none snap-start grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 auto-rows-fr';
+                cards.slice(start, start + cardsPerSlide).forEach(card => slide.appendChild(card));
+                grid.appendChild(slide);
+            }
+            updateCatalogCarouselControls();
         }
+
+        document.getElementById('catalogCarouselViewport').addEventListener('scroll', event => {
+            const viewport = event.currentTarget;
+            currentCatalogSlide = Math.round(viewport.scrollLeft / viewport.clientWidth);
+            updateCatalogCarouselControls();
+        });
+
+        window.addEventListener('resize', () => {
+            if (catalogCardsPerSlide() !== renderedCardsPerSlide) renderEngines(currentCatalogItems);
+        });
 
         function filterEngines() {
             const search = document.getElementById('filterSearch').value.toLowerCase().trim();
@@ -742,6 +829,7 @@
                 const matchesSearch = !search || 
                     item.code.toLowerCase().includes(search) || 
                     item.models.toLowerCase().includes(search) ||
+                    (item.fitment || '').toLowerCase().includes(search) ||
                     item.brand.toLowerCase().includes(search) ||
                     item.id.toLowerCase().includes(search);
                 const matchesBrand = brand === 'all' || item.brand === brand;
@@ -773,8 +861,9 @@
         function openEngineModal(id) {
             const engine = enginesData.find(e => e.id === id);
             if (!engine) return;
+            const isTransmission = engine.type === 'transmission';
 
-            const cylHtml = engine.compression.map((val, idx) => `
+            const cylHtml = (engine.compression || []).map((val, idx) => `
                 <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
                     <div class="text-[11px] text-slate-600">Цил. #${idx + 1}</div>
                     <div class="text-sm font-extrabold text-emerald-700 mt-0.5">${val} бар</div>
@@ -795,46 +884,51 @@
                     </div>
                 </div>
             ` : '';
+            const detailsHtml = isTransmission ? `
+                <div class="bg-white/90 border border-slate-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] mb-1.5">Совместимость вариатора</div>
+                    <p class="text-sm text-slate-700 leading-relaxed">${engine.models}</p>
+                    <p class="text-sm text-slate-700 leading-relaxed mt-2">Для двигателя: ${engine.fitment}</p>
+                </div>
+            ` : `
+                <div>
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Результаты замера компрессии</div>
+                    <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">${cylHtml}</div>
+                </div>
+                <div class="bg-white/90 border border-slate-200 rounded-2xl p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] mb-1.5">Заключение видеоэндоскопии</div>
+                    <p class="text-sm text-slate-700 leading-relaxed">${engine.endoscopy}</p>
+                </div>
+                <div class="grid sm:grid-cols-2 gap-4 text-sm">
+                    <div class="bg-white/60 border border-slate-200 rounded-2xl p-4">
+                        <div class="text-xs text-slate-600 mb-1">Комплектация поставки:</div>
+                        <div class="text-slate-700 font-medium">${engine.completeness}</div>
+                    </div>
+                    <div class="bg-white/60 border border-slate-200 rounded-2xl p-4">
+                        <div class="text-xs text-slate-600 mb-1">Документы и гарантия:</div>
+                        <div class="text-emerald-700 font-medium">${engine.docs}</div>
+                    </div>
+                </div>
+            `;
             document.getElementById('modalContent').innerHTML = `
                 <div class="flex items-center gap-2 text-xs text-[#1D4ED8] font-bold uppercase tracking-wider mb-1">
-                    <span>Карта диагностики агрегата</span> • <span>${engine.id}</span>
+                    <span>${isTransmission ? 'Совместимость агрегата' : 'Карта диагностики агрегата'}</span> • <span>${engine.id}</span>
                 </div>
-                <h3 class="text-2xl sm:text-3xl font-black text-[#142338]">Двигатель ${engine.code}</h3>
-                <p class="text-sm text-slate-600 mt-1">${engine.models} • ${engine.volume}</p>
+                <h3 class="text-2xl sm:text-3xl font-black text-[#142338]">${isTransmission ? 'Вариатор' : 'Двигатель'} ${engine.code}</h3>
+                <p class="text-sm text-slate-600 mt-1">${engine.models} • ${isTransmission ? engine.fitment : engine.volume}</p>
 
                 ${photoGalleryHtml}
 
                 <div class="mt-6 space-y-5">
-                    <div>
-                        <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Результаты замера компрессии</div>
-                        <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">
-                            ${cylHtml}
-                        </div>
-                    </div>
-
-                    <div class="bg-white/90 border border-slate-200 rounded-2xl p-4">
-                        <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] mb-1.5">Заключение видеоэндоскопии</div>
-                        <p class="text-sm text-slate-700 leading-relaxed">${engine.endoscopy}</p>
-                    </div>
-
-                    <div class="grid sm:grid-cols-2 gap-4 text-sm">
-                        <div class="bg-white/60 border border-slate-200 rounded-2xl p-4">
-                            <div class="text-xs text-slate-600 mb-1">Комплектация поставки:</div>
-                            <div class="text-slate-700 font-medium">${engine.completeness}</div>
-                        </div>
-                        <div class="bg-white/60 border border-slate-200 rounded-2xl p-4">
-                            <div class="text-xs text-slate-600 mb-1">Документы и гарантия:</div>
-                            <div class="text-emerald-700 font-medium">${engine.docs}</div>
-                        </div>
-                    </div>
+                    ${detailsHtml}
 
                     <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                         <div>
                             <span class="text-xs text-slate-600 block">Стоимость агрегата:</span>
-                            <span class="text-2xl font-black text-[#142338]">${formatPrice(engine.price)}</span>
+                            <span class="text-2xl font-black text-[#142338]">${typeof engine.price === 'number' ? formatPrice(engine.price) : 'Цена по запросу'}</span>
                         </div>
-                        <button onclick="closeEngineModal(); openCallbackModal('Запрос видео эндоскопии и бронь ${engine.code} (${engine.id})')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold px-6 py-3.5 rounded-xl transition cursor-pointer">
-                            Запросить видео и забронировать
+                        <button onclick="closeEngineModal(); openCallbackModal('${isTransmission ? 'Запрос по вариатору' : 'Запрос видео эндоскопии и бронь'} ${engine.code} (${engine.id})')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold px-6 py-3.5 rounded-xl transition cursor-pointer">
+                            ${isTransmission ? 'Уточнить наличие и цену' : 'Запросить видео и забронировать'}
                         </button>
                     </div>
                 </div>

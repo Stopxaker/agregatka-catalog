@@ -119,7 +119,7 @@
                     <!-- Quick VIN / Code Search Bar -->
                     <div class="p-2 rounded-2xl bg-white/95 border border-slate-300 shadow-2xl max-w-2xl">
                         <form onsubmit="event.preventDefault(); jumpToCatalogSearch()" class="flex flex-col sm:flex-row gap-2">
-                            <input type="text" id="heroSearchInput" placeholder="Введите код мотора (например: 2AZ-FE, N20B20, G4KD)..." class="flex-1 bg-transparent px-4 py-3 text-[#142338] placeholder-slate-500 focus:outline-none text-sm">
+                            <input type="text" id="heroSearchInput" placeholder="Введите код мотора (например: 2AZ-FE, N20B20, QQDB)..." class="flex-1 bg-transparent px-4 py-3 text-[#142338] placeholder-slate-500 focus:outline-none text-sm">
                             <button type="submit" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
                                 <span>Найти в наличии</span>
                                 <span>→</span>
@@ -202,7 +202,7 @@
                 <!-- Search by code/model -->
                 <div class="lg:col-span-2">
                     <label class="block text-xs text-slate-600 mb-1">Поиск по маркировке ДВС или модели авто</label>
-                    <input type="text" id="filterSearch" oninput="filterEngines()" placeholder="Код (N20B20, G4KD) или авто (Camry, Tiguan)..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none">
+                    <input type="text" id="filterSearch" oninput="filterEngines()" placeholder="Код (N20B20, QQDB) или авто (Camry, Tiguan)..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none">
                 </div>
 
                 <!-- Brand filter -->
@@ -212,6 +212,7 @@
                         <option value="all">Все марки</option>
                         <option value="Toyota / Lexus">Toyota / Lexus</option>
                         <option value="BMW">BMW</option>
+                        <option value="Ford">Ford</option>
                         <option value="Hyundai / Kia">Hyundai / Kia</option>
                         <option value="VAG (VW / Audi / Skoda)">VAG (VW / Audi / Skoda)</option>
                         <option value="Mercedes-Benz">Mercedes-Benz</option>
@@ -506,7 +507,7 @@
                 warehouse: "Москва",
                 compression: ["13.4", "13.3", "13.4", "13.5"],
                 endoscopy: "Свечные колодцы опрессованы, микротрещин в ГБЦ нет, хон по всей высоте цилиндра.",
-                completeness: "Комплектацию уточняйте у менеджера",
+                completeness: "ДВС в сборе с навесным оборудованием",
                 docs: "ГТД РФ, гарантия 30 дней"
             },
             {
@@ -540,7 +541,17 @@
                     "assets/2azfe/2azfe-2.jpg",
                     "assets/2azfe/2azfe-3.jpg",
                     "assets/2azfe/2azfe-4.jpg",
-                    "assets/2azfe/2azfe-5.jpg"
+                    "assets/2azfe/2azfe-5.jpg",
+                    "assets/2azfe/2azfe-6.png",
+                    "assets/2azfe/2azfe-7.png",
+                    "assets/2azfe/2azfe-8.png",
+                    "assets/2azfe/2azfe-9.png",
+                    "assets/2azfe/2azfe-10.png",
+                    "assets/2azfe/2azfe-11.png",
+                    "assets/2azfe/2azfe-12.png",
+                    "assets/2azfe/2azfe-13.png",
+                    "assets/2azfe/2azfe-14.png",
+                    "assets/2azfe/2azfe-15.png"
                 ],
                 thumbnail: "assets/2azfe/2azfe-thumb.jpg",
                 brand: "Toyota / Lexus",
@@ -549,7 +560,7 @@
                 fuel: "Бензин",
                 mileage: "74 000 км",
                 origin: "Япония (аукцион USS)",
-                price: 118000,
+                price: 121000,
                 status: "В наличии",
                 warehouse: "Москва",
                 compression: ["13.2", "13.1", "13.3", "13.2"],
@@ -559,53 +570,89 @@
             },
             {
                 id: "MP-1104",
-                code: "G4KD",
-                brand: "Hyundai / Kia",
-                models: "Kia Sportage 3, Optima, Hyundai ix35, Sonata",
-                volume: "2.0 л (150 л.с.)",
+                code: "QQDB",
+                photos: [
+                    "assets/qqdb/qqdb-1.png",
+                    "assets/qqdb/qqdb-2.png",
+                    "assets/qqdb/qqdb-3.png",
+                    "assets/qqdb/qqdb-4.png",
+                    "assets/qqdb/qqdb-5.png",
+                    "assets/qqdb/qqdb-6.png",
+                    "assets/qqdb/qqdb-7.png",
+                    "assets/qqdb/qqdb-8.png",
+                    "assets/qqdb/qqdb-9.png",
+                    "assets/qqdb/qqdb-10.png",
+                    "assets/qqdb/qqdb-11.png",
+                    "assets/qqdb/qqdb-12.png"
+                ],
+                thumbnail: "assets/qqdb/qqdb-1.png",
+                brand: "Ford",
+                models: "Ford Focus II (седан / универсал), C-Max",
+                volume: "1.8 л Duratec-HE (125 л.с.)",
                 fuel: "Бензин",
                 mileage: "62 000 км",
                 origin: "Южная Корея",
-                price: 132000,
+                price: 79000,
                 status: "В наличии",
                 warehouse: "Москва",
-                compression: ["13.0", "12.9", "13.1", "13.0"],
-                endoscopy: "Полная видеоэндоскопия: на юбках поршней сохранено тефлоновое покрытие, задиров нет.",
-                completeness: "Комплектацию уточняйте у менеджера",
+                compression: ["16.3", "16.1", "16.1", "16.2"],
+                endoscopy: "Эндоскопию и замер компрессии предоставим перед покупкой.",
+                completeness: "Двигатель без навесного оборудования",
                 docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1115",
-                code: "CFNA",
-                brand: "VAG (VW / Audi / Skoda)",
-                models: "VW Polo Sedan, Skoda Rapid, Fabia",
-                volume: "1.6 л (105 л.с.)",
-                fuel: "Бензин",
+                code: "276DT Euro 4",
+                photos: [
+                    "assets/276dt/276dt-1.png",
+                    "assets/276dt/276dt-2.png",
+                    "assets/276dt/276dt-3.png",
+                    "assets/276dt/276dt-4.png",
+                    "assets/276dt/276dt-5.png",
+                    "assets/276dt/276dt-6.png",
+                    "assets/276dt/276dt-7.png"
+                ],
+                thumbnail: "assets/276dt/276dt-thumb.png",
+                brand: "Land Rover / Jaguar",
+                models: "Land Rover Discovery 3 / 4, Range Rover Sport; Jaguar S-Type, XF, XJ",
+                volume: "2.7 л TDV6 (190 л.с.)",
+                fuel: "Дизель",
                 mileage: "81 000 км",
-                origin: "Европа (Германия)",
-                price: 89000,
+                origin: "Южная Корея",
+                price: 220000,
                 status: "В наличии",
                 warehouse: "Москва",
-                compression: ["13.8", "13.6", "13.7", "13.8"],
-                endoscopy: "Установлены поршни модернизированной ревизии (ET), стук на холодную исключен, хон в идеале.",
-                completeness: "Комплектацию уточняйте у менеджера",
+                compression: ["24.8", "24.8", "24.6", "24.7"],
+                endoscopy: "Эндоскопию и замер компрессии предоставим перед покупкой.",
+                completeness: "ДВС с навесным оборудованием",
                 docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1128",
-                code: "OM651.911",
-                brand: "Mercedes-Benz",
-                models: "C-Class W204, E-Class W212, GLK X204",
-                volume: "2.1 л CDI (170 л.с.)",
-                fuel: "Дизель",
+                code: "Z18XER",
+                photos: [
+                    "assets/z18xer/z18xer-1.png",
+                    "assets/z18xer/z18xer-2.png",
+                    "assets/z18xer/z18xer-3.png",
+                    "assets/z18xer/z18xer-4.png",
+                    "assets/z18xer/z18xer-5.png",
+                    "assets/z18xer/z18xer-6.png",
+                    "assets/z18xer/z18xer-7.png",
+                    "assets/z18xer/z18xer-8.png"
+                ],
+                thumbnail: "assets/z18xer/z18xer-thumb.png",
+                brand: "Opel / Chevrolet",
+                models: "Chevrolet Cruze, Opel Astra H, Vectra C, Zafira B, Signum",
+                volume: "1.8 л ECOTEC (140 л.с.)",
+                fuel: "Бензин",
                 mileage: "94 000 км",
                 origin: "Европа (Нидерланды)",
-                price: 215000,
+                price: 98000,
                 status: "В наличии",
                 warehouse: "Москва",
-                compression: ["28.5", "28.2", "28.4", "28.5"],
-                endoscopy: "Проверены шейки коленвала, форсунки Delphi протестированы на стенде, стружки в топливной рампе нет.",
-                completeness: "Комплектацию уточняйте у менеджера",
+                compression: ["12.8", "12.7", "12.8", "12.8"],
+                endoscopy: "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют. Резьбы в блоке целые (проверены калибром).",
+                completeness: "ДВС без навесного оборудования",
                 docs: "ГТД РФ, гарантия 30 дней"
             },
             {
@@ -791,7 +838,7 @@
                                 <div><span class="text-slate-600 block">Объем / Тип</span><span class="text-slate-700 font-semibold">${engine.volume}</span></div>
                                 <div><span class="text-slate-600 block">Пробег</span><span class="text-emerald-700 font-bold">${engine.mileage}</span></div>
                                 <div><span class="text-slate-600 block">Откуда ввезен</span><span class="text-slate-700 font-medium">${engine.origin}</span></div>
-                                <div><span class="text-slate-600 block">Компрессия</span><span class="text-[#1D4ED8] font-bold">${engine.compression.join(' / ')} бар</span></div>
+                                <div><span class="text-slate-600 block">Компрессия</span><span class="text-[#1D4ED8] font-bold">${engine.compression.length ? `${engine.compression.join(' / ')} бар` : 'Уточняйте у менеджера'}</span></div>
                             </div>
                         `}
                     </div>
@@ -806,7 +853,7 @@
                                 Фото
                             </button>
                             <button onclick="openCallbackModal('${isTransmission ? 'Запрос по вариатору' : 'Бронь ДВС'} ${engine.code} (${engine.id})')" class="min-w-0 w-full sm:w-auto px-2.5 sm:px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-extrabold transition cursor-pointer whitespace-normal break-words">
-                                ${isTransmission ? 'Уточнить' : 'Заказать'}
+                                Заказать
                             </button>
                         </div>
                     </div>
@@ -876,6 +923,7 @@
             const engine = enginesData.find(e => e.id === id);
             if (!engine) return;
             const isTransmission = engine.type === 'transmission';
+            const isInTransit = engine.status === 'В пути';
 
             const cylHtml = (engine.compression || []).map((val, idx) => `
                 <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
@@ -907,7 +955,7 @@
             ` : `
                 <div>
                     <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Результаты замера компрессии</div>
-                    <div class="grid grid-cols-4 sm:grid-cols-6 gap-2">${cylHtml}</div>
+                    ${engine.compression.length ? `<div class="grid grid-cols-4 sm:grid-cols-6 gap-2">${cylHtml}</div>` : '<p class="text-sm text-slate-600">Уточняйте у менеджера</p>'}
                 </div>
                 <div class="bg-white/90 border border-slate-200 rounded-2xl p-4">
                     <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] mb-1.5">Заключение видеоэндоскопии</div>
@@ -942,7 +990,7 @@
                             <span class="text-2xl font-black text-[#142338]">${typeof engine.price === 'number' ? formatPrice(engine.price) : 'Цена по запросу'}</span>
                         </div>
                         <button onclick="closeEngineModal(); openCallbackModal('${isTransmission ? 'Запрос по вариатору' : 'Запрос видео эндоскопии и бронь'} ${engine.code} (${engine.id})')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold px-6 py-3.5 rounded-xl transition cursor-pointer">
-                            ${isTransmission ? 'Уточнить наличие и цену' : 'Запросить видео и забронировать'}
+                            ${isInTransit ? 'Уточнить дату прибытия и цену' : 'Запросить фото и забронировать'}
                         </button>
                     </div>
                 </div>

@@ -96,7 +96,7 @@
                         <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] shadow-sm text-sm font-semibold tracking-wide text-[#142338]"><span class="text-[#1D4ED8] font-black">✓</span> Оптом и в розницу</span>
                     </div>
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.04em] text-[#142338] leading-[1.08] max-w-3xl">
-                        Контрактные двигатели <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#2563EB]">без пробега по РФ и СНГ</span>
+                        Контрактные двигатели и КПП <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#2563EB]">без пробега по РФ и СНГ</span>
                     </h1>
                     <p class="text-lg sm:text-xl text-slate-700 max-w-2xl leading-8 mt-1">
                         Каждый мотор проходит обязательную эндоскопию цилиндров и замер компрессии перед продажей. Полный пакет таможенных документов для постановки на учет в ГИБДД.
@@ -137,7 +137,7 @@
                             Ответ за 10 минут
                         </div>
                         <h3 class="text-xl font-bold text-[#142338] mb-2">Быстрый подбор по VIN или номеру кузова</h3>
-                        <p class="text-sm text-slate-600 mb-6">Подберем двигатель с нужной ревизией и навесным, пришлем видео эндоскопии в WhatsApp / Telegram.</p>
+                        <p class="text-sm text-slate-600 mb-6">Подберем двигатель с нужной ревизией и навесным, пришлем фото в WhatsApp, Telegram или MAX.</p>
                         
                         <form id="vinRequestForm" onsubmit="handleVinSubmit(event)" class="space-y-4">
                             <div>
@@ -186,7 +186,7 @@
             <div class="glass-card rounded-2xl p-4 sm:p-5 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 <!-- Search by code/model -->
                 <div class="lg:col-span-2">
-                    <label class="block text-xs text-slate-600 mb-1">Поиск по коду ДВС или модели авто</label>
+                    <label class="block text-xs text-slate-600 mb-1">Поиск по маркировке ДВС или модели авто</label>
                     <input type="text" id="filterSearch" oninput="filterEngines()" placeholder="Код (N20B20, G4KD) или авто (Camry, Tiguan)..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none">
                 </div>
 
@@ -454,6 +454,14 @@
             {
                 id: "MP-1042",
                 code: "2AZ-FE",
+                photos: [
+                    "assets/2azfe/2azfe-1.jpg",
+                    "assets/2azfe/2azfe-2.jpg",
+                    "assets/2azfe/2azfe-3.jpg",
+                    "assets/2azfe/2azfe-4.jpg",
+                    "assets/2azfe/2azfe-5.jpg"
+                ],
+                thumbnail: "assets/2azfe/2azfe-thumb.jpg",
                 brand: "Toyota / Lexus",
                 models: "Toyota Camry XV40, RAV4 III, Previa",
                 volume: "2.4 л (167 л.с.)",
@@ -465,8 +473,8 @@
                 warehouse: "Москва",
                 compression: ["13.2", "13.1", "13.3", "13.2"],
                 endoscopy: "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют. Резьбы в блоке целые (проверены калибром).",
-                completeness: "В сборе с навесным (генератор, компрессор А/С, дроссель, коса)",
-                docs: "ГТД РФ, ДКП, гарантийный талон 60 дней"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1089",
@@ -482,8 +490,8 @@
                 warehouse: "Москва",
                 compression: ["12.5", "12.4", "12.6", "12.5"],
                 endoscopy: "Стенки цилиндров без задиров, цепь ГРМ и цепь маслонасоса без вытяжки (ревизия натяжителя нового образца).",
-                completeness: "Столбик + турбина, ТНВД и форсунки",
-                docs: "ГТД РФ, ДКП, акт дефектовки"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1104",
@@ -499,8 +507,8 @@
                 warehouse: "Москва",
                 compression: ["13.0", "12.9", "13.1", "13.0"],
                 endoscopy: "Полная видеоэндоскопия: на юбках поршней сохранено тефлоновое покрытие, задиров нет.",
-                completeness: "В сборе с навесным оборудованием",
-                docs: "ГТД РФ, ДКП, гарантия 60 дней"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1115",
@@ -516,8 +524,8 @@
                 warehouse: "Москва",
                 compression: ["13.8", "13.6", "13.7", "13.8"],
                 endoscopy: "Установлены поршни модернизированной ревизии (ET), стук на холодную исключен, хон в идеале.",
-                completeness: "Столбик (ГБЦ + блок цилиндров + поддон)",
-                docs: "ГТД РФ, ДКП, гарантия 60 дней"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1128",
@@ -533,8 +541,8 @@
                 warehouse: "Москва",
                 compression: ["28.5", "28.2", "28.4", "28.5"],
                 endoscopy: "Проверены шейки коленвала, форсунки Delphi протестированы на стенде, стружки в топливной рампе нет.",
-                completeness: "В сборе с би-турбо и топливной системой",
-                docs: "ГТД РФ, ДКП, стендовый протокол форсунок"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1140",
@@ -550,8 +558,8 @@
                 warehouse: "Владивосток / Москва",
                 compression: ["13.1", "13.0", "13.2", "13.1", "13.0", "13.1"],
                 endoscopy: "Идеальная чистота под клапанными крышками, муфты VVT-i без люфтов, прокладки ГБЦ сухие.",
-                completeness: "В сборе со всем навесным и косой",
-                docs: "ГТД РФ, ДКП, гарантия 60 дней"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1152",
@@ -577,8 +585,8 @@
                 warehouse: "Москва",
                 compression: ["13.4", "13.3", "13.4", "13.5"],
                 endoscopy: "Свечные колодцы опрессованы, микротрещин в ГБЦ нет, хон по всей высоте цилиндра.",
-                completeness: "В сборе с навесным",
-                docs: "ГТД РФ, ДКП, гарантия 60 дней"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1163",
@@ -594,8 +602,8 @@
                 warehouse: "Прибытие через 4 дня",
                 compression: ["12.8", "12.7", "12.8", "12.9"],
                 endoscopy: "Ревизия поршневой с наборными маслосъемными кольцами (масложор устранен с завода).",
-                completeness: "В сборе с турбиной K03 и ТНВД",
-                docs: "ГТД РФ, ДКП, гарантия 60 дней"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1174",
@@ -611,8 +619,8 @@
                 warehouse: "Москва",
                 compression: ["29.0", "28.8", "29.1", "28.9"],
                 endoscopy: "Проверены балансирные валы и масляный насос, люфт крыльчатки турбины в заводском допуске.",
-                completeness: "В сборе с навесным",
-                docs: "ГТД РФ, ДКП, гарантия 60 дней"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             },
             {
                 id: "MP-1185",
@@ -628,8 +636,8 @@
                 warehouse: "Прибытие через 6 дней",
                 compression: ["12.6", "12.5", "12.6", "12.7"],
                 endoscopy: "Импульсные диски распредвалов без смещения, муфты фазорегуляторов не трещат при запуске.",
-                completeness: "В сборе с навесным",
-                docs: "ГТД РФ, ДКП, гарантия 60 дней"
+                completeness: "Комплектацию уточняйте у менеджера",
+                docs: "ГТД РФ, гарантия 30 дней"
             }
         ];
 

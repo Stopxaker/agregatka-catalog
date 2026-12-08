@@ -31,8 +31,9 @@
             backdrop-filter: blur(12px);
             border: 1px solid #D8E0EA;
         }
-        .catalog-carousel-viewport { scrollbar-width: none; }
+        .catalog-carousel-viewport { scrollbar-width: none; cursor: grab; }
         .catalog-carousel-viewport::-webkit-scrollbar { display: none; }
+        .catalog-carousel-viewport.is-mouse-dragging { cursor: grabbing; scroll-behavior: auto !important; scroll-snap-type: none !important; user-select: none; }
         .blue-glow {
             box-shadow: 0 0 25px rgba(37, 99, 235, 0.18);
         }
@@ -241,17 +242,19 @@
                 </div>
             </div>
 
-            <div id="catalogCarouselControls" class="hidden items-center justify-end gap-3 mb-4">
-                <button type="button" onclick="moveCatalogSlide(-1)" id="catalogPrev" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-sm font-semibold text-[#142338] transition disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Предыдущая страница каталога">← Назад</button>
-                <span id="catalogSlideStatus" class="min-w-24 text-center text-sm font-medium text-slate-600" aria-live="polite"></span>
-                <button type="button" onclick="moveCatalogSlide(1)" id="catalogNext" class="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-sm font-semibold text-white transition disabled:opacity-40 disabled:cursor-not-allowed" aria-label="Следующая страница каталога">Вперёд →</button>
-            </div>
+            <div id="catalogSlideStatus" class="hidden mb-3 text-center text-sm font-medium text-slate-600" aria-live="polite"></div>
 
             <!-- Engine Cards Carousel: six cards per slide, two rows of three on desktop -->
-            <div id="catalogCarouselViewport" class="catalog-carousel-viewport overflow-x-auto snap-x snap-mandatory scroll-smooth">
-            <div id="enginesGrid" class="flex w-full">
-                <!-- Populated dynamically by JS -->
-            </div>
+            <div id="catalogCarouselRegion" class="relative">
+                <div id="catalogCarouselControls" class="hidden absolute inset-0 z-10 items-stretch justify-between pointer-events-none">
+                    <button type="button" onclick="moveCatalogSlide(-1)" id="catalogPrev" class="pointer-events-auto w-10 sm:w-12 rounded-l-2xl bg-slate-950/10 text-slate-600/60 hover:bg-slate-950/35 hover:text-white focus-visible:bg-slate-950/35 focus-visible:text-white transition-colors disabled:opacity-0 disabled:pointer-events-none" aria-label="Предыдущая страница каталога"><span class="text-3xl font-light" aria-hidden="true">‹</span></button>
+                    <button type="button" onclick="moveCatalogSlide(1)" id="catalogNext" class="pointer-events-auto w-10 sm:w-12 rounded-r-2xl bg-slate-950/10 text-slate-600/60 hover:bg-slate-950/35 hover:text-white focus-visible:bg-slate-950/35 focus-visible:text-white transition-colors disabled:opacity-0 disabled:pointer-events-none" aria-label="Следующая страница каталога"><span class="text-3xl font-light" aria-hidden="true">›</span></button>
+                </div>
+                <div id="catalogCarouselViewport" class="catalog-carousel-viewport overflow-x-auto snap-x snap-mandatory scroll-smooth">
+                    <div id="enginesGrid" class="flex w-full">
+                        <!-- Populated dynamically by JS -->
+                    </div>
+                </div>
             </div>
 
             <!-- Empty State -->
@@ -756,6 +759,7 @@
             const next = document.getElementById('catalogNext');
             controls.classList.toggle('hidden', catalogSlideCount <= 1);
             controls.classList.toggle('flex', catalogSlideCount > 1);
+            status.classList.toggle('hidden', catalogSlideCount <= 1);
             status.textContent = `Страница ${currentCatalogSlide + 1} из ${catalogSlideCount}`;
             prev.disabled = currentCatalogSlide === 0;
             next.disabled = currentCatalogSlide >= catalogSlideCount - 1;
@@ -817,7 +821,7 @@
 
                         ${engine.thumbnail ? `
                             <button type="button" onclick="openEngineModal('${engine.id}')" aria-label="Открыть карточку ${isTransmission ? 'вариатора' : 'двигателя'} ${engine.code}" class="mb-5 block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                <img src="${engine.thumbnail}" alt="${isTransmission ? 'Вариатор' : 'Двигатель'} ${engine.code}" loading="lazy" class="h-40 w-full object-cover object-center">
+                                <img src="${engine.thumbnail}" alt="${isTransmission ? 'Вариатор' : 'Двигатель'} ${engine.code}" loading="lazy" draggable="false" class="h-40 w-full object-cover object-center">
                             </button>
                         ` : ''}
                         <div class="mb-3">
@@ -875,6 +879,54 @@
             currentCatalogSlide = Math.round(viewport.scrollLeft / viewport.clientWidth);
             updateCatalogCarouselControls();
         });
+
+        const catalogViewport = document.getElementById('catalogCarouselViewport');
+        const catalogRegion = document.getElementById('catalogCarouselRegion');
+        let catalogMouseDragStartX = 0;
+        let catalogMouseDragStartScroll = 0;
+        let isCatalogMouseDragging = false;
+        let catalogMouseDragMoved = false;
+        let suppressCatalogClickUntil = 0;
+
+        catalogRegion.addEventListener('mousedown', event => {
+            if (event.button !== 0 || event.target.closest('input, select, textarea, a')) return;
+            isCatalogMouseDragging = true;
+            catalogMouseDragStartX = event.clientX;
+            catalogMouseDragStartScroll = catalogViewport.scrollLeft;
+            catalogMouseDragMoved = false;
+            catalogViewport.classList.add('is-mouse-dragging');
+        });
+
+        window.addEventListener('mousemove', event => {
+            if (!isCatalogMouseDragging) return;
+            const deltaX = event.clientX - catalogMouseDragStartX;
+            if (Math.abs(deltaX) > 5) catalogMouseDragMoved = true;
+            if (catalogMouseDragMoved) {
+                event.preventDefault();
+                catalogViewport.scrollLeft = catalogMouseDragStartScroll - deltaX;
+            }
+        });
+
+        function finishCatalogMouseDrag(event) {
+            if (!isCatalogMouseDragging) return;
+            isCatalogMouseDragging = false;
+            catalogViewport.classList.remove('is-mouse-dragging');
+            if (catalogMouseDragMoved) {
+                suppressCatalogClickUntil = performance.now() + 400;
+                currentCatalogSlide = Math.max(0, Math.min(catalogSlideCount - 1, Math.round(catalogViewport.scrollLeft / catalogViewport.clientWidth)));
+                catalogViewport.scrollTo({ left: currentCatalogSlide * catalogViewport.clientWidth, behavior: 'smooth' });
+                updateCatalogCarouselControls();
+            }
+        }
+
+        window.addEventListener('mouseup', finishCatalogMouseDrag);
+        catalogRegion.addEventListener('dragstart', event => event.preventDefault());
+        catalogRegion.addEventListener('click', event => {
+            if (performance.now() > suppressCatalogClickUntil) return;
+            event.preventDefault();
+            event.stopPropagation();
+            event.stopImmediatePropagation();
+        }, true);
 
         window.addEventListener('resize', () => {
             if (catalogCardsPerSlide() !== renderedCardsPerSlide) renderEngines(currentCatalogItems);

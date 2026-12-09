@@ -154,7 +154,7 @@
                         <p class="text-sm text-slate-600 mb-6">Подберем двигатель в нужной комплектации и конфигурации, пришлем фото в WhatsApp, Telegram или MAX.</p>
                         
                         <form id="vinRequestForm" onsubmit="handleVinSubmit(event)" class="space-y-4">
-                            <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                            <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                             <div>
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">VIN-код или Frame номер</label>
                                 <input type="text" name="VIN или Frame номер" required placeholder="Например: JTMZD33V105089412" class="w-full bg-white/95 border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none uppercase">
@@ -453,9 +453,9 @@
         <div class="bg-[#FFFFFF] border border-slate-300 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
             <button onclick="closeCallbackModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
             <h3 id="callbackTitle" class="text-xl font-bold text-[#142338] mb-2">Заказать звонок специалиста</h3>
-            <p class="text-sm text-slate-600 mb-5">Оставьте контакты — инженер свяжется с вами в течение 10 минут и отправит видеоотчет.</p>
+            <p class="text-sm text-slate-600 mb-5">Оставьте контакты — менеджер свяжется с вами в течение 10 минут и отправит видеоотчет.</p>
             <form onsubmit="handleCallbackSubmit(event)" class="space-y-4">
-                <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+                <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Ваше имя</label>
                     <input type="text" name="Имя" required placeholder="Иван" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
@@ -684,24 +684,34 @@
                 warehouse: "Москва",
                 compression: ["13.2", "13.1", "13.3", "13.2"],
                 endoscopy: "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют. Резьбы в блоке целые (проверены калибром).",
-                completeness: "Комплектацию уточняйте у менеджера",
+                completeness: "Цена за двигатель без навесного оборудования. С навесным уточняйте у менеджера",
                 docs: "ГТД РФ, гарантия 30 дней"
             },
             {
-                id: "MP-1089",
-                code: "N20B20A",
-                brand: "BMW",
-                models: "BMW 320i/328i F30, 520i F10, X3 F25",
-                volume: "2.0 л Turbo (184–245 л.с.)",
+                id: "MP-1194",
+                code: "4G18",
+                thumbnail: "assets/4g18/4g18-thumb.jpg",
+                photos: [
+                    "assets/4g18/4g18-1.jpg",
+                    "assets/4g18/4g18-2.jpg",
+                    "assets/4g18/4g18-3.jpg",
+                    "assets/4g18/4g18-4.jpg",
+                    "assets/4g18/4g18-5.jpg",
+                    "assets/4g18/4g18-6.jpg",
+                    "assets/4g18/4g18-7.jpg"
+                ],
+                brand: "Mitsubishi",
+                models: "Mitsubishi Lancer IX (CS3A/CS3W)",
+                volume: "1.6 л (98 л.с.)",
                 fuel: "Бензин",
-                mileage: "68 500 км",
-                origin: "Япония (левый руль)",
-                price: 235000,
+                mileage: "58 700 км",
+                origin: "Южная Корея",
+                price: 79000,
                 status: "В наличии",
                 warehouse: "Москва",
-                compression: ["12.5", "12.4", "12.6", "12.5"],
-                endoscopy: "Стенки цилиндров без задиров, цепь ГРМ и цепь маслонасоса без вытяжки (ревизия натяжителя нового образца).",
-                completeness: "Комплектацию уточняйте у менеджера",
+                compression: ["16.6", "16.5", "16.6", "16.4"],
+                endoscopy: "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+                completeness: "Двигатель без навесного оборудования",
                 docs: "ГТД РФ, гарантия 30 дней"
             },
             {
@@ -756,30 +766,20 @@
                 docs: "ГТД РФ, гарантия 30 дней"
             },
             {
-                id: "MP-1194",
-                code: "4G18",
-                thumbnail: "assets/4g18/4g18-thumb.jpg",
-                photos: [
-                    "assets/4g18/4g18-1.jpg",
-                    "assets/4g18/4g18-2.jpg",
-                    "assets/4g18/4g18-3.jpg",
-                    "assets/4g18/4g18-4.jpg",
-                    "assets/4g18/4g18-5.jpg",
-                    "assets/4g18/4g18-6.jpg",
-                    "assets/4g18/4g18-7.jpg"
-                ],
-                brand: "Mitsubishi",
-                models: "Mitsubishi Lancer IX (CS3A/CS3W)",
-                volume: "1.6 л (98 л.с.)",
+                id: "MP-1089",
+                code: "N20B20A",
+                brand: "BMW",
+                models: "BMW 320i/328i F30, 520i F10, X3 F25",
+                volume: "2.0 л Turbo (184–245 л.с.)",
                 fuel: "Бензин",
-                mileage: "58 700 км",
-                origin: "Уточняйте у менеджера",
-                price: 79000,
+                mileage: "68 500 км",
+                origin: "Япония (левый руль)",
+                price: 235000,
                 status: "В наличии",
                 warehouse: "Москва",
-                compression: ["16.6", "16.5", "16.6", "16.4"],
-                endoscopy: "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-                completeness: "Двигатель без навесного оборудования",
+                compression: ["12.5", "12.4", "12.6", "12.5"],
+                endoscopy: "Стенки цилиндров без задиров, цепь ГРМ и цепь маслонасоса без вытяжки (ревизия натяжителя нового образца).",
+                completeness: "Комплектацию уточняйте у менеджера",
                 docs: "ГТД РФ, гарантия 30 дней"
             }
         ];
@@ -1159,6 +1159,7 @@
         }
 
         // Form Submissions & Toast
+        const WEB3FORMS_ACCESS_KEY = '357160c2-defb-41e6-988e-928003819ccc'; // Access Key for mpavlidis00@gmail.com
         let toastHideTimeoutId = null;
 
         function showToast(msg, type = 'success', durationMs = 4500) {
@@ -1190,114 +1191,74 @@
             if (form.closest('#callbackModal')) closeCallbackModal();
         }
 
-        function restoreLeadForm(form) {
-            if (form.id === 'vinRequestForm') {
-                form.classList.remove('hidden');
-                return;
-            }
-            const modal = form.closest('#callbackModal');
-            if (modal) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-        }
-
         async function sendLeadForm(form, subject) {
             const submitButton = form.querySelector('button[type="submit"]');
             const originalButtonContent = submitButton.innerHTML;
-            const controller = new AbortController();
-            // The JSON request is cross-origin and requires a CORS preflight.
-            // Keep enough time for that request and FormSubmit's delayed reply.
-            const timeoutId = setTimeout(() => controller.abort(), 45000);
             const startedAt = Date.now();
+            let successHideTimeoutId = null;
+            let controller = null;
+
             submitButton.disabled = true;
             submitButton.textContent = 'Отправляем…';
 
-            let successHideTimeoutId = null;
             try {
-                const payload = Object.fromEntries(new FormData(form).entries());
-                payload._subject = subject;
-                payload._template = 'table';
+                if (!WEB3FORMS_ACCESS_KEY) {
+                    throw new Error('Для отправки заявок настройте Web3Forms Access Key.');
+                }
 
-                const request = (async () => {
-                    const response = await fetch('https://formsubmit.co/ajax/mpavlidis94@yandex.ru', {
+                const payload = new FormData(form);
+                payload.set('access_key', WEB3FORMS_ACCESS_KEY);
+                payload.set('subject', subject);
+                payload.set('from_name', 'Agregatka77 — заявки');
+
+                controller = new AbortController();
+                const timeoutId = setTimeout(() => controller.abort(), 15000);
+                let response;
+                let result;
+                try {
+                    response = await fetch('https://api.web3forms.com/submit', {
                         method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(payload),
-                        signal: controller.signal,
-                        keepalive: true
+                        headers: { 'Accept': 'application/json' },
+                        body: payload,
+                        signal: controller.signal
                     });
-                    const result = await response.json();
+                    result = await response.json();
+                } finally {
+                    clearTimeout(timeoutId);
+                }
 
-                    if (!response.ok || String(result.success) !== 'true') {
-                        const activationPending = /activat|confirm/i.test(result.message || '');
-                        throw new Error(activationPending
-                            ? 'Подтвердите адрес получателя по ссылке в письме от FormSubmit.'
-                            : 'Сервис не подтвердил отправку. Попробуйте ещё раз или позвоните нам.');
-                    }
-                    return true;
-                })();
-                request.then(() => clearTimeout(timeoutId), () => clearTimeout(timeoutId));
-
-                const firstResult = await Promise.race([
-                    request.then(() => ({ completed: true }), error => ({ completed: true, error })),
-                    new Promise(resolve => setTimeout(() => resolve({ completed: false }), 3000))
-                ]);
-
-                if (firstResult.error) throw firstResult.error;
+                if (!response.ok || result.success !== true) {
+                    throw new Error(result.message || result.body?.message || 'Web3Forms не подтвердил отправку. Проверьте ключ и попробуйте ещё раз.');
+                }
 
                 const remainingDelay = Math.max(0, 3000 - (Date.now() - startedAt));
                 if (remainingDelay) await new Promise(resolve => setTimeout(resolve, remainingDelay));
 
-                // FormSubmit often acknowledges after it has already delivered the email.
-                // Show a prompt acknowledgement, then correct it if the service later rejects.
                 showToast('Заявка отправлена. Менеджер свяжется с вами в ближайшее время.', 'success', 5000);
-                let requestSettledSuccessfully = false;
-                let formHiddenAfterSuccess = false;
                 successHideTimeoutId = setTimeout(() => {
-                    formHiddenAfterSuccess = true;
                     hideSubmittedForm(form);
-                    if (requestSettledSuccessfully) form.reset();
+                    form.reset();
                 }, 5000);
 
-                request.then(() => {
-                    requestSettledSuccessfully = true;
-                    if (typeof window.ym === 'function') {
-                        window.ym(114977175, 'reachGoal', 'lead_submit_success');
-                    }
-                    if (formHiddenAfterSuccess) form.reset();
-                }).catch(error => {
-                    clearTimeout(successHideTimeoutId);
-                    restoreLeadForm(form);
-                    submitButton.disabled = false;
-                    submitButton.innerHTML = originalButtonContent;
-                    console.error('Ошибка отправки заявки:', error);
-                    const message = error.name === 'AbortError'
-                        ? 'FormSubmit не ответил вовремя. Заявка могла быть принята — проверьте почту или позвоните нам перед повторной отправкой.'
-                        : error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.';
-                    showToast(message, 'error', 5000);
-                });
+                if (typeof window.ym === 'function') {
+                    window.ym(114977175, 'reachGoal', 'lead_submit_success');
+                }
                 return true;
             } catch (error) {
-                clearTimeout(timeoutId);
-                console.error('Ошибка отправки заявки:', error);
+                console.error('Ошибка отправки заявки через Web3Forms:', error);
                 const message = error.name === 'AbortError'
-                    ? 'FormSubmit не ответил вовремя. Заявка могла быть принята — проверьте почту или позвоните нам перед повторной отправкой.'
+                    ? 'Web3Forms не ответил за 15 секунд. Проверьте соединение и попробуйте ещё раз.'
                     : error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.';
                 showToast(message, 'error', 5000);
                 return false;
             } finally {
                 if (!successHideTimeoutId) {
-                    clearTimeout(timeoutId);
+                    if (controller) controller.abort();
                     submitButton.disabled = false;
                     submitButton.innerHTML = originalButtonContent;
                 }
             }
         }
-
         async function handleVinSubmit(e) {
             e.preventDefault();
             await sendLeadForm(e.target, 'Подбор двигателя по VIN — agregatka77.ru');

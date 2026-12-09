@@ -236,7 +236,7 @@
 
             <div id="catalogSlideStatus" class="hidden mb-3 text-center text-sm font-medium text-slate-600" aria-live="polite"></div>
 
-            <!-- Engine Cards Carousel: six cards per slide, two rows of three on desktop -->
+            <!-- Engine Cards Carousel: eight cards per slide, two rows of four on desktop -->
             <div id="catalogCarouselRegion" class="relative">
                 <div id="catalogCarouselControls" class="hidden absolute inset-0 z-10 items-stretch justify-between pointer-events-none">
                     <button type="button" onclick="moveCatalogSlide(-1)" id="catalogPrev" class="pointer-events-auto w-10 sm:w-12 rounded-l-2xl bg-slate-950/10 text-slate-600/60 hover:bg-slate-950/35 hover:text-white focus-visible:bg-slate-950/35 focus-visible:text-white transition-colors disabled:opacity-0 disabled:pointer-events-none" aria-label="Предыдущая страница каталога"><span class="text-3xl font-light" aria-hidden="true">‹</span></button>
@@ -781,7 +781,7 @@
         ];
 
         let currentCarrierMultiplier = 1.0;
-        const catalogCardsPerSlide = () => window.matchMedia('(min-width: 1024px)').matches ? 6 : window.matchMedia('(min-width: 768px)').matches ? 4 : 1;
+        const catalogCardsPerSlide = () => window.matchMedia('(min-width: 1024px)').matches ? 8 : window.matchMedia('(min-width: 768px)').matches ? 4 : 2;
         let currentCatalogSlide = 0;
         let catalogSlideCount = 0;
         let currentCatalogItems = [];
@@ -902,7 +902,7 @@
 
             for (let start = 0; start < cards.length; start += cardsPerSlide) {
                 const slide = document.createElement('div');
-                slide.className = 'w-full flex-none snap-start grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 auto-rows-fr';
+                slide.className = 'w-full flex-none snap-start grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 auto-rows-fr';
                 cards.slice(start, start + cardsPerSlide).forEach(card => slide.appendChild(card));
                 grid.appendChild(slide);
             }

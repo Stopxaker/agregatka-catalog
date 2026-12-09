@@ -1156,6 +1156,7 @@
 
         // Form Submissions & Toast
         const WEB3FORMS_ACCESS_KEY = '357160c2-defb-41e6-988e-928003819ccc'; // Access Key for mpavlidis00@gmail.com
+        const SUCCESS_MESSAGE_DURATION_MS = 3000;
         let toastHideTimeoutId = null;
 
         function showToast(msg, type = 'success', durationMs = 4500) {
@@ -1232,14 +1233,11 @@
                     throw new Error(result.message || result.body?.message || 'Web3Forms не подтвердил отправку. Проверьте ключ и попробуйте ещё раз.');
                 }
 
-                const remainingDelay = Math.max(0, 3000 - (Date.now() - startedAt));
-                if (remainingDelay) await new Promise(resolve => setTimeout(resolve, remainingDelay));
-
-                showToast('Заявка отправлена. Менеджер свяжется с вами в ближайшее время.', 'success', 5000);
+                showToast('Заявка отправлена. Менеджер свяжется с вами в ближайшее время.', 'success', SUCCESS_MESSAGE_DURATION_MS);
                 successHideTimeoutId = setTimeout(() => {
                     hideSubmittedForm(form);
                     form.reset();
-                }, 5000);
+                }, SUCCESS_MESSAGE_DURATION_MS);
 
                 if (typeof window.ym === 'function') {
                     window.ym(114977175, 'reachGoal', 'lead_submit_success');

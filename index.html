@@ -151,26 +151,19 @@
                             Ответ за 10 минут
                         </div>
                         <h3 class="text-xl font-bold text-[#142338] mb-2">Быстрый подбор по VIN или номеру кузова</h3>
-                        <p class="text-sm text-slate-600 mb-6">Подберем двигатель в нужной комплектации и конфигурации, пришлем фото в WhatsApp, Telegram или MAX.</p>
+                        <p class="text-sm text-slate-600 mb-6">Подберем двигатель по VIN или номеру кузова и пришлем фото в WhatsApp, Telegram или MAX.</p>
                         
                         <form id="vinRequestForm" onsubmit="handleVinSubmit(event)" class="space-y-4">
                             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                             <div>
-                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">VIN-код или Frame номер</label>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">VIN-код, Frame, или Маркировка</label>
                                 <input type="text" name="VIN или Frame номер" required placeholder="Например: JTMZD33V105089412" class="w-full bg-white/95 border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none uppercase">
                             </div>
-                            <div class="grid grid-cols-2 gap-3">
-                                <div>
-                                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Комплектация</label>
-                                    <select name="Комплектация" class="w-full bg-white/95 border border-slate-300 rounded-xl px-3 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
-                                        <option>В сборе с навесным</option>
-                                        <option>Столбик (без навесного)</option>
-                                        <option>Рассмотрю оба варианта</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Телефон / WhatsApp / Telegram / MAX</label>
-                                    <input type="tel" name="Телефон" required placeholder="+7 (___) ___-__-__" class="w-full bg-white/95 border border-slate-300 rounded-xl px-3 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none">
+                            <div>
+                                <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Телефон / WhatsApp / Telegram / MAX</label>
+                                <div class="flex w-full bg-white/95 border border-slate-300 rounded-xl focus-within:border-[#BFDBFE]">
+                                    <span class="pl-4 pr-1 py-3 text-sm text-[#142338] select-none">+7</span>
+                                    <input type="tel" name="Телефон" inputmode="tel" required pattern="\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}" title="Введите 10 цифр, например (999) 123-45-67" placeholder="(999) 123-45-67" class="min-w-0 flex-1 bg-transparent pr-4 py-3 text-sm text-[#142338] placeholder:text-slate-400/70 focus:outline-none">
                                 </div>
                             </div>
                             <button type="submit" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
@@ -462,7 +455,10 @@
                 </div>
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Телефон / WhatsApp / Telegram / MAX</label>
-                    <input type="tel" name="Телефон" required placeholder="+7 (999) 123-45-67" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
+                    <div class="flex w-full bg-white border border-slate-300 rounded-xl focus-within:border-[#BFDBFE]">
+                        <span class="pl-4 pr-1 py-3 text-sm text-[#142338] select-none">+7</span>
+                        <input type="tel" name="Телефон" inputmode="tel" required pattern="\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}" title="Введите 10 цифр, например (999) 123-45-67" placeholder="(999) 123-45-67" class="min-w-0 flex-1 bg-transparent pr-4 py-3 text-sm text-[#142338] placeholder:text-slate-400/70 focus:outline-none">
+                    </div>
                 </div>
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Комментарий или VIN</label>
@@ -1206,10 +1202,12 @@
                     throw new Error('Для отправки заявок настройте Web3Forms Access Key.');
                 }
 
-                const payload = new FormData(form);
-                payload.set('access_key', WEB3FORMS_ACCESS_KEY);
-                payload.set('subject', subject);
-                payload.set('from_name', 'Agregatka77 — заявки');
+                const payload = Object.fromEntries(new FormData(form).entries());
+                const phoneNumber = payload['Телефон']?.trim();
+                if (phoneNumber) payload['Телефон'] = '+7 ' + phoneNumber;
+                payload.access_key = WEB3FORMS_ACCESS_KEY;
+                payload.subject = subject;
+                payload.from_name = 'Agregatka77 — заявки';
 
                 controller = new AbortController();
                 const timeoutId = setTimeout(() => controller.abort(), 15000);
@@ -1218,8 +1216,11 @@
                 try {
                     response = await fetch('https://api.web3forms.com/submit', {
                         method: 'POST',
-                        headers: { 'Accept': 'application/json' },
-                        body: payload,
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json'
+                        },
+                        body: JSON.stringify(payload),
                         signal: controller.signal
                     });
                     result = await response.json();

@@ -169,6 +169,7 @@
                                     <input type="tel" name="Телефон" inputmode="tel" required pattern="\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}" title="Введите 10 цифр, например (999) 123-45-67" placeholder="(999) 123-45-67" class="min-w-0 flex-1 bg-transparent pr-4 py-3 text-sm text-[#142338] placeholder:text-slate-400/70 focus:outline-none">
                                 </div>
                             </div>
+                            <div class="h-captcha" data-captcha="true" data-lang="ru"></div>
                             <button type="submit" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
                                 Получить расчет и фото
                             </button>
@@ -470,6 +471,7 @@
                     <label class="block text-xs text-slate-600 mb-1">Комментарий или VIN</label>
                     <input type="text" id="callbackNote" name="Комментарий или VIN" placeholder="Например: нужен 2AZ-FE в сборе" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
                 </div>
+                <div class="h-captcha" data-captcha="true" data-lang="ru"></div>
                 <button type="submit" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition cursor-pointer">
                     Отправить заявку
                 </button>
@@ -1205,6 +1207,11 @@
             submitButton.textContent = 'Отправляем…';
 
             try {
+                const captchaResponse = form.querySelector('textarea[name="h-captcha-response"]')?.value?.trim();
+                if (!captchaResponse) {
+                    throw new Error('Пожалуйста, подтвердите, что вы не робот, в блоке hCaptcha.');
+                }
+
                 if (!WEB3FORMS_ACCESS_KEY) {
                     throw new Error('Для отправки заявок настройте Web3Forms Access Key.');
                 }
@@ -1279,5 +1286,6 @@
         renderEngines(enginesData);
         calculateDelivery();
     </script>
+    <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

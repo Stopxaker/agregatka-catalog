@@ -1183,7 +1183,9 @@
             const submitButton = form.querySelector('button[type="submit"]');
             const originalButtonContent = submitButton.innerHTML;
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 15000);
+            // FormSubmit can deliver the email before its AJAX response arrives.
+            // Give the service more time to confirm receipt and avoid false failures.
+            const timeoutId = setTimeout(() => controller.abort(), 45000);
             submitButton.disabled = true;
             submitButton.textContent = 'Отправляем…';
 
@@ -1214,13 +1216,12 @@
                     window.ym(114977175, 'reachGoal', 'lead_submit_success');
                 }
                 form.reset();
-                const orderNum = Math.floor(1000 + Math.random() * 9000);
-                showToast(`Обращение №${orderNum} зарегистрировано. Подбираем варианты по базе склада.`);
+                showToast('Заявка передана. Менеджер свяжется с вами в ближайшее время.');
                 return true;
             } catch (error) {
                 console.error('Ошибка отправки заявки:', error);
                 const message = error.name === 'AbortError'
-                    ? 'Сервис долго не отвечает. Заявка не подтверждена — попробуйте ещё раз или позвоните нам.'
+                    ? 'Сервис не ответил вовремя. Заявка могла быть принята — проверьте почту или позвоните нам перед повторной отправкой.'
                     : error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.';
                 showToast(message, 'error');
                 return false;

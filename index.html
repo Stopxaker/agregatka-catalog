@@ -1182,6 +1182,8 @@
         async function sendLeadForm(form, subject) {
             const submitButton = form.querySelector('button[type="submit"]');
             const originalButtonContent = submitButton.innerHTML;
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
             submitButton.disabled = true;
             submitButton.textContent = 'Отправляем…';
 
@@ -1196,7 +1198,8 @@
                         'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
-                    body: JSON.stringify(payload)
+                    body: JSON.stringify(payload),
+                    signal: controller.signal
                 });
                 const result = await response.json();
 
@@ -1216,9 +1219,13 @@
                 return true;
             } catch (error) {
                 console.error('Ошибка отправки заявки:', error);
-                showToast(error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.', 'error');
+                const message = error.name === 'AbortError'
+                    ? 'Сервис долго не отвечает. Заявка не подтверждена — попробуйте ещё раз или позвоните нам.'
+                    : error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.';
+                showToast(message, 'error');
                 return false;
             } finally {
+                clearTimeout(timeoutId);
                 submitButton.disabled = false;
                 submitButton.innerHTML = originalButtonContent;
             }

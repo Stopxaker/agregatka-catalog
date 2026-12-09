@@ -1183,9 +1183,9 @@
             const submitButton = form.querySelector('button[type="submit"]');
             const originalButtonContent = submitButton.innerHTML;
             const controller = new AbortController();
-            // FormSubmit can deliver the email before its AJAX response arrives.
-            // Give the service more time to confirm receipt and avoid false failures.
-            const timeoutId = setTimeout(() => controller.abort(), 45000);
+            // Form-urlencoded is CORS-safelisted, so the browser can send the
+            // submission without first waiting for a JSON preflight request.
+            const timeoutId = setTimeout(() => controller.abort(), 12000);
             submitButton.disabled = true;
             submitButton.textContent = 'Отправляем…';
 
@@ -1197,10 +1197,9 @@
                 const response = await fetch('https://formsubmit.co/ajax/mpavlidis94@yandex.ru', {
                     method: 'POST',
                     headers: {
-                        'Content-Type': 'application/json',
                         'Accept': 'application/json'
                     },
-                    body: JSON.stringify(payload),
+                    body: new URLSearchParams(payload),
                     signal: controller.signal
                 });
                 const result = await response.json();
@@ -1221,7 +1220,7 @@
             } catch (error) {
                 console.error('Ошибка отправки заявки:', error);
                 const message = error.name === 'AbortError'
-                    ? 'Сервис не ответил вовремя. Заявка могла быть принята — проверьте почту или позвоните нам перед повторной отправкой.'
+                    ? 'FormSubmit не подтвердил приём за 12 секунд. Заявка могла быть принята — проверьте почту или позвоните нам перед повторной отправкой.'
                     : error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.';
                 showToast(message, 'error');
                 return false;

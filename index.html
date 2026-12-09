@@ -153,7 +153,10 @@
                         <h3 class="text-xl font-bold text-[#142338] mb-2">Быстрый подбор по VIN или номеру кузова</h3>
                         <p class="text-sm text-slate-600 mb-6">Подберем двигатель по VIN или номеру кузова и пришлем фото в WhatsApp, Telegram или MAX.</p>
                         
-                        <form id="vinRequestForm" onsubmit="handleVinSubmit(event)" class="space-y-4">
+                        <form id="vinRequestForm" method="post" action="https://api.web3forms.com/submit" onsubmit="handleVinSubmit(event)" class="space-y-4">
+                            <input type="hidden" name="access_key" value="357160c2-defb-41e6-988e-928003819ccc">
+                            <input type="hidden" name="subject" value="Заявка с сайта agregatka77.ru">
+                            <input type="hidden" name="from_name" value="Agregatka77 — заявки">
                             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                             <div>
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">VIN-код, Frame, или Маркировка</label>
@@ -447,7 +450,10 @@
             <button onclick="closeCallbackModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
             <h3 id="callbackTitle" class="text-xl font-bold text-[#142338] mb-2">Заказать звонок специалиста</h3>
             <p class="text-sm text-slate-600 mb-5">Оставьте контакты — менеджер свяжется с вами в течение 10 минут и отправит видеоотчет.</p>
-            <form onsubmit="handleCallbackSubmit(event)" class="space-y-4">
+            <form method="post" action="https://api.web3forms.com/submit" onsubmit="handleCallbackSubmit(event)" class="space-y-4">
+                <input type="hidden" name="access_key" value="357160c2-defb-41e6-988e-928003819ccc">
+                <input type="hidden" name="subject" value="Заявка с сайта agregatka77.ru">
+                <input type="hidden" name="from_name" value="Agregatka77 — заявки">
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Ваше имя</label>

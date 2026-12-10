@@ -21,3 +21,11 @@
     outline-offset: 3px;
     border-radius: 2px;
 }
+
+.analytics-fallback {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}

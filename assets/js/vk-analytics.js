@@ -5,7 +5,12 @@
     const COUNTER_ID = '3827485';
     const SCRIPT_ID = 'tmr-code';
     const SCRIPT_URL = 'https://top-fwz1.mail.ru/js/code.js';
-    const GOALS = new Set(['vin_form_click', 'callback_form_click', 'lead_submit_success']);
+    const CLICK_GOALS = new Set([
+        'vin_pick_click',
+        'vin_form_click',
+        'callback_form_click'
+    ]);
+    const SUCCESS_GOAL = 'lead_submit_success';
 
     if (document.getElementById(SCRIPT_ID)) return;
 
@@ -19,7 +24,6 @@
     document.head.appendChild(script);
 
     function trackGoal(goal) {
-        if (!GOALS.has(goal)) return;
         // Analytics must never interrupt a form submission. Only fixed event
         // identifiers are sent; no form fields or contact details are included.
         try {
@@ -30,10 +34,14 @@
         }
     }
 
-    window.agregatkaAnalytics = { trackGoal };
-
     document.addEventListener('click', event => {
-        const button = event.target.closest?.('button[data-vk-click-goal]');
-        if (button && !button.disabled) trackGoal(button.dataset.vkClickGoal);
+        const button = event.target?.closest?.('button[data-vk-click-goal]');
+        if (button && !button.disabled && CLICK_GOALS.has(button.dataset.vkClickGoal)) {
+            trackGoal(button.dataset.vkClickGoal);
+        }
     }, true);
+
+    document.addEventListener('agregatka:lead-success', event => {
+        if (event.target?.matches?.('form[data-lead-form]')) trackGoal(SUCCESS_GOAL);
+    });
 })();

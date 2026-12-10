@@ -96,9 +96,6 @@ async function sendLeadForm(form, subject, captchaToken) {
             submitButton.innerHTML = originalButtonContent;
         }, SUCCESS_MESSAGE_DURATION_MS);
 
-        if (typeof window.ym === 'function') {
-            window.ym(114977175, 'reachGoal', 'lead_submit_success');
-        }
         return true;
     } catch (error) {
         console.error('Ошибка отправки заявки через Web3Forms:', error);

@@ -159,7 +159,7 @@
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Телефон / WhatsApp / Telegram / MAX</label>
                                 <div class="flex w-full bg-white/95 border border-slate-300 rounded-xl focus-within:border-[#BFDBFE]">
                                     <span class="pl-4 pr-1 py-3 text-sm text-[#142338] select-none">+7</span>
-                                    <input type="tel" name="Телефон" inputmode="tel" required pattern="\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}" title="Введите 10 цифр, например (999) 123-45-67" placeholder="(999) 123-45-67" class="min-w-0 flex-1 bg-transparent pr-4 py-3 text-sm text-[#142338] placeholder:text-slate-400/70 focus:outline-none">
+                                    <input type="tel" name="Телефон" inputmode="tel" required pattern="(?:\(\d{3}\)|\d{3})[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}" title="Введите 10 цифр, например (999) 123-45-67" placeholder="(999) 123-45-67" class="min-w-0 flex-1 bg-transparent pr-4 py-3 text-sm text-[#142338] placeholder:text-slate-400/70 focus:outline-none">
                                 </div>
                             </div>
                             <div class="lead-consent">
@@ -498,7 +498,7 @@
                     <label class="block text-xs text-slate-600 mb-1">Телефон / WhatsApp / Telegram / MAX</label>
                     <div class="flex w-full bg-white border border-slate-300 rounded-xl focus-within:border-[#BFDBFE]">
                         <span class="pl-4 pr-1 py-3 text-sm text-[#142338] select-none">+7</span>
-                        <input type="tel" name="Телефон" inputmode="tel" required pattern="\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}" title="Введите 10 цифр, например (999) 123-45-67" placeholder="(999) 123-45-67" class="min-w-0 flex-1 bg-transparent pr-4 py-3 text-sm text-[#142338] placeholder:text-slate-400/70 focus:outline-none">
+                        <input type="tel" name="Телефон" inputmode="tel" required pattern="(?:\(\d{3}\)|\d{3})[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}" title="Введите 10 цифр, например (999) 123-45-67" placeholder="(999) 123-45-67" class="min-w-0 flex-1 bg-transparent pr-4 py-3 text-sm text-[#142338] placeholder:text-slate-400/70 focus:outline-none">
                     </div>
                 </div>
                 <div>
@@ -1216,7 +1216,7 @@
         renderEngines(enginesData);
         calculateDelivery();
     </script>
-    <script src="assets/js/lead-forms.js?v=20261210-5"></script>
+    <script src="assets/js/lead-forms.js?v=20261210-6"></script>
     <script src="assets/js/lead-captcha.js?v=20261210-all-captcha"></script>
     <script src="assets/js/contact-dock.js?v=20261210-contact-dock-2"></script>
 </body>

@@ -60,7 +60,10 @@ async function sendLeadForm(form, subject, captchaToken) {
         // Pass the validated token explicitly so Web3Forms receives it with the submission.
         payload['h-captcha-response'] = captchaResponse;
         const phoneNumber = payload['Телефон']?.trim();
-        if (phoneNumber) payload['Телефон'] = '+7 ' + phoneNumber;
+        if (!phoneNumber || !/^(?:\(\d{3}\)|\d{3})[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/.test(phoneNumber)) {
+            throw new Error('Введите корректный номер телефона из 10 цифр, например (999) 123-45-67.');
+        }
+        payload['Телефон'] = '+7 ' + phoneNumber;
         payload.access_key = WEB3FORMS_ACCESS_KEY;
         payload.subject = subject;
         payload.from_name = 'Agregatka77 — заявки';

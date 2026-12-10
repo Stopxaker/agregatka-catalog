@@ -96,6 +96,9 @@ async function sendLeadForm(form, subject, captchaToken) {
             submitButton.innerHTML = originalButtonContent;
         }, SUCCESS_MESSAGE_DURATION_MS);
 
+        // A conversion is counted only after Web3Forms confirms the request.
+        window.agregatkaAnalytics?.trackGoal?.('lead_submit_success');
+
         return true;
     } catch (error) {
         console.error('Ошибка отправки заявки через Web3Forms:', error);

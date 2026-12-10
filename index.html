@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="assets/css/forms.css?v=20261210-all-captcha">
     <link rel="stylesheet" href="assets/css/contact-dock.css?v=20261210-contact-dock-2">
     <title>Agregatka — Контрактные и б/у двигатели с гарантией и эндоскопией</title>
-    <script src="assets/js/vk-analytics.js?v=20261210-2" defer></script>
+    <script src="assets/js/vk-analytics.js?v=20261210-3" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -173,7 +173,7 @@
                                 </div>
                                 <input type="hidden" name="Редакция согласия" value="10.12.2026 (редакция 2)">
                             </div>
-                            <button type="submit" disabled aria-controls="vinCaptchaStep" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
+                            <button type="submit" disabled data-vk-click-goal="vin_form_click" aria-controls="vinCaptchaStep" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
                                 Получить расчет и фото
                             </button>
                             <div id="vinCaptchaStep" class="lead-captcha" hidden>
@@ -516,7 +516,7 @@
                     </div>
                     <input type="hidden" name="Редакция согласия" value="10.12.2026 (редакция 2)">
                 </div>
-                <button type="submit" disabled aria-controls="callbackCaptchaStep" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition cursor-pointer">
+                <button type="submit" disabled data-vk-click-goal="callback_form_click" aria-controls="callbackCaptchaStep" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition cursor-pointer">
                     Отправить заявку
                 </button>
                 <div id="callbackCaptchaStep" class="lead-captcha" hidden>
@@ -1216,7 +1216,7 @@
         renderEngines(enginesData);
         calculateDelivery();
     </script>
-    <script src="assets/js/lead-forms.js?v=20261210-2"></script>
+    <script src="assets/js/lead-forms.js?v=20261210-3"></script>
     <script src="assets/js/lead-captcha.js?v=20261210-all-captcha"></script>
     <script src="assets/js/contact-dock.js?v=20261210-contact-dock-2"></script>
 </body>

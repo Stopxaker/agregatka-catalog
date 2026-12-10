@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+.legal-page {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background: var(--site-background);
+    color: var(--site-text);
+}
+.legal-page a { color: var(--site-blue); text-underline-offset: 2px; }
+.legal-page a:hover { color: var(--site-heading); }
+.legal-page a:focus-visible { outline: 2px solid var(--site-blue-bright); outline-offset: 3px; }
+.legal-header { background: #fff; border-bottom: 1px solid var(--site-border); }
+.legal-header__inner { max-width: 896px; margin: 0 auto; padding: 20px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.legal-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 20px; font-weight: 800; text-decoration: none; }
+.legal-brand img { width: 38px; height: auto; }
+.legal-back { font-size: 14px; font-weight: 600; text-align: right; }
+.legal-main { max-width: 896px; margin: 0 auto; padding: 48px 16px; }
+.legal-document { background: #fff; border: 1px solid var(--site-border); border-radius: 24px; padding: 40px; box-shadow: 0 15px 30px rgba(15, 23, 42, .08); overflow-wrap: anywhere; }
+.legal-document h1 { margin: 0; font-size: 30px; line-height: 1.25; color: var(--site-heading); }
+.legal-document h2 { margin: 32px 0 12px; font-size: 20px; color: var(--site-heading); }
+.legal-document p, .legal-document li { line-height: 1.7; }
+.legal-document p { margin: 0 0 12px; }
+.legal-document ul { padding-left: 24px; margin: 8px 0 16px; }
+.legal-document .revision { margin: 12px 0 24px; font-size: 14px; color: var(--site-muted); }
+.legal-document .related { margin: 32px 0 0; padding-top: 20px; border-top: 1px solid var(--site-border); font-size: 14px; }
+.legal-footer { max-width: 896px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 18px; padding: 24px 16px 32px; color: var(--site-muted); font-size: 12px; }
+@media (max-width: 640px) {
+    .legal-main { padding: 32px 16px; }
+    .legal-document { padding: 24px; }
+    .legal-document h1 { font-size: 25px; }
+}

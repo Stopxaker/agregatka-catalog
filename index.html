@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" sizes="96x64" href="assets/images/favicon-engine.png">
+    <link rel="stylesheet" href="assets/css/base.css">
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
@@ -24,8 +25,8 @@
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #EDF0F4;
-            color: #334155;
+            background-color: var(--site-background);
+            color: var(--site-text);
         }
         .glass-card {
             background: rgba(255, 255, 255, 0.92);
@@ -170,10 +171,20 @@
                                 </div>
                             </div>
                             <div class="h-captcha" data-captcha="true" data-lang="ru"></div>
+                            <div class="lead-consent">
+                                <div class="lead-consent__choice">
+                                    <input id="vinConsent" type="checkbox" name="Согласие на обработку персональных данных" value="Да" required aria-describedby="vinConsentLinks">
+                                    <label for="vinConsent">Даю согласие на обработку персональных данных.</label>
+                                </div>
+                                <div id="vinConsentLinks" class="lead-consent__links">
+                                    <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия</a>
+                                    <a href="privacy-policy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+                                </div>
+                                <input type="hidden" name="Редакция согласия" value="10.12.2026">
+                            </div>
                             <button type="submit" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
                                 Получить расчет и фото
                             </button>
-                            <p class="text-[11px] text-center text-slate-600">Нажимая кнопку, вы соглашаетесь с политикой обработки персональных данных.</p>
                         </form>
                     </div>
                 </div>
@@ -433,6 +444,10 @@
                 </div>
             </div>
         </div>
+        <nav aria-label="Документы об обработке персональных данных" class="legal-links max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm">
+            <a href="privacy-policy.html" class="hover:text-[#142338] transition">Политика обработки персональных данных</a>
+            <a href="personal-data-consent.html" class="hover:text-[#142338] transition">Согласие на обработку персональных данных</a>
+        </nav>
     </footer>
 
     <!-- Modal: Engine Diagnostic Passport & Order -->
@@ -447,7 +462,7 @@
 
     <!-- Modal: Callback / VIN Request -->
     <div id="callbackModal" onclick="if (event.target === this) closeCallbackModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-[#FFFFFF] border border-slate-300 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+        <div class="bg-[#FFFFFF] border border-slate-300 rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
             <button onclick="closeCallbackModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
             <h3 id="callbackTitle" class="text-xl font-bold text-[#142338] mb-2">Заказать звонок специалиста</h3>
             <p class="text-sm text-slate-600 mb-5">Оставьте контакты — менеджер свяжется с вами в течение 10 минут и отправит видеоотчет.</p>
@@ -472,6 +487,17 @@
                     <input type="text" id="callbackNote" name="Комментарий или VIN" placeholder="Например: нужен 2AZ-FE в сборе" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
                 </div>
                 <div class="h-captcha" data-captcha="true" data-lang="ru"></div>
+                <div class="lead-consent">
+                    <div class="lead-consent__choice">
+                        <input id="callbackConsent" type="checkbox" name="Согласие на обработку персональных данных" value="Да" required aria-describedby="callbackConsentLinks">
+                        <label for="callbackConsent">Даю согласие на обработку персональных данных.</label>
+                    </div>
+                    <div id="callbackConsentLinks" class="lead-consent__links">
+                        <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия</a>
+                        <a href="privacy-policy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a>
+                    </div>
+                    <input type="hidden" name="Редакция согласия" value="10.12.2026">
+                </div>
                 <button type="submit" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition cursor-pointer">
                     Отправить заявку
                 </button>
@@ -1162,130 +1188,11 @@
             document.getElementById('deliveryDays').textContent = `Срок в пути: ${days} (включая обрешетку)`;
         }
 
-        // Form Submissions & Toast
-        const WEB3FORMS_ACCESS_KEY = '357160c2-defb-41e6-988e-928003819ccc'; // Access Key for mpavlidis00@gmail.com
-        const SUCCESS_MESSAGE_DURATION_MS = 3000;
-        let toastHideTimeoutId = null;
-
-        function showToast(msg, type = 'success', durationMs = 4500) {
-            const toast = document.getElementById('toast');
-            const isError = type === 'error';
-            clearTimeout(toastHideTimeoutId);
-            toast.querySelector('span').textContent = isError ? '!' : '✓';
-            toast.querySelector('.font-bold').textContent = isError ? 'Не удалось отправить заявку' : 'Заявка принята!';
-            toast.classList.toggle('bg-emerald-600', !isError);
-            toast.classList.toggle('bg-rose-600', isError);
-            toast.classList.toggle('text-[#142338]', !isError);
-            toast.classList.toggle('text-white', isError);
-            const toastMessage = document.getElementById('toastMessage');
-            toastMessage.classList.remove('hidden');
-            toastMessage.classList.toggle('text-emerald-100', !isError);
-            toastMessage.classList.toggle('text-rose-100', isError);
-            toastMessage.textContent = msg;
-            toast.classList.remove('hidden');
-            toastHideTimeoutId = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, durationMs);
-        }
-
-        function hideSubmittedForm(form) {
-            if (form.id === 'vinRequestForm') {
-                form.classList.add('hidden');
-                return;
-            }
-            if (form.closest('#callbackModal')) closeCallbackModal();
-        }
-
-        async function sendLeadForm(form, subject) {
-            const submitButton = form.querySelector('button[type="submit"]');
-            const originalButtonContent = submitButton.innerHTML;
-            const startedAt = Date.now();
-            let successHideTimeoutId = null;
-            let controller = null;
-
-            submitButton.disabled = true;
-            submitButton.textContent = 'Отправляем…';
-
-            try {
-                const captchaResponse = form.querySelector('textarea[name="h-captcha-response"]')?.value?.trim();
-                if (!captchaResponse) {
-                    throw new Error('Пожалуйста, подтвердите, что вы не робот, в блоке hCaptcha.');
-                }
-
-                if (!WEB3FORMS_ACCESS_KEY) {
-                    throw new Error('Для отправки заявок настройте Web3Forms Access Key.');
-                }
-
-                const payload = Object.fromEntries(new FormData(form).entries());
-                const phoneNumber = payload['Телефон']?.trim();
-                if (phoneNumber) payload['Телефон'] = '+7 ' + phoneNumber;
-                payload.access_key = WEB3FORMS_ACCESS_KEY;
-                payload.subject = subject;
-                payload.from_name = 'Agregatka77 — заявки';
-
-                controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 15000);
-                let response;
-                let result;
-                try {
-                    response = await fetch('https://api.web3forms.com/submit', {
-                        method: 'POST',
-                        headers: {
-                            'Content-Type': 'application/json',
-                            'Accept': 'application/json'
-                        },
-                        body: JSON.stringify(payload),
-                        signal: controller.signal
-                    });
-                    result = await response.json();
-                } finally {
-                    clearTimeout(timeoutId);
-                }
-
-                if (!response.ok || result.success !== true) {
-                    throw new Error(result.message || result.body?.message || 'Web3Forms не подтвердил отправку. Проверьте ключ и попробуйте ещё раз.');
-                }
-
-                showToast('Заявка отправлена. Менеджер свяжется с вами в ближайшее время.', 'success', SUCCESS_MESSAGE_DURATION_MS);
-                successHideTimeoutId = setTimeout(() => {
-                    hideSubmittedForm(form);
-                    form.reset();
-                }, SUCCESS_MESSAGE_DURATION_MS);
-
-                if (typeof window.ym === 'function') {
-                    window.ym(114977175, 'reachGoal', 'lead_submit_success');
-                }
-                return true;
-            } catch (error) {
-                console.error('Ошибка отправки заявки через Web3Forms:', error);
-                const message = error.name === 'AbortError'
-                    ? 'Web3Forms не ответил за 15 секунд. Проверьте соединение и попробуйте ещё раз.'
-                    : error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.';
-                showToast(message, 'error', 5000);
-                return false;
-            } finally {
-                if (!successHideTimeoutId) {
-                    if (controller) controller.abort();
-                    submitButton.disabled = false;
-                    submitButton.innerHTML = originalButtonContent;
-                }
-            }
-        }
-        async function handleVinSubmit(e) {
-            e.preventDefault();
-            await sendLeadForm(e.target, 'Подбор двигателя по VIN — agregatka77.ru');
-        }
-
-        async function handleCallbackSubmit(e) {
-            e.preventDefault();
-            const subject = document.getElementById('callbackTitle').textContent;
-            await sendLeadForm(e.target, `${subject} — agregatka77.ru`);
-        }
-
         // Initial render
         renderEngines(enginesData);
         calculateDelivery();
     </script>
+    <script src="assets/js/lead-forms.js"></script>
     <script src="https://web3forms.com/client/script.js" async defer></script>
 </body>
 </html>

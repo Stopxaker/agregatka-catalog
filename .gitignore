@@ -1,0 +1,3 @@
+# Local HTML backups must never be committed with the public website.
+/*-before-*.html
+/backups/

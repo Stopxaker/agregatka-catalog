@@ -146,14 +146,11 @@
                         <h3 class="text-xl font-bold text-[#142338] mb-2">Быстрый подбор по VIN или номеру кузова</h3>
                         <p class="text-sm text-slate-600 mb-6">Подберем двигатель по VIN или номеру кузова и пришлем фото в WhatsApp, Telegram или MAX.</p>
                         
-                        <form id="vinRequestForm" data-lead-form data-lead-subject="Подбор двигателя по VIN" method="post" action="https://api.web3forms.com/submit" class="space-y-4">
-                            <input type="hidden" name="access_key" value="357160c2-defb-41e6-988e-928003819ccc">
-                            <input type="hidden" name="subject" value="Заявка с сайта agregatka77.ru">
-                            <input type="hidden" name="from_name" value="Agregatka77 — заявки">
+                        <form id="vinRequestForm" data-lead-form data-lead-subject="Подбор двигателя по VIN" method="post" action="https://functions.yandexcloud.net/d4eqj7e15cr3li9t5r7r" class="space-y-4">
                             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                             <div>
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">VIN-код, Frame, или Маркировка</label>
-                                <input type="text" name="VIN или Frame номер" required placeholder="Например: JTMZD33V105089412" class="w-full bg-white/95 border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none uppercase">
+                                <input type="text" name="VIN или Frame номер" required maxlength="160" placeholder="Например: JTMZD33V105089412" class="w-full bg-white/95 border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none uppercase">
                             </div>
                             <div>
                                 <label class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Телефон / WhatsApp / Telegram / MAX</label>
@@ -171,7 +168,7 @@
                                     <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия</a>
                                     <a href="privacy-policy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a>
                                 </div>
-                                <input type="hidden" name="Редакция согласия" value="10.12.2026 (редакция 2)">
+                                <input type="hidden" name="Редакция согласия" value="10.12.2026 (редакция 3)">
                             </div>
                             <button type="submit" disabled data-vk-click-goal="vin_form_click" aria-controls="vinCaptchaStep" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
                                 Получить расчет и фото
@@ -485,14 +482,11 @@
             <button onclick="closeCallbackModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
             <h3 id="callbackTitle" class="text-xl font-bold text-[#142338] mb-2">Заказать звонок специалиста</h3>
             <p class="text-sm text-slate-600 mb-5">Оставьте контакты — менеджер свяжется с вами в течение 10 минут.</p>
-            <form id="callbackRequestForm" data-lead-form data-lead-subject-source="callbackTitle" method="post" action="https://api.web3forms.com/submit" class="space-y-4">
-                <input type="hidden" name="access_key" value="357160c2-defb-41e6-988e-928003819ccc">
-                <input type="hidden" name="subject" value="Заявка с сайта agregatka77.ru">
-                <input type="hidden" name="from_name" value="Agregatka77 — заявки">
+            <form id="callbackRequestForm" data-lead-form data-lead-subject-source="callbackTitle" method="post" action="https://functions.yandexcloud.net/d4eqj7e15cr3li9t5r7r" class="space-y-4">
                 <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Ваше имя</label>
-                    <input type="text" name="Имя" required placeholder="Иван" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
+                    <input type="text" name="Имя" required maxlength="120" placeholder="Иван" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Телефон / WhatsApp / Telegram / MAX</label>
@@ -503,7 +497,7 @@
                 </div>
                 <div>
                     <label class="block text-xs text-slate-600 mb-1">Комментарий или VIN</label>
-                    <input type="text" id="callbackNote" name="Комментарий или VIN" placeholder="Например: нужен 2AZ-FE в сборе" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
+                    <input type="text" id="callbackNote" name="Комментарий или VIN" maxlength="1500" placeholder="Например: нужен 2AZ-FE в сборе" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
                 </div>
                 <div class="lead-consent">
                     <div class="lead-consent__choice">
@@ -514,7 +508,7 @@
                         <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия</a>
                         <a href="privacy-policy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a>
                     </div>
-                    <input type="hidden" name="Редакция согласия" value="10.12.2026 (редакция 2)">
+                    <input type="hidden" name="Редакция согласия" value="10.12.2026 (редакция 3)">
                 </div>
                 <button type="submit" disabled data-vk-click-goal="callback_form_click" aria-controls="callbackCaptchaStep" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition cursor-pointer">
                     Отправить заявку
@@ -1216,8 +1210,9 @@
         renderEngines(enginesData);
         calculateDelivery();
     </script>
-    <script src="assets/js/lead-forms.js?v=20261210-6"></script>
-    <script src="assets/js/lead-captcha.js?v=20261210-all-captcha"></script>
+    <script src="assets/js/lead-config.js?v=20261210-yc1"></script>
+    <script src="assets/js/lead-forms.js?v=20261210-yc1"></script>
+    <script src="assets/js/lead-captcha.js?v=20261210-yc1"></script>
     <script src="assets/js/contact-dock.js?v=20261210-contact-dock-2"></script>
 </body>
 </html>

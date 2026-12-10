@@ -1,4 +1,4 @@
-const WEB3FORMS_ACCESS_KEY = '357160c2-defb-41e6-988e-928003819ccc'; // Access Key for agregatka77@gmail.com
+const SMTP_LEAD_REQUESTS = new WeakMap();
 const SUCCESS_MESSAGE_DURATION_MS = 3000;
 let toastHideTimeoutId = null;
 
@@ -44,36 +44,39 @@ async function sendLeadForm(form, subject, captchaToken) {
     try {
         const captchaResponse = captchaToken?.trim();
         if (!captchaResponse) {
-            throw new Error('Пожалуйста, подтвердите, что вы не робот, в блоке hCaptcha.');
+            throw new Error('Пожалуйста, подтвердите, что вы не робот, в блоке проверки.');
         }
 
-        if (!WEB3FORMS_ACCESS_KEY) {
-            throw new Error('Для отправки заявок настройте Web3Forms Access Key.');
+        const endpoint = window.AgregatkaLeadConfig?.endpoint;
+        if (!endpoint || !endpoint.startsWith('https://')) throw new Error('Сервис заявок пока недоступен.');
+        const fields = Object.fromEntries(new FormData(form).entries());
+        if (fields['Согласие на обработку персональных данных'] !== 'Да') {
+            throw new Error('Подтвердите согласие на обработку персональных данных.');
         }
-
-        const payload = Object.fromEntries(new FormData(form).entries());
-        if (payload['Согласие на обработку персональных данных'] !== 'Да') {
-            throw new Error('Пожалуйста, подтвердите согласие на обработку персональных данных.');
+        const data = {
+            form_type: form.id === 'vinRequestForm' ? 'vin' : 'callback',
+            topic: subject,
+            name: fields['Имя'] || '',
+            phone: fields['Телефон']?.trim() || '',
+            vin_or_frame: fields['VIN или Frame номер'] || '',
+            comment: fields['Комментарий или VIN'] || '',
+            consent: true,
+            consent_version: fields['Редакция согласия'],
+            botcheck: fields.botcheck || ''
+        };
+        const fingerprint = JSON.stringify(data);
+        let request = SMTP_LEAD_REQUESTS.get(form);
+        if (!request || request.fingerprint !== fingerprint) {
+            request = { fingerprint, id: crypto.randomUUID() };
+            SMTP_LEAD_REQUESTS.set(form, request);
         }
-        payload['Время отправки заявки (UTC)'] = new Date(startedAt).toISOString();
-        // hCaptcha's response textarea is not always included by FormData in embedded forms.
-        // Pass the validated token explicitly so Web3Forms receives it with the submission.
-        payload['h-captcha-response'] = captchaResponse;
-        const phoneNumber = payload['Телефон']?.trim();
-        if (!phoneNumber || !/^(?:\(\d{3}\)|\d{3})[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}$/.test(phoneNumber)) {
-            throw new Error('Введите корректный номер телефона из 10 цифр, например (999) 123-45-67.');
-        }
-        payload['Телефон'] = '+7 ' + phoneNumber;
-        payload.access_key = WEB3FORMS_ACCESS_KEY;
-        payload.subject = subject;
-        payload.from_name = 'Agregatka77 — заявки';
-
+        const payload = { ...data, request_id: request.id, captcha_token: captchaResponse };
         controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 15000);
+        const timeoutId = setTimeout(() => controller.abort(), 25000);
         let response;
         let result;
         try {
-            response = await fetch('https://api.web3forms.com/submit', {
+            response = await fetch(endpoint, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
@@ -88,9 +91,10 @@ async function sendLeadForm(form, subject, captchaToken) {
         }
 
         if (!response.ok || result.success !== true) {
-            throw new Error(result.message || result.body?.message || 'Web3Forms не подтвердил отправку. Проверьте ключ и попробуйте ещё раз.');
+            throw new Error((result.message || 'Сервер не подтвердил отправку.') + (result.request_id ? ' Номер: ' + result.request_id : ''));
         }
 
+        SMTP_LEAD_REQUESTS.delete(form);
         showToast('Заявка отправлена. Менеджер свяжется с вами в ближайшее время.', 'success', SUCCESS_MESSAGE_DURATION_MS);
         successHideTimeoutId = setTimeout(() => {
             hideSubmittedForm(form);
@@ -104,9 +108,9 @@ async function sendLeadForm(form, subject, captchaToken) {
 
         return true;
     } catch (error) {
-        console.error('Ошибка отправки заявки через Web3Forms:', error);
+        console.error('Ошибка отправки заявки:', error);
         const message = error.name === 'AbortError'
-            ? 'Web3Forms не ответил за 15 секунд. Проверьте соединение и попробуйте ещё раз.'
+            ? 'Сервер не ответил за 25 секунд. Попробуйте ещё раз без изменения полей. При повторной отправке будет использован тот же номер заявки.'
             : error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.';
         showToast(message, 'error', 5000);
         return false;

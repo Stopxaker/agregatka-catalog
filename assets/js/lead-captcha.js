@@ -1,8 +1,8 @@
-// Deferred hCaptcha for all lead forms. The public sitekey is supplied by Web3Forms.
+// Deferred Yandex SmartCaptcha for all lead forms.
 (() => {
     'use strict';
 
-    const SITE_KEY = '50b2fe65-b00b-4b9e-ad62-3ba471098be2';
+    const SITE_KEY = window.AgregatkaLeadConfig?.captchaSiteKey;
     const LOAD_TIMEOUT_MS = 15000;
     let apiPromise = null;
     let loadAttempt = 0;
@@ -26,18 +26,18 @@
                     reject(error);
                 } else {
                     delete window[callbackName];
-                    resolve(window.hcaptcha);
+                    resolve(window.smartCaptcha);
                 }
             }
 
             window[callbackName] = () => {
-                if (typeof window.hcaptcha?.render === 'function') finish();
-                else finish(new Error('hCaptcha SDK is unavailable'));
+                if (typeof window.smartCaptcha?.render === 'function') finish();
+                else finish(new Error('SmartCaptcha SDK is unavailable'));
             };
-            script.src = `https://js.hcaptcha.com/1/api.js?render=explicit&recaptchacompat=off&hl=ru&onload=${callbackName}`;
+            script.src = `https://smartcaptcha.cloud.yandex.ru/captcha.js?render=onload&onload=${callbackName}`;
             script.async = true;
-            script.onerror = () => finish(new Error('hCaptcha could not load'));
-            timeout = setTimeout(() => finish(new Error('hCaptcha loading timed out')), LOAD_TIMEOUT_MS);
+            script.onerror = () => finish(new Error('SmartCaptcha could not load'));
+            timeout = setTimeout(() => finish(new Error('SmartCaptcha loading timed out')), LOAD_TIMEOUT_MS);
             document.head.appendChild(script);
         }).catch(error => {
             apiPromise = null;
@@ -66,8 +66,8 @@
         let attempt = 0;
 
         function resetCaptcha() {
-            if (widgetId !== null && typeof window.hcaptcha?.reset === 'function') {
-                window.hcaptcha.reset(widgetId);
+            if (widgetId !== null && typeof window.smartCaptcha?.reset === 'function') {
+                window.smartCaptcha.reset(widgetId);
             }
         }
 
@@ -116,12 +116,12 @@
                 if (widgetId === null) {
                     widgetId = api.render(widget, {
                         sitekey: SITE_KEY,
-                        size: widget.clientWidth < 304 ? 'compact' : 'normal',
-                        callback: captchaSolved,
-                        'error-callback': retryCaptcha,
-                        'expired-callback': retryCaptcha,
-                        'chalexpired-callback': retryCaptcha
+                        hl: 'ru',
+                        callback: captchaSolved
                     });
+                    api.subscribe(widgetId, 'network-error', retryCaptcha);
+                    api.subscribe(widgetId, 'javascript-error', retryCaptcha);
+                    api.subscribe(widgetId, 'token-expired', retryCaptcha);
                 } else {
                     resetCaptcha();
                 }
@@ -138,7 +138,7 @@
         form.addEventListener('reset', cancelCaptcha);
         form.addEventListener('lead:cancel', cancelCaptcha);
         form.addEventListener('submit', onSubmit);
-        button.disabled = false;
+        button.disabled = !SITE_KEY || !window.AgregatkaLeadConfig?.endpoint;
     }
 
     document.querySelectorAll('form[data-lead-form]').forEach(setupLeadForm);

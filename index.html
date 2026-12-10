@@ -1169,6 +1169,7 @@
 
         // Callback Modal
         function openCallbackModal(subject) {
+            if (document.getElementById('callbackRequestForm').getAttribute('aria-busy') === 'true') return;
             document.getElementById('callbackTitle').textContent = subject || 'Заказать звонок специалиста';
             document.getElementById('callbackNote').value = subject || '';
             const modal = document.getElementById('callbackModal');
@@ -1176,8 +1177,9 @@
             modal.classList.add('flex');
         }
 
-        function closeCallbackModal() {
+        function closeCallbackModal(force = false) {
             const modal = document.getElementById('callbackModal');
+            if (!force && modal.querySelector('[data-lead-form]')?.getAttribute('aria-busy') === 'true') return;
             modal.querySelector('[data-lead-form]')?.dispatchEvent(new Event('lead:cancel'));
             modal.classList.add('hidden');
             modal.classList.remove('flex');
@@ -1211,8 +1213,8 @@
         calculateDelivery();
     </script>
     <script src="assets/js/lead-config.js?v=20261210-yc1"></script>
-    <script src="assets/js/lead-forms.js?v=20261210-yc1"></script>
+    <script src="assets/js/lead-forms.js?v=20261210-yc2"></script>
     <script src="assets/js/lead-captcha.js?v=20261210-yc1"></script>
-    <script src="assets/js/contact-dock.js?v=20261210-contact-dock-2"></script>
+    <script src="assets/js/contact-dock.js?v=20261210-contact-dock-3"></script>
 </body>
 </html>

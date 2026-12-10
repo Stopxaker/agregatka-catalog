@@ -28,18 +28,26 @@ function hideSubmittedForm(form) {
         form.classList.add('hidden');
         return;
     }
-    if (form.closest('#callbackModal')) closeCallbackModal();
+    if (form.closest('#callbackModal')) closeCallbackModal(true);
 }
 
 async function sendLeadForm(form, subject, captchaToken) {
     const submitButton = form.querySelector('button[type="submit"]');
     const originalButtonContent = submitButton.innerHTML;
-    const startedAt = Date.now();
     let successHideTimeoutId = null;
     let controller = null;
+    const lockedInputs = [];
 
+    form.setAttribute('aria-busy', 'true');
     submitButton.disabled = true;
     submitButton.textContent = 'Отправляем…';
+
+    function releaseForm() {
+        for (const input of lockedInputs) input.disabled = false;
+        form.removeAttribute('aria-busy');
+        submitButton.disabled = false;
+        submitButton.innerHTML = originalButtonContent;
+    }
 
     try {
         const captchaResponse = captchaToken?.trim();
@@ -52,6 +60,13 @@ async function sendLeadForm(form, subject, captchaToken) {
         const fields = Object.fromEntries(new FormData(form).entries());
         if (fields['Согласие на обработку персональных данных'] !== 'Да') {
             throw new Error('Подтвердите согласие на обработку персональных данных.');
+        }
+        // Capture values first; prevent edits while the server handles this request.
+        for (const input of form.querySelectorAll('input:not([type="hidden"]), textarea, select')) {
+            if (!input.disabled) {
+                lockedInputs.push(input);
+                input.disabled = true;
+            }
         }
         const data = {
             form_type: form.id === 'vinRequestForm' ? 'vin' : 'callback',
@@ -99,8 +114,7 @@ async function sendLeadForm(form, subject, captchaToken) {
         successHideTimeoutId = setTimeout(() => {
             hideSubmittedForm(form);
             form.reset();
-            submitButton.disabled = false;
-            submitButton.innerHTML = originalButtonContent;
+            releaseForm();
         }, SUCCESS_MESSAGE_DURATION_MS);
 
         // Announce a confirmed lead without passing any submitted form data.
@@ -117,8 +131,7 @@ async function sendLeadForm(form, subject, captchaToken) {
     } finally {
         if (!successHideTimeoutId) {
             if (controller) controller.abort();
-            submitButton.disabled = false;
-            submitButton.innerHTML = originalButtonContent;
+            releaseForm();
         }
     }
 }

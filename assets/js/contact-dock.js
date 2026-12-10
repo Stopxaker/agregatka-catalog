@@ -8,8 +8,10 @@
     if (!toggle || !items) return;
 
     const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+    let pinned = false;
 
     function setOpen(open) {
+        if (!open) pinned = false;
         if (!open && items.contains(document.activeElement)) toggle.focus();
         dock.dataset.open = String(open);
         items.inert = !open;
@@ -17,15 +19,25 @@
         toggle.setAttribute('aria-label', open ? 'Скрыть контакты' : 'Открыть контакты');
     }
 
-    toggle.addEventListener('click', () => setOpen(dock.dataset.open !== 'true'));
+    toggle.addEventListener('click', () => {
+        // A click on an already hovered panel pins it; it must not close
+        // before the user has a chance to choose a contact.
+        const open = dock.dataset.open === 'true';
+        if (open && pinned) {
+            setOpen(false);
+            return;
+        }
+        pinned = true;
+        setOpen(true);
+    });
     dock.addEventListener('pointerenter', event => {
         if (canHover.matches && event.pointerType === 'mouse') setOpen(true);
     });
     dock.addEventListener('pointerleave', event => {
-        if (event.pointerType === 'mouse' && !items.contains(document.activeElement)) setOpen(false);
+        if (event.pointerType === 'mouse' && !pinned && !items.contains(document.activeElement)) setOpen(false);
     });
     dock.addEventListener('focusout', event => {
-        if (!dock.contains(event.relatedTarget) && !dock.matches(':hover')) setOpen(false);
+        if (!pinned && !dock.contains(event.relatedTarget) && !dock.matches(':hover')) setOpen(false);
     });
     dock.addEventListener('keydown', event => {
         if (event.key === 'Escape') setOpen(false);

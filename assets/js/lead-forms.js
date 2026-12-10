@@ -31,7 +31,7 @@ function hideSubmittedForm(form) {
     if (form.closest('#callbackModal')) closeCallbackModal();
 }
 
-async function sendLeadForm(form, subject) {
+async function sendLeadForm(form, subject, captchaToken) {
     const submitButton = form.querySelector('button[type="submit"]');
     const originalButtonContent = submitButton.innerHTML;
     const startedAt = Date.now();
@@ -42,7 +42,7 @@ async function sendLeadForm(form, subject) {
     submitButton.textContent = 'Отправляем…';
 
     try {
-        const captchaResponse = form.querySelector('textarea[name="h-captcha-response"]')?.value?.trim();
+        const captchaResponse = captchaToken?.trim();
         if (!captchaResponse) {
             throw new Error('Пожалуйста, подтвердите, что вы не робот, в блоке hCaptcha.');
         }
@@ -92,6 +92,8 @@ async function sendLeadForm(form, subject) {
         successHideTimeoutId = setTimeout(() => {
             hideSubmittedForm(form);
             form.reset();
+            submitButton.disabled = false;
+            submitButton.innerHTML = originalButtonContent;
         }, SUCCESS_MESSAGE_DURATION_MS);
 
         if (typeof window.ym === 'function') {
@@ -112,14 +114,4 @@ async function sendLeadForm(form, subject) {
             submitButton.innerHTML = originalButtonContent;
         }
     }
-}
-async function handleVinSubmit(e) {
-    e.preventDefault();
-    await sendLeadForm(e.target, 'Подбор двигателя по VIN — agregatka77.ru');
-}
-
-async function handleCallbackSubmit(e) {
-    e.preventDefault();
-    const subject = document.getElementById('callbackTitle').textContent;
-    await sendLeadForm(e.target, `${subject} — agregatka77.ru`);
 }

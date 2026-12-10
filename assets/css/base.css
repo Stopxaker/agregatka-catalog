@@ -8,35 +8,16 @@
     --site-border: #e2e8f0;
 }
 
-.legal-links a, .lead-consent a {
+.legal-links a {
     color: var(--site-blue);
 }
 
-.legal-links a:hover, .lead-consent a:hover {
+.legal-links a:hover {
     color: var(--site-heading);
 }
 
-.legal-links a:focus-visible, .lead-consent a:focus-visible,
-.lead-consent input:focus-visible {
+.legal-links a:focus-visible {
     outline: 2px solid var(--site-blue-bright);
     outline-offset: 3px;
     border-radius: 2px;
 }
-
-.lead-consent { font-size: 11px; line-height: 1.625; color: #475569; }
-.lead-consent__choice { display: flex; align-items: flex-start; gap: 8px; }
-.lead-consent__choice input {
-    flex: none;
-    width: 16px;
-    height: 16px;
-    margin-top: 2px;
-    accent-color: var(--site-blue-bright);
-}
-.lead-consent__choice label { cursor: pointer; }
-.lead-consent__links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 4px 12px;
-    margin: 5px 0 0 24px;
-}
-.lead-consent__links a { text-decoration: underline; }

@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/png" sizes="96x64" href="assets/images/favicon-engine.png">
-    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/base.css?v=20261210-all-captcha">
+    <link rel="stylesheet" href="assets/css/forms.css?v=20261210-all-captcha">
+    <link rel="stylesheet" href="assets/css/contact-dock.css?v=20261210-contact-dock-2">
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript">
         (function(m,e,t,r,i,k,a){
@@ -154,7 +156,7 @@
                         <h3 class="text-xl font-bold text-[#142338] mb-2">Быстрый подбор по VIN или номеру кузова</h3>
                         <p class="text-sm text-slate-600 mb-6">Подберем двигатель по VIN или номеру кузова и пришлем фото в WhatsApp, Telegram или MAX.</p>
                         
-                        <form id="vinRequestForm" method="post" action="https://api.web3forms.com/submit" onsubmit="handleVinSubmit(event)" class="space-y-4">
+                        <form id="vinRequestForm" data-lead-form data-lead-subject="Подбор двигателя по VIN" method="post" action="https://api.web3forms.com/submit" class="space-y-4">
                             <input type="hidden" name="access_key" value="357160c2-defb-41e6-988e-928003819ccc">
                             <input type="hidden" name="subject" value="Заявка с сайта agregatka77.ru">
                             <input type="hidden" name="from_name" value="Agregatka77 — заявки">
@@ -170,7 +172,6 @@
                                     <input type="tel" name="Телефон" inputmode="tel" required pattern="\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}" title="Введите 10 цифр, например (999) 123-45-67" placeholder="(999) 123-45-67" class="min-w-0 flex-1 bg-transparent pr-4 py-3 text-sm text-[#142338] placeholder:text-slate-400/70 focus:outline-none">
                                 </div>
                             </div>
-                            <div class="h-captcha" data-captcha="true" data-lang="ru"></div>
                             <div class="lead-consent">
                                 <div class="lead-consent__choice">
                                     <input id="vinConsent" type="checkbox" name="Согласие на обработку персональных данных" value="Да" required aria-describedby="vinConsentLinks">
@@ -182,9 +183,14 @@
                                 </div>
                                 <input type="hidden" name="Редакция согласия" value="10.12.2026">
                             </div>
-                            <button type="submit" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
+                            <button type="submit" disabled aria-controls="vinCaptchaStep" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
                                 Получить расчет и фото
                             </button>
+                            <div id="vinCaptchaStep" class="lead-captcha" hidden>
+                                <p role="status" class="lead-captcha__status">Подтвердите, что вы не робот.</p>
+                                <div class="lead-captcha__widget"></div>
+                            </div>
+                            <noscript><p class="lead-captcha__status">Для отправки заявки включите JavaScript в браузере или свяжитесь с нами по телефону.</p></noscript>
                         </form>
                     </div>
                 </div>
@@ -450,6 +456,29 @@
         </nav>
     </footer>
 
+    <!-- Quick contact shortcuts -->
+    <nav class="contact-dock" data-open="false" aria-label="Связаться с Agregatka">
+        <button type="button" class="contact-dock__toggle" aria-controls="contactDockItems" aria-expanded="false" aria-label="Открыть контакты" title="Контакты">
+            <img src="assets/icons/chevron-left.svg" alt="" width="15" height="15">
+            <span>Связь</span>
+        </button>
+        <div id="contactDockItems" class="contact-dock__items" inert>
+            <a class="contact-dock__item" href="https://wa.me/79850461219" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp">
+                <img src="assets/icons/whatsapp.svg" alt="" width="28" height="28">
+            </a>
+            <a class="contact-dock__item" href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Написать в Telegram">
+                <img src="assets/icons/telegram.svg" alt="" width="28" height="28">
+            </a>
+            <a class="contact-dock__item" href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX">
+                <img src="assets/icons/max.svg" alt="" width="28" height="28">
+            </a>
+            <button type="button" class="contact-dock__item contact-dock__item--callback" data-callback-subject="Запрос обратного звонка" aria-label="Заказать обратный звонок" title="Заказать обратный звонок" aria-haspopup="dialog" aria-controls="callbackModal">
+                <img src="assets/icons/phone.svg" alt="" width="21" height="21">
+                <span>Звонок</span>
+            </button>
+        </div>
+    </nav>
+
     <!-- Modal: Engine Diagnostic Passport & Order -->
     <div id="engineModal" onclick="if (event.target === this) closeEngineModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="bg-[#FFFFFF] border border-slate-300 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
@@ -461,12 +490,12 @@
     </div>
 
     <!-- Modal: Callback / VIN Request -->
-    <div id="callbackModal" onclick="if (event.target === this) closeCallbackModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="callbackTitle" onclick="if (event.target === this) closeCallbackModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="bg-[#FFFFFF] border border-slate-300 rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
             <button onclick="closeCallbackModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-700 text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
             <h3 id="callbackTitle" class="text-xl font-bold text-[#142338] mb-2">Заказать звонок специалиста</h3>
-            <p class="text-sm text-slate-600 mb-5">Оставьте контакты — менеджер свяжется с вами в течение 10 минут и отправит видеоотчет.</p>
-            <form method="post" action="https://api.web3forms.com/submit" onsubmit="handleCallbackSubmit(event)" class="space-y-4">
+            <p class="text-sm text-slate-600 mb-5">Оставьте контакты — менеджер свяжется с вами в течение 10 минут.</p>
+            <form id="callbackRequestForm" data-lead-form data-lead-subject-source="callbackTitle" method="post" action="https://api.web3forms.com/submit" class="space-y-4">
                 <input type="hidden" name="access_key" value="357160c2-defb-41e6-988e-928003819ccc">
                 <input type="hidden" name="subject" value="Заявка с сайта agregatka77.ru">
                 <input type="hidden" name="from_name" value="Agregatka77 — заявки">
@@ -486,7 +515,6 @@
                     <label class="block text-xs text-slate-600 mb-1">Комментарий или VIN</label>
                     <input type="text" id="callbackNote" name="Комментарий или VIN" placeholder="Например: нужен 2AZ-FE в сборе" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
                 </div>
-                <div class="h-captcha" data-captcha="true" data-lang="ru"></div>
                 <div class="lead-consent">
                     <div class="lead-consent__choice">
                         <input id="callbackConsent" type="checkbox" name="Согласие на обработку персональных данных" value="Да" required aria-describedby="callbackConsentLinks">
@@ -498,9 +526,14 @@
                     </div>
                     <input type="hidden" name="Редакция согласия" value="10.12.2026">
                 </div>
-                <button type="submit" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition cursor-pointer">
+                <button type="submit" disabled aria-controls="callbackCaptchaStep" class="w-full bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition cursor-pointer">
                     Отправить заявку
                 </button>
+                <div id="callbackCaptchaStep" class="lead-captcha" hidden>
+                    <p role="status" class="lead-captcha__status">Подтвердите, что вы не робот.</p>
+                    <div class="lead-captcha__widget"></div>
+                </div>
+                <noscript><p class="lead-captcha__status">Для отправки заявки включите JavaScript в браузере или свяжитесь с нами по телефону.</p></noscript>
             </form>
         </div>
     </div>
@@ -1161,6 +1194,7 @@
 
         function closeCallbackModal() {
             const modal = document.getElementById('callbackModal');
+            modal.querySelector('[data-lead-form]')?.dispatchEvent(new Event('lead:cancel'));
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
@@ -1192,7 +1226,8 @@
         renderEngines(enginesData);
         calculateDelivery();
     </script>
-    <script src="assets/js/lead-forms.js"></script>
-    <script src="https://web3forms.com/client/script.js" async defer></script>
+    <script src="assets/js/lead-forms.js?v=20261210-all-captcha"></script>
+    <script src="assets/js/lead-captcha.js?v=20261210-all-captcha"></script>
+    <script src="assets/js/contact-dock.js?v=20261210-contact-dock-2"></script>
 </body>
 </html>

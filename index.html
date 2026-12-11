@@ -8,6 +8,20 @@
     <link rel="stylesheet" href="assets/css/forms.css?v=20261210-all-captcha">
     <link rel="stylesheet" href="assets/css/contact-dock.css?v=20261210-contact-dock-2">
     <title>Agregatka — Контрактные и б/у двигатели с гарантией и эндоскопией</title>
+    <!-- Yandex.Metrika counter -->
+    <script>
+        (function(m,e,t,r,i,k,a){
+            m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+            m[i].l=1*new Date();
+            for (var j=0; j<document.scripts.length; j++) { if (document.scripts[j].src===r) return; }
+            k=e.createElement(t); a=e.getElementsByTagName(t)[0]; k.async=1; k.src=r; a.parentNode.insertBefore(k,a);
+        })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114954399','ym');
+        ym(114954399,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});
+        document.addEventListener('agregatka:lead-success',function(event){
+            if (event.target.matches('form[data-lead-form]')) ym(114954399,'reachGoal','lead_submit_success');
+        });
+    </script>
+    <!-- /Yandex.Metrika counter -->
     <script src="assets/js/vk-analytics.js?v=20261210-5" defer></script>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -47,6 +61,7 @@
     </style>
 </head>
 <body class="antialiased selection:bg-[#2563EB] selection:text-white">
+    <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
     <noscript><img class="analytics-fallback" src="https://top-fwz1.mail.ru/counter?id=3827485;js=na" width="1" height="1" alt=""></noscript>
 
     <!-- Top Bar / Header -->

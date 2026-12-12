@@ -133,9 +133,9 @@
                     <!-- Quick VIN / Code Search Bar -->
                     <div class="p-2 rounded-2xl bg-white/95 border border-slate-300 shadow-2xl max-w-2xl">
                         <form onsubmit="event.preventDefault(); jumpToCatalogSearch()" class="flex flex-col sm:flex-row gap-2">
-                            <input type="text" id="heroSearchInput" placeholder="Маркировка ДВС (например: 2AZ-FE, N20B20, QQDB)..." class="flex-1 bg-transparent px-4 py-3 text-[#142338] placeholder-slate-500 focus:outline-none text-sm">
+                            <input type="search" id="heroSearchInput" aria-label="Поиск по каталогу" placeholder="Код двигателя или автомобиль, например Ford Transit Custom" class="flex-1 bg-transparent px-4 py-3 text-[#142338] placeholder-slate-500 focus:outline-none text-sm">
                             <button type="submit" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
-                                <span>Найти в наличии</span>
+                                <span>Найти в каталоге</span>
                                 <span>→</span>
                             </button>
                         </form>
@@ -219,12 +219,13 @@
                 </div>
             </div>
 
+            <nav aria-label="Каталог" class="flex flex-wrap gap-6 mb-6 font-bold text-blue-700"><a href="spravochnik/index.html">Подбор по автомобилю</a><a href="dvigateli/index.html">Все двигатели</a></nav>
             <!-- Filters Bar -->
             <div class="glass-card rounded-2xl p-4 sm:p-5 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
                 <!-- Search by code/model -->
                 <div class="lg:col-span-2">
-                    <label class="block text-xs text-slate-600 mb-1">Поиск по маркировке ДВС или модели авто</label>
-                    <input type="text" id="filterSearch" oninput="filterEngines()" placeholder="Маркировка (QQDB) или авто (Camry, Tiguan)..." class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none">
+                    <label for="filterSearch" class="block text-xs text-slate-600 mb-1">Поиск по двигателю или автомобилю</label>
+                    <input type="search" id="filterSearch" oninput="filterEngines()" placeholder="Например, 1AZ-FE или Toyota Camry" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none">
                 </div>
 
                 <!-- Brand filter -->
@@ -257,6 +258,7 @@
                 </div>
             </div>
 
+            <section id="referenceResults" class="mb-6 rounded-xl bg-white p-4" aria-label="Совпадения в справочнике" aria-live="polite" hidden></section>
             <div id="catalogSlideStatus" class="hidden mb-3 text-center text-sm font-medium text-slate-600" aria-live="polite"></div>
 
             <!-- Engine Cards Carousel: eight cards per slide, two rows of four on desktop -->
@@ -275,7 +277,7 @@
             <!-- Empty State -->
             <div id="emptyState" class="hidden text-center py-16 glass-card rounded-3xl">
                 <div class="text-4xl mb-3">🔍</div>
-                <h3 class="text-xl font-bold text-[#142338]">По вашему запросу моторов не найдено</h3>
+                <h3 class="text-xl font-bold text-[#142338]">В предложениях магазина совпадений нет</h3>
                 <p class="text-slate-600 text-sm mt-1 mb-5">Попробуйте сбросить фильтры или оставьте заявку на подбор со склада партнера в Японии/Европе.</p>
                 <button onclick="resetFilters()" class="bg-slate-100 hover:bg-slate-700 text-[#142338] px-5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
                     Сбросить фильтры
@@ -547,7 +549,7 @@
     </div>
 
     <script>
-    </script><script src="assets/js/inventory.js"></script><script>        const brandSelect = document.getElementById('filterBrand');
+    </script><script src="assets/js/inventory.js"></script><script src="assets/js/catalog-search.js"></script><script>        const brandSelect = document.getElementById('filterBrand');
         for (const brand of new Set(enginesData.map(engine => engine.brand))) {
             brandSelect.add(new Option(brand, brand));
         }
@@ -740,18 +742,15 @@
         });
 
         function filterEngines() {
-            const search = document.getElementById('filterSearch').value.toLowerCase().trim();
+            const terms = catalogTerms(document.getElementById('filterSearch').value);
+            showReferenceResults(terms);
             const brand = document.getElementById('filterBrand').value;
             const fuel = document.getElementById('filterFuel').value;
             const status = document.getElementById('filterStatus').value;
 
             const filtered = enginesData.filter(item => {
-                const matchesSearch = !search || 
-                    item.code.toLowerCase().includes(search) || 
-                    item.models.toLowerCase().includes(search) ||
-                    (item.fitment || '').toLowerCase().includes(search) ||
-                    item.brand.toLowerCase().includes(search) ||
-                    item.id.toLowerCase().includes(search);
+                const fields = [item.code, item.models, item.fitment, item.brand, item.id, item.volume].map(normalizeCatalogText);
+                const matchesSearch = terms.every(t => fields.some(f => f.includes(t)));
                 const matchesBrand = brand === 'all' || item.brand === brand;
                 const matchesFuel = fuel === 'all' || item.fuel === fuel;
                 const matchesStatus = status === 'all' || item.status === status;
@@ -783,6 +782,10 @@
             if (!engine) return;
             const isTransmission = engine.type === 'transmission';
             const isInTransit = engine.status === 'В пути';
+            if (!isTransmission) {
+                location.href = 'dvigateli/' + encodeURIComponent(engine.id.toLowerCase()) + '.html';
+                return;
+            }
 
             const cylHtml = (engine.compression || []).map((val, idx) => `
                 <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
@@ -931,7 +934,14 @@
 
         // Initial render
         renderEngines(enginesData);
+        const query = new URLSearchParams(location.search).get('q');
+        if (query) {
+            document.getElementById('heroSearchInput').value = query;
+            jumpToCatalogSearch();
+        }
         calculateDelivery();
+        const engineRequest = new URLSearchParams(location.hash.slice(1)).get('engine-request');
+        if (engineRequest) openCallbackModal(engineRequest.slice(0, 300));
     </script>
     <script src="assets/js/lead-config.js?v=20261210-yc1"></script>
     <script src="assets/js/lead-forms.js?v=20261210-yc2"></script>

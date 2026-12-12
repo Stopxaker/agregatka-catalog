@@ -254,7 +254,7 @@ const enginesData = [
         mileage: "88 000 км",
         origin: "Южная Корея",
         price: 195000,
-        status: "В наличии",
+        status: "В пути",
         warehouse: "Москва",
         compression: ["29.0", "28.8", "29.1", "28.9"],
         endoscopy: "Проверены балансирные валы и масляный насос, люфт крыльчатки турбины в заводском допуске.",
@@ -288,7 +288,7 @@ const enginesData = [
         mileage: "68 500 км",
         origin: "Япония (левый руль)",
         price: 235000,
-        status: "В наличии",
+        status: "В пути",
         warehouse: "Москва",
         compression: ["12.5", "12.4", "12.6", "12.5"],
         endoscopy: "Стенки цилиндров без задиров, цепь ГРМ и цепь маслонасоса без вытяжки (ревизия натяжителя нового образца).",
@@ -298,7 +298,32 @@ const enginesData = [
 ];
 
 const additionalEngines = [
-    { code: "1ZR-FE", brand: "Toyota / Lexus", models: "Toyota Corolla E150, Auris E150", volume: "1.6 л" },
+    {
+    id: "MP-1111",
+    code: "1ZR-FE",
+    thumbnail: "assets/1zrfe/1zrfe-thumb.png",
+    photos: [
+        "assets/1zrfe/1zrfe-1.png",
+        "assets/1zrfe/1zrfe-2.png",
+        "assets/1zrfe/1zrfe-3.png",
+        "assets/1zrfe/1zrfe-4.png",
+        "assets/1zrfe/1zrfe-5.png",
+        "assets/1zrfe/1zrfe-6.png"
+    ],
+    brand: "Toyota / Lexus",
+    models: "Toyota Corolla E150, Auris E150",
+    volume: "1.6 л",
+    fuel: "Бензин",
+    mileage: "61 270 км",
+    origin: "Япония",
+    price: 105000,
+    status: "В наличии",
+    warehouse: "Москва",
+    compression: ["12.8", "12.7", "12.7", "12.8"],
+    endoscopy: "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+    completeness: "Двигатель без навесного оборудования. С навесным уточняйте у менеджера",
+    docs: "ГТД, гарантия 30 дней"
+},
     { code: "1AZ-FE", brand: "Toyota / Lexus", models: "Toyota RAV4 XA20 и XA30, Camry XV30 и XV40, Avensis Verso XM20", volume: "2.0 л" },
     { code: "3ZZ-FE", brand: "Toyota / Lexus", models: "Toyota Corolla E120, Avensis T25", volume: "1.6 л" },
     { code: "4B10", brand: "Mitsubishi", models: "Mitsubishi Lancer X, ASX", volume: "1.8 л" },
@@ -324,8 +349,9 @@ const additionalEngines = [
 ];
 
 for (const model of additionalEngines) {
+    // Значения по умолчанию действуют только для коротких записей;
+    // поля, указанные в самой записи (цена, фото, пробег и т.д.), имеют приоритет.
     enginesData.push({
-        ...model,
         id: 'DV-' + model.code,
         price: 36000,
         fuel: 'Бензин',
@@ -336,7 +362,7 @@ for (const model of additionalEngines) {
         compression: [],
         endoscopy: 'Запросите результаты осмотра выбранного двигателя.',
         completeness: 'Комплектацию уточняйте у менеджера',
-        docs: 'Документы и условия гарантии уточняйте по выбранному агрегату'
+        docs: 'Документы и условия гарантии уточняйте по выбранному агрегату',
+        ...model
     });
 }
-

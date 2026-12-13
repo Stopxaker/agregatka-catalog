@@ -25,13 +25,14 @@ function showToast(msg, type = 'success', durationMs = 4500) {
 
 function hideSubmittedForm(form) {
     if (form.id === 'vinRequestForm') {
-        form.classList.add('hidden');
+        form.classList.remove('hidden');
         return;
     }
     if (form.closest('#callbackModal')) closeCallbackModal(true);
 }
 
 async function sendLeadForm(form, subject, captchaToken) {
+    if(form.getAttribute('aria-busy')==='true')return false;
     const submitButton = form.querySelector('button[type="submit"]');
     const originalButtonContent = submitButton.innerHTML;
     let successHideTimeoutId = null;

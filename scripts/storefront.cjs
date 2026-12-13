@@ -4,7 +4,7 @@ module.exports=({brands,groups,stock,site,esc,dir})=>{
  const cta=`<section class="vin-box"><div><h2>Не знаете маркировку двигателя?</h2><p>Укажите VIN или номер кузова. Сверим модификацию, комплектацию и наличие, уточним цену и доставку.</p></div><button onclick="openCallbackModal('Подбор двигателя по VIN')">Подобрать по VIN</button></section>`
  const faq=`<section class="buy-guide"><h2>Перед заказом двигателя</h2><details><summary>Как проверить совместимость?</summary>Сверьте модель и поколение, затем отправьте VIN или номер кузова. У моторов с одной маркировкой могут отличаться навесное оборудование, датчики и крепления.</details><details><summary>Что входит в стоимость?</summary>Комплектация зависит от конкретного двигателя. Спросите, входят ли впуск, выпуск, генератор и стартер. Стоимость доставки рассчитывается отдельно.</details><details><summary>Какой срок гарантии?</summary>Срок зависит от агрегата. Проверьте строку «Документы и гарантия» в карточке и согласуйте условия проверки, установки и возврата до оплаты.</details><details><summary>Что означает «Цена по запросу»?</summary>Для этой позиции цена не опубликована. Запросите расчёт по артикулу, чтобы получить актуальную стоимость и фотографии.</details>${cta}</section>`
  function decorate(html,path,title){
- const home=!path,root=home?'':'../'
+ const home=!path,root=path.includes('/')?'../':''
  const file=path.split('/').pop(),g=groups.get(file),item=stock.find(e=>e.url===file)
  const schema=[]
  const brand=[...brands.keys()].find(b=>dir+brandFile(b)===path)

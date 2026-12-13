@@ -43,13 +43,14 @@ function makeNav(prefix,current){
 }
 const {decorate,renderBrands,brandFile}=require('./storefront.cjs')({brands:directory,groups,stock,site,esc,dir})
 function page(path,title,desc,body,search=false){
- const home=!path
- const adjust=s=>home?s:s.replace(/href="#/g,'href="../index.html#').replace(/(href|src)="(?=assets\/|dvigateli\/|[\w-]+\.html)/g,'$1="../')
+ const home=!path,delivery=path==="dostavka.html"
+ const adjust=s=>home?s:delivery?s.replace(/href="#/g,'href="index.html#'):s.replace(/href="#/g,'href="../index.html#').replace(/(href|src)="(?=assets\/|dvigateli\/|[\w-]+\.html)/g,'$1="../')
  const ogTitle=home?L(10,10).match(/<title>(.*?)<\/title>/)[1]:esc(title)+' | Agregatka'
  const head=L(1,9)+(home?L(10,10):'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+L(11,111)
- const tail=L(435,550)+L(551,551)+(home?L(557,557)+L(584,587)+L(888,934)+'calculateDelivery();\n':L(888,911))+L(946,948)+(search?'<script src="assets/js/dvs-data.js?v=6"></script><script src="assets/js/dvs-search.js?v=8"></script>':'')+L(949,954)
+ const tail=L(435,550)+L(551,551)+((home||delivery)?L(557,557)+L(584,587)+L(888,934)+'calculateDelivery();\n':L(888,911))+L(946,948)+(search?'<script src="assets/js/dvs-data.js?v=6"></script><script src="assets/js/dvs-search.js?v=8"></script>':'')+L(949,954)
  save(path===''||path===dir?path+'index.html':path,decorate(adjust(head)+body+adjust(tail),path,title))
 }
+page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',read('scripts/delivery-template.html'))
 const links=(a,p='')=>a.map(([file,c])=>`<a class="${link}" href="${p+file}">${esc(c)}</a>`).join(' ')
 function catalog(home,current=''){
  const prefix=home?dir:''

@@ -30,7 +30,7 @@
         const brands = checked('brand');
         const fuels = checked('fuel');
         const min = Number(document.getElementById('price-min').value) || 0;
-        const max = Number(document.getElementById('price-max').value) || Infinity;
+        const max = Number(document.getElementById('price-max').value || Infinity);
         const stock = document.getElementById('in-stock').checked;
         let visible = 0;
 
@@ -41,14 +41,14 @@
                 && (!selectedCodes || selectedCodes.some(code => normalize(card.dataset.code) === normalize(code)))
                 && (!brands.length || brands.includes(normalize(card.dataset.brand)))
                 && (!fuels.length || fuels.includes(normalize(card.dataset.fuel)))
-                && price >= min && price <= max
+                && (price > 0 ? price >= min && price <= max : (!document.getElementById('price-min').value && !document.getElementById('price-max').value))
                 && (!stock || card.dataset.status.toLowerCase().includes('налич'));
             card.hidden = !show;
             if (show) visible++;
         });
 
         const sort = document.getElementById('engine-sort').value;
-        cards.sort((a, b) => sort === 'price-asc' ? Number(a.dataset.price) - Number(b.dataset.price)
+        cards.sort((a, b) => sort === 'price-asc' ? (Number(a.dataset.price) || Infinity) - (Number(b.dataset.price) || Infinity)
             : sort === 'price-desc' ? Number(b.dataset.price) - Number(a.dataset.price)
             : sort === 'name' ? a.dataset.code.localeCompare(b.dataset.code, 'ru') : 0)
             .forEach(card => grid.insertBefore(card, empty));

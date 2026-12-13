@@ -40,7 +40,25 @@ else {
 const $=id=>document.getElementById(id), rows=window.dvsRows,hero=$('heroSearchInput'),q=$('filterSearch'),brand=$('filterBrand'),model=$('filterModel'),code=$('filterCode')
 const stock=window.dvsStock
 const extra=window.dvsFitments,productRows=new Set(extra)
-const filterRows=rows.concat(extra),lookup=createSearch(filterRows)
+const currentMake=$('dvsGrid').dataset.make||''
+const filterRows=rows.concat(extra).filter(r=>!currentMake||r[0]===currentMake),lookup=createSearch(filterRows)
+if(currentMake){
+ brand.closest('label').hidden=true
+ hero.placeholder='Модель или код ДВС '+currentMake
+}
+const toggle=$('makeToggle')
+if(toggle?.closest){
+ const nav=toggle.closest('nav')
+ toggle.hidden=false
+ nav.classList.add('compact-makes')
+ toggle.onclick=()=>{
+ const expanded=!nav.classList.toggle('compact-makes')
+ toggle.setAttribute('aria-expanded',String(expanded))
+ toggle.textContent=expanded?'Свернуть':'Показать ещё'
+ if(expanded)$('makeLinks').querySelector('a:nth-child(9)')?.focus({preventScroll:true})
+ else nav.scrollIntoView({block:'nearest'})
+ }
+}
 window.lookupDvs=lookup
 let list=[],page=0,invalidRange=false
 function options(el,arr,title){el.replaceChildren(new Option(title,''));for(const n of [...new Set(arr)].sort())el.add(new Option(n,n))}

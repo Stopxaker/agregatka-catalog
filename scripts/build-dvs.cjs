@@ -28,32 +28,46 @@ save('assets/js/dvs-data.js','window.dvsRows='+JSON.stringify(rows)+';window.dvs
 const site='https://agregatka77.ru/',dir='dvigateli/'
 const box='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]',btn='bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl',card='glass-card bg-white border border-slate-200 rounded-2xl p-5',link='text-[#1D4ED8] font-semibold hover:underline'
 
-const {decorate,renderBrands,brandFile}=require('./storefront.cjs')({brands,groups,stock,site,esc,dir})
+const fitments=require('./fitments.cjs')(rows,stock)
+const directory=new Map([...brands].map(([b,entries])=>[b,[...entries]]))
+for(const [b,,code,,file] of fitments){
+ if(!directory.has(b))directory.set(b,[])
+ const entries=directory.get(b)
+ if(!entries.some(([f])=>f===file))entries.push([file,code])
+}
+const names=[...directory.keys()].sort((a,b)=>a.localeCompare(b,'en'))
+function makeNav(prefix,current){
+ const item=(b,label,href)=>'<a href="'+prefix+href+'"'+(current===b?' aria-current="page"':'')+'>'+esc(label)+'</a>'
+ const ordered=current?[current,...names.filter(b=>b!==current)]:names
+ return '<nav class="make-picker" aria-label="Каталог по маркам"><div id="makeLinks">'+item('','Все марки','index.html#catalog')+ordered.map(b=>item(b,b==='VW'?'Volkswagen':b,brandFile(b))).join('')+'</div><button hidden type="button" id="makeToggle" aria-controls="makeLinks" aria-expanded="false">Показать ещё</button></nav>'
+}
+const {decorate,renderBrands,brandFile}=require('./storefront.cjs')({brands:directory,groups,stock,site,esc,dir})
 function page(path,title,desc,body,search=false){
  const home=!path
  const adjust=s=>home?s:s.replace(/href="#/g,'href="../index.html#').replace(/(href|src)="(?=assets\/|dvigateli\/|[\w-]+\.html)/g,'$1="../')
  const ogTitle=home?L(10,10).match(/<title>(.*?)<\/title>/)[1]:esc(title)+' | Agregatka'
  const head=L(1,9)+(home?L(10,10):'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+L(11,111)
- const tail=L(435,550)+L(551,551)+(home?L(557,557)+L(584,587)+L(888,934)+'calculateDelivery();\n':L(888,911))+L(946,948)+(search?'<script src="assets/js/dvs-data.js?v=6"></script><script src="assets/js/dvs-search.js?v=7"></script>':'')+L(949,954)
+ const tail=L(435,550)+L(551,551)+(home?L(557,557)+L(584,587)+L(888,934)+'calculateDelivery();\n':L(888,911))+L(946,948)+(search?'<script src="assets/js/dvs-data.js?v=6"></script><script src="assets/js/dvs-search.js?v=8"></script>':'')+L(949,954)
  save(path===''||path===dir?path+'index.html':path,decorate(adjust(head)+body+adjust(tail),path,title))
 }
 const links=(a,p='')=>a.map(([file,c])=>`<a class="${link}" href="${p+file}">${esc(c)}</a>`).join(' ')
-function catalog(home){
+function catalog(home,current=''){
  const prefix=home?dir:''
  const fields=['Поиск','Марка','Модель и поколение','Маркировка ДВС'].map((t,i)=>{
  const id=['filterSearch','filterBrand','filterModel','filterCode'][i],attr=`id="${id}" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"`
  return `<label class="block text-sm font-semibold">${t}${i===0||i===3?'<input type="search" '+attr+' placeholder="'+(i?'MR20DE':'Nissan X-Trail')+'">':'<select '+attr+'></select>'}</label>`
  }).join('')
  return `<section id="catalog" class="${box} scroll-mt-24">
-${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">Каталог двигателей</h1><div class="mt-6 p-2 rounded-2xl border bg-white">'+L(135,141)+'</div>'}
+${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?'Двигатели '+esc(current):'Каталог двигателей')+'</h1><div class="mt-6 p-2 rounded-2xl border bg-white">'+L(135,141)+'</div>'}
+${makeNav(prefix,current)}
 <a href="${home?'':'../'}spravochnik/index.html" class="${link}">Справочник автомобилей →</a><div class="my-6 flex justify-between flex-wrap gap-3"><p>Совместимость и наличие уточняйте по VIN.</p><b aria-live="polite">Найдено товаров <span id="catalogCount"></span></b></div>
 <div class="catalog-layout grid gap-6 items-start"><aside class="${card} space-y-5">${fields}<div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><label class="block text-sm font-semibold">Показать<select class="w-full mt-2 p-3 border rounded-xl bg-white" id="scope"><option value="">Все товары</option><option value="goods">Складские позиции</option><option value="stock">В наличии</option><option value="request">Цена по запросу</option><option value="priced">С указанной ценой</option></select></label><button id="resetDvs" class="${link}">Сбросить фильтры</button></aside>
 <div class="min-w-0"><div class="motor-carousel" role="region" aria-label="Карточки двигателей" aria-roledescription="карусель">
-<div id="dvsGrid" aria-label="Результаты подбора" data-prefix="${prefix}" class="grid"></div>
+<div id="dvsGrid" aria-label="Результаты подбора" data-prefix="${prefix}" data-make="${esc(current)}" class="grid"></div>
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
 <div id="missAction" hidden><button class="${btn}" onclick="openCallbackModal(\x27Подбор двигателя по VIN\x27)">Запросить подбор по VIN</button></div>${templates(prefix)}
 <div id="dvsPage" aria-live="polite" class="text-center my-6 font-semibold"></div></div></div>
-${home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и коды двигателей →</a>':'<h2 class="text-2xl font-bold my-6 scroll-mt-28" id="brands">Двигатели по маркам</h2>'+[...brands].map(([b,a])=>`<details class="py-3 border-b"><summary class="font-bold cursor-pointer">${b} (${a.length})</summary><div class="flex flex-wrap gap-4 py-4">${links(a)}</div></details>`).join('')}
+${current?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и коды двигателей →</a>':'<h2 class="text-2xl font-bold my-6 scroll-mt-28" id="brands">Двигатели по маркам</h2>'+[...brands].map(([b,a])=>`<details class="py-3 border-b"><summary class="font-bold cursor-pointer">${b} (${a.length})</summary><div class="flex flex-wrap gap-4 py-4">${links(a)}</div></details>`).join('')}
 </section>`
 }
 page('','','Контрактные двигатели Agregatka. Поиск по марке, модели и коду ДВС, проверка по VIN и доставка по России.',L(112,209)+catalog(true)+L(288,434),true)
@@ -77,8 +91,8 @@ ${g.some(r=>r[1])?`<table class="w-full text-left text-sm"><thead><tr class="tex
 ${offers(file)}${related.length?'<h2 class="font-bold text-xl mb-4">Другие двигатели для этих моделей</h2><div class="flex flex-wrap gap-4">'+links(related)+'</div>':''}
 </main>`)
 }
-require('./pages.cjs')({db,stock,rows,groups,page,box,link,btn,esc,save})
-renderBrands(page)
-save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',dir,'dostavka.html',...[...brands.keys()].map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...stock.map(e=>dir+e.url),...[...groups.keys()].map(f=>dir+f)].map(p=>'<url><loc>'+site+p+'</loc></url>').join('\n')+'</urlset>')
+require('./pages.cjs')({db,stock,rows,fitments,groups,page,box,link,btn,esc,save})
+renderBrands(page,catalog)
+save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',dir,'dostavka.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...stock.map(e=>dir+e.url),...[...groups.keys()].map(f=>dir+f)].map(p=>'<url><loc>'+site+p+'</loc></url>').join('\n')+'</urlset>')
 save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
 console.log(rows.length,groups.size)

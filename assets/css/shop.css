@@ -48,3 +48,19 @@
 #callbackTitle{padding-right:2rem}
 #catalog aside>label:has(#filterCode){grid-column:1/-1}
 @media(max-width:540px){.shop-hero .grid-cols-3{gap:8px}.shop-hero .grid-cols-3 .text-2xl{font-size:17px}#delivery .bg-white\/90{padding:14px}#delivery h2{font-size:25px}#delivery select{padding:10px 5px;font-size:13px}#delivery button{white-space:normal}#delivery .flex.justify-between{flex-wrap:wrap}.shop-hero .-right-3{right:0}.shop-hero input{min-width:0}}
+.make-picker{margin:22px 0 16px;padding-bottom:20px;border-bottom:1px solid #d6dee8}
+#makeLinks{display:flex;flex-wrap:wrap;gap:8px}
+#makeLinks a,.make-picker button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;font-size:14px;font-weight:500;line-height:1.3;border-radius:10px;padding:9px 15px}
+#makeLinks a{background:#fff;border:1px solid #dce3ed;color:#334155;transition:background .15s,border-color .15s}
+#makeLinks a:hover{background:#eff6ff;border-color:#93b9ff;color:#1d4ed8}
+#makeLinks a[aria-current]{color:#fff;background:#2563eb;border-color:#2563eb;font-weight:700}
+.make-picker :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
+.make-picker button,.make-picker button[hidden],#catalog aside label[hidden]{display:none}
+@media(max-width:899px){
+ .make-picker button:not([hidden]){display:inline-flex;color:#1d4ed8;gap:10px;margin-top:6px;font-weight:600}
+ .make-picker button:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
+ .make-picker button[aria-expanded=true]:after{transform:rotate(225deg)}
+ .compact-makes #makeLinks a:nth-child(n+9){display:none}
+ #makeLinks a{padding:9px 12px;min-height:44px}
+ .make-picker{padding-bottom:6px}
+}

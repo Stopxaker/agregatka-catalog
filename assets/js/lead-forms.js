@@ -123,6 +123,7 @@ async function sendLeadForm(form, subject, captchaToken) {
 
         return true;
     } catch (error) {
+        form.dispatchEvent(new Event('agregatka:lead-error', { bubbles: true }));
         console.error('Ошибка отправки заявки:', error);
         const message = error.name === 'AbortError'
             ? 'Сервер не ответил за 25 секунд. Попробуйте ещё раз без изменения полей. При повторной отправке будет использован тот же номер заявки.'

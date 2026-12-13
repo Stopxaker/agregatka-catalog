@@ -14,23 +14,30 @@ function build(groups,esc){
  return '<picture>'+(a.avif?'<source type="image/avif" srcset="'+root+a.avif+'">':'')+'<img width="'+a.width+'" height="'+a.height+'" src="'+root+a.webp+'" alt="Двигатель '+esc(e.code)+'" loading="lazy" class="h-52 w-full object-contain object-center sm:h-60"></picture>'
  }
  function card(e,p=''){
- const real=!!e,available=e?.status==='В наличии',href=e?p+e.url:'#'
- const spec=(label,value,cls,style='text-slate-700 font-semibold')=>`<div><span class="text-slate-600 block">${label}</span><span class="${style} ${cls}">${esc(value||'По запросу')}</span></div>`
- return `<article class="glass-card min-w-0 rounded-3xl p-4 sm:p-6 flex flex-col justify-between hover:border-[#93C5FD] transition duration-300 group">
-<div><div class="flex items-center justify-between gap-2 mb-4">
-<span class="text-xs font-mono text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">${real?'Арт. '+esc(e.id):'Каталог ДВС'}</span>
-<span class="text-xs font-semibold px-3 py-1 rounded-full border ${available?'bg-emerald-500/15 text-emerald-700 border-emerald-500/30':'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]'}">${real?(available?'● ':'◷ ')+esc(e.status):'Наличие по запросу'}</span></div>
-${e?.thumbnail?`<a href="${href}" class="mb-5 block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">${picture(e,p)}</a>`:''}
-<div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] make">${esc(e?.brand||'')}</div>
-<h3 class="text-xl sm:text-2xl font-black text-[#142338] group-hover:text-[#1D4ED8] transition"><a href="${href}">${real?'ДВС '+esc(e.code):''}</a></h3>
-<p class="text-sm text-slate-700 mt-1 line-clamp-2">${esc(e?.models||'')}</p>
-<div class="grid grid-cols-2 gap-2.5 my-5 p-3.5 rounded-2xl bg-white/70 border border-slate-200 text-xs">
-${spec('Объём / тип',e?.volume,'volume')}${spec('Пробег',e?.mileage,'',real?'text-emerald-700 font-bold':'text-slate-700')}
-${spec('Страна ввоза',e?.origin,'')}${spec('Компрессия',e?.compression?.length?e.compression.join(' / ')+' бар':'','','text-[#1D4ED8] font-bold')}</div></div>
-<div class="pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-<div><div class="text-[11px] text-slate-600">${esc(e?.warehouse||'Подбор по VIN')}</div><div class="text-xl font-black text-[#142338]">${typeof e?.price==='number'?e.price.toLocaleString('ru')+' ₽':'Цена по запросу'}</div></div>
-<div class="flex gap-2 text-xs font-semibold"><a class="more px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700" href="${href}">${e?.photos?.length?'Фото и детали':'Подробнее'}</a><button class="px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold" ${real?'data-item="'+esc(e.code+' ('+e.id+')')+'" onclick="openCallbackModal(\'Запрос ДВС \'+this.dataset.item)"':''}>${real?'Заказать':'Уточнить'}</button></div></div></article>`
+ const href=e?p+e.url:'#',status=e?.status||'Уточнить наличие'
+ const available=status==='В наличии'
+ const price=e?.price>0?e.price.toLocaleString('ru')+' ₽':'Цена по запросу'
+ const data=e?esc(e.code+' ('+e.id+')'):''
+ const photo=e?.thumbnail?picture(e,p):`<span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M9 20h9l6-8h29v26l-9 8H23l-6-7H9zM2 21v17M2 29h7M53 24h8m0-8v22M36 12V5M25 5h22"/><path d="M34 17l-7 13 7 1-2 10 8-14-7-1z" fill="currentColor" stroke="none"/></svg>Фото по запросу</span>`
+ const spec=(name,value,cls)=>`<div><dt>${name}</dt><dd class="${cls}">${esc(value||'По запросу')}</dd></div>`
+ return `<article class="glass-card motor-tile">
+ <div class="motor-top"><span class="motor-id">${e?'Арт. '+esc(e.id):''}</span><span class="motor-state ${available?'ready':''}">${esc(status)}</span></div>
+ <a class="motor-photo" href="${href}">${photo}</a>
+ <div class="make">${esc(e?.brand||'')}</div>
+ <h3><a href="${href}">${e?'ДВС '+esc(e.code):''}</a></h3>
+ <p class="motor-models">${esc(e?.models||'')}</p>
+ <dl class="motor-specs">
+ ${spec('Объём / тип',e?.volume,'volume')}
+ ${spec('Пробег',e?.mileage,'mileage')}
+ ${spec('Страна ввоза',e?.origin,'origin')}
+ ${spec('Компрессия',e?.compression?.length?e.compression.join(' / ')+' бар':'','compression')}
+ </dl>
+ <div class="motor-footer">
+ <div><div class="motor-location">${esc(e?.warehouse||'Склад уточняется')}</div><strong>${price}</strong></div>
+ <div class="motor-actions"><a class="more" href="${href}">Фото и детали</a><button type="button" data-item="${data}" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">Заказать</button></div>
+ </div></article>`
  }
+
  const templates=p=>'<template id="dvsCard">'+card(null,p)+'</template>'+stock.map(e=>'<template id="item-'+e.id+'">'+card(e,p)+'</template>').join('')
  const offers=f=>stock.filter(e=>e.files.includes(f)).map(e=>'<section class="my-6 max-w-xl"><h2 class="text-xl font-bold mb-4">Предложение по коду · проверьте совместимость по VIN</h2>'+card(e)+'</section>').join('')
  console.log(stock.length,'items',stock.filter(e=>e.files.length).length,'matched',stock.filter(e=>e.thumbnail).length,'images')

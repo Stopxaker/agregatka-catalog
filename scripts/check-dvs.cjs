@@ -27,11 +27,13 @@ for(const html of [cat,read('index.html')]){
  els.priceMax.value='100000';els.priceMax.oninput();count(4)
  els.priceMin.value='101000';els.priceMin.oninput();count(0)
  els.resetDvs.onclick()
- for(const [scope,n] of [['goods',34],['request',22],['priced',12],['stock',15]]){
+ for(const [scope,n] of [['goods',34],['request',2100],['priced',12],['stock',15]]){
  els.scope.value=scope;els.scope.onchange();count(n)
  }
  els.resetDvs.onclick()
  for(const e of window.dvsStock){els.heroSearchInput.value=e.id;window.jumpToCatalogSearch();count(1)}
+ els.heroSearchInput.value='DVS-NISSAN-MR20DD';window.jumpToCatalogSearch();count(1)
+ els.scope.value='request';els.scope.onchange();count(1)
  els.heroSearchInput.value='Chevrolet Astra';window.jumpToCatalogSearch();count(0)
  els.heroSearchInput.value='nissan xtrail mr-20dd';window.jumpToCatalogSearch();count(1)
  assert.equal(els.dvsGrid.cards[0]['h3 a'].href,els.dvsGrid.dataset.prefix+'nissan-mr20dd.html')
@@ -40,4 +42,3 @@ for(const html of [cat,read('index.html')]){
  els.filterSearch.value='zzzz9999';els.filterSearch.oninput();count(0);els.resetDvs.onclick();count(titles.size+window.dvsStock.filter(e=>!e.files.length).length-window.dvsStock.reduce((n,e)=>n+Math.max(0,e.files.length-1),0))
 }
 console.log('OK',rows.length,titles.size,'home + catalog')
-

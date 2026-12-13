@@ -1,17 +1,36 @@
 const aliases={'мерседес':'mercedes','мерседесбенц':'mercedesbenz','фольцваген':'vw','хёндай':'hyundai','хундай':'hyundai','ситроен':'citroen','субару':'subaru','хонда':'honda','шевроле':'chevrolet','лексус':'lexus','фольц':'vw','пежо':'peugeot','мицубиси':'mitsubishi','вольво':'volvo','лендровер':'landrover','сузуки':'suzuki','тигуан':'tiguan','камри':'camry','астра':'astra','зафира':'zafira','круз':'cruze','лансер':'lancer','королла':'corolla','поло':'polo','октавия':'octavia','гольф':'golf','газель':'gazel','солярис':'solaris','рио':'rio','фабия':'fabia','прадо':'prado','икстреил':'xtrail','рав4':'rav4','ниссан':'nissan','нисан':'nissan','кашкай':'qashqai','кашкаи':'qashqai','икстрейл':'xtrail','хтрейл':'xtrail','тойота':'toyota','тоёта':'toyota','форд':'ford','фокус':'focus','мазда':'mazda','опель':'opel','киа':'kia','хендай':'hyundai','фольксваген':'vw','volkswagen':'vw','шкода':'skoda','бмв':'bmw','ауди':'audi','рено':'renault','митсубиси':'mitsubishi'}
+
+Object.assign(aliases,{
+ альфа:'alfa',ромео:'romeo',альфаромео:'alfaromeo',купра:'cupra',дачия:'dacia',фиат:'fiat',лянча:'lancia',ланча:'lancia',мини:'mini',порше:'porsche',сеат:'seat',смарт:'smart',инфинити:'infiniti',ягуар:'jaguar',хенде:'hyundai',хундай:'hyundai',киа:'kia',кия:'kia',шкода:'skoda',фолькс:'vw',фв:'vw',мерс:'mercedes',мицубиши:'mitsubishi',митсубиши:'mitsubishi',бенц:'benz',ленд:'land',ровер:'rover',
+ трейл:'trail',икс:'x',хтреил:'xtrail',хтрейл:'xtrail',сентра:'sentra',жук:'juke',джук:'juke',тида:'tiida',тиида:'tiida',мурано:'murano',ноут:'note',альмера:'almera',теана:'teana',патфайндер:'pathfinder',авенсис:'avensis',аурис:'auris',рав:'rav',рав4:'rav4',пассат:'passat',туарег:'touareg',суперб:'superb',йети:'yeti',транзит:'transit',мондео:'mondeo',фиеста:'fiesta',куга:'kuga',инсигния:'insignia',корса:'corsa',авео:'aveo',аутлендер:'outlander',асх:'asx',соренто:'sorento',спортейдж:'sportage',сид:'ceed',санта:'santa',фе:'fe',сантафе:'santafe',карнивал:'carnival',туссан:'tucson',логан:'logan',дастер:'duster',меган:'megane',сценик:'scenic',форестер:'forester',дискавери:'discovery',рендж:'range',спорт:'sport',цивик:'civic',аккорд:'accord'
+})
+const letters={а:'a',б:'b',в:'b',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'h',о:'o',п:'p',р:'r',с:'c',т:'t',у:'y',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'}
 function key(s){
- const raw=s.toLowerCase().replace(/[^a-zа-яё0-9ëéš]/g,'')
- return Object.hasOwn(aliases,raw)?aliases[raw]:raw.normalize('NFKD').replace(/\p{M}/gu,'').replace(/[мрде]/g,c=>/\d/.test(raw)?({'м':'m','р':'r','д':'d','е':'e'})[c]:c)
+ const raw=s.toLowerCase().replace(/ё/g,'е').normalize('NFD').replace(/и\u0306/g,'й').replace(/\p{M}/gu,'').replace(/[^a-zа-я0-9]/g,'')
+ return Object.hasOwn(aliases,raw)?aliases[raw]:raw.replace(/[а-я]/g,c=>letters[c]??c)
+}
+const prefixes=new Map()
+for(const [name,value] of Object.entries(aliases))for(let i=2;i<name.length;i++){
+ const part=name.slice(0,i)
+ if(!prefixes.has(part))prefixes.set(part,new Set())
+ prefixes.get(part).add(value)
+}
+function terms(q){
+ return q.toLowerCase().replace(/ё/g,'е').replace(/\b(?:engine)\b/g,' ').split(/\s+/).filter(t=>!['двс','двигатель','мотор','контрактный'].includes(t)).map(t=>{
+ const k=key(t)
+ return !k?[]:[k,...(!Object.hasOwn(aliases,t)&&prefixes.has(t)?prefixes.get(t):[])]
+ }).filter(a=>a.length)
 }
 function createSearch(rows){
- const all=rows.map(r=>({r,code:key(r[2]),text:r.slice(0,4).map(key).join(' ')}))
- const byBrand=Map.groupBy(all,a=>a.r[0])
+ const all=rows.map(r=>({r,code:key(r[2]),text:r.slice(0,4).map(key).join(' ')+' '+(r[4]?.endsWith('.html')?'dvs'+key(r[4].slice(0,-5)):'')}))
+ const byBrand=new Map()
+ for(const a of all){if(!byBrand.has(a.r[0]))byBrand.set(a.r[0],[]);byBrand.get(a.r[0]).push(a)}
  let last,found
  return (q='',brand='',model='',code='')=>{
- const words=q.trim().split(/\s+/).map(key).filter(Boolean),c=key(code)
- const narrow=last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((w,i)=>words[i]?.startsWith(w))
+ const words=terms(q),c=key(code)
+ const narrow=last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
  const pool=narrow?found:brand?byBrand.get(brand)||[]:all
- found=pool.filter(a=>(!model||a.r[1]===model)&&a.code.includes(c)&&words.every(w=>a.text.includes(w)))
+ found=pool.filter(a=>(!model||a.r[1]===model)&&a.code.includes(c)&&words.every(group=>group.some(w=>a.text.includes(w))))
  last={brand,model,c,words}
  return found.map(a=>a.r)
  }
@@ -22,6 +41,7 @@ const $=id=>document.getElementById(id), rows=window.dvsRows,hero=$('heroSearchI
 const stock=window.dvsStock
 const extra=window.dvsFitments,productRows=new Set(extra)
 const filterRows=rows.concat(extra),lookup=createSearch(filterRows)
+window.lookupDvs=lookup
 let list=[],page=0,invalidRange=false
 function options(el,arr,title){el.replaceChildren(new Option(title,''));for(const n of [...new Set(arr)].sort())el.add(new Option(n,n))}
 function models(){options(model,filterRows.filter(r=>!brand.value||r[0]===brand.value).map(r=>r[1]),'Все модели')}
@@ -32,12 +52,14 @@ function draw(){
  const card=$(r.id?'item-'+r.id:'dvsCard').content.cloneNode(true)
  if(!r.id){
  const href=grid.dataset.prefix+r[4],title=card.querySelector('h3 a')
- title.href=card.querySelector('.more').href=href
+ title.href=card.querySelector('.motor-photo').href=card.querySelector('.more').href=href
+ const sku='DVS-'+r[4].slice(0,-5).toUpperCase()
+ card.querySelector('.motor-id').textContent='Арт. '+sku
  title.textContent='ДВС '+r[2]
  card.querySelector('.make').textContent=r[0]
- card.querySelector('p').textContent=r.models.join(', ')
- card.querySelector('.volume').textContent=r[3]
- card.querySelector('button').onclick=()=>openCallbackModal('Запрос ДВС '+r[0]+' '+r[2]+' '+r[1])
+ card.querySelector('p').textContent=r.models.filter(Boolean).join(', ')||'Подбор по VIN'
+ card.querySelector('.volume').textContent=[...r.specs].join(' · ')||'По запросу'
+ card.querySelector('button').onclick=()=>openCallbackModal('Запрос ДВС '+r[0]+' '+r[2]+' ('+sku+')')
  }
  grid.append(card)}
  $('missAction').hidden=!!list.length
@@ -52,8 +74,8 @@ function search(){
  const direct=new Set()
  for(const r of lookup(...args)){
  if(productRows.has(r)){direct.add(r[4]);continue}
- if(!results.has(r[4])) results.set(r[4],Object.assign([...r],{models:[]}))
- results.get(r[4]).models.push(r[1])
+ if(!results.has(r[4])) results.set(r[4],Object.assign([...r],{models:[],specs:new Set()}))
+ results.get(r[4]).models.push(r[1]);if(r[3])results.get(r[4]).specs.add(r[3])
  }
 
  const scope=$('scope').value
@@ -61,7 +83,8 @@ function search(){
  invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
  list=stock.filter(e=>direct.has(e.url)&&(!scope||scope==='goods'||(scope==='stock'&&e.status==='В наличии')||(scope==='request'&&!e.price)||(scope==='priced'&&e.price)))
  if(range)list=list.filter(e=>!invalidRange&&e.price>0&&e.price>=Number(min)&&(!max||e.price<=Number(max)))
- if(scope||range)results.clear()
+ if((scope&&scope!=='request')||range)results.clear()
+ if(scope==='request')for(const e of stock)if(e.price&&direct.has(e.url))for(const file of e.files)results.delete(file)
  for(const e of list)for(const f of e.files)results.delete(f)
  list.push(...results.values());draw()
 }

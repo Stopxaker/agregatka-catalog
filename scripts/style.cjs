@@ -17,7 +17,7 @@ for(const p of files){
  for(const m of s.matchAll(/class="([^"]+)"/g))classes.add(m[1])
 }
 for(const m of read('scripts/home-template.txt').matchAll(/<style>([\s\S]*?)<\/style>/g))styles.add(m[1])
-const css=['base','forms','contact-dock','legal','product','shop'].map(f=>read('assets/css/'+f+'.css')).join('\n')
+const css=['base','forms','contact-dock','legal','product','shop','motor-tile'].map(f=>read('assets/css/'+f+'.css')).join('\n')
 const content=[{raw:[...classes].join(' '),extension:'html'},'./assets/js/{dvs-search,lead-*,contact-dock}.js','./dostavka.html','./index.html']
 async function run(){
  const built=await postcss([tw({content,safelist:['hidden','flex','bg-[#EFF6FF]','border-[#BFDBFE]','text-[#1D4ED8]','border-slate-300','bg-slate-100','text-slate-700']})]).process('@tailwind base;@tailwind components;@tailwind utilities;',{from:undefined})

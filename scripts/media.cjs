@@ -32,5 +32,3 @@ async function processAsset(file,thumb){
  fs.writeFileSync('scripts/media.json',JSON.stringify(map))
  console.log(Object.keys(map).length,Object.values(map).filter(x=>x.avif).length,Object.values(map).filter(x=>x.exact).length)
 })().catch(e=>{console.error(e);process.exitCode=1})
-
-

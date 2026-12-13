@@ -64,7 +64,7 @@ for(const [file,g] of groups){
  const sku='DVS-'+file.slice(0,-5).toUpperCase()
  const price='Цена по запросу'
  const subject=name+' ('+sku+')'
- page(dir+file,title+' — цена и подбор по VIN',title+' '+desc+'. Модели и поколения '+models.slice(0,4).join(', ')+'. Подбор по VIN.',`<main class="${box}">
+ page(dir+file,title+' — цена и подбор по VIN',[title,desc,models.filter(Boolean).slice(0,4).join(', '),'Цена и подбор по VIN'].filter(Boolean).join(' · '),`<main class="${box}">
 <nav class="text-sm mb-8"><a class="${link}" href="../index.html">Главная</a> / <a class="${link}" href="index.html#catalog">Каталог двигателей</a> / ${esc(name)}</nav>
 <h1 class="text-3xl lg:text-5xl font-extrabold tracking-tight">${esc(title)}</h1>
 <div class="product-info my-6"><div class="price-line"><strong>${price}</strong><span>Код товара · ${esc(sku)}</span></div>

@@ -1,0 +1,37 @@
+const fs=require('fs'),postcss=require('postcss'),tw=require('tailwindcss'),Clean=require('clean-css')
+process.chdir(__dirname+'/..')
+const read=p=>fs.readFileSync(p,'utf8'),write=(p,s)=>fs.writeFileSync(p,s)
+const dir='assets/fonts/',src=require('path').dirname(require.resolve('@fontsource-variable/inter/package.json'))+'/'
+fs.mkdirSync(dir,{recursive:true})
+fs.copyFileSync(src+'LICENSE',dir+'Inter-LICENSE.txt')
+const fonts=read(src+'wght.css').match(/@font-face\s*\{[^}]+\}/g).filter(r=>/inter-(cyrillic|latin|latin-ext)-wght/.test(r)).map(r=>{
+const name=r.match(/inter-[\w-]+\.woff2/)[0]
+fs.copyFileSync(src+'files/'+name,dir+name)
+return r.replace('./files/','../fonts/').replace('Inter Variable','Inter')
+}).join('\n')
+const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
+const styles=new Set(),classes=new Set()
+for(const p of files){
+ const s=read(p)
+ for(const m of s.matchAll(/<style>([\s\S]*?)<\/style>/g))styles.add(m[1])
+ for(const m of s.matchAll(/class="([^"]+)"/g))classes.add(m[1])
+}
+for(const m of read('scripts/home-template.txt').matchAll(/<style>([\s\S]*?)<\/style>/g))styles.add(m[1])
+const css=['base','forms','contact-dock','legal','product','shop'].map(f=>read('assets/css/'+f+'.css')).join('\n')
+const content=[{raw:[...classes].join(' '),extension:'html'},'./assets/js/{dvs-search,lead-*,contact-dock}.js','./dostavka.html','./index.html']
+async function run(){
+ const built=await postcss([tw({content,safelist:['hidden','flex','bg-[#EFF6FF]','border-[#BFDBFE]','text-[#1D4ED8]','border-slate-300','bg-slate-100','text-slate-700']})]).process('@tailwind base;@tailwind components;@tailwind utilities;',{from:undefined})
+ const min=new Clean({rebase:false}).minify([fonts,built.css,css,...styles,'.legal-page,body{font-family:Inter,sans-serif}.carrier-btn.active{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}'].join('\n'))
+ if(min.errors.length)throw Error(min.errors)
+ const hash=require('crypto').hash('sha256',min.styles).slice(0,10)
+ write('assets/css/site.min.css',min.styles)
+ for(const file of files){
+ const root=file.includes('/')?'../':''
+ const head='<link rel="preload" as="font" href="'+root+dir+'inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="'+root+'assets/css/site.min.css?v='+hash+'">'
+ const s=read(file).replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replaceAll('images/favicon-engine.png','images/engine.svg').replace('type="image/png" sizes="96x64"','type="image/svg+xml"').replace('</head>',head+'</head>')
+ if(/cdn\.tailwindcss|fonts\.googleapis/.test(s))throw Error(file)
+ write(file,s)
+ }
+ console.log('CSS',min.styles.length,files.length,'pages',min.warnings.slice(0,2))
+}
+run().catch(e=>{console.error(e);process.exitCode=1})

@@ -1,0 +1,61 @@
+const fs=require('fs'),assert=require('node:assert/strict'),sharp=require('sharp'),z=require('zlib')
+process.chdir(__dirname+'/..')
+const read=p=>fs.readFileSync(p,'utf8')
+global.window={}
+require('../assets/js/dvs-data.js')
+const create=require('../assets/js/dvs-search.js'),all=window.dvsRows.concat(window.dvsFitments)
+const lookup=create(all)
+for(const query of ['n','ni','nis','nissan','nissan x','nissan x-trail','nissan x-trail t31','nissan x-trail t32','nissan x-trail','X-Trail','Qashqai','MR-20DE','МР20ДЕ','Кашкай','x','12','0','', 'nonexistent','']){
+ const target=create(all)(query)
+ assert.deepEqual(lookup(query),target)
+}
+assert.deepEqual(lookup('Ниссан Кашкай'),lookup('Nissan Qashqai'))
+assert(lookup('Ниссан Кашкай').length)
+assert.deepEqual(lookup('МР20ДЕ'),lookup('mr20de'))
+assert(!lookup('','Nissan','X-Trail T32','MR20DE').length)
+for(const e of window.dvsStock)assert(lookup(e.id).some(r=>r[4]===e.url))
+const start=performance.now()
+for(let i=0;i<50;i++)for(const q of ['n','ni','nis','niss','nissa','nissan'])lookup(q)
+console.log('300 lookups ms',Math.round(performance.now()-start),'index gzip bytes',z.gzipSync(read('assets/js/dvs-data.js')).length)
+const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
+const paths=new Set(),bad=new Set()
+for(const file of files){
+ const s=read(file)
+ assert.equal((s.match(/rel="stylesheet"/g)||[]).length,1,file)
+ assert(!/fonts\.googleapis|cdn\.tailwindcss|search-index\.js|engine-catalog\.js|catalog-search\.js|<style>/.test(s),file)
+ assert(s.includes('inter-cyrillic-wght-normal.woff2'),file)
+ for(const m of s.matchAll(/(?:href|src|srcset)="([^"#?]+)[^"]*"/g)){
+ const value=m[1]
+ if(/^(?:https?:|tel:|mailto:|data:|\/\/)/.test(value))continue
+ const p=require('path').join(require('path').dirname(file),value)
+ if(paths.has(p))continue
+ paths.add(p)
+ if(!fs.existsSync(p))bad.add(file+' '+p)
+ }
+}
+console.log(files.length,'pages',paths.size,'links',bad.size,'broken',[...bad].slice(0,6))
+assert(!bad.size)
+const css=read('assets/css/site.min.css')
+for(const n of ['.glass-card','.hidden','.flex','@font-face','font-display:swap','.lg\\:grid-cols-4','.md\\:grid-cols-2'])assert(css.includes(n),n)
+for(const f of fs.readdirSync('assets/fonts').filter(f=>f.endsWith('woff2'))){
+ const b=fs.readFileSync('assets/fonts/'+f)
+ assert.equal(b.toString('ascii',0,4),'wOF2')
+ assert.equal(b.readUInt32BE(8),b.length)
+ assert(css.includes(f))
+}
+;(async()=>{
+let sm=0,old=0,av=0,exact=0
+for(const [k,a] of Object.entries(require('./media.json'))){
+ if(k.startsWith('small:')){
+ old+=fs.statSync(k.slice(6)).size
+ sm+=fs.statSync(a.avif||a.webp).size
+ if(a.avif)av++
+ }
+ if(a.exact)exact++
+ for(const p of [a.webp,a.avif].filter(Boolean)){
+ const {info}=await sharp(p).raw().toBuffer({resolveWithObject:true})
+ assert(info.width===a.width&&info.height===a.height)
+ }
+}
+console.log({old,sm,av,exact})
+})().catch(e=>{console.error(e);process.exitCode=1})

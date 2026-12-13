@@ -1,3 +1,7 @@
 # Local HTML backups must never be committed with the public website.
 /*-before-*.html
 /backups/
+
+# Dependencies and local test pages must not be published
+node_modules/
+/qa/

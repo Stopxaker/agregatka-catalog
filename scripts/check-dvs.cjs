@@ -19,10 +19,25 @@ for(const html of [cat,read('index.html')]){
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:html===cat?'':'dvigateli/'},replaceChildren(){this.value='';this.cards=[]},add(){},append(c){this.cards.push(c)},scrollIntoView(){}}
  for(const el of Object.values(els))el.content={cloneNode(){return {querySelector(k){return this[k]??={}}}}}
  for(const e of window.dvsStock){assert(html.includes('id="item-'+e.id+'"'));assert(html.includes('href="'+els.dvsGrid.dataset.prefix+e.url+'"'));for(const f of e.files)assert(read('dvigateli/'+f).includes('href="'+e.url+'"'))}
+ const handlers={}
+ Object.assign(els.dvsGrid,{clientWidth:340,style:{},classList:{add(){},remove(){}},addEventListener(k,f){handlers[k]=f},setPointerCapture(){}})
  const ctx={document:{getElementById:id=>els[id]},window,URLSearchParams,location:{search:''},Option:function(){}}
  vm.runInNewContext(read('assets/js/dvs-search.js'),ctx)
  const count=n=>assert.equal(els.catalogCount.textContent,n.toLocaleString('ru'))
  count(titles.size+window.dvsStock.filter(e=>!e.files.length).length-window.dvsStock.reduce((n,e)=>n+Math.max(0,e.files.length-1),0));els.nextDvs.onclick();assert(els.dvsPage.textContent.startsWith('2 /'));els.prevDvs.onclick()
+ const drag=(x,y)=>{
+ const e={button:0,isPrimary:true,pointerId:1,clientX:150,clientY:100}
+ handlers.pointerdown(e)
+ e.clientX+=x;e.clientY+=y
+ handlers.pointermove(e);handlers.pointerup(e)
+ }
+ drag(95,0);drag(-25,0);drag(-65,150)
+ assert(els.dvsPage.textContent.startsWith('1 /'))
+ drag(-95,4);assert(els.dvsPage.textContent.startsWith('2 /'))
+ let blocked=false
+ handlers.click({detail:1,preventDefault(){blocked=true},stopImmediatePropagation(){}})
+ assert(blocked)
+ drag(95,3);assert(els.dvsPage.textContent.startsWith('1 /'))
  els.priceMin.value='74000';els.priceMin.oninput();count(12)
  els.priceMax.value='100000';els.priceMax.oninput();count(4)
  els.priceMin.value='101000';els.priceMin.oninput();count(0)

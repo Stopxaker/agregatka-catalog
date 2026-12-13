@@ -34,7 +34,7 @@
     
     
     
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Agregatka","url":"https://agregatka77.ru/","inLanguage":"ru-RU"}]}</script><link rel="preload" as="font" href="assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.min.css?v=81d8688304"></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Agregatka","url":"https://agregatka77.ru/","inLanguage":"ru-RU"}]}</script><link rel="preload" as="font" href="assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.min.css?v=2c631c7de8"></head>
 <body class="antialiased selection:bg-[#2563EB] selection:text-white">
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
     <noscript><img class="analytics-fallback" src="https://top-fwz1.mail.ru/counter?id=3827485;js=na" width="1" height="1" alt=""></noscript>
@@ -179,8 +179,10 @@
 <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338] scroll-mt-24">
 <h2 class="text-3xl font-extrabold">Каталог двигателей</h2>
 <a href="spravochnik/index.html" class="text-[#1D4ED8] font-semibold hover:underline">Справочник автомобилей →</a><div class="my-6 flex justify-between flex-wrap gap-3"><p>Совместимость и наличие уточняйте по VIN.</p><b aria-live="polite">Найдено товаров <span id="catalogCount"></span></b></div>
-<div class="grid lg:grid-cols-4 gap-6 items-start"><aside class="glass-card bg-white border border-slate-200 rounded-2xl p-5 space-y-5"><label class="block text-sm font-semibold">Поиск<input type="search" maxlength="90" id="filterSearch" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal" placeholder="Nissan X-Trail"></label><label class="block text-sm font-semibold">Марка<select id="filterBrand" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Модель и поколение<select id="filterModel" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Маркировка ДВС<input type="search" maxlength="90" id="filterCode" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal" placeholder="MR20DE"></label><div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><label class="block text-sm font-semibold">Показать<select class="w-full mt-2 p-3 border rounded-xl bg-white" id="scope"><option value="">Все товары</option><option value="goods">Складские позиции</option><option value="stock">В наличии</option><option value="request">Цена по запросу</option><option value="priced">С указанной ценой</option></select></label><button id="resetDvs" class="text-[#1D4ED8] font-semibold hover:underline">Сбросить фильтры</button></aside>
-<div class="lg:col-span-3"><div id="dvsGrid" aria-label="Результаты подбора" data-prefix="dvigateli/" class="grid md:grid-cols-2 gap-5"></div>
+<div class="catalog-layout grid gap-6 items-start"><aside class="glass-card bg-white border border-slate-200 rounded-2xl p-5 space-y-5"><label class="block text-sm font-semibold">Поиск<input type="search" maxlength="90" id="filterSearch" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal" placeholder="Nissan X-Trail"></label><label class="block text-sm font-semibold">Марка<select id="filterBrand" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Модель и поколение<select id="filterModel" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Маркировка ДВС<input type="search" maxlength="90" id="filterCode" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal" placeholder="MR20DE"></label><div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><label class="block text-sm font-semibold">Показать<select class="w-full mt-2 p-3 border rounded-xl bg-white" id="scope"><option value="">Все товары</option><option value="goods">Складские позиции</option><option value="stock">В наличии</option><option value="request">Цена по запросу</option><option value="priced">С указанной ценой</option></select></label><button id="resetDvs" class="text-[#1D4ED8] font-semibold hover:underline">Сбросить фильтры</button></aside>
+<div class="min-w-0"><div class="motor-carousel" role="region" aria-label="Карточки двигателей" aria-roledescription="карусель">
+<div id="dvsGrid" aria-label="Результаты подбора" data-prefix="dvigateli/" class="grid"></div>
+<div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
 <div id="missAction" hidden><button class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl" onclick="openCallbackModal('Подбор двигателя по VIN')">Запросить подбор по VIN</button></div><template id="dvsCard"><article class="glass-card motor-tile">
  <div class="motor-top"><span class="motor-id"></span><span class="motor-state ">Уточнить наличие</span></div>
  <a class="motor-photo" href="#"><span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M9 20h9l6-8h29v26l-9 8H23l-6-7H9zM2 21v17M2 29h7M53 24h8m0-8v22M36 12V5M25 5h22"/><path d="M34 17l-7 13 7 1-2 10 8-14-7-1z" fill="currentColor" stroke="none"/></svg>Фото по запросу</span></a>
@@ -707,7 +709,7 @@
  <div><div class="motor-location">Владивосток</div><strong>Цена по запросу</strong></div>
  <div class="motor-actions"><a class="more" href="dvigateli/dv-3zz-fe.html">Фото и детали</a><button type="button" data-item="3ZZ-FE (DV-3ZZ-FE)" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">Заказать</button></div>
  </div></article></template>
-<div class="flex justify-center items-center gap-5 my-6"><button class="text-[#1D4ED8] font-semibold hover:underline disabled:opacity-40" id="prevDvs">← Назад</button><span id="dvsPage"></span><button class="text-[#1D4ED8] font-semibold hover:underline disabled:opacity-40" id="nextDvs">Далее →</button></div></div></div>
+<div id="dvsPage" aria-live="polite" class="text-center my-6 font-semibold"></div></div></div>
 <a class="text-[#1D4ED8] font-semibold hover:underline" href="dvigateli/index.html#brands">Все марки и коды двигателей →</a>
 </section>
     <!-- Diagnostics & Guarantee Section -->
@@ -1029,7 +1031,7 @@ calculateDelivery();
         const engineRequest = new URLSearchParams(location.hash.slice(1)).get('engine-request');
         if (engineRequest) openCallbackModal(engineRequest.slice(0, 300));
     </script>
-<script src="assets/js/dvs-data.js?v=6"></script><script src="assets/js/dvs-search.js?v=6"></script>    <script src="assets/js/lead-config.js?v=20261210-yc1"></script>
+<script src="assets/js/dvs-data.js?v=6"></script><script src="assets/js/dvs-search.js?v=7"></script>    <script src="assets/js/lead-config.js?v=20261210-yc1"></script>
     <script src="assets/js/lead-forms.js?v=20261213-yc4"></script>
     <script src="assets/js/lead-captcha.js?v=20261210-yc1"></script>
     <script src="assets/js/contact-dock.js?v=20261210-contact-dock-3"></script>

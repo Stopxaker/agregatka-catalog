@@ -93,7 +93,50 @@ window.jumpToCatalogSearch=()=>{let value=hero.value;$("priceMin").value=$("pric
 $('priceMin').oninput=$('priceMax').oninput=()=>{if($('scope').value==='request')$('scope').value='';search()}
 $('scope').onchange=()=>{if($('scope').value==='request')$('priceMin').value=$('priceMax').value='';search()};brand.onchange=()=>{models();search()};model.onchange=code.oninput=search;q.oninput=()=>{hero.value=q.value;search()}
 $('resetDvs').onclick=reset
-for(const [id,d] of [['prevDvs',-1],['nextDvs',1]])$(id).onclick=()=>{page+=d;draw();($('dvsGrid').scrollIntoView?$('dvsGrid'):$('catalog')).scrollIntoView({block:'start'})}
+const deck=$('dvsGrid')
+function flip(d){
+ if(page+d<0||(page+d)*12>=list.length)return
+ page+=d;draw()
+ if(!deck.scrollIntoView){$('catalog').scrollIntoView({block:'start'});return}
+ deck.scrollIntoView({block:'start',behavior:'instant'})
+ if(deck.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+ deck.animate?.([{transform:'translateX('+d*28+'px)',opacity:.65},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'})
+}
+$('prevDvs').onclick=()=>flip(-1)
+$('nextDvs').onclick=()=>flip(1)
+if(deck.addEventListener){
+ let start,blockClick=false
+ function stop(){
+ start=null;deck.style.transform='';deck.classList.remove('dragging')
+ }
+ deck.addEventListener('dragstart',e=>e.preventDefault())
+ deck.addEventListener('pointerdown',e=>{
+ if(!e.isPrimary||e.button!==0)return
+ blockClick=false
+ start={x:e.clientX,y:e.clientY,id:e.pointerId}
+ })
+ deck.addEventListener('pointermove',e=>{
+ if(!start||e.pointerId!==start.id)return
+ const dx=e.clientX-start.x,dy=e.clientY-start.y
+ if(!blockClick){
+ if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx))return stop()
+ if(Math.abs(dx)<10||Math.abs(dx)<1.3*Math.abs(dy))return
+ deck.setPointerCapture(e.pointerId);blockClick=true;deck.classList.add('dragging')
+ }
+ const edge=dx>0?!page:(page+1)*12>=list.length
+ deck.style.transform='translateX('+Math.max(-68,Math.min(68,dx*(edge ? .08 : .45)))+'px)'
+ })
+ deck.addEventListener('pointerup',e=>{
+ if(!start||start.id!==e.pointerId)return
+ const dx=e.clientX-start.x
+ stop()
+ if(blockClick&&Math.abs(dx)>=Math.min(65,deck.clientWidth*.15))flip(dx<0?1:-1)
+ })
+ deck.addEventListener('pointercancel',stop)
+ deck.addEventListener('lostpointercapture',stop)
+ deck.addEventListener('pointerleave',()=>{if(!blockClick)stop()})
+ deck.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();blockClick=false}},true)
+}
 options(brand,filterRows.map(r=>r[0]),'Все марки');models()
 hero.value=q.value=new URLSearchParams(location.search).get('q')||'';search()
 if(q.value)($('dvsGrid').scrollIntoView?$('dvsGrid'):$('catalog')).scrollIntoView({block:'start'})

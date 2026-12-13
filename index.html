@@ -87,7 +87,7 @@
                 <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700">
                     <a href="#catalog" class="hover:text-[#1D4ED8] transition">Каталог ДВС</a>
                     <a href="#diagnostics" class="hover:text-[#1D4ED8] transition">Проверка и гарантия</a>
-                    <a href="#delivery" class="hover:text-[#1D4ED8] transition">Калькулятор доставки</a>
+                    <a href="dostavka.html" class="hover:text-[#1D4ED8] transition">Калькулятор доставки</a>
                     <a href="#reviews" class="hover:text-[#1D4ED8] transition">Отзывы</a>
                 </nav>
 
@@ -133,7 +133,7 @@
                     <!-- Quick VIN / Code Search Bar -->
                     <div class="p-2 rounded-2xl bg-white/95 border border-slate-300 shadow-2xl max-w-2xl">
                         <form onsubmit="event.preventDefault(); jumpToCatalogSearch()" class="flex flex-col sm:flex-row gap-2">
-                            <input type="search" id="heroSearchInput" aria-label="Поиск по каталогу" placeholder="Код двигателя или автомобиль, например Ford Transit Custom" class="flex-1 bg-transparent px-4 py-3 text-[#142338] placeholder-slate-500 focus:outline-none text-sm">
+                            <input type="search" id="heroSearchInput" autocomplete="off" aria-label="Поиск по каталогу" placeholder="Код двигателя или автомобиль, например Ford Transit Custom" class="flex-1 bg-transparent px-4 py-3 text-[#142338] placeholder-slate-500 focus:outline-none text-sm">
                             <button type="submit" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
                                 <span>Найти в каталоге</span>
                                 <span>→</span>
@@ -444,7 +444,7 @@
                 <nav class="flex flex-wrap gap-6">
                     <a href="#catalog" class="hover:text-[#142338] transition">Каталог</a>
                     <a href="#diagnostics" class="hover:text-[#142338] transition">Гарантия до 180 дней</a>
-                    <a href="#delivery" class="hover:text-[#142338] transition">Доставка и оплата</a>
+                    <a href="dostavka.html" class="hover:text-[#142338] transition">Доставка и оплата</a>
                 </nav>
                 <div class="grid w-full grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                     <a href="tel:+79850461219" class="col-span-3 text-[#1D4ED8] font-bold sm:col-span-1">+7 (985) 046-12-19</a>
@@ -938,6 +938,9 @@
         if (query) {
             document.getElementById('heroSearchInput').value = query;
             jumpToCatalogSearch();
+            const cleanUrl = new URL(location.href);
+            cleanUrl.searchParams.delete('q');
+            history.replaceState(null, '', cleanUrl);
         }
         calculateDelivery();
         const engineRequest = new URLSearchParams(location.hash.slice(1)).get('engine-request');

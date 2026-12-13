@@ -230,6 +230,8 @@ const enginesData = [
     {
         id: "MP-1163",
         code: "CAWA",
+        thumbnail: "assets/cawa/cawa-main.png",
+        photos: ["assets/cawa/cawa-main.png", "assets/cawa/cawa-2.png", "assets/cawa/cawa-3.png", "assets/cawa/cawa-4.png", "assets/cawa/cawa-5.png", "assets/cawa/cawa-6.png", "assets/cawa/cawa-7.png", "assets/cawa/cawa-8.png", "assets/cawa/cawa-9.png", "assets/cawa/cawa-10.jpg"],
         brand: "VAG (VW / Skoda)",
         models: "VW Tiguan 2.0 TSI, Passat CC, Skoda Octavia",
         volume: "2.0 л TSI (170–200 л.с.)",
@@ -247,6 +249,8 @@ const enginesData = [
     {
         id: "MP-1174",
         code: "D4HB",
+        thumbnail: "assets/d4hb/6.jpeg",
+        photos: ["assets/d4hb/6.jpeg", "assets/d4hb/2.jpeg", "assets/d4hb/3.jpeg", "assets/d4hb/4.jpeg", "assets/d4hb/5.jpeg", "assets/d4hb/7.jpeg", "assets/d4hb/9.jpeg"],
         brand: "Hyundai / Kia",
         models: "Kia Sorento XM, Hyundai Santa Fe, Carnival",
         volume: "2.2 л CRDi (197 л.с.)",

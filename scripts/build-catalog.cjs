@@ -9,6 +9,9 @@ const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;',
 const products = vm.runInNewContext(read('assets/js/inventory.js') + '; enginesData').filter(e => e.type !== 'transmission');
 const brands = json('assets/vehicles/index.json');
 const analytics = read('privacy-policy.html').split('<!-- Yandex.Metrika counter -->')[1].split('</head>')[0];
+const home = read('index.html');
+const homeHeader = home.split('<!-- Top Bar / Header -->')[1].split('</header>')[0] + '</header>';
+const homeFooter = home.split('<!-- Footer -->')[1].split('</footer>')[0] + '</footer>';
 const price = e => typeof e.price === 'number' ? e.price.toLocaleString('ru-RU') + ' ₽' : 'Цена по запросу';
 const productFile = e => e.id.toLowerCase() + '.html';
 const words = text => ' ' + text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replace(/[^a-z0-9]+/g,' ').trim() + ' ';
@@ -24,12 +27,23 @@ function productsForModel(make, model) {
 function page(file, title, body) {
     const root = '../'.repeat(file.split('/').length - 1);
     fs.mkdirSync(path.dirname(file), {recursive:true});
-    fs.writeFileSync(file, `<!doctype html>
+    const header = homeHeader
+        .replaceAll('src="assets/', `src="${root}assets/`)
+        .replace('href="#"', `href="${root}index.html"`)
+        .replace('href="#catalog"', `href="${root}index.html#catalog"`)
+        .replace('href="#diagnostics"', `href="${root}index.html#diagnostics"`)
+        .replace('href="#reviews"', `href="${root}index.html#reviews"`)
+        .replace('href="dostavka.html"', `href="${root}dostavka.html"`)
+        .replace("onclick=\"openCallbackModal('Подбор по VIN')\"", `onclick="location.href='${root}index.html#engine-request=Подбор%20по%20VIN'"`);
+    const footer = homeFooter
+        .replaceAll('href="privacy-policy.html"', `href="${root}privacy-policy.html"`)
+        .replaceAll('href="personal-data-consent.html"', `href="${root}personal-data-consent.html"`);
+    const html = `<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} — Agregatka</title><link rel="stylesheet" href="${root}assets/css/catalog.css">
+<title>${esc(title)} — Agregatka</title><link rel="icon" href="${root}assets/images/favicon-engine.png"><link rel="stylesheet" href="${root}assets/css/base.css?v=20261210-analytics"><link rel="stylesheet" href="${root}assets/css/forms.css?v=20261210-all-captcha"><link rel="stylesheet" href="${root}assets/css/contact-dock.css?v=20261210-contact-dock-2"><script src="https://cdn.tailwindcss.com"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="${root}assets/css/catalog.css"><style>header{display:block;max-width:none;margin:0;padding:0;border:0;background:transparent}footer{max-width:none;margin:0;padding:0;border:0;background:transparent;font-size:inherit}main{max-width:1280px}</style>
 ${analytics.replace('src="assets/', 'src="'+root+'assets/')}</head>
-<body><header><a class="brand" href="${root}index.html">Agregatka</a><nav><a href="${root}spravochnik/index.html">Справочник</a><a href="${root}dvigateli/index.html">Двигатели</a></nav></header>
-<main><h1>${esc(title)}</h1><form action="${root}index.html#catalog" role="search"><label>Поиск по каталогу <input type="search" name="q" required placeholder="Маркировка или автомобиль"></label> <button>Найти</button></form>${body}</main><footer><a href="${root}privacy-policy.html">Политика обработки персональных данных</a></footer></body></html>`);
+<body class="antialiased selection:bg-[#2563EB] selection:text-white">${header}<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10"><h1>${esc(title)}</h1><form action="${root}index.html#catalog" role="search"><label>Поиск по каталогу <input type="search" name="q" required placeholder="Маркировка или автомобиль"></label> <button>Найти</button></form>${body}</main>${footer}</body></html>`;
+    fs.writeFileSync(file, html.replace(/[ \t]+(?=\r?\n)/g, ''));
 }
 function request(label) {
     return '../index.html#engine-request=' + encodeURIComponent(label);

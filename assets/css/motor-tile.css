@@ -31,19 +31,35 @@
 @media(max-width:640px){.motor-tile{padding:16px;border-radius:22px}}
 #catalog{max-width:1660px}
 .catalog-layout{grid-template-columns:minmax(0,1fr)}
-.motor-carousel{display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;overflow:clip;overflow-clip-margin:16px}
+.motor-carousel{display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;overflow:clip;touch-action:pan-y pinch-zoom;--rail:44px;--gutter:8px}
 #dvsGrid,.motor-nav{grid-area:1/1}
-#dvsGrid{gap:16px;grid-template-columns:minmax(0,1fr);touch-action:pan-y pinch-zoom;cursor:grab;user-select:none}
+#dvsGrid{gap:16px;grid-template-columns:minmax(0,1fr);user-select:none;min-width:0}
+.motor-carousel:has(.motor-nav button:enabled) #dvsGrid{margin-inline:calc(var(--rail) + var(--gutter))}
 #dvsGrid.dragging,#dvsGrid.dragging *{cursor:grabbing}
 #dvsGrid .motor-tile{padding:16px;border-radius:22px}
-#dvsGrid article:only-child{grid-column:1/-1}
-.motor-nav{position:sticky;top:48vh;align-self:start;display:flex;justify-content:space-between;pointer-events:none;z-index:2;margin:10px -10px}
-.motor-nav button{pointer-events:auto;display:grid;place-items:center;width:44px;height:52px;border-radius:18px;background:rgba(20,35,56,.58);border:1px solid #ffffff80;color:white;backdrop-filter:blur(5px);transition:background .15s}
-.motor-nav button:before{content:"";width:13px;height:13px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(135deg);margin-left:5px}
-.motor-nav #nextDvs:before{transform:rotate(-45deg);margin-left:-5px}
-.motor-nav button:hover,.motor-nav button:focus-visible{background:#2563eb}
-.motor-nav button:disabled{visibility:hidden;pointer-events:none}
+#dvsGrid article:only-child{grid-column:1/-1;justify-self:center}
+.motor-tile{position:relative;isolation:isolate}
+.motor-tile h3 a:after{content:"";position:absolute;inset:0;border-radius:22px;z-index:1}
+.motor-tile h3 a:focus-visible:after{outline:3px solid #2563eb;outline-offset:-3px}
+.motor-tile .motor-photo,.motor-tile .motor-actions>*{position:relative;z-index:2}
+.motor-nav{display:flex;justify-content:space-between;align-items:stretch;pointer-events:none;z-index:3}
+.motor-nav button{pointer-events:auto;display:flex;justify-content:center;align-items:center;width:var(--rail);border-radius:16px;background:rgba(31,67,122,.13);color:#224b87;border:1px solid rgba(31,67,122,.12);transition:background .15s,color .15s}
+.motor-nav button:before{content:"";position:sticky;top:50vh;bottom:35vh;width:16px;height:16px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(135deg);margin-left:6px}
+.motor-nav #nextDvs:before{transform:rotate(-45deg);margin-left:-6px}
+@media(hover:hover){.motor-nav button:enabled:hover{background:rgba(37,99,235,.73);color:white}}
+.motor-nav button:active,.motor-nav button:focus-visible{background:rgba(29,78,216,.86);color:white;outline-offset:-4px}
+.motor-nav button:disabled{opacity:.26;pointer-events:none}
 .motor-nav:has(button:first-child:disabled+button:disabled){display:none}
+@media(max-width:929px){
+ .motor-carousel{margin-inline:-12px;--gutter:5px}
+ .motor-carousel:not(:has(.motor-nav button:enabled)){margin-inline:0}
+ #dvsGrid .motor-tile{padding:12px;border-radius:18px}
+ .motor-nav button{border-radius:13px}
+}
+@media(max-width:370px){
+ #dvsGrid .motor-tile{padding:9px}
+ .motor-carousel{--gutter:3px}
+}
 @media(min-width:620px){#dvsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media(min-width:1200px){.catalog-layout{grid-template-columns:clamp(216px,17vw,274px) minmax(0,1fr)}#catalog aside{padding:14px}}

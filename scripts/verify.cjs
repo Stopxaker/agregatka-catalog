@@ -21,6 +21,11 @@ const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dviga
 const paths=new Set(),bad=new Set()
 for(const file of files){
  const s=read(file)
+ const verification=file.match(/^yandex_([a-f0-9]+)[.]html$/i)
+ if(verification){
+  assert(s.includes('Verification: '+verification[1]),file)
+  continue
+ }
  assert.equal((s.match(/rel="stylesheet"/g)||[]).length,1,file)
  assert(!/fonts\.googleapis|cdn\.tailwindcss|search-index\.js|engine-catalog\.js|catalog-search\.js|<style>/.test(s),file)
  assert(s.includes('inter-cyrillic-wght-normal.woff2'),file)

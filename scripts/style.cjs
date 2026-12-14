@@ -9,7 +9,7 @@ const name=r.match(/inter-[\w-]+\.woff2/)[0]
 fs.copyFileSync(src+'files/'+name,dir+name)
 return r.replace('./files/','../fonts/').replace('Inter Variable','Inter')
 }).join('\n')
-const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
+const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')&&!/^yandex_[a-f0-9]+[.]html$/i.test(p)).concat(...['dvigateli','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
 const styles=new Set(),classes=new Set()
 for(const p of files){
  const s=read(p)

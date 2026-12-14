@@ -70,6 +70,10 @@ function matches(make,name,gen){
  return r=>gen?r[1]===gen:!name||(set?set.has(r[1]):r[1]===name)
 }
 window.lookupDvs=(text,make,name,c)=>lookup(text,make,'',c).filter(matches(make,name,generation.value))
+function cardsPerPage(){
+ return window.innerWidth<620?1:window.innerWidth<930?2:12
+}
+let pageSize=cardsPerPage()
 let list=[],page=0,invalidRange=false
 function options(el,arr,title){
  el.replaceChildren(new Option(title,''))
@@ -172,7 +176,7 @@ toggle.onclick=()=>{
 function draw(){
  $('catalogCount').textContent=list.length.toLocaleString('ru')
  const grid=$('dvsGrid');grid.replaceChildren()
- for(const r of list.slice(page*12,page*12+12)){
+ for(const r of list.slice(page*pageSize,(page+1)*pageSize)){
  const card=$(r.id?'item-'+r.id:'dvsCard').content.cloneNode(true)
  if(!r.id){
  const href=grid.dataset.prefix+r[4],title=card.querySelector('h3 a')
@@ -188,8 +192,8 @@ function draw(){
  grid.append(card)}
  $('missAction').hidden=!!list.length
  if(!list.length)grid.textContent=invalidRange?'Проверьте диапазон цен. Суммы должны быть положительными, нижняя граница не выше верхней.':'Совпадений нет. Измените запрос или сбросьте фильтры.'
- $('prevDvs').disabled=!page;$('nextDvs').disabled=(page+1)*12>=list.length
- $('dvsPage').textContent=list.length?(page+1)+' / '+Math.ceil(list.length/12):''
+ $('prevDvs').disabled=!page;$('nextDvs').disabled=(page+1)*pageSize>=list.length
+ $('dvsPage').textContent=list.length?(page+1)+' / '+Math.ceil(list.length/pageSize):''
 }
 function search(historyMode='replace',start=0){
  page=0
@@ -221,7 +225,7 @@ function search(historyMode='replace',start=0){
    return mode==='expensive'?y-x:x-y
   })
  }
- page=Math.min(start,Math.max(0,Math.ceil(list.length/12)-1))
+ page=Math.min(start,Math.max(0,Math.ceil(list.length/pageSize)-1))
  draw()
  if(historyMode!=='restore')saveState(historyMode)
 }
@@ -232,8 +236,13 @@ function saveState(mode){
   if(el.value&&!(k==='make'&&currentMake))url.searchParams.set(k,el.value)
   else url.searchParams.delete(k)
  }
- if(page)url.searchParams.set('page',page+1)
- else url.searchParams.delete('page')
+ if(page){
+  url.searchParams.set('page',page+1)
+  url.searchParams.set('size',pageSize)
+ }else{
+  url.searchParams.delete('page')
+  url.searchParams.delete('size')
+ }
  url.hash='catalog'
  if(mode==='replace'&&location.hash!=='#catalog')url.hash=location.hash
  if(url.href!==location.href)history[mode==='push'?'pushState':'replaceState'](null,'',url)
@@ -248,7 +257,9 @@ function restore(){
  }
  hero.value=q.value
  renderPicker()
- search('restore',Math.max(0,parseInt(params.get('page'),10)-1||0))
+ const requested=Math.max(0,parseInt(params.get('page'),10)-1||0)
+ const size=Number(params.get('size'))
+ search('restore',Math.floor(requested*([1,2,12].includes(size)?size:pageSize)/pageSize))
 }
 function reset(){
  for(const el of Object.values(fields))el.value=''
@@ -271,48 +282,65 @@ q.oninput=()=>{hero.value=q.value;search()}
 hero.oninput=()=>{q.value=hero.value;search()}
 $('resetDvs').onclick=reset
 const deck=$('dvsGrid')
+const carousel=deck.parentElement||deck
 function flip(d){
- if(page+d<0||(page+d)*12>=list.length)return
+ if(page+d<0||(page+d)*pageSize>=list.length)return
  page+=d;draw();saveState('push')
- if(!deck.scrollIntoView){$('catalog').scrollIntoView({block:'start'});return}
- deck.scrollIntoView({block:'start',behavior:'instant'})
+ if(pageSize===12)deck.scrollIntoView?.({block:'start',behavior:'instant'})
  if(deck.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
- deck.animate?.([{transform:'translateX('+d*28+'px)',opacity:.65},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'})
+ deck.animate([{transform:'translateX('+d*28+'px)',opacity:.65},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'})
 }
 $('prevDvs').onclick=()=>flip(-1)
 $('nextDvs').onclick=()=>flip(1)
-if(deck.addEventListener){
+window.addEventListener('resize',()=>{
+ const size=cardsPerPage()
+ if(size===pageSize)return
+ page=Math.floor(page*pageSize/size)
+ pageSize=size
+ draw()
+ saveState('replace')
+})
+if(carousel.addEventListener){
  let start,blockClick=false
  function stop(){
- start=null;deck.style.transform='';deck.classList.remove('dragging')
+  start=null;deck.style.transform='';deck.classList.remove('dragging')
  }
- deck.addEventListener('dragstart',e=>e.preventDefault())
- deck.addEventListener('pointerdown',e=>{
- if(!e.isPrimary||e.button!==0)return
- blockClick=false
- start={x:e.clientX,y:e.clientY,id:e.pointerId}
+ carousel.addEventListener('dragstart',e=>e.preventDefault())
+ carousel.addEventListener('pointerdown',e=>{
+  if(!e.isPrimary){stop();return}
+  if(e.button!==0)return
+  blockClick=false
+  if(list.length<=pageSize)return
+  start={x:e.clientX,y:e.clientY,id:e.pointerId}
  })
- deck.addEventListener('pointermove',e=>{
- if(!start||e.pointerId!==start.id)return
- const dx=e.clientX-start.x,dy=e.clientY-start.y
- if(!blockClick){
- if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx))return stop()
- if(Math.abs(dx)<10||Math.abs(dx)<1.3*Math.abs(dy))return
- deck.setPointerCapture(e.pointerId);blockClick=true;deck.classList.add('dragging')
- }
- const edge=dx>0?!page:(page+1)*12>=list.length
- deck.style.transform='translateX('+Math.max(-68,Math.min(68,dx*(edge ? .08 : .45)))+'px)'
+ carousel.addEventListener('pointermove',e=>{
+  if(!start||e.pointerId!==start.id)return
+  const dx=e.clientX-start.x,dy=e.clientY-start.y
+  if(!blockClick){
+   if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx))return stop()
+   if(Math.abs(dx)<9||Math.abs(dx)<1.2*Math.abs(dy))return
+   carousel.setPointerCapture(e.pointerId)
+   blockClick=true
+   deck.classList.add('dragging')
+  }
+  const edge=dx>0?!page:(page+1)*pageSize>=list.length
+  deck.style.transform='translateX('+Math.max(-68,Math.min(68,dx*(edge ? .08 : .45)))+'px)'
  })
- deck.addEventListener('pointerup',e=>{
- if(!start||start.id!==e.pointerId)return
- const dx=e.clientX-start.x
- stop()
- if(blockClick&&Math.abs(dx)>=Math.min(65,deck.clientWidth*.15))flip(dx<0?1:-1)
+ carousel.addEventListener('pointerup',e=>{
+  if(!start||start.id!==e.pointerId)return
+  const dx=e.clientX-start.x
+  stop()
+  if(blockClick&&Math.abs(dx)>=Math.min(60,Math.max(32,deck.clientWidth*.14)))flip(dx<0?1:-1)
  })
- deck.addEventListener('pointercancel',stop)
- deck.addEventListener('lostpointercapture',stop)
- deck.addEventListener('pointerleave',()=>{if(!blockClick)stop()})
- deck.addEventListener('click',e=>{if(blockClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();blockClick=false}},true)
+ carousel.addEventListener('pointercancel',stop)
+ // Touch capture moves from the original link to the carousel during a swipe.
+ carousel.addEventListener('lostpointercapture',e=>{
+  if(e.target===carousel&&e.pointerId===start?.id)stop()
+ })
+ carousel.addEventListener('pointerleave',e=>{if(!blockClick&&e.pointerType==='mouse')stop()})
+ carousel.addEventListener('click',e=>{
+  if(blockClick&&e.detail){e.preventDefault();e.stopImmediatePropagation();blockClick=false}
+ },true)
 }
 options(brand,makeNames,'Все марки')
 if(currentMake){

@@ -173,10 +173,8 @@ toggle.onclick=()=>{
  if(expanded)makeLinks.querySelector('a:nth-child(9)')?.focus({preventScroll:true})
  else nav.scrollIntoView({block:'nearest'})
 }
-function draw(){
- $('catalogCount').textContent=list.length.toLocaleString('ru')
- const grid=$('dvsGrid');grid.replaceChildren()
- for(const r of list.slice(page*pageSize,(page+1)*pageSize)){
+function renderCards(grid,index){
+ for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
  const card=$(r.id?'item-'+r.id:'dvsCard').content.cloneNode(true)
  if(!r.id){
  const href=grid.dataset.prefix+r[4],title=card.querySelector('h3 a')
@@ -190,6 +188,16 @@ function draw(){
  card.querySelector('button').onclick=()=>openCallbackModal('Запрос ДВС '+r[0]+' '+r[2]+' ('+sku+')')
  }
  grid.append(card)}
+}
+function draw(){
+ clearSlide()
+ deck.replaceChildren()
+ renderCards(deck,page)
+ updateControls()
+}
+function updateControls(){
+ const grid=deck
+ $('catalogCount').textContent=list.length.toLocaleString('ru')
  $('missAction').hidden=!!list.length
  if(!list.length)grid.textContent=invalidRange?'Проверьте диапазон цен. Суммы должны быть положительными, нижняя граница не выше верхней.':'Совпадений нет. Измените запрос или сбросьте фильтры.'
  $('prevDvs').disabled=!page;$('nextDvs').disabled=(page+1)*pageSize>=list.length
@@ -283,12 +291,69 @@ hero.oninput=()=>{q.value=hero.value;search()}
 $('resetDvs').onclick=reset
 const deck=$('dvsGrid')
 const carousel=deck.parentElement||deck
+let neighbor=null,offset=0,animations=[]
+const canFlip=d=>page+d>=0&&(page+d)*pageSize<list.length
+const motion=()=>deck.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches
+const translate=x=>'translate3d('+x+'px,0,0)'
+function clearSlide(){
+ for(const animation of animations)animation.cancel()
+ animations=[]
+ neighbor?.remove()
+ neighbor=null
+ if(offset)deck.style.transform=''
+ offset=0
+}
+function preview(d){
+ if(neighbor?.direction===d)return
+ neighbor?.remove()
+ neighbor=null
+ if(!canFlip(d))return
+ neighbor=deck.cloneNode(false)
+ neighbor.removeAttribute('id')
+ neighbor.className='grid motor-slide'
+ neighbor.direction=d
+ neighbor.inert=true
+ neighbor.setAttribute('aria-hidden','true')
+ renderCards(neighbor,page+d)
+ carousel.append(neighbor)
+}
+function settle(d){
+ const distance=carousel.clientWidth
+ const shift=d*distance
+ const duration=d?Math.max(160,360*(1-Math.abs(offset)/distance)):220
+ function slide(el,from,to){
+  animations.push(el.animate([{transform:translate(from)},{transform:translate(to)}],
+   {duration,easing:'cubic-bezier(.22,.68,.26,1)',fill:'both'}))
+ }
+ deck.style.transform=''
+ slide(deck,offset+shift,0)
+ if(neighbor){
+  // On a completed swipe the neighbor now holds the outgoing cards.
+  const side=neighbor.direction*distance
+  if(d)slide(neighbor,offset,-shift)
+  else slide(neighbor,offset+side,side)
+ }
+ offset=0
+ const active=animations[0]
+ active.onfinish=()=>{if(animations[0]===active)clearSlide()}
+}
 function flip(d){
- if(page+d<0||(page+d)*pageSize>=list.length)return
- page+=d;draw();saveState('push')
+ if(animations.length)clearSlide()
+ if(!canFlip(d))return
+ if(motion()){
+  preview(d)
+  const outgoing=Array.from(deck.childNodes)
+  deck.replaceChildren(...neighbor.childNodes)
+  neighbor.replaceChildren(...outgoing)
+  page+=d
+  updateControls()
+  settle(d)
+ }else{
+  page+=d
+  draw()
+ }
+ saveState('push')
  if(pageSize===12)deck.scrollIntoView?.({block:'start',behavior:'instant'})
- if(deck.animate && !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
- deck.animate([{transform:'translateX('+d*28+'px)',opacity:.65},{transform:'none',opacity:1}],{duration:200,easing:'ease-out'})
 }
 $('prevDvs').onclick=()=>flip(-1)
 $('nextDvs').onclick=()=>flip(1)
@@ -303,7 +368,9 @@ window.addEventListener('resize',()=>{
 if(carousel.addEventListener){
  let start,blockClick=false
  function stop(){
-  start=null;deck.style.transform='';deck.classList.remove('dragging')
+  start=null
+  deck.classList.remove('dragging')
+  if(offset)settle(0)
  }
  carousel.addEventListener('dragstart',e=>e.preventDefault())
  carousel.addEventListener('pointerdown',e=>{
@@ -319,18 +386,27 @@ if(carousel.addEventListener){
   if(!blockClick){
    if(Math.abs(dy)>9&&Math.abs(dy)>Math.abs(dx))return stop()
    if(Math.abs(dx)<9||Math.abs(dx)<1.2*Math.abs(dy))return
+   clearSlide()
    carousel.setPointerCapture(e.pointerId)
    blockClick=true
    deck.classList.add('dragging')
   }
-  const edge=dx>0?!page:(page+1)*pageSize>=list.length
-  deck.style.transform='translateX('+Math.max(-68,Math.min(68,dx*(edge ? .08 : .45)))+'px)'
+  if(!motion())return
+  const d=dx<0?1:-1
+  preview(d)
+  const distance=carousel.clientWidth
+  offset=-d*Math.min(distance,Math.abs(dx)*(neighbor?1:.12))
+  deck.style.transform=translate(offset)
+  if(neighbor)neighbor.style.transform=translate(offset+d*distance)
  })
  carousel.addEventListener('pointerup',e=>{
   if(!start||start.id!==e.pointerId)return
   const dx=e.clientX-start.x
-  stop()
-  if(blockClick&&Math.abs(dx)>=Math.min(60,Math.max(32,deck.clientWidth*.14)))flip(dx<0?1:-1)
+  const d=dx<0?1:-1
+  if(!blockClick||!canFlip(d)||Math.abs(dx)<Math.min(60,Math.max(32,deck.clientWidth*.14)))return stop()
+  start=null
+  deck.classList.remove('dragging')
+  flip(d)
  })
  carousel.addEventListener('pointercancel',stop)
  // Touch capture moves from the original link to the carousel during a swipe.

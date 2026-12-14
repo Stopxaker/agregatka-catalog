@@ -31,13 +31,14 @@
 @media(max-width:640px){.motor-tile{padding:16px;border-radius:22px}}
 #catalog{max-width:1660px}
 .catalog-layout{grid-template-columns:minmax(0,1fr)}
+.motor-slide{position:absolute;inset:0;pointer-events:none}
 .motor-carousel{display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;overflow:clip;touch-action:pan-y pinch-zoom;--rail:44px;--gutter:8px}
-#dvsGrid,.motor-nav{grid-area:1/1}
-#dvsGrid{gap:16px;grid-template-columns:minmax(0,1fr);user-select:none;min-width:0}
-.motor-carousel:has(.motor-nav button:enabled) #dvsGrid{margin-inline:calc(var(--rail) + var(--gutter))}
-#dvsGrid.dragging,#dvsGrid.dragging *{cursor:grabbing}
-#dvsGrid .motor-tile{padding:16px;border-radius:22px}
-#dvsGrid article:only-child{grid-column:1/-1;justify-self:center}
+:is(#dvsGrid,.motor-slide),.motor-nav{grid-area:1/1}
+:is(#dvsGrid,.motor-slide){gap:16px;grid-template-columns:minmax(0,1fr);user-select:none;min-width:0}
+.motor-carousel:has(.motor-nav button:enabled) :is(#dvsGrid,.motor-slide){margin-inline:calc(var(--rail) + var(--gutter))}
+:is(#dvsGrid,.motor-slide).dragging,:is(#dvsGrid,.motor-slide).dragging *{cursor:grabbing}
+:is(#dvsGrid,.motor-slide) .motor-tile{padding:16px;border-radius:22px}
+:is(#dvsGrid,.motor-slide) article:only-child{grid-column:1/-1;justify-self:center}
 .motor-tile{position:relative;isolation:isolate}
 .motor-tile h3 a:after{content:"";position:absolute;inset:0;border-radius:22px;z-index:1}
 .motor-tile h3 a:focus-visible:after{outline:3px solid #2563eb;outline-offset:-3px}
@@ -53,17 +54,17 @@
 @media(max-width:929px){
  .motor-carousel{margin-inline:-12px;--gutter:5px}
  .motor-carousel:not(:has(.motor-nav button:enabled)){margin-inline:0}
- #dvsGrid .motor-tile{padding:12px;border-radius:18px}
+ :is(#dvsGrid,.motor-slide) .motor-tile{padding:12px;border-radius:18px}
  .motor-nav button{border-radius:13px}
 }
 @media(max-width:370px){
- #dvsGrid .motor-tile{padding:9px}
+ :is(#dvsGrid,.motor-slide) .motor-tile{padding:9px}
  .motor-carousel{--gutter:3px}
 }
-@media(min-width:620px){#dvsGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:620px){:is(#dvsGrid,.motor-slide){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media(min-width:1200px){.catalog-layout{grid-template-columns:clamp(216px,17vw,274px) minmax(0,1fr)}#catalog aside{padding:14px}}
-@media(min-width:930px){#dvsGrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:930px){:is(#dvsGrid,.motor-slide){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container(max-width:255px){.motor-actions>*{font-size:11px;padding-inline:3px}.motor-specs{padding:8px;gap:7px}.motor-photo{height:166px}.motor-top{min-height:54px;align-content:flex-start}}
 
 @media(min-width:930px) and (max-width:1199px){
@@ -76,7 +77,7 @@
 }
 @media(min-width:930px) and (max-width:1279px){
  #catalog{padding-inline:20px}
- #dvsGrid{gap:12px}
- #dvsGrid .motor-tile{padding:12px}
+ :is(#dvsGrid,.motor-slide){gap:12px}
+ :is(#dvsGrid,.motor-slide) .motor-tile{padding:12px}
 }
 @container(max-width:210px){.motor-actions{display:grid;grid-template-columns:1fr}.motor-specs{grid-template-columns:1fr}.motor-id{font-size:10px}}

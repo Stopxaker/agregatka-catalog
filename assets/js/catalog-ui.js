@@ -54,7 +54,7 @@
  clearTimeout(timer)
  timer=setTimeout(()=>{
  const q=$('filterSearch').value+' '+$('filterCode').value
- const params={source,price_filter:!!($('priceMin').value||$('priceMax').value),query:safeQuery(q),make:$('filterBrand').value,model:$('filterModel').value,scope:$('scope').value,results:Number($('catalogCount').textContent.replace(/\D/g,''))}
+ const params={source,price_filter:!!($('priceMin').value||$('priceMax').value),query:safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,scope:$('scope').value,results:Number($('catalogCount').textContent.replace(/\D/g,''))}
  const sig=JSON.stringify(params)
  if(!q.trim()&&!params.make&&!params.model&&!params.scope&&!params.price_filter){previous='';return}
  if(previous===sig)return
@@ -93,8 +93,7 @@
  const val=field.value.trim().split(/\s+/).map(key).join('')
  if(val.length<2)return
  const isCode=field.id==='filterCode'
- const main=field=== $('heroSearchInput')
- const pool=window.lookupDvs(isCode?$('filterSearch').value:field.value,main?'':$('filterBrand').value,main?'':$('filterModel').value,main?'':$('filterCode').value)
+ const pool=window.lookupDvs(isCode?$('filterSearch').value:field.value,$('filterBrand').value,$('filterModel').value,$('filterCode').value)
  const options=new Set()
  for(const [b,m,c] of pool){
  const label=isCode?c:b+' '+m+' '+c

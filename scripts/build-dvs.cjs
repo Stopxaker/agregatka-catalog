@@ -24,7 +24,7 @@ for(const r of rows){
  r.push(file);g.push(r)
 }
 const {stock,templates,offers}=require('./cards.cjs')(groups,esc)
-save('assets/js/dvs-data.js','window.dvsRows='+JSON.stringify(rows)+';window.dvsStock='+JSON.stringify(stock.map(({id,code,models,makes,files,url,price,status})=>({id,code,models,makes,files,url,price,status})))+';')
+save('assets/js/dvs-data.js','window.dvsRows='+JSON.stringify(rows)+';window.dvsStock='+JSON.stringify(stock.map(({id,code,models,makes,files,url,price,status,mileage})=>({id,code,models,makes,files,url,price,status,mileage})))+';')
 const site='https://agregatka77.ru/',dir='dvigateli/'
 const box='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]',btn='bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl',card='glass-card bg-white border border-slate-200 rounded-2xl p-5',link='text-[#1D4ED8] font-semibold hover:underline'
 
@@ -47,7 +47,7 @@ function page(path,title,desc,body,search=false){
  const adjust=s=>home?s:delivery?s.replace(/href="#/g,'href="index.html#'):s.replace(/href="#/g,'href="../index.html#').replace(/(href|src)="(?=assets\/|dvigateli\/|[\w-]+\.html)/g,'$1="../')
  const ogTitle=home?L(10,10).match(/<title>(.*?)<\/title>/)[1]:esc(title)+' | Agregatka'
  const head=L(1,9)+(home?L(10,10):'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+L(11,111)
- const tail=L(435,550)+L(551,551)+((home||delivery)?L(557,557)+L(584,587)+L(888,934)+'calculateDelivery();\n':L(888,911))+L(946,948)+(search?'<script src="assets/js/dvs-data.js?v=6"></script><script src="assets/js/dvs-search.js?v=8"></script>':'')+L(949,954)
+ const tail=L(435,550)+L(551,551)+((home||delivery)?L(557,557)+L(584,587)+L(888,934)+'calculateDelivery();\n':L(888,911))+L(946,948)+(search?'<script src="assets/js/dvs-data.js?v=7"></script><script src="assets/js/dvs-search.js?v=11"></script>':'')+L(949,954)
  save(path===''||path===dir?path+'index.html':path,decorate(adjust(head)+body+adjust(tail),path,title))
 }
 page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',read('scripts/delivery-template.html'))
@@ -60,10 +60,11 @@ function catalog(home,current=''){
  }).join('')
  return `<section id="catalog" class="${box} scroll-mt-24">
 ${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?'Двигатели '+esc(current):'Каталог двигателей')+'</h1><div class="mt-6 p-2 rounded-2xl border bg-white">'+L(135,141)+'</div>'}
+<nav id="catalogTrail" aria-label="Путь по каталогу"></nav>
 ${makeNav(prefix,current)}
 <a href="${home?'':'../'}spravochnik/index.html" class="${link}">Справочник автомобилей →</a><div class="my-6 flex justify-between flex-wrap gap-3"><p>Совместимость и наличие уточняйте по VIN.</p><b aria-live="polite">Найдено товаров <span id="catalogCount"></span></b></div>
-<div class="catalog-layout grid gap-6 items-start"><aside class="${card} space-y-5">${fields}<div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><label class="block text-sm font-semibold">Показать<select class="w-full mt-2 p-3 border rounded-xl bg-white" id="scope"><option value="">Все товары</option><option value="goods">Складские позиции</option><option value="stock">В наличии</option><option value="request">Цена по запросу</option><option value="priced">С указанной ценой</option></select></label><button id="resetDvs" class="${link}">Сбросить фильтры</button></aside>
-<div class="min-w-0"><div class="motor-carousel" role="region" aria-label="Карточки двигателей" aria-roledescription="карусель">
+<div class="catalog-layout grid gap-6 items-start"><aside class="${card} space-y-5">${fields}<label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><label class="block text-sm font-semibold">Показать<select class="w-full mt-2 p-3 border rounded-xl bg-white" id="scope"><option value="">Все товары</option><option value="goods">Складские позиции</option><option value="stock">В наличии</option><option value="request">Цена по запросу</option><option value="priced">С указанной ценой</option></select></label><button id="resetDvs" class="${link}">Сбросить фильтры</button></aside>
+<div class="min-w-0"><div class="result-tools"><div id="activeSelection"></div><label>Сортировка <select id="sortDvs"><option value="">По умолчанию</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="available">Сначала в наличии</option><option value="mileage">По возрастанию пробега</option></select></label></div><div class="motor-carousel" role="region" aria-label="Карточки двигателей" aria-roledescription="карусель">
 <div id="dvsGrid" aria-label="Результаты подбора" data-prefix="${prefix}" data-make="${esc(current)}" class="grid"></div>
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
 <div id="missAction" hidden><button class="${btn}" onclick="openCallbackModal(\x27Подбор двигателя по VIN\x27)">Запросить подбор по VIN</button></div>${templates(prefix)}

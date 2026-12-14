@@ -93,7 +93,7 @@
 
                 <!-- Contact & CTA -->
                 <div class="flex items-center gap-4">
-                    <div class="hidden lg:block text-right">
+                    <div class="store-phone text-right">
                         <a href="tel:+79850461219" class="text-base font-bold text-[#142338] hover:text-[#1D4ED8] transition">+7 (985) 046-12-19</a>
                         <div class="flex items-center justify-end gap-3 text-xs mt-1"><a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900">WhatsApp</a><a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900">Telegram</a><a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="text-[#1D4ED8] hover:text-[#142338]">MAX</a></div>
                     </div>

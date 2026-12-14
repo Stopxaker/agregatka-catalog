@@ -18,7 +18,7 @@ for(const file of files.slice(1)){
  const els={}
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:'',make},replaceChildren(){this.value=''},add(){},append(){},scrollIntoView(){},content:{cloneNode:()=>({querySelector:()=>({})})}}
  els.filterBrand.closest=()=>({})
- vm.runInNewContext(read('assets/js/dvs-search.js'),{document:{getElementById:id=>els[id]},window,URLSearchParams,location:{search:''},Option:function(){}})
+ vm.runInNewContext(read('assets/js/dvs-search.js'),require('./catalog-dom.cjs')(els,window))
  const count=els.catalogCount.textContent
  assert(+count>0,make)
  assert(window.lookupDvs().every(r=>r[0]===make))

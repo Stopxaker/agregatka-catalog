@@ -21,7 +21,7 @@ for(const html of [cat,read('index.html')]){
  for(const e of window.dvsStock){assert(html.includes('id="item-'+e.id+'"'));assert(html.includes('href="'+els.dvsGrid.dataset.prefix+e.url+'"'));for(const f of e.files)assert(read('dvigateli/'+f).includes('href="'+e.url+'"'))}
  const handlers={}
  Object.assign(els.dvsGrid,{clientWidth:340,style:{},classList:{add(){},remove(){}},addEventListener(k,f){handlers[k]=f},setPointerCapture(){}})
- const ctx={document:{getElementById:id=>els[id]},window,URLSearchParams,location:{search:''},Option:function(){}}
+ const ctx=require('./catalog-dom.cjs')(els,window)
  vm.runInNewContext(read('assets/js/dvs-search.js'),ctx)
  const count=n=>assert.equal(els.catalogCount.textContent,n.toLocaleString('ru'))
  count(titles.size+window.dvsStock.filter(e=>!e.files.length).length-window.dvsStock.reduce((n,e)=>n+Math.max(0,e.files.length-1),0));els.nextDvs.onclick();assert(els.dvsPage.textContent.startsWith('2 /'));els.prevDvs.onclick()
@@ -53,7 +53,9 @@ for(const html of [cat,read('index.html')]){
  els.heroSearchInput.value='nissan xtrail mr-20dd';window.jumpToCatalogSearch();count(1)
  assert.equal(els.dvsGrid.cards[0]['h3 a'].href,els.dvsGrid.dataset.prefix+'nissan-mr20dd.html')
  els.resetDvs.onclick();els.filterBrand.value='Nissan';els.filterBrand.onchange();els.filterCode.value='mr20de';els.filterCode.oninput();count(1);assert(!els.dvsGrid.cards[0]['h3 a'])
- els.filterModel.value='X-Trail T31';els.filterModel.onchange();count(1)
+ els.filterModel.value='X-Trail';els.filterModel.onchange();count(1)
+ assert(els.generation.options.some(o=>o.value==='X-Trail T31'))
+ els.generation.value='X-Trail T31';els.generation.onchange();count(1)
  els.filterSearch.value='zzzz9999';els.filterSearch.oninput();count(0);els.resetDvs.onclick();count(titles.size+window.dvsStock.filter(e=>!e.files.length).length-window.dvsStock.reduce((n,e)=>n+Math.max(0,e.files.length-1),0))
 }
 console.log('OK',rows.length,titles.size,'home + catalog')

@@ -20,5 +20,12 @@ const fitments=stock.flatMap(e=>{
  return (variants[model]||[model]).map(name=>[b,name,e.code,e.id,e.url])
  })
 })
+// Attach the existing reference fitments to the photographed products.
+for(const e of stock.filter(e=>['DV-4B11','DV-4B12'].includes(e.id))){
+ for(const r of rows.filter(r=>e.files.includes(r[4]))){
+  if(!fitments.some(f=>f[0]===r[0]&&f[1]===r[1]&&f[4]===e.url))
+   fitments.push([r[0],r[1],e.code,e.id,e.url])
+ }
+}
 return fitments
 }

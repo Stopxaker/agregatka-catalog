@@ -2,18 +2,22 @@ const fs=require('fs')
 process.chdir(__dirname+'/..')
 const read=p=>fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'')
 const save=(p,s)=>fs.writeFileSync(p,s)
-const x=read('scripts/home-template.txt').split(/\r?\n/),L=(a,b)=>x.slice(a-1,b).join('\n')+'\n'
-if(!L(210,210).includes('id="catalog"'))throw Error('Template changed')
+const sections=read('scripts/home-template.txt').replaceAll('\r\n','\n').split(/^<!-- section (\w+) -->\n/gm)
+const layout={}
+for(let i=1;i<sections.length;i+=2)layout[sections[i]]=sections[i+1]
+for(const key of 'head title header intro searchForm content footer deliverySetup callback delivery request scripts'.split(' '))if(!layout[key]?.trim())throw Error('Empty section '+key)
+layout.intro=layout.intro.replace('{{searchForm}}\n',layout.searchForm)
+const view=require('./product-view.cjs')
 const db=require('./catalog.json')
-const rows=db.engines.map(([b,m,c,d])=>[b,m||'',c,d||''])
+const rows=db.products.flatMap(e=>e.fitments).sort((a,b)=>a.index-b.index).map(r=>[r.brand,r.model,r.code,r.spec,r.url])
 if(new Set(db.products.map(e=>e.id.toLowerCase())).size!==db.products.length)throw Error('Duplicate product')
 
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const groups=new Map(),brands=new Map()
 for(const r of rows){
  const [b,m,c]=r
- if(!b||!c||r.length!==4)throw Error(r)
- const file=(b+' '+c).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/-$/,'')+'.html'
+ if(!b||!c||r.length!==5)throw Error(r)
+ const file=r[4]
  if(!groups.has(file)){
  groups.set(file,[])
  if(!brands.has(b))brands.set(b,[])
@@ -21,10 +25,10 @@ for(const r of rows){
  }
  const g=groups.get(file)
  if(g.length&&(g[0][0]!==b||g[0][2]!==c))throw Error(file)
- r.push(file);g.push(r)
+ g.push(r)
 }
-const {stock,templates,offers}=require('./cards.cjs')(groups,esc)
-save('assets/js/dvs-data.js','window.dvsRows='+JSON.stringify(rows)+';window.dvsStock='+JSON.stringify(stock.map(({id,code,models,makes,files,url,price,status,mileage})=>({id,code,models,makes,files,url,price,status,mileage})))+';')
+const {stock,products,byUrl,templates,offers}=require('./cards.cjs')(groups,esc)
+save('assets/js/dvs-data.js','window.dvsRows='+JSON.stringify(rows)+';window.dvsProducts='+JSON.stringify(products.map(({id,url,price,status,mileage,stockItem})=>({id,url,price,status,mileage,stockItem})))+';window.dvsStock='+JSON.stringify(stock.map(({id,code,models,makes,files,url,price,status,mileage})=>({id,code,models,makes,files,url,price,status,mileage})))+';')
 const site='https://agregatka77.ru/',dir='dvigateli/'
 const box='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]',btn='bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl',card='glass-card bg-white border border-slate-200 rounded-2xl p-5',link='text-[#1D4ED8] font-semibold hover:underline'
 
@@ -41,13 +45,13 @@ function makeNav(prefix,current){
  const ordered=current?[current,...names.filter(b=>b!==current)]:names
  return '<nav class="make-picker" aria-label="Каталог по маркам"><div id="makeLinks">'+item('','Все марки','index.html#catalog')+ordered.map(b=>item(b,b==='VW'?'Volkswagen':b,brandFile(b))).join('')+'</div><button hidden type="button" id="makeToggle" aria-controls="makeLinks" aria-expanded="false">Показать ещё</button></nav>'
 }
-const {decorate,renderBrands,brandFile}=require('./storefront.cjs')({brands:directory,groups,stock,site,esc,dir})
+const {decorate,renderBrands,brandFile}=require('./storefront.cjs')({brands:directory,groups,stock:products,site,esc,dir})
 function page(path,title,desc,body,search=false){
  const home=!path,delivery=path==="dostavka.html"
  const adjust=s=>home?s:delivery?s.replace(/href="#/g,'href="index.html#'):s.replace(/href="#/g,'href="../index.html#').replace(/(href|src)="(?=assets\/|dvigateli\/|[\w-]+\.html)/g,'$1="../')
- const ogTitle=home?L(10,10).match(/<title>(.*?)<\/title>/)[1]:esc(title)+' | Agregatka'
- const head=L(1,9)+(home?L(10,10):'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+L(11,111)
- const tail=L(435,550)+L(551,551)+((home||delivery)?L(557,557)+L(584,587)+L(888,934)+'calculateDelivery();\n':L(888,911))+L(946,948)+(search?'<script src="assets/js/dvs-data.js?v=7"></script><script src="assets/js/dvs-search.js?v=13"></script>':'')+L(949,954)
+ const ogTitle=home?layout.title.match(/<title>(.*?)<\/title>/)[1]:esc(title)+' | Agregatka'
+ const head=layout.head+(home?layout.title:'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+layout.header
+ const tail=layout.footer+((home||delivery)?layout.deliverySetup+layout.callback+layout.delivery:layout.callback)+layout.request+(search?'<script src="assets/js/dvs-data.js?v=9"></script><script src="assets/js/dvs-search.js?v=14"></script>':'')+layout.scripts
  save(path===''||path===dir?path+'index.html':path,decorate(adjust(head)+body+adjust(tail),path,title))
 }
 page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',read('scripts/delivery-template.html'))
@@ -59,7 +63,7 @@ function catalog(home,current=''){
  return `<label class="block text-sm font-semibold">${t}${i===0||i===3?'<input type="search" '+attr+' placeholder="'+(i?'MR20DE':'Nissan X-Trail')+'">':'<select '+attr+'></select>'}</label>`
  }).join('')
  return `<section id="catalog" class="${box} scroll-mt-24">
-${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?'Двигатели '+esc(current):'Каталог двигателей')+'</h1><div class="mt-6 p-2 rounded-2xl border bg-white">'+L(135,141)+'</div>'}
+${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?'Двигатели '+esc(current):'Каталог двигателей')+'</h1><div class="mt-6 p-2 rounded-2xl border bg-white">'+layout.searchForm+'</div>'}
 <nav id="catalogTrail" aria-label="Путь по каталогу"></nav>
 ${makeNav(prefix,current)}
 <a href="${home?'':'../'}spravochnik/index.html" class="${link}">Справочник автомобилей →</a><div class="my-6 flex justify-between flex-wrap gap-3"><p>Совместимость и наличие уточняйте по VIN.</p><b aria-live="polite">Найдено товаров <span id="catalogCount"></span></b></div>
@@ -72,21 +76,23 @@ ${makeNav(prefix,current)}
 ${current?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и коды двигателей →</a>':'<h2 class="text-2xl font-bold my-6 scroll-mt-28" id="brands">Двигатели по маркам</h2>'+[...brands].map(([b,a])=>`<details class="py-3 border-b"><summary class="font-bold cursor-pointer">${b} (${a.length})</summary><div class="flex flex-wrap gap-4 py-4">${links(a)}</div></details>`).join('')}
 </section>`
 }
-page('','','Контрактные двигатели Agregatka. Поиск по марке, модели и коду ДВС, проверка по VIN и доставка по России.',L(112,209)+catalog(true)+L(288,434),true)
+page('','','Контрактные двигатели Agregatka. Поиск по марке, модели и коду ДВС, проверка по VIN и доставка по России.',layout.intro+catalog(true)+layout.content,true)
 page(dir,'Каталог двигателей по марке, модели и коду ДВС','Поиск двигателя по маркировке, марке, модели и поколению автомобиля. Характеристики и применяемость.',catalog(false),true)
 
 for(const [file,g] of groups){
  const [b,,c]=g[0],name=b+' '+c,desc=[...new Set(g.map(r=>r[3]))].join(', '),models=g.map(r=>r[1])
  const related=brands.get(b).filter(([f])=>f!==file&&groups.get(f).some(r=>models.includes(r[1]))).slice(0,10)
  const title='Двигатель '+name
- const sku='DVS-'+file.slice(0,-5).toUpperCase()
- const price='Цена по запросу'
+ const product=byUrl.get(file)
+ const sku=product?.id||'DVS-'+file.slice(0,-5).toUpperCase()
+ const price=product?.price?product.price.toLocaleString('ru')+' ₽':'Цена по запросу'
  const subject=name+' ('+sku+')'
  page(dir+file,title+' — цена и подбор по VIN',[title,desc,models.filter(Boolean).slice(0,4).join(', '),'Цена и подбор по VIN'].filter(Boolean).join(' · '),`<main class="${box}">
 <nav class="text-sm mb-8"><a class="${link}" href="../index.html">Главная</a> / <a class="${link}" href="index.html#catalog">Каталог двигателей</a> / ${esc(name)}</nav>
 <h1 class="text-3xl lg:text-5xl font-extrabold tracking-tight">${esc(title)}</h1>
-<div class="product-info my-6"><div class="price-line"><strong>${price}</strong><span>Код товара · ${esc(sku)}</span></div>
+<div class="product-info my-6"><div class="price-line"><strong>${price}</strong><span>Код товара · ${esc(sku)}</span>${product?view.status(product,esc):""}</div>
  <button class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос цены и наличия — '+this.dataset.item)">Запросить цену</button></div>
+ ${product?view.gallery(product,esc):""}
  <div class="grid lg:grid-cols-3 gap-6 my-8 items-start"><section class="lg:col-span-2 ${card}"><h2 class="text-xl font-bold mb-4">Применяемость двигателя ${esc(c)}</h2>
 ${g.some(r=>r[1])?`<table class="w-full text-left text-sm"><thead><tr class="text-slate-500"><th class="py-3">Модель и поколение</th>${desc?'<th>Характеристики ДВС</th>':''}</tr></thead><tbody>${g.filter(r=>r[1]).map(r=>'<tr class="border-t"><td class="py-4 pr-3 font-semibold">'+esc(r[1])+'</td>'+(desc?'<td>'+esc(r[3])+'</td>':'')+'</tr>').join('')}</tbody></table>`:('<p class="text-slate-700">'+(desc?esc(desc)+' · ':'')+'Укажите VIN или номер кузова, чтобы проверить совместимость.</p>')}</section>
 <aside class="${card}"><div class="text-sm text-slate-500">Маркировка двигателя</div><b class="text-2xl">${esc(c)}</b><p class="my-5 text-sm">Перед заказом сверим по VIN модификацию автомобиля и комплектацию двигателя.</p><button class="${btn}" data-engine="${esc(subject)}" onclick="openCallbackModal('Подбор по VIN — '+this.dataset.engine)">Проверить по VIN</button></aside></div>

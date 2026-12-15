@@ -5,8 +5,8 @@ global.window={}
 require('../assets/js/dvs-data.js')
 const search=require('../assets/js/dvs-search.js')(window.dvsFitments)
 assert.equal(search('Mitsubishi 4007').length,0)
-assert.equal(search('Peugeot 4007 4B12').length,1)
-assert.equal(search('Ситроен C-Crosser 4B12').length,1)
+assert.deepEqual([...new Set(search('Peugeot 4007 4B12').map(r=>r[4]))],['dv-4b12.html'])
+assert.deepEqual([...new Set(search('Ситроен C-Crosser 4B12').map(r=>r[4]))],['dv-4b12.html'])
 assert.equal(search('Nissan X-Trail T32 MR20DE').length,0)
 assert.equal(search('Ниссан Кашкай МР20ДЕ').length,1)
 const cnt={errors:0,success:0,post:0}

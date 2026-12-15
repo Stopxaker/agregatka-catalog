@@ -39,6 +39,8 @@ if(typeof module!=='undefined')module.exports=createSearch
 else {
 const $=id=>document.getElementById(id), rows=window.dvsRows,hero=$('heroSearchInput'),q=$('filterSearch'),brand=$('filterBrand'),model=$('filterModel'),code=$('filterCode')
 const stock=window.dvsStock
+const products=new Map(window.dvsProducts.map(p=>[p.url,p]))
+const owners=new Map(stock.flatMap(e=>e.files.map(f=>[f,e.url])))
 const extra=window.dvsFitments,productRows=new Set(extra)
 const currentMake=$('dvsGrid').dataset.make||''
 const filterRows=rows.concat(extra).filter(r=>!currentMake||r[0]===currentMake)
@@ -175,11 +177,13 @@ toggle.onclick=()=>{
 }
 function renderCards(grid,index){
  for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
- const card=$(r.id?'item-'+r.id:'dvsCard').content.cloneNode(true)
- if(!r.id){
+ const template=$('item-'+r.id)
+ const card=(template||$('dvsCard')).content.cloneNode(true)
+ if(!template){
  const href=grid.dataset.prefix+r[4],title=card.querySelector('h3 a')
  title.href=card.querySelector('.motor-photo').href=card.querySelector('.more').href=href
- const sku='DVS-'+r[4].slice(0,-5).toUpperCase()
+ const sku=r.id
+ card.querySelector('.motor-state').textContent=r.status
  card.querySelector('.motor-id').textContent='Арт. '+sku
  title.textContent='ДВС '+r[2]
  card.querySelector('.make').textContent=r[0]
@@ -210,19 +214,23 @@ function search(historyMode='replace',start=0){
  const direct=new Set()
  for(const r of window.lookupDvs(...args)){
  if(productRows.has(r)){direct.add(r[4]);continue}
- if(!results.has(r[4])) results.set(r[4],Object.assign([...r],{models:[],specs:new Set()}))
+ if(!results.has(r[4])) results.set(r[4],Object.assign([...r],products.get(r[4]),{models:[],specs:new Set()}))
  results.get(r[4]).models.push(r[1]);if(r[3])results.get(r[4]).specs.add(r[3])
  }
 
  const scope=$('scope').value
  const min=$('priceMin').value,max=$('priceMax').value,range=!!(min||max)
  invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
- list=stock.filter(e=>direct.has(e.url)&&(!scope||scope==='goods'||(scope==='stock'&&e.status==='В наличии')||(scope==='request'&&!e.price)||(scope==='priced'&&e.price)))
+ for(const [file,row] of results){
+  if(direct.has(owners.get(file)))results.delete(file)
+  else if(!row.id)row.id='DVS-'+file.slice(0,-5).toUpperCase(),row.status='Уточнить наличие'
+ }
+ list=stock.filter(e=>direct.has(e.url)).concat([...results.values()])
+ if(scope==='goods')list=list.filter(e=>e.stockItem||direct.has(e.url))
+ if(scope==='stock')list=list.filter(e=>e.status==='В наличии')
+ if(scope==='request')list=list.filter(e=>!e.price)
+ if(scope==='priced')list=list.filter(e=>e.price>0)
  if(range)list=list.filter(e=>!invalidRange&&e.price>0&&e.price>=Number(min)&&(!max||e.price<=Number(max)))
- if((scope&&scope!=='request')||range)results.clear()
- if(scope==='request')for(const e of stock)if(e.price&&direct.has(e.url))for(const file of e.files)results.delete(file)
- for(const e of list)for(const f of e.files)results.delete(f)
- list.push(...results.values())
  const mode=sort.value
  if(mode==='available')list.sort((a,b)=>Number(b.status==='В наличии')-Number(a.status==='В наличии'))
  else if(mode){

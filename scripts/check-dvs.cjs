@@ -38,11 +38,23 @@ for(const html of [cat,read('index.html')]){
  handlers.click({detail:1,preventDefault(){blocked=true},stopImmediatePropagation(){}})
  assert(blocked)
  drag(95,3);assert(els.dvsPage.textContent.startsWith('1 /'))
+ for(const id of ['DV-4B11','DV-4B12']){
+ const product=window.dvsStock.find(e=>e.id===id)
+ for(const r of rows.filter(r=>product.files.includes(r[4]))){
+ els.resetDvs.onclick()
+ els.filterBrand.value=r[0];els.filterBrand.onchange()
+ els.filterCode.value=r[2];els.filterCode.oninput()
+ els.filterSearch.value=r[1];els.filterSearch.oninput()
+ count(1)
+ assert(!els.dvsGrid.cards[0]['h3 a'],'Expected photographed product for '+r.slice(0,3))
+ }
+ }
+ els.resetDvs.onclick()
  els.priceMin.value='74000';els.priceMin.oninput();count(12)
  els.priceMax.value='100000';els.priceMax.oninput();count(4)
  els.priceMin.value='101000';els.priceMin.oninput();count(0)
  els.resetDvs.onclick()
- for(const [scope,n] of [['goods',34],['request',2100],['priced',12],['stock',15]]){
+ for(const [scope,n] of [['goods',34],['request',2098],['priced',12],['stock',window.dvsProducts.filter(e=>e.status==='В наличии').length]]){
  els.scope.value=scope;els.scope.onchange();count(n)
  }
  els.resetDvs.onclick()

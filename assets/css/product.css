@@ -3,6 +3,7 @@
 .product-info,.price-line,.fit-foot{flex-wrap:wrap}
 .price-line strong{font-size:1.65rem;letter-spacing:-.03em;font-weight:800}
 .price-line span,.fit-models span{background:#eff6ff;color:#1d4ed8;padding:5px 10px;border-radius:8px;font-size:14px;font-weight:600}
+.price-line .product-stock-ready{color:#047857;background:#dcf5ec;border:1px solid #a7dfcd}
 .product-layout{margin-top:24px;display:grid;gap:22px;align-items:start;grid-template-columns:minmax(0,1fr)}
 .product-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product-gallery img{aspect-ratio:4/3;object-fit:contain;background:#fff}

@@ -1,13 +1,13 @@
+<!-- section head -->
 <!DOCTYPE html>
 <html lang="ru" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" type="image/png" sizes="96x64" href="assets/images/favicon-engine.png">
-    <link rel="stylesheet" href="assets/css/base.css?v=20261210-analytics">
-    <link rel="stylesheet" href="assets/css/forms.css?v=20261210-all-captcha">
-    <link rel="stylesheet" href="assets/css/contact-dock.css?v=20261210-contact-dock-2">
+    <link rel="icon" type="image/svg+xml" href="assets/images/engine.svg">
+<!-- section title -->
     <title>Agregatka — Контрактные и б/у двигатели с гарантией и эндоскопией</title>
+<!-- section header -->
     <!-- Yandex.Metrika counter -->
     <script>
         (function(m,e,t,r,i,k,a){
@@ -28,10 +28,6 @@
         });
     </script>
     <!-- /Yandex.Metrika counter -->
-    <script src="assets/js/vk-analytics.js?v=20261210-5" defer></script>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         body {
@@ -76,7 +72,7 @@
             <div class="store-head flex items-center justify-between h-20">
                 <!-- Logo -->
                 <a href="#" class="flex items-center gap-3 group">
-                    <img src="assets/images/favicon-engine.png" alt="" class="w-12 h-9 object-contain flex-none group-hover:scale-105 transition">
+                    <img src="assets/images/engine.svg" alt="" class="w-12 h-9 object-contain flex-none group-hover:scale-105 transition">
                     <div>
                         <span class="text-xl font-extrabold tracking-tight text-[#142338]"><span class="text-[#1D4ED8]">Agregatka</span></span>
                         <span class="block text-[11px] uppercase tracking-widest text-slate-600">• Контрактные ДВС<br>• Склады РФ/РБ/KZ</span>
@@ -109,6 +105,7 @@
             </div>
         </div>
     </header>
+<!-- section intro -->
 
     <!-- Hero Section -->
     <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 border-b border-slate-200/60">
@@ -132,13 +129,7 @@
 
                     <!-- Quick VIN / Code Search Bar -->
                     <div class="p-2 rounded-2xl bg-white/95 border border-slate-300 shadow-2xl max-w-2xl">
-                        <form onsubmit="event.preventDefault(); jumpToCatalogSearch()" class="flex flex-col sm:flex-row gap-2">
-                            <input type="search" id="heroSearchInput" autocomplete="off" aria-label="Поиск по каталогу" placeholder="Код двигателя или автомобиль, например Ford Transit Custom" class="flex-1 bg-transparent px-4 py-3 text-[#142338] placeholder-slate-500 focus:outline-none text-sm">
-                            <button type="submit" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
-                                <span>Найти в каталоге</span>
-                                <span>→</span>
-                            </button>
-                        </form>
+{{searchForm}}
                     </div>
 
                     <!-- Trust Metrics -->
@@ -207,84 +198,15 @@
     </section>
 
     <!-- Catalog Section -->
-    <section id="catalog" class="py-16 lg:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
-                <div>
-                    <h2 class="text-3xl sm:text-4xl font-extrabold text-[#142338]">Каталог двигателей в наличии</h2>
-                    <p class="text-slate-600 mt-2">Актуальные остатки на складе. Нажмите на карточку, чтобы посмотреть карту замеров компрессии и эндоскопии.</p>
-                </div>
-                <div class="text-sm text-slate-600">
-                    Найдено позиций: <span id="catalogCount" class="text-[#1D4ED8] font-bold">10</span>
-                </div>
-            </div>
-
-            <nav aria-label="Каталог" class="flex flex-wrap gap-6 mb-6 font-bold text-blue-700"><a href="dvigateli/index.html#catalog">Открыть единый каталог ДВС и подбор по автомобилю →</a></nav>
-            <!-- Filters Bar -->
-            <div class="glass-card rounded-2xl p-4 sm:p-5 mb-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-                <!-- Search by code/model -->
-                <div class="lg:col-span-2">
-                    <label for="filterSearch" class="block text-xs text-slate-600 mb-1">Поиск по двигателю или автомобилю</label>
-                    <input type="search" id="filterSearch" oninput="filterEngines()" placeholder="Например, 1AZ-FE или Toyota Camry" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none">
-                </div>
-
-                <!-- Brand filter -->
-                <div>
-                    <label class="block text-xs text-slate-600 mb-1">Марка автомобиля</label>
-                    <select id="filterBrand" onchange="filterEngines()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
-                        <option value="all">Все марки</option>
-                    </select>
-                </div>
-
-                <!-- Fuel filter -->
-                <div>
-                    <label class="block text-xs text-slate-600 mb-1">Тип топлива</label>
-                    <select id="filterFuel" onchange="filterEngines()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
-                        <option value="all">Любое топливо</option>
-                        <option value="Бензин">Бензин</option>
-                        <option value="Дизель">Дизель</option>
-                    </select>
-                </div>
-
-                <!-- Status filter -->
-                <div>
-                    <label class="block text-xs text-slate-600 mb-1">Наличие</label>
-                    <select id="filterStatus" onchange="filterEngines()" class="w-full bg-white border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
-                        <option value="all">Все статусы</option>
-                        <option value="В наличии">В наличии на складе</option>
-                        <option value="В пути">В пути (бронь)</option>
-                        <option value="Наличие по запросу">Наличие по запросу</option>
-                    </select>
-                </div>
-            </div>
-
-            <section id="referenceResults" class="mb-6 rounded-xl bg-white p-4" aria-label="Совпадения в справочнике" aria-live="polite" hidden></section>
-            <div id="catalogSlideStatus" class="hidden mb-3 text-center text-sm font-medium text-slate-600" aria-live="polite"></div>
-
-            <!-- Engine Cards Carousel: eight cards per slide, two rows of four on desktop -->
-            <div id="catalogCarouselRegion" class="relative">
-                <div id="catalogCarouselControls" class="hidden absolute inset-0 z-10 items-stretch justify-between pointer-events-none">
-                    <button type="button" onclick="moveCatalogSlide(-1)" id="catalogPrev" class="pointer-events-auto w-10 sm:w-12 rounded-l-2xl bg-slate-950/10 text-slate-600/60 hover:bg-slate-950/35 hover:text-white focus-visible:bg-slate-950/35 focus-visible:text-white transition-colors disabled:opacity-0 disabled:pointer-events-none" aria-label="Предыдущая страница каталога"><span class="text-3xl font-light" aria-hidden="true">‹</span></button>
-                    <button type="button" onclick="moveCatalogSlide(1)" id="catalogNext" class="pointer-events-auto w-10 sm:w-12 rounded-r-2xl bg-slate-950/10 text-slate-600/60 hover:bg-slate-950/35 hover:text-white focus-visible:bg-slate-950/35 focus-visible:text-white transition-colors disabled:opacity-0 disabled:pointer-events-none" aria-label="Следующая страница каталога"><span class="text-3xl font-light" aria-hidden="true">›</span></button>
-                </div>
-                <div id="catalogCarouselViewport" class="catalog-carousel-viewport overflow-x-auto snap-x snap-mandatory scroll-smooth">
-                    <div id="enginesGrid" class="flex w-full">
-                        <!-- Populated dynamically by JS -->
-                    </div>
-                </div>
-            </div>
-
-            <!-- Empty State -->
-            <div id="emptyState" class="hidden text-center py-16 glass-card rounded-3xl">
-                <div class="text-4xl mb-3">🔍</div>
-                <h3 class="text-xl font-bold text-[#142338]">В предложениях магазина совпадений нет</h3>
-                <p class="text-slate-600 text-sm mt-1 mb-5">Попробуйте сбросить фильтры или оставьте заявку на подбор со склада партнера в Японии/Европе.</p>
-                <button onclick="resetFilters()" class="bg-slate-100 hover:bg-slate-200 text-[#142338] px-5 py-2.5 rounded-xl text-sm font-semibold transition cursor-pointer">
-                    Сбросить фильтры
-                </button>
-            </div>
-        </div>
-    </section>
+<!-- section searchForm -->
+                        <form onsubmit="event.preventDefault(); jumpToCatalogSearch()" class="flex flex-col sm:flex-row gap-2">
+                            <input type="search" id="heroSearchInput" autocomplete="off" aria-label="Поиск по каталогу" placeholder="Код двигателя или автомобиль, например Ford Transit Custom" class="flex-1 bg-transparent px-4 py-3 text-[#142338] placeholder-slate-500 focus:outline-none text-sm">
+                            <button type="submit" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 cursor-pointer">
+                                <span>Найти в каталоге</span>
+                                <span>→</span>
+                            </button>
+                        </form>
+<!-- section content -->
 
     <!-- Diagnostics & Guarantee Section -->
     <section id="diagnostics" class="py-16 lg:py-24 bg-slate-100/40 border-y border-slate-200">
@@ -432,6 +354,7 @@
         </div>
     </section>
 
+<!-- section footer -->
     <!-- Footer -->
     <footer class="border-t border-slate-200 py-12 bg-[#FFFFFF]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
@@ -482,16 +405,6 @@
             </button>
         </div>
     </nav>
-
-    <!-- Modal: Engine Diagnostic Passport & Order -->
-    <div id="engineModal" role="dialog" aria-modal="true" aria-label="Карточка двигателя" onclick="if (event.target === this) closeEngineModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-[#FFFFFF] border border-slate-300 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
-            <button type="button" aria-label="Закрыть" onclick="closeEngineModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
-            <div id="modalContent">
-                <!-- Populated dynamically -->
-            </div>
-        </div>
-    </div>
 
     <!-- Modal: Callback / VIN Request -->
     <div id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="callbackTitle" onclick="if (event.target === this) closeCallbackModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
@@ -549,348 +462,13 @@
     </div>
 
     <script>
-    </script><script src="assets/js/inventory.js"></script><script src="assets/js/catalog-search.js"></script><script>        const brandSelect = document.getElementById('filterBrand');
-        for (const brand of new Set(enginesData.map(engine => engine.brand))) {
-            brandSelect.add(new Option(brand, brand));
-        }
-
+<!-- section deliverySetup -->
         let currentCarrierMultiplier = 1.0;
-        const catalogCardsPerSlide = () => window.matchMedia('(min-width: 1024px)').matches ? 8 : window.matchMedia('(min-width: 768px)').matches ? 4 : 2;
-        let currentCatalogSlide = 0;
-        let catalogSlideCount = 0;
-        let currentCatalogItems = [];
-        let renderedCardsPerSlide = catalogCardsPerSlide();
-
-        function updateCatalogCarouselControls() {
-            const controls = document.getElementById('catalogCarouselControls');
-            const status = document.getElementById('catalogSlideStatus');
-            const prev = document.getElementById('catalogPrev');
-            const next = document.getElementById('catalogNext');
-            controls.classList.toggle('hidden', catalogSlideCount <= 1);
-            controls.classList.toggle('flex', catalogSlideCount > 1);
-            status.classList.toggle('hidden', catalogSlideCount <= 1);
-            status.textContent = `Страница ${currentCatalogSlide + 1} из ${catalogSlideCount}`;
-            prev.disabled = currentCatalogSlide === 0;
-            next.disabled = currentCatalogSlide >= catalogSlideCount - 1;
-        }
-
-        function moveCatalogSlide(direction) {
-            const viewport = document.getElementById('catalogCarouselViewport');
-            currentCatalogSlide = Math.max(0, Math.min(catalogSlideCount - 1, currentCatalogSlide + direction));
-            viewport.scrollTo({ left: currentCatalogSlide * viewport.clientWidth, behavior: 'smooth' });
-            updateCatalogCarouselControls();
-        }
-
         function formatPrice(num) {
             return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₽";
         }
 
-        function renderEngines(list) {
-            const grid = document.getElementById('enginesGrid');
-            const viewport = document.getElementById('catalogCarouselViewport');
-            const emptyState = document.getElementById('emptyState');
-            const countEl = document.getElementById('catalogCount');
-            const cardsPerSlide = catalogCardsPerSlide();
-
-            currentCatalogItems = list;
-            renderedCardsPerSlide = cardsPerSlide;
-            countEl.textContent = list.length;
-            grid.innerHTML = '';
-            currentCatalogSlide = 0;
-            catalogSlideCount = Math.ceil(list.length / cardsPerSlide);
-            viewport.scrollLeft = 0;
-
-            if (list.length === 0) {
-                viewport.classList.add('hidden');
-                emptyState.classList.remove('hidden');
-                updateCatalogCarouselControls();
-                return;
-            }
-
-            viewport.classList.remove('hidden');
-            emptyState.classList.add('hidden');
-
-            const cards = list.map(engine => {
-                const isTransmission = engine.type === 'transmission';
-                const isAvailable = engine.status === "В наличии";
-                const badgeClass = isAvailable 
-                    ? "bg-emerald-500/15 text-emerald-700 border-emerald-500/30" 
-                    : "bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]";
-
-                const card = document.createElement('div');
-                card.className = "glass-card min-w-0 rounded-3xl p-4 sm:p-6 flex flex-col justify-between hover:border-[#93C5FD] transition duration-300 group";
-                card.innerHTML = `
-                    <div>
-                        <div class="flex items-center justify-between gap-2 mb-4">
-                            <span class="text-xs font-mono text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg border border-slate-200">Арт. ${engine.id}</span>
-                            <span class="text-xs font-semibold px-3 py-1 rounded-full border ${badgeClass}">
-                                ${isAvailable ? '● ' + engine.status : '◷ ' + engine.status}
-                            </span>
-                        </div>
-
-                        ${engine.thumbnail ? `
-                            <button type="button" onclick="openEngineModal('${engine.id}')" aria-label="Открыть карточку ${isTransmission ? 'вариатора' : 'двигателя'} ${engine.code}" class="mb-5 block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                <img src="${engine.thumbnail}" alt="${isTransmission ? 'Вариатор' : 'Двигатель'} ${engine.code}" loading="lazy" draggable="false" class="h-52 w-full object-contain object-center sm:h-60">
-                            </button>
-                        ` : ''}
-                        <div class="mb-3">
-                            <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8]">${engine.brand}</div>
-                            <h3 class="text-xl sm:text-2xl font-black text-[#142338] group-hover:text-[#1D4ED8] transition"><button type="button" onclick="openEngineModal('${engine.id}')" class="text-left cursor-pointer">${isTransmission ? 'Вариатор' : 'ДВС'} ${engine.code}</button></h3>
-                            <p class="text-sm text-slate-700 mt-1 line-clamp-1">${engine.models}</p>
-                        </div>
-
-                        <!-- Specs list -->
-                        ${isTransmission ? `
-                            <div class="grid grid-cols-2 gap-2.5 my-5 p-3.5 rounded-2xl bg-white/70 border border-slate-200 text-xs">
-                                <div><span class="text-slate-600 block">Тип агрегата</span><span class="text-slate-700 font-semibold">Вариатор</span></div>
-                                <div><span class="text-slate-600 block">Пробег</span><span class="text-emerald-700 font-bold">${engine.mileage}</span></div>
-                                <div class="col-span-2"><span class="text-slate-600 block">Для двигателя</span><span class="text-[#1D4ED8] font-bold">${engine.fitment}</span></div>
-                            </div>
-                        ` : `
-                            <div class="grid grid-cols-2 gap-2.5 my-5 p-3.5 rounded-2xl bg-white/70 border border-slate-200 text-xs">
-                                <div><span class="text-slate-600 block">Объем / Тип</span><span class="text-slate-700 font-semibold">${engine.volume}</span></div>
-                                <div><span class="text-slate-600 block">Пробег</span><span class="text-emerald-700 font-bold">${engine.mileage}</span></div>
-                                <div><span class="text-slate-600 block">Откуда ввезен</span><span class="text-slate-700 font-medium">${engine.origin}</span></div>
-                                <div><span class="text-slate-600 block">Компрессия</span><span class="text-[#1D4ED8] font-bold">${engine.compression.length ? `${engine.compression.join(' / ')} бар` : 'Уточняйте у менеджера'}</span></div>
-                            </div>
-                        `}
-                    </div>
-
-                    <div class="pt-4 border-t border-slate-200 flex min-w-0 flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="text-[11px] text-slate-600">${engine.warehouse}</div>
-                            <div class="text-xl font-black text-[#142338]">${typeof engine.price === 'number' ? formatPrice(engine.price) : 'Цена по запросу'}</div>
-                        </div>
-                        <div class="grid grid-cols-2 sm:flex gap-2 w-full min-w-0 sm:w-auto">
-                            <button onclick="openEngineModal('${engine.id}')" class="min-w-0 w-full sm:w-auto px-2.5 sm:px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition cursor-pointer whitespace-normal break-words" title="${isTransmission ? 'Фото вариатора' : 'Карта диагностики'}">
-                                Фото
-                            </button>
-                            <button onclick="openCallbackModal('${isTransmission ? 'Запрос по вариатору' : 'Бронь ДВС'} ${engine.code} (${engine.id})')" class="min-w-0 w-full sm:w-auto px-2.5 sm:px-4 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-extrabold transition cursor-pointer whitespace-normal break-words">
-                                Заказать
-                            </button>
-                        </div>
-                    </div>
-                `;
-                return card;
-            });
-
-            for (let start = 0; start < cards.length; start += cardsPerSlide) {
-                const slide = document.createElement('div');
-                slide.className = 'w-full flex-none snap-start grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 auto-rows-fr';
-                cards.slice(start, start + cardsPerSlide).forEach(card => slide.appendChild(card));
-                grid.appendChild(slide);
-            }
-            updateCatalogCarouselControls();
-        }
-
-        document.getElementById('catalogCarouselViewport').addEventListener('scroll', event => {
-            const viewport = event.currentTarget;
-            currentCatalogSlide = Math.round(viewport.scrollLeft / viewport.clientWidth);
-            updateCatalogCarouselControls();
-        });
-
-        const catalogViewport = document.getElementById('catalogCarouselViewport');
-        const catalogRegion = document.getElementById('catalogCarouselRegion');
-        let catalogMouseDragStartX = 0;
-        let catalogMouseDragStartScroll = 0;
-        let isCatalogMouseDragging = false;
-        let catalogMouseDragMoved = false;
-        let suppressCatalogClickUntil = 0;
-
-        catalogRegion.addEventListener('mousedown', event => {
-            if (event.button !== 0 || event.target.closest('input, select, textarea, a')) return;
-            isCatalogMouseDragging = true;
-            catalogMouseDragStartX = event.clientX;
-            catalogMouseDragStartScroll = catalogViewport.scrollLeft;
-            catalogMouseDragMoved = false;
-            catalogViewport.classList.add('is-mouse-dragging');
-        });
-
-        window.addEventListener('mousemove', event => {
-            if (!isCatalogMouseDragging) return;
-            const deltaX = event.clientX - catalogMouseDragStartX;
-            if (Math.abs(deltaX) > 5) catalogMouseDragMoved = true;
-            if (catalogMouseDragMoved) {
-                event.preventDefault();
-                catalogViewport.scrollLeft = catalogMouseDragStartScroll - deltaX;
-            }
-        });
-
-        function finishCatalogMouseDrag(event) {
-            if (!isCatalogMouseDragging) return;
-            isCatalogMouseDragging = false;
-            catalogViewport.classList.remove('is-mouse-dragging');
-            if (catalogMouseDragMoved) {
-                suppressCatalogClickUntil = performance.now() + 400;
-                currentCatalogSlide = Math.max(0, Math.min(catalogSlideCount - 1, Math.round(catalogViewport.scrollLeft / catalogViewport.clientWidth)));
-                catalogViewport.scrollTo({ left: currentCatalogSlide * catalogViewport.clientWidth, behavior: 'smooth' });
-                updateCatalogCarouselControls();
-            }
-        }
-
-        window.addEventListener('mouseup', finishCatalogMouseDrag);
-        catalogRegion.addEventListener('dragstart', event => event.preventDefault());
-        catalogRegion.addEventListener('click', event => {
-            if (performance.now() > suppressCatalogClickUntil) return;
-            event.preventDefault();
-            event.stopPropagation();
-            event.stopImmediatePropagation();
-        }, true);
-
-        window.addEventListener('resize', () => {
-            if (catalogCardsPerSlide() !== renderedCardsPerSlide) renderEngines(currentCatalogItems);
-        });
-
-        function filterEngines() {
-            const terms = catalogTerms(document.getElementById('filterSearch').value);
-            showReferenceResults(terms);
-            const brand = document.getElementById('filterBrand').value;
-            const fuel = document.getElementById('filterFuel').value;
-            const status = document.getElementById('filterStatus').value;
-
-            const filtered = enginesData.filter(item => {
-                const fields = [item.code, item.models, item.fitment, item.brand, item.id, item.volume].map(normalizeCatalogText);
-                const matchesSearch = terms.every(t => fields.some(f => f.includes(t)));
-                const matchesBrand = brand === 'all' || item.brand === brand;
-                const matchesFuel = fuel === 'all' || item.fuel === fuel;
-                const matchesStatus = status === 'all' || item.status === status;
-
-                return matchesSearch && matchesBrand && matchesFuel && matchesStatus;
-            });
-
-            renderEngines(filtered);
-        }
-
-        function resetFilters() {
-            document.getElementById('filterSearch').value = '';
-            document.getElementById('filterBrand').value = 'all';
-            document.getElementById('filterFuel').value = 'all';
-            document.getElementById('filterStatus').value = 'all';
-            filterEngines();
-        }
-
-        function jumpToCatalogSearch() {
-            const val = document.getElementById('heroSearchInput').value;
-            document.getElementById('filterSearch').value = val;
-            filterEngines();
-            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
-        }
-
-        // Engine Modal
-        function openEngineModal(id) {
-            const engine = enginesData.find(e => e.id === id);
-            if (!engine) return;
-            const isTransmission = engine.type === 'transmission';
-            const isInTransit = engine.status === 'В пути';
-            if (!isTransmission) {
-                location.href = 'dvigateli/' + encodeURIComponent(engine.id.toLowerCase()) + '.html';
-                return;
-            }
-
-            const cylHtml = (engine.compression || []).map((val, idx) => `
-                <div class="bg-white border border-slate-200 rounded-xl p-2.5 text-center">
-                    <div class="text-[11px] text-slate-600">Цил. #${idx + 1}</div>
-                    <div class="text-sm font-extrabold text-emerald-700 mt-0.5">${val} бар</div>
-                </div>
-            `).join('');
-
-            const photoGalleryHtml = engine.photos?.length ? `
-                <div class="space-y-3">
-                    <button type="button" onclick="nextEnginePhoto('${engine.id}')" aria-label="Показать следующее фото двигателя ${engine.code}" class="block w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100 p-0 cursor-pointer">
-                        <img id="engineMainPhoto" data-photo-index="0" src="${engine.photos[0]}" alt="Двигатель ${engine.code}, главное фото" class="w-full max-h-[440px] object-contain">
-                    </button>
-                    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-                        ${engine.photos.map((src, index) => `
-                            <button type="button" class="engine-photo-thumb overflow-hidden rounded-xl border-2 ${index === 0 ? 'border-[#2563EB]' : 'border-slate-200'} p-1 cursor-pointer" onclick="setEnginePhoto('${engine.id}', ${index})" aria-label="Показать фото ${index + 1} двигателя ${engine.code}">
-                                <img src="${src}" alt="" loading="lazy" class="h-16 w-full object-cover rounded-lg">
-                            </button>
-                        `).join('')}
-                    </div>
-                </div>
-            ` : '';
-            const detailsHtml = isTransmission ? `
-                <div class="bg-white/90 border border-slate-200 rounded-2xl p-4">
-                    <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] mb-1.5">Совместимость вариатора</div>
-                    <p class="text-sm text-slate-700 leading-relaxed">${engine.models}</p>
-                    <p class="text-sm text-slate-700 leading-relaxed mt-2">Для двигателя: ${engine.fitment}</p>
-                </div>
-            ` : `
-                <div>
-                    <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2">Результаты замера компрессии</div>
-                    ${engine.compression.length ? `<div class="grid grid-cols-4 sm:grid-cols-6 gap-2">${cylHtml}</div>` : '<p class="text-sm text-slate-600">Уточняйте у менеджера</p>'}
-                </div>
-                <div class="bg-white/90 border border-slate-200 rounded-2xl p-4">
-                    <div class="text-xs font-bold uppercase tracking-wider text-[#1D4ED8] mb-1.5">Заключение эндоскопии</div>
-                    <p class="text-sm text-slate-700 leading-relaxed">${engine.endoscopy}</p>
-                </div>
-                <div class="grid sm:grid-cols-2 gap-4 text-sm">
-                    <div class="bg-white/60 border border-slate-200 rounded-2xl p-4">
-                        <div class="text-xs text-slate-600 mb-1">Комплектация поставки:</div>
-                        <div class="text-slate-700 font-medium">${engine.completeness}</div>
-                    </div>
-                    <div class="bg-white/60 border border-slate-200 rounded-2xl p-4">
-                        <div class="text-xs text-slate-600 mb-1">Документы и гарантия:</div>
-                        <div class="text-emerald-700 font-medium">${engine.docs}</div>
-                    </div>
-                </div>
-            `;
-            document.getElementById('modalContent').innerHTML = `
-                <div class="flex items-center gap-2 text-xs text-[#1D4ED8] font-bold uppercase tracking-wider mb-1">
-                    <span>${isTransmission ? 'Совместимость агрегата' : 'Карта диагностики агрегата'}</span> • <span>${engine.id}</span>
-                </div>
-                <h3 class="text-2xl sm:text-3xl font-black text-[#142338]">${isTransmission ? 'Вариатор' : 'Двигатель'} ${engine.code}</h3>
-                <p class="text-sm text-slate-600 mt-1">${engine.models} • ${isTransmission ? engine.fitment : engine.volume}</p>
-
-                ${photoGalleryHtml}
-
-                <div class="mt-6 space-y-5">
-                    ${detailsHtml}
-
-                    <div class="pt-4 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <span class="text-xs text-slate-600 block">Стоимость агрегата:</span>
-                            <span class="text-2xl font-black text-[#142338]">${typeof engine.price === 'number' ? formatPrice(engine.price) : 'Цена по запросу'}</span>
-                        </div>
-                        <button onclick="closeEngineModal(); openCallbackModal('${isTransmission ? 'Запрос по вариатору' : 'Запрос видео эндоскопии и бронь'} ${engine.code} (${engine.id})')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-extrabold px-6 py-3.5 rounded-xl transition cursor-pointer">
-                            ${isInTransit ? 'Уточнить дату прибытия и цену' : 'Запросить фото и забронировать'}
-                        </button>
-                    </div>
-                </div>
-            `;
-
-            const modal = document.getElementById('engineModal');
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-        }
-
-        function setEnginePhoto(engineId, index) {
-            const engine = enginesData.find(item => item.id === engineId);
-            const mainPhoto = document.getElementById('engineMainPhoto');
-            if (!engine || !mainPhoto || !engine.photos?.[index]) return;
-
-            mainPhoto.src = engine.photos[index];
-            mainPhoto.dataset.photoIndex = String(index);
-            document.querySelectorAll('.engine-photo-thumb').forEach((thumb, thumbIndex) => {
-                thumb.classList.toggle('border-[#2563EB]', thumbIndex === index);
-                thumb.classList.toggle('border-slate-200', thumbIndex !== index);
-            });
-        }
-
-        function nextEnginePhoto(engineId) {
-            const engine = enginesData.find(item => item.id === engineId);
-            const mainPhoto = document.getElementById('engineMainPhoto');
-            if (!engine || !mainPhoto || !engine.photos?.length) return;
-
-            const currentIndex = Number(mainPhoto.dataset.photoIndex || 0);
-            setEnginePhoto(engineId, (currentIndex + 1) % engine.photos.length);
-        }
-
-        function closeEngineModal() {
-            const modal = document.getElementById('engineModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
+<!-- section callback -->
         // Callback Modal
         function openCallbackModal(subject) {
             if (document.getElementById('callbackRequestForm').getAttribute('aria-busy') === 'true') return;
@@ -909,6 +487,7 @@
             modal.classList.remove('flex');
         }
 
+<!-- section delivery -->
         // Delivery Calculator
         function selectCarrier(btn, multiplier) {
             document.querySelectorAll('.carrier-btn').forEach(b => {
@@ -932,20 +511,12 @@
             document.getElementById('deliveryDays').textContent = `Срок в пути: ${days} (включая обрешетку)`;
         }
 
-        // Initial render
-        renderEngines(enginesData);
-        const query = new URLSearchParams(location.search).get('q');
-        if (query) {
-            document.getElementById('heroSearchInput').value = query;
-            jumpToCatalogSearch();
-            const cleanUrl = new URL(location.href);
-            cleanUrl.searchParams.delete('q');
-            history.replaceState(null, '', cleanUrl);
-        }
-        calculateDelivery();
+calculateDelivery();
+<!-- section request -->
         const engineRequest = new URLSearchParams(location.hash.slice(1)).get('engine-request');
         if (engineRequest) openCallbackModal(engineRequest.slice(0, 300));
     </script>
+<!-- section scripts -->
     <script src="assets/js/lead-config.js?v=20261210-yc1"></script>
     <script src="assets/js/lead-forms.js?v=20261213-yc4"></script>
     <script src="assets/js/lead-captcha.js?v=20261210-yc1"></script>

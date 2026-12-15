@@ -1,8 +1,8 @@
 const aliases={'мерседес':'mercedes','мерседесбенц':'mercedesbenz','фольцваген':'vw','хёндай':'hyundai','хундай':'hyundai','ситроен':'citroen','субару':'subaru','хонда':'honda','шевроле':'chevrolet','лексус':'lexus','фольц':'vw','пежо':'peugeot','мицубиси':'mitsubishi','вольво':'volvo','лендровер':'landrover','сузуки':'suzuki','тигуан':'tiguan','камри':'camry','астра':'astra','зафира':'zafira','круз':'cruze','лансер':'lancer','королла':'corolla','поло':'polo','октавия':'octavia','гольф':'golf','газель':'gazel','солярис':'solaris','рио':'rio','фабия':'fabia','прадо':'prado','икстреил':'xtrail','рав4':'rav4','ниссан':'nissan','нисан':'nissan','кашкай':'qashqai','кашкаи':'qashqai','икстрейл':'xtrail','хтрейл':'xtrail','тойота':'toyota','тоёта':'toyota','форд':'ford','фокус':'focus','мазда':'mazda','опель':'opel','киа':'kia','хендай':'hyundai','фольксваген':'vw','volkswagen':'vw','шкода':'skoda','бмв':'bmw','ауди':'audi','рено':'renault','митсубиси':'mitsubishi'}
 
-Object.assign(aliases,{
+Object.assign(aliases,{infinity:'infiniti',инфинити:'infiniti',
  альфа:'alfa',ромео:'romeo',альфаромео:'alfaromeo',купра:'cupra',дачия:'dacia',фиат:'fiat',лянча:'lancia',ланча:'lancia',мини:'mini',порше:'porsche',сеат:'seat',смарт:'smart',инфинити:'infiniti',ягуар:'jaguar',хенде:'hyundai',хундай:'hyundai',киа:'kia',кия:'kia',шкода:'skoda',фолькс:'vw',фв:'vw',мерс:'mercedes',мицубиши:'mitsubishi',митсубиши:'mitsubishi',бенц:'benz',ленд:'land',ровер:'rover',
- трейл:'trail',икс:'x',хтреил:'xtrail',хтрейл:'xtrail',сентра:'sentra',жук:'juke',джук:'juke',тида:'tiida',тиида:'tiida',мурано:'murano',ноут:'note',альмера:'almera',теана:'teana',патфайндер:'pathfinder',авенсис:'avensis',аурис:'auris',рав:'rav',рав4:'rav4',пассат:'passat',туарег:'touareg',суперб:'superb',йети:'yeti',транзит:'transit',мондео:'mondeo',фиеста:'fiesta',куга:'kuga',инсигния:'insignia',корса:'corsa',авео:'aveo',аутлендер:'outlander',асх:'asx',соренто:'sorento',спортейдж:'sportage',сид:'ceed',санта:'santa',фе:'fe',сантафе:'santafe',карнивал:'carnival',туссан:'tucson',логан:'logan',дастер:'duster',меган:'megane',сценик:'scenic',форестер:'forester',дискавери:'discovery',рендж:'range',спорт:'sport',цивик:'civic',аккорд:'accord'
+ трейл:'trail',икс:'x',хтреил:'xtrail',хтрейл:'xtrail',сентра:'sentra',жук:'juke',джук:'juke',тида:'tiida',тиида:'tiida',мурано:'murano',ноут:'note',альмера:'almera',алмера:'almera',тино:'tino',примера:'primera',примьера:'primera',теана:'teana',патфайндер:'pathfinder',авенсис:'avensis',аурис:'auris',рав:'rav',рав4:'rav4',пассат:'passat',туарег:'touareg',суперб:'superb',йети:'yeti',транзит:'transit',мондео:'mondeo',фиеста:'fiesta',куга:'kuga',инсигния:'insignia',корса:'corsa',авео:'aveo',аутлендер:'outlander',асх:'asx',соренто:'sorento',старекс:'starex',гранд:'grand',портер:'porter',бонго:'bongo',либеро:'libero',евро:'euro',евро3:'euro3',евро4:'euro4',евро5:'euro5',евро6:'euro6',porter2:'porterii',портер2:'porterii',bongo3:'bongoiii',бонго3:'bongoiii',спортейдж:'sportage',сид:'ceed',санта:'santa',фе:'fe',сантафе:'santafe',карнивал:'carnival',спектра:'spectra',каренс:'carens',карэнс:'carens',шума:'shuma',сефия:'sephia',сефиа:'sephia',ментор:'mentor',с6д:'s6d',с6d:'s6d',туссан:'tucson',логан:'logan',дастер:'duster',меган:'megane',сценик:'scenic',форестер:'forester',дискавери:'discovery',рендж:'range',спорт:'sport',цивик:'civic',аккорд:'accord'
 })
 const letters={а:'a',б:'b',в:'b',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'h',о:'o',п:'p',р:'r',с:'c',т:'t',у:'y',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'}
 function key(s){
@@ -16,13 +16,13 @@ for(const [name,value] of Object.entries(aliases))for(let i=2;i<name.length;i++)
  prefixes.get(part).add(value)
 }
 function terms(q){
- return q.toLowerCase().replace(/ё/g,'е').replace(/\b(?:engine)\b/g,' ').split(/\s+/).filter(t=>!['двс','двигатель','мотор','контрактный'].includes(t)).map(t=>{
+ return q.toLowerCase().replace(/(евро|euro)\s+([3-6])(?=\s|$)/g,'$1$2').replace(/ё/g,'е').replace(/\b(?:engine)\b/g,' ').split(/\s+/).filter(t=>!['двс','двигатель','мотор','контрактный'].includes(t)).map(t=>{
  const k=key(t)
  return !k?[]:[k,...(!Object.hasOwn(aliases,t)&&prefixes.has(t)?prefixes.get(t):[])]
  }).filter(a=>a.length)
 }
 function createSearch(rows){
- const all=rows.map(r=>({r,code:key(r[2]),text:r.slice(0,4).map(key).join(' ')+' '+(r[4]?.endsWith('.html')?'dvs'+key(r[4].slice(0,-5)):'')}))
+ const all=rows.map(r=>({r,code:key(r[2]),text:[...r.slice(0,4),r[5]||''].map(key).join(' ')+' '+(r[4]?.includes('.html')?'dvs'+key(r[4].split('#')[0].slice(0,-5).replace(/^dvs-/,''))+' dvs'+key(r[0]+r[2]):'')}))
  const byBrand=new Map()
  for(const a of all){if(!byBrand.has(a.r[0]))byBrand.set(a.r[0],[]);byBrand.get(a.r[0]).push(a)}
  let last,found
@@ -40,7 +40,7 @@ else {
 const $=id=>document.getElementById(id), rows=window.dvsRows,hero=$('heroSearchInput'),q=$('filterSearch'),brand=$('filterBrand'),model=$('filterModel'),code=$('filterCode')
 const stock=window.dvsStock
 const products=new Map(window.dvsProducts.map(p=>[p.url,p]))
-const owners=new Map(stock.flatMap(e=>e.files.map(f=>[f,e.url])))
+const owners=new Map(stock.map(e=>[e.url+'#fit-title',e.url]))
 const extra=window.dvsFitments,productRows=new Set(extra)
 const currentMake=$('dvsGrid').dataset.make||''
 const filterRows=rows.concat(extra).filter(r=>!currentMake||r[0]===currentMake)
@@ -182,14 +182,18 @@ function renderCards(grid,index){
  if(!template){
  const href=grid.dataset.prefix+r[4],title=card.querySelector('h3 a')
  title.href=card.querySelector('.motor-photo').href=card.querySelector('.more').href=href
+ // Reference matches share the photo, but not stock status or pricing.
+ const owner=products.get(owners.get(r[4]))
+ const picture=owner&&$('item-'+owner.id)?.content.querySelector('picture')
+ if(picture)card.querySelector('.motor-photo').replaceChildren(picture.cloneNode(true))
  const sku=r.id
  card.querySelector('.motor-state').textContent=r.status
  card.querySelector('.motor-id').textContent='Арт. '+sku
- title.textContent='ДВС '+r[2]
- card.querySelector('.make').textContent=r[0]
- card.querySelector('p').textContent=r.models.filter(Boolean).join(', ')||'Подбор по VIN'
- card.querySelector('.volume').textContent=[...r.specs].join(' · ')||'По запросу'
- card.querySelector('button').onclick=()=>openCallbackModal('Запрос ДВС '+r[0]+' '+r[2]+' ('+sku+')')
+ title.textContent=products.get(r[4])?.displayName||'ДВС '+r[2]
+ card.querySelector('.make').textContent=[...r.makes].map(labelMake).join(' / ')
+ card.querySelector('p').textContent=r.models.map(([b,m])=>r.makes.size>1?labelMake(b)+' '+m:m).filter(Boolean).join(', ')||'Подбор по VIN'
+ card.querySelector('.volume').textContent=r.summarySpec||[...r.specs].join(' · ')||'По запросу'
+ card.querySelector('button').onclick=()=>openCallbackModal('Запрос ДВС '+[...r.makes].join(' / ')+' '+r[2]+' ('+sku+')')
  }
  grid.append(card)}
 }
@@ -214,8 +218,8 @@ function search(historyMode='replace',start=0){
  const direct=new Set()
  for(const r of window.lookupDvs(...args)){
  if(productRows.has(r)){direct.add(r[4]);continue}
- if(!results.has(r[4])) results.set(r[4],Object.assign([...r],products.get(r[4]),{models:[],specs:new Set()}))
- results.get(r[4]).models.push(r[1]);if(r[3])results.get(r[4]).specs.add(r[3])
+ if(!results.has(r[4])) results.set(r[4],Object.assign([...r],products.get(r[4]),{makes:new Set(),models:[],specs:new Set()}))
+ results.get(r[4]).makes.add(r[0]);results.get(r[4]).models.push([r[0],r[1]]);if(r[3])results.get(r[4]).specs.add(r[3])
  }
 
  const scope=$('scope').value
@@ -223,7 +227,7 @@ function search(historyMode='replace',start=0){
  invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
  for(const [file,row] of results){
   if(direct.has(owners.get(file)))results.delete(file)
-  else if(!row.id)row.id='DVS-'+file.slice(0,-5).toUpperCase(),row.status='Уточнить наличие'
+  else if(!row.id)row.id='DVS-'+key(row[2]).toUpperCase(),row.status='Уточнить наличие'
  }
  list=stock.filter(e=>direct.has(e.url)).concat([...results.values()])
  if(scope==='goods')list=list.filter(e=>e.stockItem||direct.has(e.url))
@@ -430,6 +434,14 @@ options(brand,makeNames,'Все марки')
 if(currentMake){
  brand.closest('label').hidden=true
  hero.placeholder='Модель или код ДВС '+labelMake(currentMake)
+}
+// Clear the text query only on reload. Links and history still restore their searches.
+if(window.performance?.getEntriesByType?.('navigation')?.[0]?.type==='reload'){
+ const url=new URL(location.href)
+ if(url.searchParams.has('q')){
+  for(const key of ['q','page','size'])url.searchParams.delete(key)
+  history.replaceState(history.state,'',url)
+ }
 }
 restore()
 window.addEventListener('popstate',restore)

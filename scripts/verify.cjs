@@ -19,8 +19,14 @@ for(let i=0;i<50;i++)for(const q of ['n','ni','nis','niss','nissa','nissan'])loo
 console.log('300 lookups ms',Math.round(performance.now()-start),'index gzip bytes',z.gzipSync(read('assets/js/dvs-data.js')).length)
 const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
 const paths=new Set(),bad=new Set()
+const searchAssets=['assets/js/dvs-data.js','assets/js/dvs-search.js'].map(file=>
+ file+'?v='+require('node:crypto').hash('sha256',read(file).replaceAll('\r\n','\n')).slice(0,10))
 for(const file of files){
  const s=read(file)
+ if(s.includes('id="dvsGrid"'))for(const asset of searchAssets)assert(s.includes(asset),file+' '+asset)
+ const ids=[...s.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
+ assert.equal(new Set(ids).size,ids.length,'Duplicate HTML id in '+file)
+ if(s.includes('<meta http-equiv="refresh"')){assert(read('_redirects').includes('/'+file+' '));continue}
  const verification=file.match(/^yandex_([a-f0-9]+)[.]html$/i)
  if(verification){
   assert(s.includes('Verification: '+verification[1]),file)
@@ -40,6 +46,14 @@ for(const file of files){
 }
 console.log(files.length,'pages',paths.size,'links',bad.size,'broken',[...bad].slice(0,6))
 assert(!bad.size)
+for(const [file,anchors] of Object.entries(require('./legacy-generation-ids.json'))){
+ const html=read('spravochnik/'+file.replace('.json','.html'))
+ const ids=new Map([...html.matchAll(/<details id="g-(\d+)"[^>]*><summary>(.*?)<\/summary>/g)].map(m=>[+m[1],m[2]]))
+ for(const [key,id] of Object.entries(anchors)){
+  const gen=key.split('|')[1]||'Модификации'
+  assert.equal(ids.get(id),gen.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),file+'#g-'+id)
+ }
+}
 const css=read('assets/css/site.min.css')
 for(const n of ['.glass-card','.hidden','.flex','@font-face','font-display:swap','.lg\\:grid-cols-4','.md\\:grid-cols-2'])assert(css.includes(n),n)
 for(const f of fs.readdirSync('assets/fonts').filter(f=>f.endsWith('woff2'))){

@@ -30,6 +30,7 @@ async function run(){
  assert.equal(cnt.success,2);assert.equal(cnt.errors,6)
  for(const p of fs.readdirSync('dvigateli').filter(p=>p.endsWith('.html'))){
  const html=read('dvigateli/'+p)
+ if(html.includes('<meta http-equiv="refresh"')){assert(!html.includes('application/ld+json'));continue}
  const data=html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)
  if(!p.startsWith('marka-')&&p!=='index.html')assert(data,p)
  if(data)JSON.parse(data[1])

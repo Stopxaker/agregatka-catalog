@@ -1,5 +1,4 @@
-const items=require('./catalog.json').products.filter(e=>e.type==='engine')
-function build(groups,esc){
+function build(groups,esc,items){
  const products=items.map(e=>{
  const makes=(e.id==='DV-4B12'?'Mitsubishi / Peugeot / Citroën':e.brand).replace('VAG (','').replace(')','').split(' / ')
  const files=[...new Set(e.fitments.map(r=>r.url))]
@@ -27,7 +26,7 @@ function build(groups,esc){
  <div class="motor-top"><span class="motor-id">${e?'Арт. '+esc(e.id):''}</span><span class="motor-state ${available?'ready':''}">${esc(status)}</span></div>
  <a class="motor-photo" href="${href}">${photo}</a>
  <div class="make">${esc(e?.brand||'')}</div>
- <h3><a href="${href}">${e?'ДВС '+esc(e.code):''}</a></h3>
+ <h3><a href="${href}">${e?esc(e.displayName||'ДВС '+e.code):''}</a></h3>
  <p class="motor-models">${esc(e?.models||'')}</p>
  <dl class="motor-specs">
  ${spec('Объём / тип',e?.volume,'volume')}

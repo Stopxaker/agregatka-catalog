@@ -17,7 +17,13 @@ const fitments=stock.flatMap(e=>{
  const m=raw.trim().replace(/^Volkswagen /,'VW ')
  b=makes.find(make=>m.startsWith(make+' '))||(m==='Carnival'?'Kia':b)
  const model=m.startsWith(b+' ')?m.slice(b.length+1):m
- return (variants[model]||[model]).map(name=>[b,name,e.code,e.id,e.url])
+ return (variants[model]||[model]).map(name=>{
+ const match=e.fitments.find(r=>r.brand===b&&r.model===name)
+ const row=[b,name,e.code,e.id,e.url]
+ // Keep power and injection type searchable for this exact offer and model.
+ if(match)row.push(match.spec)
+ return row
+ })
  })
 })
 // Attach the existing reference fitments to the photographed products.

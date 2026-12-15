@@ -5,7 +5,7 @@
    "type": "engine",
    "stockItem": true,
    "url": "mp-1152.html",
-   "brand": "Nissan / Infiniti",
+   "brand": "Nissan",
    "code": "MR20DE",
    "models": "Nissan Qashqai J10, X-Trail T31, Sentra",
    "volume": "2.0 л (141 л.с.)",
@@ -275,7 +275,7 @@
    "url": "mp-1128.html",
    "brand": "Opel / Chevrolet",
    "code": "Z18XER",
-   "models": "Chevrolet Cruze, Opel Astra H, Vectra C, Zafira B, Signum",
+   "models": "Opel Astra H, Signum, Vectra C, Zafira B, Chevrolet Cruze J300",
    "volume": "1.8 л ECOTEC (140 л.с.)",
    "price": 98000,
    "status": "В наличии",
@@ -308,15 +308,23 @@
      "brand": "Opel",
      "model": "Astra H",
      "code": "Z18XER",
-     "spec": "1.8L 16V",
+     "spec": "1.8 ECOTEC 16V",
      "url": "opel-z18xer.html",
      "index": 2410
     },
     {
      "brand": "Opel",
-     "model": "Signum Signum",
+     "model": "Insignia A",
      "code": "Z18XER",
-     "spec": "1.8L 16V",
+     "spec": "1.8 ECOTEC 16V · 2008–2010",
+     "url": "opel-z18xer.html",
+     "index": 4157
+    },
+    {
+     "brand": "Opel",
+     "model": "Signum",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V",
      "url": "opel-z18xer.html",
      "index": 2517
     },
@@ -324,7 +332,7 @@
      "brand": "Opel",
      "model": "Vectra C",
      "code": "Z18XER",
-     "spec": "1.8L 16V",
+     "spec": "1.8 ECOTEC 16V",
      "url": "opel-z18xer.html",
      "index": 2537
     },
@@ -332,11 +340,68 @@
      "brand": "Opel",
      "model": "Zafira B",
      "code": "Z18XER",
-     "spec": "1.8L 16V",
+     "spec": "1.8 ECOTEC 16V",
      "url": "opel-z18xer.html",
      "index": 2556
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J300",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V · 2H0, только с маркировкой Z18XER",
+     "url": "mp-1128.html",
+     "index": 4158
+    },
+    {
+     "brand": "Vauxhall",
+     "model": "Astra H",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V",
+     "url": "mp-1128.html",
+     "index": 4159
+    },
+    {
+     "brand": "Vauxhall",
+     "model": "Signum",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V",
+     "url": "mp-1128.html",
+     "index": 4160
+    },
+    {
+     "brand": "Vauxhall",
+     "model": "Vectra C",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V",
+     "url": "mp-1128.html",
+     "index": 4161
+    },
+    {
+     "brand": "Vauxhall",
+     "model": "Zafira B",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V",
+     "url": "mp-1128.html",
+     "index": 4162
+    },
+    {
+     "brand": "Holden",
+     "model": "Astra AH",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V · 04.2007–03.2010",
+     "url": "mp-1128.html",
+     "index": 4163
+    },
+    {
+     "brand": "Holden",
+     "model": "Cruze JG",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V · 06.2009–02.2011",
+     "url": "mp-1128.html",
+     "index": 4164
     }
-   ]
+   ],
+   "description": "Z18XER — атмосферный бензиновый двигатель ECOTEC объёмом 1 796 см³. Четыре цилиндра, 16 клапанов, распределённый впрыск и ременной привод ГРМ. Фазы газораспределения регулируются на впуске и выпуске. Мощность — 140 л. с. (103 кВт), крутящий момент — 175 Н·м. Этот двигатель продаётся без навесного оборудования. Если на вашем моторе указано A18XER или F18D4, перед заказом нужно сверить комплектацию по VIN."
   },
   {
    "id": "MP-1042",
@@ -537,51 +602,131 @@
    "fitments": [
     {
      "brand": "Hyundai",
+     "model": "Grand Santa Fe NC",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "hyundai-d4hb.html",
+     "index": 4144
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Grandeur HG",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "hyundai-d4hb.html",
+     "index": 4145
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Grandeur IG",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "hyundai-d4hb.html",
+     "index": 4146
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Maxcruz NC",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "hyundai-d4hb.html",
+     "index": 4147
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Palisade LX2",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "hyundai-d4hb.html",
+     "index": 4148
+    },
+    {
+     "brand": "Hyundai",
      "model": "Santa Fe CM-FL",
      "code": "D4HB",
-     "spec": "2.2L CRDi (Smartstream)",
+     "spec": "2.2L CRDi (R)",
      "url": "hyundai-d4hb.html",
      "index": 1593
     },
     {
      "brand": "Hyundai",
-     "model": "Santa Fe MX5",
+     "model": "Santa Fe DM",
      "code": "D4HB",
-     "spec": "2.2L CRDi (Smartstream)",
+     "spec": "2.2L CRDi (R)",
      "url": "hyundai-d4hb.html",
-     "index": 1598
+     "index": 4149
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Santa Fe DM-FL",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "hyundai-d4hb.html",
+     "index": 4150
     },
     {
      "brand": "Hyundai",
      "model": "Santa Fe TM",
      "code": "D4HB",
-     "spec": "2.2L CRDi (Smartstream)",
+     "spec": "2.2L CRDi (R)",
      "url": "hyundai-d4hb.html",
      "index": 1605
     },
     {
      "brand": "Hyundai",
-     "model": "Santa Fe TM-FL",
-     "code": "D4HB",
-     "spec": "2.2L CRDi (Smartstream)",
-     "url": "hyundai-d4hb.html",
-     "index": 1608
-    },
-    {
-     "brand": "Hyundai",
      "model": "Staria US4",
      "code": "D4HB",
-     "spec": "2.2L CRDi (Smartstream)",
+     "spec": "2.2L CRDi (R)",
      "url": "hyundai-d4hb.html",
      "index": 1622
     },
     {
      "brand": "Kia",
-     "model": "Sorento MQ4",
+     "model": "Cadenza YG",
      "code": "D4HB",
      "spec": "2.2L CRDi (R)",
      "url": "kia-d4hb.html",
-     "index": 1704
+     "index": 4151
+    },
+    {
+     "brand": "Kia",
+     "model": "Carnival VQ",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "kia-d4hb.html",
+     "index": 4152
+    },
+    {
+     "brand": "Kia",
+     "model": "Carnival YP",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "kia-d4hb.html",
+     "index": 4153
+    },
+    {
+     "brand": "Kia",
+     "model": "Grand Sedona YP",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "kia-d4hb.html",
+     "index": 4154
+    },
+    {
+     "brand": "Kia",
+     "model": "K7 YG",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "kia-d4hb.html",
+     "index": 4155
+    },
+    {
+     "brand": "Kia",
+     "model": "Sedona VQ",
+     "code": "D4HB",
+     "spec": "2.2L CRDi (R)",
+     "url": "kia-d4hb.html",
+     "index": 4156
     },
     {
      "brand": "Kia",
@@ -598,16 +743,9 @@
      "spec": "2.2L CRDi (R)",
      "url": "kia-d4hb.html",
      "index": 1709
-    },
-    {
-     "brand": "Kia",
-     "model": "Stinger CK",
-     "code": "D4HB",
-     "spec": "2.2L CRDi (R)",
-     "url": "kia-d4hb.html",
-     "index": 1732
     }
-   ]
+   ],
+   "displayName": "D4HB Euro 5/6"
   },
   {
    "id": "MP-1185",
@@ -1148,10 +1286,10 @@
    "type": "engine",
    "stockItem": true,
    "url": "dv-s6d.html",
-   "brand": "Hyundai / Kia",
+   "brand": "Kia",
    "code": "S6D",
-   "models": "Kia Spectra",
-   "volume": "1.6 л",
+   "models": "Kia Spectra SD",
+   "volume": "1.6 л (101 л.с.)",
    "price": null,
    "status": "В пути",
    "thumbnail": "assets/s6d/s6d-preview.webp",
@@ -1171,7 +1309,41 @@
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
    "docs": "ГТД, гарантия 30 дней",
-   "fitments": []
+   "fitments": [
+    {
+     "brand": "Kia",
+     "model": "Carens II (FJ)",
+     "code": "S6D",
+     "spec": "1.6 л, 105 л.с., 2002–2006",
+     "url": "dv-s6d.html",
+     "index": 4321
+    },
+    {
+     "brand": "Kia",
+     "model": "Shuma II (FB)",
+     "code": "S6D",
+     "spec": "1.6 л, только версии S6D",
+     "url": "dv-s6d.html",
+     "index": 4322
+    },
+    {
+     "brand": "Kia",
+     "model": "Sephia II (FB)",
+     "code": "S6D",
+     "spec": "1.6 л, только версии S6D",
+     "url": "dv-s6d.html",
+     "index": 4323
+    },
+    {
+     "brand": "Kia",
+     "model": "Mentor II (FB)",
+     "code": "S6D",
+     "spec": "1.6 л, только версии S6D",
+     "url": "dv-s6d.html",
+     "index": 4324
+    }
+   ],
+   "description": "Kia S6D — рядный четырёхцилиндровый бензиновый двигатель объёмом 1,6 л (1594 см³) с распределённым впрыском, 16 клапанами и ременным приводом ГРМ. На российской Kia Spectra SD 2004–2011 годов он развивает 101 л.с. и встречается с пятиступенчатой механической или четырёхступенчатой автоматической коробкой. Для подбора пришлите VIN, фото маркировки двигателя и укажите тип коробки. Сверим крепления, разъёмы и навесное оборудование."
   },
   {
    "id": "DV-AWT",
@@ -1469,8 +1641,18 @@
    "volume": "1.8 л TSI (152 л.с.)",
    "price": null,
    "status": "В пути",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/cdab/cdab-preview.webp",
+   "photos": [
+    "assets/cdab/cdab-1.webp",
+    "assets/cdab/cdab-2.webp",
+    "assets/cdab/cdab-3.webp",
+    "assets/cdab/cdab-4.webp",
+    "assets/cdab/cdab-5.webp",
+    "assets/cdab/cdab-6.webp",
+    "assets/cdab/cdab-7.webp",
+    "assets/cdab/cdab-8.webp",
+    "assets/cdab/cdab-9.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
@@ -1492,8 +1674,16 @@
    "volume": "2.5 л Turbo",
    "price": null,
    "status": "В пути",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/ej255/ej255-preview.webp",
+   "photos": [
+    "assets/ej255/ej255-1.webp",
+    "assets/ej255/ej255-2.webp",
+    "assets/ej255/ej255-3.webp",
+    "assets/ej255/ej255-4.webp",
+    "assets/ej255/ej255-5.webp",
+    "assets/ej255/ej255-6.webp",
+    "assets/ej255/ej255-7.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Владивосток",
@@ -1515,8 +1705,17 @@
    "volume": "1.6 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/f16d4/f16d4-preview.webp",
+   "photos": [
+    "assets/f16d4/f16d4-1.webp",
+    "assets/f16d4/f16d4-2.webp",
+    "assets/f16d4/f16d4-3.webp",
+    "assets/f16d4/f16d4-4.webp",
+    "assets/f16d4/f16d4-5.webp",
+    "assets/f16d4/f16d4-6.webp",
+    "assets/f16d4/f16d4-7.webp",
+    "assets/f16d4/f16d4-8.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
@@ -1532,14 +1731,19 @@
    "type": "engine",
    "stockItem": true,
    "url": "dv-hr15de.html",
-   "brand": "Nissan / Infiniti",
+   "brand": "Nissan",
    "code": "HR15DE",
    "models": "Nissan Tiida C11, Note E11",
    "volume": "1.5 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/hr15de/hr15de-preview.webp",
+   "photos": [
+    "assets/hr15de/hr15de-1.webp",
+    "assets/hr15de/hr15de-2.webp",
+    "assets/hr15de/hr15de-3.webp",
+    "assets/hr15de/hr15de-4.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва/Владивосток",
@@ -1561,8 +1765,17 @@
    "volume": "1.6 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/hr16de/hr16de-preview.webp",
+   "photos": [
+    "assets/hr16de/hr16de-1.webp",
+    "assets/hr16de/hr16de-2.webp",
+    "assets/hr16de/hr16de-3.webp",
+    "assets/hr16de/hr16de-4.webp",
+    "assets/hr16de/hr16de-5.webp",
+    "assets/hr16de/hr16de-6.webp",
+    "assets/hr16de/hr16de-7.webp",
+    "assets/hr16de/hr16de-8.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва/Владивосток",
@@ -1611,6 +1824,15 @@
      "spec": "1.6L",
      "url": "nissan-hr16de.html",
      "index": 2348
+    },
+    {
+     "brand": "Infiniti",
+     "model": "ESQ F15",
+     "code": "HR16DE",
+     "spec": "1.6L · Китай",
+     "url": "nissan-hr16de.html",
+     "index": 4077,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
    ]
   },
@@ -1619,14 +1841,25 @@
    "type": "engine",
    "stockItem": true,
    "url": "dv-qr25de.html",
-   "brand": "Nissan / Infiniti",
+   "brand": "Nissan",
    "code": "QR25DE",
-   "models": "Nissan X-Trail T30 и T31, Altima",
+   "models": "Nissan X-Trail T30, T31, T32 и Altima 2.5",
    "volume": "2.5 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/qr25de/qr25de-preview.webp",
+   "photos": [
+    "assets/qr25de/qr25de-1.webp",
+    "assets/qr25de/qr25de-2.webp",
+    "assets/qr25de/qr25de-3.webp",
+    "assets/qr25de/qr25de-4.webp",
+    "assets/qr25de/qr25de-5.webp",
+    "assets/qr25de/qr25de-6.webp",
+    "assets/qr25de/qr25de-7.webp",
+    "assets/qr25de/qr25de-8.webp",
+    "assets/qr25de/qr25de-9.webp",
+    "assets/qr25de/qr25de-10.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва/Владивосток",
@@ -1651,8 +1884,265 @@
      "spec": "2.5L",
      "url": "nissan-qr25de.html",
      "index": 2373
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T30",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4283
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31-FL",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4284
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4285
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32-FL",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4286
+    },
+    {
+     "brand": "Nissan",
+     "model": "Altima L31",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4287
+    },
+    {
+     "brand": "Nissan",
+     "model": "Altima L32",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4288
+    },
+    {
+     "brand": "Nissan",
+     "model": "Altima U32",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4289
+    },
+    {
+     "brand": "Nissan",
+     "model": "Altima L33",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4290
+    },
+    {
+     "brand": "Nissan",
+     "model": "Bassara JU30",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4291
+    },
+    {
+     "brand": "Nissan",
+     "model": "Caravan E25",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4292
+    },
+    {
+     "brand": "Nissan",
+     "model": "Caravan E26",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4293
+    },
+    {
+     "brand": "Nissan",
+     "model": "NV350 Caravan E26",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4294
+    },
+    {
+     "brand": "Nissan",
+     "model": "NV350 Urvan E26",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4295
+    },
+    {
+     "brand": "Nissan",
+     "model": "Elgrand E52",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4296
+    },
+    {
+     "brand": "Nissan",
+     "model": "Frontier D40",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4297
+    },
+    {
+     "brand": "Nissan",
+     "model": "Maxima VIII (Китай)",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4298
+    },
+    {
+     "brand": "Nissan",
+     "model": "Murano Z50",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4299
+    },
+    {
+     "brand": "Nissan",
+     "model": "Murano Z51",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4300
+    },
+    {
+     "brand": "Nissan",
+     "model": "Murano Z52 (Китай)",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4301
+    },
+    {
+     "brand": "Nissan",
+     "model": "Navara D23",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4302
+    },
+    {
+     "brand": "Nissan",
+     "model": "Presage U30",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4303
+    },
+    {
+     "brand": "Nissan",
+     "model": "Presage U31",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4304
+    },
+    {
+     "brand": "Nissan",
+     "model": "Rogue I",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4305
+    },
+    {
+     "brand": "Nissan",
+     "model": "Rogue T32",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4306
+    },
+    {
+     "brand": "Nissan",
+     "model": "Sentra B15",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4307
+    },
+    {
+     "brand": "Nissan",
+     "model": "Sentra B16",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4308
+    },
+    {
+     "brand": "Nissan",
+     "model": "Serena C24",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4309
+    },
+    {
+     "brand": "Nissan",
+     "model": "Teana J31",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4310
+    },
+    {
+     "brand": "Nissan",
+     "model": "Teana J32",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4311
+    },
+    {
+     "brand": "Nissan",
+     "model": "Teana L33",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4312
+    },
+    {
+     "brand": "Nissan",
+     "model": "Terra WD23",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4313
+    },
+    {
+     "brand": "Nissan",
+     "model": "Xterra III",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "nissan-qr25de.html",
+     "index": 4314
     }
-   ]
+   ],
+   "description": "Nissan QR25DE — бензиновый четырёхцилиндровый двигатель объёмом 2,5 л (2488 см³). Есть варианты с пластиковым и с алюминиевым впускным коллектором. Крепление стартера встречается как сзади, так и спереди. Для подбора пришлите VIN или номер кузова и фотографии впускного коллектора и места крепления стартера. Для Renault Koleos и Renault Samsung QM5 дополнительно сверим маркировку 2TR и комплектацию двигателя."
   },
   {
    "id": "DV-VQ35DE",
@@ -1665,8 +2155,17 @@
    "volume": "3.5 л V6",
    "price": null,
    "status": "В пути",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/vq35de/vq35de-preview.webp",
+   "photos": [
+    "assets/vq35de/vq35de-1.webp",
+    "assets/vq35de/vq35de-2.webp",
+    "assets/vq35de/vq35de-3.webp",
+    "assets/vq35de/vq35de-4.webp",
+    "assets/vq35de/vq35de-5.webp",
+    "assets/vq35de/vq35de-6.webp",
+    "assets/vq35de/vq35de-7.webp",
+    "assets/vq35de/vq35de-8.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва/Владивосток",
@@ -1683,6 +2182,78 @@
      "spec": "3.5L",
      "url": "nissan-vq35de.html",
      "index": 2294
+    },
+    {
+     "brand": "Infiniti",
+     "model": "FX35 S50",
+     "code": "VQ35DE",
+     "spec": "3.5L V6",
+     "url": "nissan-vq35de.html",
+     "index": 4086,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "G35 V35",
+     "code": "VQ35DE",
+     "spec": "3.5L V6",
+     "url": "nissan-vq35de.html",
+     "index": 4087,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "G35 CV35",
+     "code": "VQ35DE",
+     "spec": "3.5L V6",
+     "url": "nissan-vq35de.html",
+     "index": 4088,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "I35 A33",
+     "code": "VQ35DE",
+     "spec": "3.5L V6",
+     "url": "nissan-vq35de.html",
+     "index": 4089,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "JX35 L50",
+     "code": "VQ35DE",
+     "spec": "3.5L V6",
+     "url": "nissan-vq35de.html",
+     "index": 4090,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "M35 Y50",
+     "code": "VQ35DE",
+     "spec": "3.5L V6 · США, 2006–2008",
+     "url": "nissan-vq35de.html",
+     "index": 4091,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "QX4 R50",
+     "code": "VQ35DE",
+     "spec": "3.5L V6",
+     "url": "nissan-vq35de.html",
+     "index": 4092,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "QX60 L50",
+     "code": "VQ35DE",
+     "spec": "3.5L V6 · США, 2014–2016",
+     "url": "nissan-vq35de.html",
+     "index": 4093,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
    ]
   },
@@ -1697,8 +2268,14 @@
    "volume": "1.6 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/z6/z6-preview.webp",
+   "photos": [
+    "assets/z6/z6-1.webp",
+    "assets/z6/z6-2.webp",
+    "assets/z6/z6-3.webp",
+    "assets/z6/z6-4.webp",
+    "assets/z6/z6-5.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва/Владивосток",
@@ -3886,8 +4463,14 @@
    "volume": "1.4L TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/caxa/caxa-preview.webp",
+   "photos": [
+    "assets/caxa/caxa-1.webp",
+    "assets/caxa/caxa-2.webp",
+    "assets/caxa/caxa-3.webp",
+    "assets/caxa/caxa-4.webp",
+    "assets/caxa/caxa-5.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -4014,8 +4597,17 @@
    "volume": "1.2L TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/cbza/cbza-preview.webp",
+   "photos": [
+    "assets/cbza/cbza-1.webp",
+    "assets/cbza/cbza-2.webp",
+    "assets/cbza/cbza-3.webp",
+    "assets/cbza/cbza-4.webp",
+    "assets/cbza/cbza-5.webp",
+    "assets/cbza/cbza-6.webp",
+    "assets/cbza/cbza-7.webp",
+    "assets/cbza/cbza-8.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -4054,8 +4646,17 @@
    "volume": "1.2L TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/cbzb/cbzb-preview.webp",
+   "photos": [
+    "assets/cbzb/cbzb-1.webp",
+    "assets/cbzb/cbzb-2.webp",
+    "assets/cbzb/cbzb-3.webp",
+    "assets/cbzb/cbzb-4.webp",
+    "assets/cbzb/cbzb-5.webp",
+    "assets/cbzb/cbzb-6.webp",
+    "assets/cbzb/cbzb-7.webp",
+    "assets/cbzb/cbzb-8.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -5580,50 +6181,21 @@
    ]
   },
   {
-   "id": "DVS-AUDI-CJEK",
-   "type": "engine",
-   "stockItem": false,
-   "url": "audi-cjek.html",
-   "brand": "Audi",
-   "code": "CJEK",
-   "models": "A3 8V",
-   "volume": "1.8L TFSI",
-   "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
-   "docs": "",
-   "fitments": [
-    {
-     "brand": "Audi",
-     "model": "A3 8V",
-     "code": "CJEK",
-     "spec": "1.8L TFSI",
-     "url": "audi-cjek.html",
-     "index": 147
-    }
-   ]
-  },
-  {
    "id": "DVS-AUDI-CJSA",
    "type": "engine",
    "stockItem": false,
    "url": "audi-cjsa.html",
    "brand": "Audi",
    "code": "CJSA",
-   "models": "A3 8V, TT 8S",
-   "volume": "2.0L TFSI",
+   "models": "A3 8V, A5 8T, TT 8S",
+   "volume": "1.8L TFSI / TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/cjsa/cjsa-preview.webp",
+   "photos": [
+    "assets/cjsa/cjsa-1.webp",
+    "assets/cjsa/cjsa-2.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -5637,15 +6209,23 @@
      "brand": "Audi",
      "model": "A3 8V",
      "code": "CJSA",
-     "spec": "2.0L TFSI",
+     "spec": "1.8L TFSI",
      "url": "audi-cjsa.html",
      "index": 148
     },
     {
      "brand": "Audi",
+     "model": "A5 8T",
+     "code": "CJSA",
+     "spec": "1.8L TFSI",
+     "url": "audi-cjsa-130.html",
+     "index": 273
+    },
+    {
+     "brand": "Audi",
      "model": "TT 8S",
      "code": "CJSA",
-     "spec": "2.0L TFSI",
+     "spec": "1.8L TFSI",
      "url": "audi-cjsa.html",
      "index": 512
     }
@@ -8155,12 +8735,16 @@
    "brand": "Audi",
    "code": "CJEB",
    "models": "A4 B8, A5 8T",
-   "volume": "1.8L TFSI",
+   "volume": "1.8L TFSI 170 л.с.",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/cjeb/cjeb-preview.webp",
+   "photos": [
+    "assets/cjeb/cjeb-1.webp",
+    "assets/cjeb/cjeb-2.webp",
+    "assets/cjeb/cjeb-3.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -8173,7 +8757,7 @@
      "brand": "Audi",
      "model": "A4 B8",
      "code": "CJEB",
-     "spec": "1.8L TFSI",
+     "spec": "1.8L TFSI 170 л.с.",
      "url": "audi-cjeb.html",
      "index": 235
     },
@@ -8181,7 +8765,7 @@
      "brand": "Audi",
      "model": "A5 8T",
      "code": "CJEB",
-     "spec": "1.8L TFSI",
+     "spec": "1.8L TFSI 170 л.с.",
      "url": "audi-cjeb.html",
      "index": 272
     }
@@ -8270,8 +8854,12 @@
    "volume": "2.0L TFSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/cncd/cncd-preview.webp",
+   "photos": [
+    "assets/cncd/cncd-1.webp",
+    "assets/cncd/cncd-2.webp",
+    "assets/cncd/cncd-3.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -9168,38 +9756,6 @@
      "spec": "4.2L FSI V8",
      "url": "audi-cgkd.html",
      "index": 488
-    }
-   ]
-  },
-  {
-   "id": "DVS-AUDI-CJSA-130",
-   "type": "engine",
-   "stockItem": false,
-   "url": "audi-cjsa-130.html",
-   "brand": "Audi",
-   "code": "CJSA-130",
-   "models": "A5 8T",
-   "volume": "1.8L TFSI",
-   "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
-   "docs": "",
-   "fitments": [
-    {
-     "brand": "Audi",
-     "model": "A5 8T",
-     "code": "CJSA-130",
-     "spec": "1.8L TFSI",
-     "url": "audi-cjsa-130.html",
-     "index": 273
     }
    ]
   },
@@ -24248,7 +24804,7 @@
    "status": "Уточнить наличие",
    "thumbnail": "",
    "photos": [],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -24265,7 +24821,8 @@
      "url": "fiat-m16a.html",
      "index": 1107
     }
-   ]
+   ],
+   "description": "Suzuki M16A — бензиновый четырёхцилиндровый двигатель объёмом 1,6 л (1586 см³). Есть на 2 катушки, есть на 4 катушки зажигания. Перед заказом сверим по VIN модификацию двигателя, тип системы зажигания и крепления навесного оборудования. Для Swift Sport (ZC31S, ZC32S) и трёхдверной Grand Vitara (JB416) исполнение двигателя подбирается отдельно."
   },
   {
    "id": "DVS-FIAT-176B2",
@@ -25012,6 +25569,59 @@
    ]
   },
   {
+   "id": "DVS-FORD-M8DA",
+   "type": "engine",
+   "stockItem": false,
+   "url": "ford-m8da.html",
+   "brand": "Ford",
+   "code": "M8DA",
+   "models": "Focus DYB, C-Max DXA, Grand C-Max DXA",
+   "volume": "1.5L EcoBoost (150 л.с.)",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/m8da/m8da-preview.webp",
+   "photos": [
+    "assets/m8da/m8da-1.webp",
+    "assets/m8da/m8da-2.webp",
+    "assets/m8da/m8da-3.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "description": "Ford M8DA — четырёхцилиндровый бензиновый турбомотор 1.5 EcoBoost с непосредственным впрыском. Рабочий объём — 1 498 см³, мощность — 150 л.с. (110 кВт), крутящий момент — 240 Н·м. Его устанавливали на Ford Focus III (хэтчбек, седан и универсал), C-Max II и Grand C-Max. Перед заказом сверьте по VIN код двигателя и комплектацию навесного оборудования.",
+   "fitments": [
+    {
+     "brand": "Ford",
+     "model": "Focus DYB",
+     "code": "M8DA",
+     "spec": "1.5L EcoBoost (150 л.с.)",
+     "url": "ford-m8da.html",
+     "index": 4241
+    },
+    {
+     "brand": "Ford",
+     "model": "C-Max DXA",
+     "code": "M8DA",
+     "spec": "1.5L EcoBoost (150 л.с.)",
+     "url": "ford-m8da.html",
+     "index": 4242
+    },
+    {
+     "brand": "Ford",
+     "model": "Grand C-Max DXA",
+     "code": "M8DA",
+     "spec": "1.5L EcoBoost (150 л.с.)",
+     "url": "ford-m8da.html",
+     "index": 4243
+    }
+   ]
+  },
+  {
    "id": "DVS-FORD-M8DB",
    "type": "engine",
    "stockItem": false,
@@ -25086,8 +25696,14 @@
    "volume": "1.6L Ti-VCT",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/pnda/pnda-preview.webp",
+   "photos": [
+    "assets/pnda/pnda-1.webp",
+    "assets/pnda/pnda-2.webp",
+    "assets/pnda/pnda-3.webp",
+    "assets/pnda/pnda-4.webp",
+    "assets/pnda/pnda-5.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -32675,12 +33291,17 @@
    "brand": "Hyundai",
    "code": "G4EC",
    "models": "Accent LC",
-   "volume": "1.5L (Alpha II)",
+   "volume": "1.5L MPI (Alpha II)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/g4ec/g4ec-preview.webp",
+   "photos": [
+    "assets/g4ec/g4ec-1.webp",
+    "assets/g4ec/g4ec-2.webp",
+    "assets/g4ec/g4ec-3.webp",
+    "assets/g4ec/g4ec-4.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -32693,11 +33314,12 @@
      "brand": "Hyundai",
      "model": "Accent LC",
      "code": "G4EC",
-     "spec": "1.5L (Alpha II)",
+     "spec": "1.5L MPI (Alpha II)",
      "url": "hyundai-g4ec.html",
      "index": 1446
     }
-   ]
+   ],
+   "description": "G4EC — бензиновый двигатель объёмом 1 495 см³ с 16 клапанами и распределённым впрыском. Его устанавливали на Hyundai Accent второго поколения (LC), в том числе сборки ТагАЗ. Для подбора сверьте маркировку двигателя и VIN автомобиля."
   },
   {
    "id": "DVS-HYUNDAI-G4ED",
@@ -32890,13 +33512,21 @@
    "url": "hyundai-g4fc.html",
    "brand": "Hyundai",
    "code": "G4FC",
-   "models": "Accent RB, Elantra HD, i20 PB, i30 FD, i30 FD-FL",
-   "volume": "1.6L (Gamma)",
+   "models": "Accent RB, Avante HD, Elantra HD, i20 PB, i30 FD, i30 FD-FL, ix20 JC, Solaris RB",
+   "volume": "1.6L MPI (Gamma)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/g4fc/g4fc-preview.webp",
+   "photos": [
+    "assets/g4fc/g4fc-1.webp",
+    "assets/g4fc/g4fc-2.webp",
+    "assets/g4fc/g4fc-3.webp",
+    "assets/g4fc/g4fc-4.webp",
+    "assets/g4fc/g4fc-5.webp",
+    "assets/g4fc/g4fc-6.webp",
+    "assets/g4fc/g4fc-7.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -32909,15 +33539,23 @@
      "brand": "Hyundai",
      "model": "Accent RB",
      "code": "G4FC",
-     "spec": "1.6L (Gamma)",
+     "spec": "1.6L MPI (Gamma)",
      "url": "hyundai-g4fc.html",
      "index": 1452
     },
     {
      "brand": "Hyundai",
+     "model": "Avante HD",
+     "code": "G4FC",
+     "spec": "1.6L MPI (Gamma)",
+     "url": "hyundai-g4fc.html",
+     "index": 4191
+    },
+    {
+     "brand": "Hyundai",
      "model": "Elantra HD",
      "code": "G4FC",
-     "spec": "1.6L (Gamma)",
+     "spec": "1.6L MPI (Gamma)",
      "url": "hyundai-g4fc.html",
      "index": 1463
     },
@@ -32925,7 +33563,7 @@
      "brand": "Hyundai",
      "model": "i20 PB",
      "code": "G4FC",
-     "spec": "1.6L (Gamma)",
+     "spec": "1.6L MPI (Gamma)",
      "url": "hyundai-g4fc.html",
      "index": 1518
     },
@@ -32933,7 +33571,7 @@
      "brand": "Hyundai",
      "model": "i30 FD",
      "code": "G4FC",
-     "spec": "1.6L (Gamma)",
+     "spec": "1.6L MPI (Gamma)",
      "url": "hyundai-g4fc.html",
      "index": 1525
     },
@@ -32941,11 +33579,28 @@
      "brand": "Hyundai",
      "model": "i30 FD-FL",
      "code": "G4FC",
-     "spec": "1.6L (Gamma)",
+     "spec": "1.6L MPI (Gamma)",
      "url": "hyundai-g4fc.html",
      "index": 1529
+    },
+    {
+     "brand": "Hyundai",
+     "model": "ix20 JC",
+     "code": "G4FC",
+     "spec": "1.6L MPI (Gamma)",
+     "url": "hyundai-g4fc.html",
+     "index": 4192
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Solaris RB",
+     "code": "G4FC",
+     "spec": "1.6L MPI (Gamma)",
+     "url": "hyundai-g4fc.html",
+     "index": 4193
     }
-   ]
+   ],
+   "description": "G4FC — бензиновый двигатель серии Gamma объёмом 1 591 см³ с распределённым впрыском и цепным приводом ГРМ. В России его ставили на Hyundai Solaris первого поколения и Kia Rio третьего поколения. Для подбора проверьте по VIN версию двигателя, разъёмы датчиков и навесное оборудование."
   },
   {
    "id": "DVS-HYUNDAI-G4HC",
@@ -33176,15 +33831,23 @@
    "type": "engine",
    "stockItem": false,
    "url": "hyundai-g6ba.html",
-   "brand": "Hyundai",
+   "brand": "Hyundai / Kia",
    "code": "G6BA",
-   "models": "Coupe GK, Santa Fe SM, Sonata EF-FL, Trajet FO, Tucson JM",
+   "models": "Hyundai Coupe GK, Hyundai Tiburon GK, Hyundai Santa Fe SM, Hyundai Sonata EF-FL, Hyundai Trajet FO, Hyundai Tucson JM, Kia Sportage KM, Kia Magentis GD, Kia Optima GD, Kia Opirus GH",
    "volume": "2.7L V6 (Delta)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/g6ba/g6ba-preview.webp",
+   "photos": [
+    "assets/g6ba/g6ba-1.webp",
+    "assets/g6ba/g6ba-2.webp",
+    "assets/g6ba/g6ba-3.webp",
+    "assets/g6ba/g6ba-4.webp",
+    "assets/g6ba/g6ba-5.webp",
+    "assets/g6ba/g6ba-6.webp",
+    "assets/g6ba/g6ba-7.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -33200,6 +33863,14 @@
      "spec": "2.7L V6 (Delta)",
      "url": "hyundai-g6ba.html",
      "index": 1460
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Tiburon GK",
+     "code": "G6BA",
+     "spec": "2.7L V6 (Delta)",
+     "url": "hyundai-g6ba.html",
+     "index": 4201
     },
     {
      "brand": "Hyundai",
@@ -33232,8 +33903,41 @@
      "spec": "2.7L V6 (Delta)",
      "url": "hyundai-g6ba.html",
      "index": 1633
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage KM",
+     "code": "G6BA",
+     "spec": "2.7L V6 (Delta)",
+     "url": "hyundai-g6ba.html",
+     "index": 4202
+    },
+    {
+     "brand": "Kia",
+     "model": "Magentis GD",
+     "code": "G6BA",
+     "spec": "2.7L V6 (Delta)",
+     "url": "hyundai-g6ba.html",
+     "index": 4203
+    },
+    {
+     "brand": "Kia",
+     "model": "Optima GD",
+     "code": "G6BA",
+     "spec": "2.7L V6 (Delta)",
+     "url": "hyundai-g6ba.html",
+     "index": 4204
+    },
+    {
+     "brand": "Kia",
+     "model": "Opirus GH",
+     "code": "G6BA",
+     "spec": "2.7L V6 (Delta)",
+     "url": "hyundai-g6ba.html",
+     "index": 4205
     }
-   ]
+   ],
+   "description": "G6BA — бензиновый V6 серии Delta объёмом 2 656 см³ с распределённым впрыском и 24 клапанами. Его устанавливали, в частности, на Hyundai Tucson JM и Kia Sportage KM. Перед заказом сверьте маркировку G6BA и VIN автомобиля. Комплектацию, включая коробку передач и навесное оборудование на фото, уточните у продавца."
   },
   {
    "id": "DVS-HYUNDAI-G4GF",
@@ -33722,13 +34426,22 @@
    "url": "hyundai-d4cb.html",
    "brand": "Hyundai",
    "code": "D4CB",
-   "models": "H-1 A1, H-1 TQ, H-1 TQ-FL",
+   "models": "H-1 A1, H-1 TQ, H-1 TQ-FL, Starex A1, Grand Starex TQ, i800 TQ, iLoad TQ, iMax TQ, Porter II, H-100, Libero SR, H350",
    "volume": "2.5L CRDi",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/d4cb/d4cb-preview.webp",
+   "photos": [
+    "assets/d4cb/d4cb-1.webp",
+    "assets/d4cb/d4cb-2.webp",
+    "assets/d4cb/d4cb-3.webp",
+    "assets/d4cb/d4cb-4.webp",
+    "assets/d4cb/d4cb-5.webp",
+    "assets/d4cb/d4cb-6.webp",
+    "assets/d4cb/d4cb-7.webp",
+    "assets/d4cb/d4cb-8.webp"
+   ],
+   "fuel": "Дизель",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -33741,7 +34454,7 @@
      "brand": "Hyundai",
      "model": "H-1 A1",
      "code": "D4CB",
-     "spec": "2.5L CRDi",
+     "spec": "2.5L CRDi · Euro 3",
      "url": "hyundai-d4cb.html",
      "index": 1485
     },
@@ -33749,7 +34462,7 @@
      "brand": "Hyundai",
      "model": "H-1 TQ",
      "code": "D4CB",
-     "spec": "2.5L CRDi",
+     "spec": "2.5L CRDi · Euro 4, Euro 5",
      "url": "hyundai-d4cb.html",
      "index": 1487
     },
@@ -33757,11 +34470,85 @@
      "brand": "Hyundai",
      "model": "H-1 TQ-FL",
      "code": "D4CB",
-     "spec": "2.5L CRDi",
+     "spec": "2.5L CRDi · Euro 6",
      "url": "hyundai-d4cb.html",
      "index": 1488
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Starex A1",
+     "code": "D4CB",
+     "url": "hyundai-d4cb.html",
+     "index": 4133,
+     "spec": "2.5L CRDi · Euro 3"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Grand Starex TQ",
+     "code": "D4CB",
+     "url": "hyundai-d4cb.html",
+     "index": 4134,
+     "spec": "2.5L CRDi · Euro 4, Euro 5, Euro 6"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "i800 TQ",
+     "code": "D4CB",
+     "url": "hyundai-d4cb.html",
+     "index": 4135,
+     "spec": "2.5L CRDi · экокласс по VIN"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "iLoad TQ",
+     "code": "D4CB",
+     "url": "hyundai-d4cb.html",
+     "index": 4136,
+     "spec": "2.5L CRDi · экокласс по VIN"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "iMax TQ",
+     "code": "D4CB",
+     "url": "hyundai-d4cb.html",
+     "index": 4137,
+     "spec": "2.5L CRDi · экокласс по VIN"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Porter II",
+     "code": "D4CB",
+     "url": "hyundai-d4cb.html",
+     "index": 4138,
+     "spec": "2.5L CRDi · Euro 3, Euro 4, Euro 5, Euro 6"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "H-100",
+     "code": "D4CB",
+     "url": "hyundai-d4cb.html",
+     "index": 4139,
+     "spec": "2.5L CRDi · экокласс по VIN"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Libero SR",
+     "code": "D4CB",
+     "url": "hyundai-d4cb.html",
+     "index": 4140,
+     "spec": "2.5L CRDi · экокласс по VIN"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "H350",
+     "code": "D4CB",
+     "url": "hyundai-d4cb.html",
+     "index": 4141,
+     "spec": "2.5L CRDi · Euro 5, Euro 6"
     }
-   ]
+   ],
+   "displayName": "ДВС D4CB EURO 3/4/5/6",
+   "summarySpec": "2.5L CRDi"
   },
   {
    "id": "DVS-HYUNDAI-G4JP",
@@ -34834,13 +35621,21 @@
    "url": "hyundai-g4na.html",
    "brand": "Hyundai",
    "code": "G4NA",
-   "models": "i40 VF, ix35 LM, ix35 LM-FL, Kona OS-FL, Tucson TL",
+   "models": "Creta GS, Creta SU2, Elantra MD, Elantra AD, i40 VF, ix25 GS, ix35 LM-FL, Mistra CF, Sonata LF, Sonata DN8, Tucson TL",
    "volume": "2.0L MPI (Nu)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/g4na/g4na-preview.webp",
+   "photos": [
+    "assets/g4na/g4na-1.webp",
+    "assets/g4na/g4na-2.webp",
+    "assets/g4na/g4na-3.webp",
+    "assets/g4na/g4na-4.webp",
+    "assets/g4na/g4na-5.webp",
+    "assets/g4na/g4na-6.webp",
+    "assets/g4na/g4na-7.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -34851,6 +35646,38 @@
    "fitments": [
     {
      "brand": "Hyundai",
+     "model": "Creta GS",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "hyundai-g4na.html",
+     "index": 4206
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Creta SU2",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "hyundai-g4na.html",
+     "index": 4207
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Elantra MD",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "hyundai-g4na.html",
+     "index": 4208
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Elantra AD",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "hyundai-g4na.html",
+     "index": 4209
+    },
+    {
+     "brand": "Hyundai",
      "model": "i40 VF",
      "code": "G4NA",
      "spec": "2.0L MPI (Nu)",
@@ -34859,11 +35686,11 @@
     },
     {
      "brand": "Hyundai",
-     "model": "ix35 LM",
+     "model": "ix25 GS",
      "code": "G4NA",
      "spec": "2.0L MPI (Nu)",
      "url": "hyundai-g4na.html",
-     "index": 1565
+     "index": 4210
     },
     {
      "brand": "Hyundai",
@@ -34875,11 +35702,27 @@
     },
     {
      "brand": "Hyundai",
-     "model": "Kona OS-FL",
+     "model": "Mistra CF",
      "code": "G4NA",
      "spec": "2.0L MPI (Nu)",
      "url": "hyundai-g4na.html",
-     "index": 1580
+     "index": 4211
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Sonata LF",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "hyundai-g4na.html",
+     "index": 4212
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Sonata DN8",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "hyundai-g4na.html",
+     "index": 4213
     },
     {
      "brand": "Hyundai",
@@ -34889,7 +35732,8 @@
      "url": "hyundai-g4na.html",
      "index": 1642
     }
-   ]
+   ],
+   "description": "G4NA — четырёхцилиндровый бензиновый двигатель серии Nu объёмом 1 999 см³ с распределённым впрыском. На Hyundai ix35 LM и Kia Sportage SL его устанавливали на часть рестайлинговых автомобилей. В этих поколениях встречается и двухлитровый G4KD. Для подбора сверьте код двигателя и VIN автомобиля."
   },
   {
    "id": "DVS-HYUNDAI-HYUNDAI-INSTER-EM",
@@ -35728,15 +36572,22 @@
    "type": "engine",
    "stockItem": false,
    "url": "hyundai-g4kd.html",
-   "brand": "Hyundai",
+   "brand": "Hyundai / Kia",
    "code": "G4KD",
-   "models": "Sonata YF, Tucson TL",
-   "volume": "1.6L GDI (Nu)",
+   "models": "Hyundai Sonata NF-FL, Hyundai Sonata YF, Hyundai ix35 LM, Hyundai Tucson LM, Kia Cerato TD, Kia Forte TD, Kia K5 TF, Kia Magentis MG, Kia Optima TF, Kia Sportage SL",
+   "volume": "2.0L MPI (Theta II)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/g4kd/g4kd-preview.webp",
+   "photos": [
+    "assets/g4kd/g4kd-1.webp",
+    "assets/g4kd/g4kd-2.webp",
+    "assets/g4kd/g4kd-3.webp",
+    "assets/g4kd/g4kd-4.webp",
+    "assets/g4kd/g4kd-5.webp",
+    "assets/g4kd/g4kd-6.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -35747,21 +36598,86 @@
    "fitments": [
     {
      "brand": "Hyundai",
+     "model": "Sonata NF-FL",
+     "code": "G4KD",
+     "spec": "2.0L MPI (Theta II)",
+     "url": "hyundai-g4kd.html",
+     "index": 4182
+    },
+    {
+     "brand": "Hyundai",
      "model": "Sonata YF",
      "code": "G4KD",
-     "spec": "1.6L GDI (Nu)",
+     "spec": "2.0L MPI (Theta II)",
      "url": "hyundai-g4kd.html",
      "index": 1620
     },
     {
      "brand": "Hyundai",
-     "model": "Tucson TL",
+     "model": "ix35 LM",
      "code": "G4KD",
-     "spec": "1.6L GDI (Nu)",
+     "spec": "2.0L MPI (Theta II)",
      "url": "hyundai-g4kd.html",
-     "index": 1641
+     "index": 4183
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Tucson LM",
+     "code": "G4KD",
+     "spec": "2.0L MPI (Theta II)",
+     "url": "hyundai-g4kd.html",
+     "index": 4184
+    },
+    {
+     "brand": "Kia",
+     "model": "Cerato TD",
+     "code": "G4KD",
+     "spec": "2.0L MPI (Theta II)",
+     "url": "hyundai-g4kd.html",
+     "index": 4185
+    },
+    {
+     "brand": "Kia",
+     "model": "Forte TD",
+     "code": "G4KD",
+     "spec": "2.0L MPI (Theta II)",
+     "url": "hyundai-g4kd.html",
+     "index": 4186
+    },
+    {
+     "brand": "Kia",
+     "model": "K5 TF",
+     "code": "G4KD",
+     "spec": "2.0L MPI (Theta II)",
+     "url": "hyundai-g4kd.html",
+     "index": 4187
+    },
+    {
+     "brand": "Kia",
+     "model": "Magentis MG",
+     "code": "G4KD",
+     "spec": "2.0L MPI (Theta II)",
+     "url": "hyundai-g4kd.html",
+     "index": 4188
+    },
+    {
+     "brand": "Kia",
+     "model": "Optima TF",
+     "code": "G4KD",
+     "spec": "2.0L MPI (Theta II)",
+     "url": "hyundai-g4kd.html",
+     "index": 4189
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "code": "G4KD",
+     "spec": "2.0L MPI (Theta II)",
+     "url": "hyundai-g4kd.html",
+     "index": 4190
     }
-   ]
+   ],
+   "description": "G4KD — четырёхцилиндровый бензиновый двигатель семейства Theta II объёмом 1 998 см³ с распределённым впрыском и цепным приводом ГРМ. На Hyundai ix35 и Kia Sportage третьего поколения встречаются и другие двухлитровые моторы. Перед заказом сверьте код двигателя и по VIN уточните исполнение поддона, креплений и навесного оборудования."
   },
   {
    "id": "DVS-HYUNDAI-J3",
@@ -36010,13 +36926,13 @@
    "url": "kia-g4fc.html",
    "brand": "Kia",
    "code": "G4FC",
-   "models": "Carens UN, Ceed ED, Rio JB, Soul AM",
-   "volume": "1.6L CVVT (Gamma)",
+   "models": "Carens UN, Ceed ED, Cerato LD, Cerato TD, Forte TD, ProCeed ED, Rio QB, Soul AM, Venga YN",
+   "volume": "1.6L MPI (Gamma)",
    "price": null,
    "status": "Уточнить наличие",
    "thumbnail": "",
    "photos": [],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -36029,7 +36945,7 @@
      "brand": "Kia",
      "model": "Carens UN",
      "code": "G4FC",
-     "spec": "1.6L CVVT (Gamma)",
+     "spec": "1.6L MPI (Gamma)",
      "url": "kia-g4fc.html",
      "index": 1650
     },
@@ -36037,27 +36953,68 @@
      "brand": "Kia",
      "model": "Ceed ED",
      "code": "G4FC",
-     "spec": "1.6L CVVT (Gamma)",
+     "spec": "1.6L MPI (Gamma)",
      "url": "kia-g4fc.html",
      "index": 1661
     },
     {
      "brand": "Kia",
-     "model": "Rio JB",
+     "model": "Cerato LD",
      "code": "G4FC",
-     "spec": "1.6L CVVT (Gamma)",
+     "spec": "1.6L MPI (Gamma)",
      "url": "kia-g4fc.html",
-     "index": 1696
+     "index": 4194
+    },
+    {
+     "brand": "Kia",
+     "model": "Cerato TD",
+     "code": "G4FC",
+     "spec": "1.6L MPI (Gamma)",
+     "url": "kia-g4fc.html",
+     "index": 4195
+    },
+    {
+     "brand": "Kia",
+     "model": "Forte TD",
+     "code": "G4FC",
+     "spec": "1.6L MPI (Gamma)",
+     "url": "kia-g4fc.html",
+     "index": 4196
+    },
+    {
+     "brand": "Kia",
+     "model": "ProCeed ED",
+     "code": "G4FC",
+     "spec": "1.6L MPI (Gamma)",
+     "url": "kia-g4fc.html",
+     "index": 4197
+    },
+    {
+     "brand": "Kia",
+     "model": "Rio QB",
+     "code": "G4FC",
+     "spec": "1.6L MPI (Gamma)",
+     "url": "kia-g4fc.html",
+     "index": 4198
     },
     {
      "brand": "Kia",
      "model": "Soul AM",
      "code": "G4FC",
-     "spec": "1.6L CVVT (Gamma)",
+     "spec": "1.6L MPI (Gamma)",
      "url": "kia-g4fc.html",
      "index": 1712
+    },
+    {
+     "brand": "Kia",
+     "model": "Venga YN",
+     "code": "G4FC",
+     "spec": "1.6L MPI (Gamma)",
+     "url": "kia-g4fc.html",
+     "index": 4199
     }
-   ]
+   ],
+   "description": "G4FC — бензиновый двигатель серии Gamma объёмом 1 591 см³ с распределённым впрыском и цепным приводом ГРМ. В России его ставили на Hyundai Solaris первого поколения и Kia Rio третьего поколения. Для подбора проверьте по VIN версию двигателя, разъёмы датчиков и навесное оборудование."
   },
   {
    "id": "DVS-KIA-D4FE",
@@ -36594,7 +37551,7 @@
    "url": "kia-g4ed.html",
    "brand": "Kia",
    "code": "G4ED",
-   "models": "Cerato LD, Rio DC",
+   "models": "Cerato LD, Rio DC, Rio JB",
    "volume": "1.6L CVVT (Alpha II)",
    "price": null,
    "status": "Уточнить наличие",
@@ -36624,6 +37581,14 @@
      "spec": "1.6L CVVT (Alpha II)",
      "url": "kia-g4ed.html",
      "index": 1694
+    },
+    {
+     "brand": "Kia",
+     "model": "Rio JB",
+     "code": "G4ED",
+     "spec": "1.6L CVVT (Alpha II)",
+     "url": "kia-g4ed.html",
+     "index": 4200
     }
    ]
   },
@@ -37162,13 +38127,13 @@
    "url": "kia-d4cb.html",
    "brand": "Kia",
    "code": "D4CB",
-   "models": "Sorento BL",
-   "volume": "2.5L CRDi (A)",
+   "models": "Sorento BL, Bongo III, K2500",
+   "volume": "2.5L CRDi",
    "price": null,
    "status": "Уточнить наличие",
    "thumbnail": "",
    "photos": [],
-   "fuel": "",
+   "fuel": "Дизель",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -37181,11 +38146,29 @@
      "brand": "Kia",
      "model": "Sorento BL",
      "code": "D4CB",
-     "spec": "2.5L CRDi (A)",
+     "spec": "2.5L CRDi · Euro 3, Euro 4",
      "url": "kia-d4cb.html",
      "index": 1702
+    },
+    {
+     "brand": "Kia",
+     "model": "Bongo III",
+     "code": "D4CB",
+     "url": "kia-d4cb.html",
+     "index": 4142,
+     "spec": "2.5L CRDi · Euro 5, Euro 6"
+    },
+    {
+     "brand": "Kia",
+     "model": "K2500",
+     "code": "D4CB",
+     "url": "kia-d4cb.html",
+     "index": 4143,
+     "spec": "2.5L CRDi · экокласс по VIN"
     }
-   ]
+   ],
+   "displayName": "ДВС D4CB EURO 3/4/5/6",
+   "summarySpec": "2.5L CRDi"
   },
   {
    "id": "DVS-KIA-G4NN",
@@ -37362,13 +38345,13 @@
    "url": "kia-g4na.html",
    "brand": "Kia",
    "code": "G4NA",
-   "models": "Sportage QL",
-   "volume": "2.0L MPI",
+   "models": "Cerato YD, Cerato BD, K4 PF, K5 TF, K5 JF, K5 DL3, KX3 KC, Optima TF, Optima JF, Soul AM, Soul PS, Soul SK3, Sportage SL, Sportage QL",
+   "volume": "2.0L MPI (Nu)",
    "price": null,
    "status": "Уточнить наличие",
    "thumbnail": "",
    "photos": [],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -37379,13 +38362,118 @@
    "fitments": [
     {
      "brand": "Kia",
+     "model": "Cerato YD",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4214
+    },
+    {
+     "brand": "Kia",
+     "model": "Cerato BD",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4215
+    },
+    {
+     "brand": "Kia",
+     "model": "K4 PF",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4216
+    },
+    {
+     "brand": "Kia",
+     "model": "K5 TF",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4217
+    },
+    {
+     "brand": "Kia",
+     "model": "K5 JF",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4218
+    },
+    {
+     "brand": "Kia",
+     "model": "K5 DL3",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4219
+    },
+    {
+     "brand": "Kia",
+     "model": "KX3 KC",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4220
+    },
+    {
+     "brand": "Kia",
+     "model": "Optima TF",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4221
+    },
+    {
+     "brand": "Kia",
+     "model": "Optima JF",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4222
+    },
+    {
+     "brand": "Kia",
+     "model": "Soul AM",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4223
+    },
+    {
+     "brand": "Kia",
+     "model": "Soul PS",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4224
+    },
+    {
+     "brand": "Kia",
+     "model": "Soul SK3",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4225
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "code": "G4NA",
+     "spec": "2.0L MPI (Nu)",
+     "url": "kia-g4na.html",
+     "index": 4226
+    },
+    {
+     "brand": "Kia",
      "model": "Sportage QL",
      "code": "G4NA",
-     "spec": "2.0L MPI",
+     "spec": "2.0L MPI (Nu)",
      "url": "kia-g4na.html",
      "index": 1726
     }
-   ]
+   ],
+   "description": "G4NA — четырёхцилиндровый бензиновый двигатель серии Nu объёмом 1 999 см³ с распределённым впрыском. На Hyundai ix35 LM и Kia Sportage SL его устанавливали на часть рестайлинговых автомобилей. В этих поколениях встречается и двухлитровый G4KD. Для подбора сверьте код двигателя и VIN автомобиля."
   },
   {
    "id": "DVS-KIA-D4HK",
@@ -42098,13 +43186,25 @@
    "url": "mazda-lf-ve.html",
    "brand": "Mazda",
    "code": "LF-VE",
-   "models": "MX-5 NC",
-   "volume": "1.8L MZR",
+   "models": "3 BK, 3 BL, 5 CR, 5 CW, 6 GH, Axela BK, Axela BL, Atenza GG, Atenza GH, Premacy CR, Premacy CW, MX-5 NC, Miata NC, Roadster NC",
+   "volume": "2.0L MZR (щуп в голову)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/lfve/lfve-preview.webp",
+   "photos": [
+    "assets/lfve/lfve-1.webp",
+    "assets/lfve/lfve-2.webp",
+    "assets/lfve/lfve-3.webp",
+    "assets/lfve/lfve-4.webp",
+    "assets/lfve/lfve-5.webp",
+    "assets/lfve/lfve-6.webp",
+    "assets/lfve/lfve-7.webp",
+    "assets/lfve/lfve-8.webp",
+    "assets/lfve/lfve-9.webp",
+    "assets/lfve/lfve-10.webp",
+    "assets/lfve/lfve-11.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -42115,13 +43215,118 @@
    "fitments": [
     {
      "brand": "Mazda",
+     "model": "3 BK",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4227
+    },
+    {
+     "brand": "Mazda",
+     "model": "3 BL",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4228
+    },
+    {
+     "brand": "Mazda",
+     "model": "5 CR",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4229
+    },
+    {
+     "brand": "Mazda",
+     "model": "5 CW",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4230
+    },
+    {
+     "brand": "Mazda",
+     "model": "6 GH",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4232
+    },
+    {
+     "brand": "Mazda",
+     "model": "Axela BK",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4233
+    },
+    {
+     "brand": "Mazda",
+     "model": "Axela BL",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4234
+    },
+    {
+     "brand": "Mazda",
+     "model": "Atenza GG",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4235
+    },
+    {
+     "brand": "Mazda",
+     "model": "Atenza GH",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4236
+    },
+    {
+     "brand": "Mazda",
+     "model": "Premacy CR",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4237
+    },
+    {
+     "brand": "Mazda",
+     "model": "Premacy CW",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4238
+    },
+    {
+     "brand": "Mazda",
      "model": "MX-5 NC",
      "code": "LF-VE",
-     "spec": "1.8L MZR",
+     "spec": "2.0L MZR",
      "url": "mazda-lf-ve.html",
      "index": 1961
+    },
+    {
+     "brand": "Mazda",
+     "model": "Miata NC",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4239
+    },
+    {
+     "brand": "Mazda",
+     "model": "Roadster NC",
+     "code": "LF-VE",
+     "spec": "2.0L MZR",
+     "url": "mazda-lf-ve.html",
+     "index": 4240
     }
-   ]
+   ],
+   "description": "На фото Mazda MZR 2,0 л с маркировкой LF. Масляный щуп входит в головку блока цилиндров (ГБЦ). При подборе проверьте вариант исполнения (щуп в голову / щуп в поддон). Точную модификацию нужно сверить по VIN или номеру кузова автомобиля-донора. В таблице приведены модели, на которых встречался LF-VE. Для замены дополнительно сравните систему впрыска, фазорегулятор на впуске, поддон и крепления. У MX-5, Miata и Roadster двигатель расположен продольно, поэтому совпадения кода недостаточно."
   },
   {
    "id": "DVS-MAZDA-P5-VPR",
@@ -46534,8 +47739,15 @@
    "volume": "1.6L MIVEC",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/4a92/4a92-preview.webp",
+   "photos": [
+    "assets/4a92/4a92-1.webp",
+    "assets/4a92/4a92-2.webp",
+    "assets/4a92/4a92-3.webp",
+    "assets/4a92/4a92-4.webp",
+    "assets/4a92/4a92-5.webp",
+    "assets/4a92/4a92-6.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -47544,9 +48756,9 @@
    "type": "engine",
    "stockItem": false,
    "url": "nissan-vq35hr.html",
-   "brand": "Nissan",
+   "brand": "Nissan / Infiniti",
    "code": "VQ35HR",
-   "models": "350Z Z33",
+   "models": "Nissan 350Z Z33, Infiniti EX35 J50, Infiniti FX35 S51, Infiniti G35 V36, Infiniti M35 Y50, Infiniti M35h Y51, Infiniti Q50 V37, Infiniti Q70 Y51",
    "volume": "3.5L",
    "price": null,
    "status": "Уточнить наличие",
@@ -47568,6 +48780,69 @@
      "spec": "3.5L",
      "url": "nissan-vq35hr.html",
      "index": 2295
+    },
+    {
+     "brand": "Infiniti",
+     "model": "EX35 J50",
+     "code": "VQ35HR",
+     "spec": "3.5L V6",
+     "url": "nissan-vq35hr.html",
+     "index": 4094,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "FX35 S51",
+     "code": "VQ35HR",
+     "spec": "3.5L V6",
+     "url": "nissan-vq35hr.html",
+     "index": 4095,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "G35 V36",
+     "code": "VQ35HR",
+     "spec": "3.5L V6",
+     "url": "nissan-vq35hr.html",
+     "index": 4096,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "M35 Y50",
+     "code": "VQ35HR",
+     "spec": "3.5L V6 · США, 2009–2010",
+     "url": "nissan-vq35hr.html",
+     "index": 4097,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "M35h Y51",
+     "code": "VQ35HR",
+     "spec": "3.5L V6 Hybrid",
+     "url": "nissan-vq35hr.html",
+     "index": 4098,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "Q50 V37",
+     "code": "VQ35HR",
+     "spec": "3.5L V6 Hybrid",
+     "url": "nissan-vq35hr.html",
+     "index": 4099,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "Q70 Y51",
+     "code": "VQ35HR",
+     "spec": "3.5L V6 Hybrid",
+     "url": "nissan-vq35hr.html",
+     "index": 4100,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
    ]
   },
@@ -47576,9 +48851,9 @@
    "type": "engine",
    "stockItem": false,
    "url": "nissan-vq37vhr.html",
-   "brand": "Nissan",
+   "brand": "Nissan / Infiniti",
    "code": "VQ37VHR",
-   "models": "370Z Z34",
+   "models": "Nissan 370Z Z34, Infiniti EX37 J50, Infiniti FX37 S51, Infiniti G37 V36, Infiniti G37 CV36, Infiniti G37 HV36, Infiniti M37 Y51, Infiniti Q40 V36, Infiniti Q50 V37, Infiniti Q60 CV36, Infiniti Q60 HV36, Infiniti Q70 Y51, Infiniti QX50 J50, Infiniti QX70 S51",
    "volume": "3.7L",
    "price": null,
    "status": "Уточнить наличие",
@@ -47600,6 +48875,123 @@
      "spec": "3.7L",
      "url": "nissan-vq37vhr.html",
      "index": 2296
+    },
+    {
+     "brand": "Infiniti",
+     "model": "EX37 J50",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4101,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "FX37 S51",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4102,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "G37 V36",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4103,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "G37 CV36",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4104,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "G37 HV36",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4105,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "M37 Y51",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4106,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "Q40 V36",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4107,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "Q50 V37",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4108,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "Q60 CV36",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4109,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "Q60 HV36",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4110,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "Q70 Y51",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4111,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "QX50 J50",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4112,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "QX70 S51",
+     "code": "VQ37VHR",
+     "spec": "3.7L V6",
+     "url": "nissan-vq37vhr.html",
+     "index": 4113,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
    ]
   },
@@ -47650,13 +49042,20 @@
    "url": "nissan-qg18de.html",
    "brand": "Nissan",
    "code": "QG18DE",
-   "models": "Almera N16, Almera N16-FL, Primera P12",
+   "models": "Almera N16, Almera N16-FL, Primera P12, AD Y11, Almera Tino V10, Avenir W11, Bluebird U14, Bluebird Sylphy G10, Expert W11, Primera P11, Primera Camino P11, Pulsar N16, Sentra B15, Sunny N16, Tino V10, Wingroad Y11",
    "volume": "1.8L",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/qg18de/qg18de-preview.webp",
+   "photos": [
+    "assets/qg18de/qg18de-1.webp",
+    "assets/qg18de/qg18de-2.webp",
+    "assets/qg18de/qg18de-3.webp",
+    "assets/qg18de/qg18de-4.webp",
+    "assets/qg18de/qg18de-5.webp",
+    "assets/qg18de/qg18de-6.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -47688,8 +49087,113 @@
      "spec": "1.8L",
      "url": "nissan-qg18de.html",
      "index": 2338
+    },
+    {
+     "brand": "Nissan",
+     "model": "AD Y11",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4255
+    },
+    {
+     "brand": "Nissan",
+     "model": "Almera Tino V10",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4256
+    },
+    {
+     "brand": "Nissan",
+     "model": "Avenir W11",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4257
+    },
+    {
+     "brand": "Nissan",
+     "model": "Bluebird U14",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4258
+    },
+    {
+     "brand": "Nissan",
+     "model": "Bluebird Sylphy G10",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4259
+    },
+    {
+     "brand": "Nissan",
+     "model": "Expert W11",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4260
+    },
+    {
+     "brand": "Nissan",
+     "model": "Primera P11",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4261
+    },
+    {
+     "brand": "Nissan",
+     "model": "Primera Camino P11",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4262
+    },
+    {
+     "brand": "Nissan",
+     "model": "Pulsar N16",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4263
+    },
+    {
+     "brand": "Nissan",
+     "model": "Sentra B15",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4264
+    },
+    {
+     "brand": "Nissan",
+     "model": "Sunny N16",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4265
+    },
+    {
+     "brand": "Nissan",
+     "model": "Tino V10",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4266
+    },
+    {
+     "brand": "Nissan",
+     "model": "Wingroad Y11",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "nissan-qg18de.html",
+     "index": 4267
     }
-   ]
+   ],
+   "description": "Nissan QG18DE — бензиновый двигатель объёмом 1,8 л (1769 см³). Есть с пластиковой клапанной крышкой, есть с алюминиевой. Для подбора пришлите VIN или номер кузова и фото вашего двигателя сверху. Сверим тип крышки, разъёмы и навесное оборудование."
   },
   {
    "id": "DVS-NISSAN-YD22DDT",
@@ -47726,42 +49230,111 @@
   {
    "id": "DVS-NISSAN-YD22DDTI",
    "type": "engine",
-   "stockItem": false,
+   "stockItem": true,
    "url": "nissan-yd22ddti.html",
    "brand": "Nissan",
    "code": "YD22DDTi",
-   "models": "Almera N16-FL, Primera P12",
-   "volume": "2.2L",
+   "models": "Nissan Almera N16-FL, Almera Tino V10, X-Trail T30-FL",
+   "volume": "2.2 л dCi, 136 л.с. (100 кВт)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "thumbnail": "assets/yd22ddti/yd22ddti-preview.webp",
+   "photos": [
+    "assets/yd22ddti/yd22ddti-1.webp",
+    "assets/yd22ddti/yd22ddti-2.webp",
+    "assets/yd22ddti/yd22ddti-3.webp",
+    "assets/yd22ddti/yd22ddti-4.webp",
+    "assets/yd22ddti/yd22ddti-5.webp",
+    "assets/yd22ddti/yd22ddti-6.webp",
+    "assets/yd22ddti/yd22ddti-7.webp",
+    "assets/yd22ddti/yd22ddti-8.webp"
+   ],
+   "fuel": "Дизель",
+   "origin": "Уточняется",
+   "warehouse": "Уточняется",
+   "mileage": "Уточняется",
    "compression": [],
-   "endoscopy": "",
-   "completeness": "",
-   "docs": "",
+   "endoscopy": "Результаты уточняйте у менеджера",
+   "completeness": "Состав навесного оборудования уточняйте при заказе",
+   "docs": "Условия уточняйте при заказе",
    "fitments": [
     {
      "brand": "Nissan",
      "model": "Almera N16-FL",
      "code": "YD22DDTi",
-     "spec": "2.2L",
+     "spec": "2.2 dCi Common Rail, 136 л.с. (100 кВт)",
      "url": "nissan-yd22ddti.html",
      "index": 2302
     },
     {
      "brand": "Nissan",
+     "model": "Almera Tino V10",
+     "code": "YD22DDTi",
+     "spec": "2.2 dCi Common Rail, 136 л.с. (100 кВт)",
+     "url": "nissan-yd22ddti.html",
+     "index": 4325
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T30-FL",
+     "code": "YD22DDTi",
+     "spec": "2.2 dCi Common Rail, 136 л.с. (100 кВт)",
+     "url": "nissan-yd22ddti.html",
+     "index": 4326
+    },
+    {
+     "brand": "Nissan",
      "model": "Primera P12",
      "code": "YD22DDTi",
-     "spec": "2.2L",
+     "spec": "2.2 Di / dCi, 126 или 139 л.с. — отдельный подбор по VIN",
      "url": "nissan-yd22ddti.html",
      "index": 2341
     }
-   ]
+   ],
+   "description": "Nissan YD22DDTi 2.2 dCi — четырёхцилиндровый турбодизель объёмом 2184 см³ с системой впрыска Common Rail. Версия мощностью 136 л.с. (100 кВт) встречается на Nissan Almera N16, Almera Tino V10 и X-Trail T30. Для Primera P12 двигатель подбираем отдельно. Пришлите VIN, мощность по документам и фото маркировки ТНВД. Сверим топливную аппаратуру, турбину и крепления.",
+   "displayName": "Двигатель Nissan YD22DDTi · 136 л.с."
+  },
+  {
+   "id": "DVS-NISSAN-YD22ETI",
+   "type": "engine",
+   "stockItem": true,
+   "url": "nissan-yd22eti.html",
+   "brand": "Nissan",
+   "code": "YD22ETi",
+   "models": "Nissan X-Trail T30, X-Trail T30-FL",
+   "volume": "2.2 л, 114 л.с. (84 кВт)",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "fuel": "Дизель",
+   "origin": "Уточняется",
+   "warehouse": "Уточняется",
+   "mileage": "Уточняется",
+   "compression": [],
+   "endoscopy": "Результаты уточняйте у менеджера",
+   "completeness": "Состав навесного оборудования уточняйте при заказе",
+   "docs": "Условия уточняйте при заказе",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T30",
+     "code": "YD22ETi",
+     "spec": "2.2 Di, 114 л.с. (84 кВт)",
+     "url": "nissan-yd22eti.html",
+     "index": 2367
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T30-FL",
+     "code": "YD22ETi",
+     "spec": "2.2 Di, 114 л.с. (84 кВт), до 10.2005 — сверить по VIN",
+     "url": "nissan-yd22eti.html",
+     "index": 2370
+    }
+   ],
+   "displayName": "Двигатель Nissan YD22ETi · 114 л.с.",
+   "description": "Nissan YD22ETi — четырёхцилиндровый турбодизель объёмом 2,2 л (2184 см³) с электронным управлением впрыском. Эта карточка относится к версии Nissan X-Trail T30 мощностью 114 л.с. (84 кВт). В каталогах обозначения дизелей YD22 могут совпадать. Для подбора пришлите VIN, год выпуска автомобиля и фото таблички ТНВД. Сверим номер насоса, разъёмы и навесное оборудование."
   },
   {
    "id": "DVS-NISSAN-EM57",
@@ -47856,9 +49429,9 @@
    "type": "engine",
    "stockItem": false,
    "url": "nissan-mr16ddt.html",
-   "brand": "Nissan",
+   "brand": "Nissan / Infiniti",
    "code": "MR16DDT",
-   "models": "Juke F15, Juke F15-FL, Pulsar C13, Qashqai J11, X-Trail T32",
+   "models": "Nissan Juke F15, Nissan Juke F15-FL, Nissan Pulsar C13, Nissan Qashqai J11, Nissan X-Trail T32, Infiniti ESQ F15",
    "volume": "1.6L",
    "price": null,
    "status": "Уточнить наличие",
@@ -47912,6 +49485,15 @@
      "spec": "1.6L",
      "url": "nissan-mr16ddt.html",
      "index": 2377
+    },
+    {
+     "brand": "Infiniti",
+     "model": "ESQ F15",
+     "code": "MR16DDT",
+     "spec": "1.6L Turbo · Китай",
+     "url": "nissan-mr16ddt.html",
+     "index": 4078,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
    ]
   },
@@ -48072,9 +49654,9 @@
    "type": "engine",
    "stockItem": false,
    "url": "nissan-k9k.html",
-   "brand": "Nissan",
+   "brand": "Nissan / Infiniti",
    "code": "K9K",
-   "models": "Micra K12, Qashqai J10, Qashqai J10-FL, Qashqai J11, Qashqai J11-FL",
+   "models": "Nissan Micra K12, Nissan Qashqai J10, Nissan Qashqai J10-FL, Nissan Qashqai J11, Nissan Qashqai J11-FL, Infiniti Q30 H15",
    "volume": "1.5L",
    "price": null,
    "status": "Уточнить наличие",
@@ -48128,6 +49710,15 @@
      "spec": "1.5L",
      "url": "nissan-k9k.html",
      "index": 2359
+    },
+    {
+     "brand": "Infiniti",
+     "model": "Q30 H15",
+     "code": "K9K",
+     "spec": "1.5L Diesel",
+     "url": "nissan-k9k.html",
+     "index": 4079,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
    ]
   },
@@ -48368,9 +49959,9 @@
    "type": "engine",
    "stockItem": false,
    "url": "nissan-v9x.html",
-   "brand": "Nissan",
+   "brand": "Nissan / Infiniti",
    "code": "V9X",
-   "models": "Navara D40-FL, Pathfinder R51-FL",
+   "models": "Nissan Navara D40-FL, Nissan Pathfinder R51-FL, Infiniti EX30d J50, Infiniti FX30d S51, Infiniti M30d Y51, Infiniti Q70 Y51, Infiniti QX50 J50, Infiniti QX70 S51",
    "volume": "3.0L",
    "price": null,
    "status": "Уточнить наличие",
@@ -48400,6 +49991,60 @@
      "spec": "3.0L",
      "url": "nissan-v9x.html",
      "index": 2333
+    },
+    {
+     "brand": "Infiniti",
+     "model": "EX30d J50",
+     "code": "V9X",
+     "spec": "3.0L V6 Diesel",
+     "url": "nissan-v9x.html",
+     "index": 4080,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "FX30d S51",
+     "code": "V9X",
+     "spec": "3.0L V6 Diesel",
+     "url": "nissan-v9x.html",
+     "index": 4081,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "M30d Y51",
+     "code": "V9X",
+     "spec": "3.0L V6 Diesel",
+     "url": "nissan-v9x.html",
+     "index": 4082,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "Q70 Y51",
+     "code": "V9X",
+     "spec": "3.0L V6 Diesel",
+     "url": "nissan-v9x.html",
+     "index": 4083,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "QX50 J50",
+     "code": "V9X",
+     "spec": "3.0L V6 Diesel",
+     "url": "nissan-v9x.html",
+     "index": 4084,
+     "source": "https://file.euroauto.ru/file/catalogs/firms/1022.pdf#page=176"
+    },
+    {
+     "brand": "Infiniti",
+     "model": "QX70 S51",
+     "code": "V9X",
+     "spec": "3.0L V6 Diesel",
+     "url": "nissan-v9x.html",
+     "index": 4085,
+     "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
    ]
   },
@@ -48538,13 +50183,26 @@
    "url": "nissan-qr20de.html",
    "brand": "Nissan",
    "code": "QR20DE",
-   "models": "Primera P12, X-Trail T30, X-Trail T30-FL",
+   "models": "Primera P12, X-Trail T30, X-Trail T30-FL, Serena C24 (TC24 / TNC24), Avenir W11, Liberty M12, Wingroad Y11, Teana J31, Cefiro J31, Caravan E25, Caravan E26, NV350 Caravan E26, Atlas F24",
    "volume": "2.0L",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/qr20de/qr20de-preview.webp",
+   "photos": [
+    "assets/qr20de/qr20de-1.webp",
+    "assets/qr20de/qr20de-2.webp",
+    "assets/qr20de/qr20de-3.webp",
+    "assets/qr20de/qr20de-4.webp",
+    "assets/qr20de/qr20de-5.webp",
+    "assets/qr20de/qr20de-6.webp",
+    "assets/qr20de/qr20de-7.webp",
+    "assets/qr20de/qr20de-8.webp",
+    "assets/qr20de/qr20de-9.webp",
+    "assets/qr20de/qr20de-10.webp",
+    "assets/qr20de/qr20de-11.webp",
+    "assets/qr20de/qr20de-12.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -48576,8 +50234,89 @@
      "spec": "2.0L",
      "url": "nissan-qr20de.html",
      "index": 2368
+    },
+    {
+     "brand": "Nissan",
+     "model": "Serena C24 (TC24 / TNC24)",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4269
+    },
+    {
+     "brand": "Nissan",
+     "model": "Avenir W11",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4270
+    },
+    {
+     "brand": "Nissan",
+     "model": "Liberty M12",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4271
+    },
+    {
+     "brand": "Nissan",
+     "model": "Wingroad Y11",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4272
+    },
+    {
+     "brand": "Nissan",
+     "model": "Teana J31",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4273
+    },
+    {
+     "brand": "Nissan",
+     "model": "Cefiro J31",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4274
+    },
+    {
+     "brand": "Nissan",
+     "model": "Caravan E25",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4275
+    },
+    {
+     "brand": "Nissan",
+     "model": "Caravan E26",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4276
+    },
+    {
+     "brand": "Nissan",
+     "model": "NV350 Caravan E26",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4277
+    },
+    {
+     "brand": "Nissan",
+     "model": "Atlas F24",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "nissan-qr20de.html",
+     "index": 4278
     }
-   ]
+   ],
+   "description": "Nissan QR20DE — бензиновый двигатель объёмом 2,0 л (1998 см³). Есть варианты с пластиковым и с алюминиевым впускным коллектором. Крепление стартера бывает сзади или спереди. На фото — двигатель с пластиковым коллектором и пометкой TC24 (Nissan Serena). Для подбора пришлите VIN или номер кузова и фото вашего двигателя со стороны стартера. Для фургонов и грузовиков исполнение двигателя подбираем отдельно."
   },
   {
    "id": "DVS-NISSAN-QR25DD",
@@ -48960,46 +50699,6 @@
      "spec": "1.3L",
      "url": "nissan-h5h-e4.html",
      "index": 2365
-    }
-   ]
-  },
-  {
-   "id": "DVS-NISSAN-YD22ETI",
-   "type": "engine",
-   "stockItem": false,
-   "url": "nissan-yd22eti.html",
-   "brand": "Nissan",
-   "code": "YD22ETi",
-   "models": "X-Trail T30, X-Trail T30-FL",
-   "volume": "2.2L",
-   "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
-   "docs": "",
-   "fitments": [
-    {
-     "brand": "Nissan",
-     "model": "X-Trail T30",
-     "code": "YD22ETi",
-     "spec": "2.2L",
-     "url": "nissan-yd22eti.html",
-     "index": 2367
-    },
-    {
-     "brand": "Nissan",
-     "model": "X-Trail T30-FL",
-     "code": "YD22ETi",
-     "spec": "2.2L",
-     "url": "nissan-yd22eti.html",
-     "index": 2370
     }
    ]
   },
@@ -51592,15 +53291,15 @@
    "type": "engine",
    "stockItem": false,
    "url": "opel-a18xer.html",
-   "brand": "Opel",
+   "brand": "Opel / Vauxhall",
    "code": "A18XER",
-   "models": "Insignia A, Zafira Tourer",
-   "volume": "1.8L 16V",
+   "models": "Opel Astra H, Astra J, Insignia A, Mokka A, Zafira B, Zafira Tourer; Vauxhall Astra J, Insignia A, Mokka A, Zafira Tourer",
+   "volume": "1.8 л ECOTEC 16V",
    "price": null,
    "status": "Уточнить наличие",
    "thumbnail": "",
    "photos": [],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -51611,21 +53310,86 @@
    "fitments": [
     {
      "brand": "Opel",
+     "model": "Astra H",
+     "code": "A18XER",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
+     "url": "opel-a18xer.html",
+     "index": 4165
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra J",
+     "code": "A18XER",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
+     "url": "opel-a18xer.html",
+     "index": 4166
+    },
+    {
+     "brand": "Opel",
      "model": "Insignia A",
      "code": "A18XER",
-     "spec": "1.8L 16V",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
      "url": "opel-a18xer.html",
      "index": 2486
     },
     {
      "brand": "Opel",
+     "model": "Mokka A",
+     "code": "A18XER",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
+     "url": "opel-a18xer.html",
+     "index": 4167
+    },
+    {
+     "brand": "Opel",
+     "model": "Zafira B",
+     "code": "A18XER",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
+     "url": "opel-a18xer.html",
+     "index": 4168
+    },
+    {
+     "brand": "Opel",
      "model": "Zafira Tourer",
      "code": "A18XER",
-     "spec": "1.8L 16V",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
      "url": "opel-a18xer.html",
      "index": 2564
+    },
+    {
+     "brand": "Vauxhall",
+     "model": "Astra J",
+     "code": "A18XER",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
+     "url": "opel-a18xer.html",
+     "index": 4169
+    },
+    {
+     "brand": "Vauxhall",
+     "model": "Insignia A",
+     "code": "A18XER",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
+     "url": "opel-a18xer.html",
+     "index": 4170
+    },
+    {
+     "brand": "Vauxhall",
+     "model": "Mokka A",
+     "code": "A18XER",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
+     "url": "opel-a18xer.html",
+     "index": 4171
+    },
+    {
+     "brand": "Vauxhall",
+     "model": "Zafira Tourer",
+     "code": "A18XER",
+     "spec": "1.8 л ECOTEC 16V · 140 л. с.",
+     "url": "opel-a18xer.html",
+     "index": 4172
     }
-   ]
+   ],
+   "description": "A18XER — атмосферный бензиновый двигатель ECOTEC объёмом 1 796 см³. Мощность — 140 л. с. (103 кВт), крутящий момент — 175 Н·м. У двигателя четыре цилиндра, 16 клапанов, распределённый впрыск и ременной привод ГРМ. На Astra H и Zafira B также встречается Z18XER. Перед заказом сверим маркировку двигателя и комплектацию по VIN."
   },
   {
    "id": "DVS-OPEL-A20NHT",
@@ -59978,13 +61742,13 @@
    "url": "renault-qr25de.html",
    "brand": "Renault",
    "code": "QR25DE",
-   "models": "Koleos I",
+   "models": "Koleos I, Koleos I-FL, Koleos II, Koleos II-FL",
    "volume": "2.5L",
    "price": null,
    "status": "Уточнить наличие",
    "thumbnail": "",
    "photos": [],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -59997,9 +61761,33 @@
      "brand": "Renault",
      "model": "Koleos I",
      "code": "QR25DE",
-     "spec": "2.5L",
+     "spec": "2.5L 2TR",
      "url": "renault-qr25de.html",
      "index": 2890
+    },
+    {
+     "brand": "Renault",
+     "model": "Koleos I-FL",
+     "code": "QR25DE",
+     "spec": "2.5L 2TR",
+     "url": "renault-qr25de.html",
+     "index": 4315
+    },
+    {
+     "brand": "Renault",
+     "model": "Koleos II",
+     "code": "QR25DE",
+     "spec": "2.5L 2TR",
+     "url": "renault-qr25de.html",
+     "index": 4316
+    },
+    {
+     "brand": "Renault",
+     "model": "Koleos II-FL",
+     "code": "QR25DE",
+     "spec": "2.5L 2TR",
+     "url": "renault-qr25de.html",
+     "index": 4317
     }
    ]
   },
@@ -68394,13 +70182,21 @@
    "url": "suzuki-m16a.html",
    "brand": "Suzuki",
    "code": "M16A",
-   "models": "S-Cross I, Swift IV, Swift V-FL, SX4 I, SX4 I-FL",
+   "models": "S-Cross I, Swift IV, Swift V-FL, SX4 I, SX4 I-FL, Liana, Grand Vitara JT, Grand Vitara JT-FL, Vitara LY, Vitara LY-FL, Escudo III (3 двери), Escudo IV, S-Cross I-FL, SX4 II, SX4 II-FL, Swift V",
    "volume": "1.6L",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/m16a/m16a-preview.webp",
+   "photos": [
+    "assets/m16a/m16a-1.webp",
+    "assets/m16a/m16a-2.webp",
+    "assets/m16a/m16a-3.webp",
+    "assets/m16a/m16a-4.webp",
+    "assets/m16a/m16a-5.webp",
+    "assets/m16a/m16a-6.webp",
+    "assets/m16a/m16a-7.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -68421,7 +70217,7 @@
      "brand": "Suzuki",
      "model": "Swift IV",
      "code": "M16A",
-     "spec": "1.6L",
+     "spec": "1.6L Sport",
      "url": "suzuki-m16a.html",
      "index": 3330
     },
@@ -68429,7 +70225,7 @@
      "brand": "Suzuki",
      "model": "Swift V-FL",
      "code": "M16A",
-     "spec": "1.6L",
+     "spec": "1.6L Sport",
      "url": "suzuki-m16a.html",
      "index": 3334
     },
@@ -68448,8 +70244,97 @@
      "spec": "1.6L",
      "url": "suzuki-m16a.html",
      "index": 3344
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Liana",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4244
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Grand Vitara JT",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4245
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Grand Vitara JT-FL",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4246
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Vitara LY",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4247
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Vitara LY-FL",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4248
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Escudo III (3 двери)",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4249
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Escudo IV",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4250
+    },
+    {
+     "brand": "Suzuki",
+     "model": "S-Cross I-FL",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4251
+    },
+    {
+     "brand": "Suzuki",
+     "model": "SX4 II",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4252
+    },
+    {
+     "brand": "Suzuki",
+     "model": "SX4 II-FL",
+     "code": "M16A",
+     "spec": "1.6L",
+     "url": "suzuki-m16a.html",
+     "index": 4253
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Swift V",
+     "code": "M16A",
+     "spec": "1.6L Sport",
+     "url": "suzuki-m16a.html",
+     "index": 4254
     }
-   ]
+   ],
+   "description": "Suzuki M16A — бензиновый четырёхцилиндровый двигатель объёмом 1,6 л (1586 см³). Есть на 2 катушки, есть на 4 катушки зажигания. Перед заказом сверим по VIN модификацию двигателя, тип системы зажигания и крепления навесного оборудования. Для Swift Sport (ZC31S, ZC32S) и трёхдверной Grand Vitara (JB416) исполнение двигателя подбирается отдельно."
   },
   {
    "id": "DVS-SUZUKI-K14C",
@@ -69366,8 +71251,18 @@
    "volume": "1.8L",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/1zzfe/1zzfe-preview.webp",
+   "photos": [
+    "assets/1zzfe/1zzfe-1.webp",
+    "assets/1zzfe/1zzfe-2.webp",
+    "assets/1zzfe/1zzfe-3.webp",
+    "assets/1zzfe/1zzfe-4.webp",
+    "assets/1zzfe/1zzfe-5.webp",
+    "assets/1zzfe/1zzfe-6.webp",
+    "assets/1zzfe/1zzfe-7.webp",
+    "assets/1zzfe/1zzfe-8.webp",
+    "assets/1zzfe/1zzfe-9.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -69934,8 +71829,13 @@
    "volume": "1.4L VVT-i",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/4zzfe/4zzfe-preview.webp",
+   "photos": [
+    "assets/4zzfe/4zzfe-1.webp",
+    "assets/4zzfe/4zzfe-2.webp",
+    "assets/4zzfe/4zzfe-3.webp",
+    "assets/4zzfe/4zzfe-4.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -71900,66 +73800,86 @@
    ]
   },
   {
-   "id": "DVS-VOLVO-B4164T",
+   "id": "DV-B4164T",
    "type": "engine",
-   "stockItem": false,
-   "url": "volvo-b4164t.html",
+   "stockItem": true,
+   "url": "dv-b4164t.html",
    "brand": "Volvo",
    "code": "B4164T",
-   "models": "S60 II, S80 II, V40 II, V60 I, V70 III",
-   "volume": "1.6L GTDi Turbo",
+   "models": "S60 II, S80 II, V40 II, V60 I, V70 III, V40 Cross Country I",
+   "volume": "1.6 л (1596 см³), R4 GTDi Turbo, 180 л. с., 240 Н·м",
    "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "status": "В наличии",
+   "thumbnail": "assets/b4164t/b4164t-preview.webp",
+   "photos": [
+    "assets/b4164t/b4164t-1.webp",
+    "assets/b4164t/b4164t-2.webp",
+    "assets/b4164t/b4164t-3.webp",
+    "assets/b4164t/b4164t-4.webp",
+    "assets/b4164t/b4164t-5.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "Уточняется по агрегату",
+   "warehouse": "Уточняется",
+   "mileage": "Уточняется по агрегату",
    "compression": [],
-   "endoscopy": "",
-   "completeness": "",
-   "docs": "",
+   "endoscopy": "Данные проверки по запросу",
+   "completeness": "Комплектация по фото; состав поставки уточняйте у менеджера",
+   "docs": "Документы и условия гарантии уточняйте у менеджера",
    "fitments": [
     {
      "brand": "Volvo",
      "model": "S60 II",
      "code": "B4164T",
-     "spec": "1.6L GTDi Turbo",
+     "spec": "T4 1.6 GTDi, B4164T, 180 л. с. (132 кВт), 240 Н·м",
      "url": "volvo-b4164t.html",
-     "index": 3484
+     "index": 3484,
+     "source": "https://www.volvocars.com/uk/support/car/s60/14w46/article/c48f21dbf78fa679c0a801e800b1d372/"
     },
     {
      "brand": "Volvo",
      "model": "S80 II",
      "code": "B4164T",
-     "spec": "1.6L GTDi Turbo",
+     "spec": "T4 1.6 GTDi, B4164T, 180 л. с. (132 кВт), 240 Н·м",
      "url": "volvo-b4164t.html",
-     "index": 3513
+     "index": 3513,
+     "source": "https://www.volvocars.com/uk/support/car/s80/13w46/article/051b13e2c4f62dc7c0a801e8002ae137/"
     },
     {
      "brand": "Volvo",
      "model": "V40 II",
      "code": "B4164T",
-     "spec": "1.6L GTDi Turbo",
+     "spec": "T4 1.6 GTDi, B4164T, 180 л. с. (132 кВт), 240 Н·м",
      "url": "volvo-b4164t.html",
-     "index": 3536
+     "index": 3536,
+     "source": "https://www.volvocars.com/uk/support/car/v40/14w46/article/eac0ec7dc54cae0ac0a801e8009f70e4/"
     },
     {
      "brand": "Volvo",
      "model": "V60 I",
      "code": "B4164T",
-     "spec": "1.6L GTDi Turbo",
+     "spec": "T4 1.6 GTDi, B4164T, 180 л. с. (132 кВт), 240 Н·м",
      "url": "volvo-b4164t.html",
-     "index": 3545
+     "index": 3545,
+     "source": "https://www.volvocars.com/uk/support/car/v60/14w46/article/c48f21dbf78fa679c0a801e800b1d372/"
     },
     {
      "brand": "Volvo",
      "model": "V70 III",
      "code": "B4164T",
-     "spec": "1.6L GTDi Turbo",
+     "spec": "T4 1.6 GTDi, B4164T, 180 л. с. (132 кВт), 240 Н·м",
      "url": "volvo-b4164t.html",
-     "index": 3572
+     "index": 3572,
+     "source": "https://www.volvocars.com/uk/support/car/v70/13w46/article/051b13e2c4f62dc7c0a801e8002ae137/"
+    },
+    {
+     "brand": "Volvo",
+     "model": "V40 Cross Country I",
+     "code": "B4164T",
+     "spec": "T4 1.6 GTDi, B4164T, 180 л. с. (132 кВт), 240 Н·м",
+     "url": "volvo-b4164t.html",
+     "index": 4076,
+     "source": "https://www.volvocars.com/uk/support/car/v40-cross-country/14w46/article/4d76e576c58a3c76c0a801e801c396ac/"
     }
    ]
   },
@@ -80014,8 +81934,17 @@
    "volume": "1.2L TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/cbzc/cbzc-preview.webp",
+   "photos": [
+    "assets/cbzc/cbzc-1.webp",
+    "assets/cbzc/cbzc-2.webp",
+    "assets/cbzc/cbzc-3.webp",
+    "assets/cbzc/cbzc-4.webp",
+    "assets/cbzc/cbzc-5.webp",
+    "assets/cbzc/cbzc-6.webp",
+    "assets/cbzc/cbzc-7.webp",
+    "assets/cbzc/cbzc-8.webp"
+   ],
    "fuel": "",
    "origin": "",
    "warehouse": "",
@@ -83512,6 +85441,812 @@
      "spec": "1.0L MPI",
      "url": "vw-dsgc.html",
      "index": 4066
+    }
+   ]
+  },
+  {
+   "id": "DV-2ZR-FE",
+   "type": "engine",
+   "stockItem": true,
+   "url": "dv-2zr-fe.html",
+   "brand": "Toyota",
+   "code": "2ZR-FE",
+   "models": "Corolla E140/E150, Corolla Axio E140, Corolla Fielder E140, Auris E150, Allion T260, Premio T260, Corolla Rumion E150, Matrix E140, ist XP110",
+   "volume": "1.8 л (1797 см³), R4 DOHC 16V, Dual VVT-i",
+   "price": null,
+   "status": "В наличии",
+   "thumbnail": "assets/2zrfe/2zrfe-preview.webp",
+   "photos": [
+    "assets/2zrfe/2zrfe-1.webp",
+    "assets/2zrfe/2zrfe-2.webp",
+    "assets/2zrfe/2zrfe-3.webp",
+    "assets/2zrfe/2zrfe-4.webp",
+    "assets/2zrfe/2zrfe-5.webp",
+    "assets/2zrfe/2zrfe-6.webp",
+    "assets/2zrfe/2zrfe-7.webp",
+    "assets/2zrfe/2zrfe-8.webp",
+    "assets/2zrfe/2zrfe-9.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "Уточняется по агрегату",
+   "warehouse": "Уточняется",
+   "mileage": "Уточняется по агрегату",
+   "compression": [],
+   "endoscopy": "Данные проверки по запросу",
+   "completeness": "Комплектация по фото; состав поставки уточняйте у менеджера",
+   "docs": "Документы и условия гарантии уточняйте у менеджера",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Corolla E140/E150",
+     "code": "2ZR-FE",
+     "spec": "1.8 л, 2ZR-FE; США, подтверждён 2010 модельный год",
+     "url": "toyota-2zr-fe.html",
+     "index": 4067,
+     "source": "https://static.nhtsa.gov/odi/tsbs/2010/CSC-10034705-5485.pdf"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Corolla Axio E140",
+     "code": "2ZR-FE",
+     "spec": "1.8 л Dual VVT-i; Япония, версия при запуске в 2006 году",
+     "url": "toyota-2zr-fe.html",
+     "index": 4068,
+     "source": "https://global.toyota/en/newsroom/toyota/23046809.html"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Corolla Fielder E140",
+     "code": "2ZR-FE",
+     "spec": "1.8 л Dual VVT-i; Япония, версия при запуске в 2006 году",
+     "url": "toyota-2zr-fe.html",
+     "index": 4069,
+     "source": "https://global.toyota/en/newsroom/toyota/23046809.html"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Auris E150",
+     "code": "2ZR-FE",
+     "spec": "1.8 л; ZRE152H/ZRE154H, Япония, 2006–2009 до перехода на 2ZR-FAE",
+     "url": "toyota-2zr-fe.html",
+     "index": 4070,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60001525/index.html"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Allion T260",
+     "code": "2ZR-FE",
+     "spec": "1.8 л Dual VVT-i; Япония, версия при запуске в 2007 году",
+     "url": "toyota-2zr-fe.html",
+     "index": 4071,
+     "source": "https://global.toyota/en/detail/279186"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Premio T260",
+     "code": "2ZR-FE",
+     "spec": "1.8 л Dual VVT-i; Япония, версия при запуске в 2007 году",
+     "url": "toyota-2zr-fe.html",
+     "index": 4072,
+     "source": "https://global.toyota/en/detail/279186"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Corolla Rumion E150",
+     "code": "2ZR-FE",
+     "spec": "1.8 л; Япония, 2007–2009 до перехода на 2ZR-FAE",
+     "url": "toyota-2zr-fe.html",
+     "index": 4073,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60008997/index.html"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Matrix E140",
+     "code": "2ZR-FE",
+     "spec": "1.8 л, 2ZR-FE; США, подтверждён 2010 модельный год",
+     "url": "toyota-2zr-fe.html",
+     "index": 4074,
+     "source": "https://cdn.dealereprocess.org/cdn/servicemanuals/toyota/2010-matrix.pdf"
+    },
+    {
+     "brand": "Toyota",
+     "model": "ist XP110",
+     "code": "2ZR-FE",
+     "spec": "1.8 л; ZSP110, Япония, 07.2007–08.2010",
+     "url": "toyota-2zr-fe.html",
+     "index": 4075,
+     "source": "https://www.ngk-sparkplugs.jp/ntk/radiator_cap/list.pdf"
+    }
+   ]
+  },
+  {
+   "id": "DVS-VW-CFNA",
+   "type": "engine",
+   "stockItem": false,
+   "url": "vw-cfna.html",
+   "brand": "VW",
+   "code": "CFNA",
+   "models": "Polo Sedan (612), Jetta VI (1B), Polo V (6R)",
+   "volume": "1.6L MPI 105 л.с.",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/cfna/cfna-preview.webp",
+   "photos": [
+    "assets/cfna/cfna-1.webp",
+    "assets/cfna/cfna-2.webp",
+    "assets/cfna/cfna-3.webp",
+    "assets/cfna/cfna-4.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "VW",
+     "model": "Polo Sedan (612)",
+     "code": "CFNA",
+     "spec": "1.6L MPI 105 л.с.",
+     "url": "vw-cfna.html",
+     "index": 4114
+    },
+    {
+     "brand": "VW",
+     "model": "Jetta VI (1B)",
+     "code": "CFNA",
+     "spec": "1.6L MPI 105 л.с.",
+     "url": "vw-cfna.html",
+     "index": 4115
+    },
+    {
+     "brand": "VW",
+     "model": "Polo V (6R)",
+     "code": "CFNA",
+     "spec": "1.6L MPI 105 л.с.",
+     "url": "vw-cfna.html",
+     "index": 4116
+    }
+   ]
+  },
+  {
+   "id": "DVS-SKODA-CFNA",
+   "type": "engine",
+   "stockItem": false,
+   "url": "skoda-cfna.html",
+   "brand": "Skoda",
+   "code": "CFNA",
+   "models": "Fabia 5J-FL, Roomster 5J-FL, Rapid NH, Rapid Spaceback NH",
+   "volume": "1.6L MPI 105 л.с.",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Skoda",
+     "model": "Fabia 5J-FL",
+     "code": "CFNA",
+     "spec": "1.6L MPI 105 л.с.",
+     "url": "skoda-cfna.html",
+     "index": 4117
+    },
+    {
+     "brand": "Skoda",
+     "model": "Roomster 5J-FL",
+     "code": "CFNA",
+     "spec": "1.6L MPI 105 л.с.",
+     "url": "skoda-cfna.html",
+     "index": 4118
+    },
+    {
+     "brand": "Skoda",
+     "model": "Rapid NH",
+     "code": "CFNA",
+     "spec": "1.6L MPI 105 л.с.",
+     "url": "skoda-cfna.html",
+     "index": 4119
+    },
+    {
+     "brand": "Skoda",
+     "model": "Rapid Spaceback NH",
+     "code": "CFNA",
+     "spec": "1.6L MPI 105 л.с.",
+     "url": "skoda-cfna.html",
+     "index": 4120
+    }
+   ]
+  },
+  {
+   "id": "DVS-SEAT-CFNA",
+   "type": "engine",
+   "stockItem": false,
+   "url": "seat-cfna.html",
+   "brand": "Seat",
+   "code": "CFNA",
+   "models": "Toledo KG",
+   "volume": "1.6L MPI 105 л.с.",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Seat",
+     "model": "Toledo KG",
+     "code": "CFNA",
+     "spec": "1.6L MPI 105 л.с.",
+     "url": "seat-cfna.html",
+     "index": 4121
+    }
+   ]
+  },
+  {
+   "id": "DVS-VW-CFNB",
+   "type": "engine",
+   "stockItem": false,
+   "url": "vw-cfnb.html",
+   "brand": "VW",
+   "code": "CFNB",
+   "models": "Polo Sedan (612), Jetta VI (1B)",
+   "volume": "1.6L MPI 85 л.с.",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/cfnb/cfnb-preview.webp",
+   "photos": [
+    "assets/cfnb/cfnb-1.webp",
+    "assets/cfnb/cfnb-2.webp",
+    "assets/cfnb/cfnb-3.webp",
+    "assets/cfnb/cfnb-4.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "VW",
+     "model": "Polo Sedan (612)",
+     "code": "CFNB",
+     "spec": "1.6L MPI 85 л.с.",
+     "url": "vw-cfnb.html",
+     "index": 4122
+    },
+    {
+     "brand": "VW",
+     "model": "Jetta VI (1B)",
+     "code": "CFNB",
+     "spec": "1.6L MPI 85 л.с.",
+     "url": "vw-cfnb.html",
+     "index": 4123
+    }
+   ]
+  },
+  {
+   "id": "DVS-AUDI-CJED",
+   "type": "engine",
+   "stockItem": false,
+   "url": "audi-cjed.html",
+   "brand": "Audi",
+   "code": "CJED",
+   "models": "A5 8T",
+   "volume": "1.8L TFSI 144 л.с.",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/cjed/cjed-preview.webp",
+   "photos": [
+    "assets/cjed/cjed-1.webp",
+    "assets/cjed/cjed-2.webp",
+    "assets/cjed/cjed-3.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Audi",
+     "model": "A5 8T",
+     "code": "CJED",
+     "spec": "1.8L TFSI 144 л.с.",
+     "url": "audi-cjed.html",
+     "index": 4124
+    }
+   ]
+  },
+  {
+   "id": "DVS-AUDI-CJEE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "audi-cjee.html",
+   "brand": "Audi",
+   "code": "CJEE",
+   "models": "A5 8T",
+   "volume": "1.8L TFSI 177 л.с.",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/cjee/cjee-preview.webp",
+   "photos": [
+    "assets/cjee/cjee-1.webp",
+    "assets/cjee/cjee-2.webp",
+    "assets/cjee/cjee-3.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Audi",
+     "model": "A5 8T",
+     "code": "CJEE",
+     "spec": "1.8L TFSI 177 л.с.",
+     "url": "audi-cjee.html",
+     "index": 4125
+    }
+   ]
+  },
+  {
+   "id": "DVS-AUDI-CJEA",
+   "type": "engine",
+   "stockItem": false,
+   "url": "audi-cjea.html",
+   "brand": "Audi",
+   "code": "CJEA",
+   "models": "A4 B8, A5 8T, A5 8F",
+   "volume": "1.8L TFSI",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/cjea/cjea-preview.webp",
+   "photos": [
+    "assets/cjea/cjea-1.webp",
+    "assets/cjea/cjea-2.webp",
+    "assets/cjea/cjea-3.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Audi",
+     "model": "A4 B8",
+     "code": "CJEA",
+     "spec": "1.8L TFSI",
+     "url": "audi-cjea.html",
+     "index": 4126
+    },
+    {
+     "brand": "Audi",
+     "model": "A5 8T",
+     "code": "CJEA",
+     "spec": "1.8L TFSI",
+     "url": "audi-cjea.html",
+     "index": 4127
+    },
+    {
+     "brand": "Audi",
+     "model": "A5 8F",
+     "code": "CJEA",
+     "spec": "1.8L TFSI",
+     "url": "audi-cjea.html",
+     "index": 4128
+    }
+   ]
+  },
+  {
+   "id": "DVS-AUDI-CNCB",
+   "type": "engine",
+   "stockItem": false,
+   "url": "audi-cncb.html",
+   "brand": "Audi",
+   "code": "CNCB",
+   "models": "Q5 8R",
+   "volume": "2.0L TFSI 180 л.с.",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/cncb/cncb-preview.webp",
+   "photos": [
+    "assets/cncb/cncb-1.webp",
+    "assets/cncb/cncb-2.webp",
+    "assets/cncb/cncb-3.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Audi",
+     "model": "Q5 8R",
+     "code": "CNCB",
+     "spec": "2.0L TFSI 180 л.с.",
+     "url": "audi-cncb.html",
+     "index": 4129
+    }
+   ]
+  },
+  {
+   "id": "DVS-AUDI-CNCE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "audi-cnce.html",
+   "brand": "Audi",
+   "code": "CNCE",
+   "models": "A5 8T, A5 8F, Q5 8R",
+   "volume": "2.0L TFSI 230 л.с.",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/cnce/cnce-preview.webp",
+   "photos": [
+    "assets/cnce/cnce-1.webp",
+    "assets/cnce/cnce-2.webp",
+    "assets/cnce/cnce-3.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Audi",
+     "model": "A5 8T",
+     "code": "CNCE",
+     "spec": "2.0L TFSI 230 л.с.",
+     "url": "audi-cnce.html",
+     "index": 4130
+    },
+    {
+     "brand": "Audi",
+     "model": "A5 8F",
+     "code": "CNCE",
+     "spec": "2.0L TFSI 230 л.с.",
+     "url": "audi-cnce.html",
+     "index": 4131
+    },
+    {
+     "brand": "Audi",
+     "model": "Q5 8R",
+     "code": "CNCE",
+     "spec": "2.0L TFSI 230 л.с.",
+     "url": "audi-cnce.html",
+     "index": 4132
+    }
+   ]
+  },
+  {
+   "id": "DVS-CHEVROLET-F18D4",
+   "type": "engine",
+   "stockItem": false,
+   "url": "chevrolet-f18d4.html",
+   "brand": "Chevrolet / Daewoo / Holden",
+   "code": "F18D4",
+   "models": "Chevrolet Cruze J300, Cruze J305, Cruze J308, Orlando J309, Tracker, Trax; Daewoo Lacetti Premiere J300; Holden Cruze JH, Trax TJ",
+   "volume": "1.8 л ECOTEC 16V",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/f18d4/f18d4-preview.webp",
+   "photos": [
+    "assets/f18d4/f18d4-1.webp",
+    "assets/f18d4/f18d4-2.webp",
+    "assets/f18d4/f18d4-3.webp",
+    "assets/f18d4/f18d4-4.webp",
+    "assets/f18d4/f18d4-5.webp",
+    "assets/f18d4/f18d4-6.webp",
+    "assets/f18d4/f18d4-7.webp",
+    "assets/f18d4/f18d4-8.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J300",
+     "code": "F18D4",
+     "spec": "1.8 л ECOTEC 16V · 141 л. с.",
+     "url": "chevrolet-f18d4.html",
+     "index": 4173
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J305",
+     "code": "F18D4",
+     "spec": "1.8 л ECOTEC 16V · 141 л. с.",
+     "url": "chevrolet-f18d4.html",
+     "index": 4174
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J308",
+     "code": "F18D4",
+     "spec": "1.8 л ECOTEC 16V · 141 л. с.",
+     "url": "chevrolet-f18d4.html",
+     "index": 4175
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Orlando J309",
+     "code": "F18D4",
+     "spec": "1.8 л ECOTEC 16V",
+     "url": "chevrolet-f18d4.html",
+     "index": 4176
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Tracker",
+     "code": "F18D4",
+     "spec": "1.8 л ECOTEC 16V",
+     "url": "chevrolet-f18d4.html",
+     "index": 4177
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Trax",
+     "code": "F18D4",
+     "spec": "1.8 л ECOTEC 16V",
+     "url": "chevrolet-f18d4.html",
+     "index": 4178
+    },
+    {
+     "brand": "Daewoo",
+     "model": "Lacetti Premiere J300",
+     "code": "F18D4",
+     "spec": "1.8 л ECOTEC 16V",
+     "url": "chevrolet-f18d4.html",
+     "index": 4179
+    },
+    {
+     "brand": "Holden",
+     "model": "Cruze JH",
+     "code": "F18D4",
+     "spec": "1.8 л ECOTEC 16V",
+     "url": "chevrolet-f18d4.html",
+     "index": 4180
+    },
+    {
+     "brand": "Holden",
+     "model": "Trax TJ",
+     "code": "F18D4",
+     "spec": "1.8 л ECOTEC 16V",
+     "url": "chevrolet-f18d4.html",
+     "index": 4181
+    }
+   ],
+   "description": "F18D4 — бензиновый атмосферный двигатель ECOTEC объёмом 1 796 см³ с распределённым впрыском. У него четыре цилиндра, 16 клапанов и ременной привод ГРМ. Фазы газораспределения регулируются на впуске и выпуске. Для Chevrolet Cruze с F18D4 указана мощность 141 л. с. (104 кВт). У Cruze 1.8 встречаются и другие коды двигателя. Для подбора нужны VIN и маркировка на блоке."
+  },
+  {
+   "id": "DVS-MAZDA-QG18DE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "mazda-qg18de.html",
+   "brand": "Mazda",
+   "code": "QG18DE",
+   "models": "Familia Van Y11 (VHNY11, 4WD)",
+   "volume": "1.8L",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Mazda",
+     "model": "Familia Van Y11 (VHNY11, 4WD)",
+     "code": "QG18DE",
+     "spec": "1.8L",
+     "url": "mazda-qg18de.html",
+     "index": 4268
+    }
+   ],
+   "description": "Nissan QG18DE — бензиновый двигатель объёмом 1,8 л (1769 см³). Есть с пластиковой клапанной крышкой, есть с алюминиевой. Для подбора пришлите VIN или номер кузова и фото вашего двигателя сверху. Сверим тип крышки, разъёмы и навесное оборудование."
+  },
+  {
+   "id": "DVS-ISUZU-QR20DE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "isuzu-qr20de.html",
+   "brand": "Isuzu",
+   "code": "QR20DE",
+   "models": "Como E25, Como E26, Elf 100 F24",
+   "volume": "2.0L",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Isuzu",
+     "model": "Como E25",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "isuzu-qr20de.html",
+     "index": 4279
+    },
+    {
+     "brand": "Isuzu",
+     "model": "Como E26",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "isuzu-qr20de.html",
+     "index": 4280
+    },
+    {
+     "brand": "Isuzu",
+     "model": "Elf 100 F24",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "isuzu-qr20de.html",
+     "index": 4281
+    }
+   ],
+   "description": "Nissan QR20DE — бензиновый двигатель объёмом 2,0 л (1998 см³). Есть варианты с пластиковым и с алюминиевым впускным коллектором. Крепление стартера бывает сзади или спереди. На фото — двигатель с пластиковым коллектором и пометкой TC24 (Nissan Serena). Для подбора пришлите VIN или номер кузова и фото вашего двигателя со стороны стартера. Для фургонов и грузовиков исполнение двигателя подбираем отдельно."
+  },
+  {
+   "id": "DVS-UD-TRUCKS-QR20DE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "ud-trucks-qr20de.html",
+   "brand": "UD Trucks",
+   "code": "QR20DE",
+   "models": "Condor F24",
+   "volume": "2.0L",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "UD Trucks",
+     "model": "Condor F24",
+     "code": "QR20DE",
+     "spec": "2.0L",
+     "url": "ud-trucks-qr20de.html",
+     "index": 4282
+    }
+   ],
+   "description": "Nissan QR20DE — бензиновый двигатель объёмом 2,0 л (1998 см³). Есть варианты с пластиковым и с алюминиевым впускным коллектором. Крепление стартера бывает сзади или спереди. На фото — двигатель с пластиковым коллектором и пометкой TC24 (Nissan Serena). Для подбора пришлите VIN или номер кузова и фото вашего двигателя со стороны стартера. Для фургонов и грузовиков исполнение двигателя подбираем отдельно."
+  },
+  {
+   "id": "DVS-ISUZU-QR25DE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "isuzu-qr25de.html",
+   "brand": "Isuzu",
+   "code": "QR25DE",
+   "models": "Como E25, Como E26",
+   "volume": "2.5L",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Isuzu",
+     "model": "Como E25",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "isuzu-qr25de.html",
+     "index": 4318
+    },
+    {
+     "brand": "Isuzu",
+     "model": "Como E26",
+     "code": "QR25DE",
+     "spec": "2.5L",
+     "url": "isuzu-qr25de.html",
+     "index": 4319
+    }
+   ]
+  },
+  {
+   "id": "DVS-RENAULT-SAMSUNG-QR25DE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "renault-samsung-qr25de.html",
+   "brand": "Renault Samsung",
+   "code": "QR25DE",
+   "models": "QM5",
+   "volume": "2.5L",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Renault Samsung",
+     "model": "QM5",
+     "code": "QR25DE",
+     "spec": "2.5L 2TR",
+     "url": "renault-samsung-qr25de.html",
+     "index": 4320
     }
    ]
   }
@@ -177945,6 +180680,265 @@
      "5.6L V8 7AT RWD (400 HP)",
      "7-speed automatic",
      "Rear Wheel Drive"
+    ],
+    [
+     "ESQ",
+     "ESQ F15",
+     "1.6L · Китай · HR16DE",
+     "",
+     ""
+    ],
+    [
+     "ESQ",
+     "ESQ F15",
+     "1.6L Turbo · Китай · MR16DDT",
+     "",
+     ""
+    ],
+    [
+     "Q30",
+     "Q30 H15",
+     "1.5L Diesel · K9K",
+     "",
+     ""
+    ],
+    [
+     "EX30d",
+     "EX30d J50",
+     "3.0L V6 Diesel · V9X",
+     "",
+     ""
+    ],
+    [
+     "FX30d",
+     "FX30d S51",
+     "3.0L V6 Diesel · V9X",
+     "",
+     ""
+    ],
+    [
+     "M30d",
+     "M30d Y51",
+     "3.0L V6 Diesel · V9X",
+     "",
+     ""
+    ],
+    [
+     "Q70",
+     "Q70 Y51",
+     "3.0L V6 Diesel · V9X",
+     "",
+     ""
+    ],
+    [
+     "QX50",
+     "QX50 J50",
+     "3.0L V6 Diesel · V9X",
+     "",
+     ""
+    ],
+    [
+     "QX70",
+     "QX70 S51",
+     "3.0L V6 Diesel · V9X",
+     "",
+     ""
+    ],
+    [
+     "FX35",
+     "FX35 S50",
+     "3.5L V6 · VQ35DE",
+     "",
+     ""
+    ],
+    [
+     "G35",
+     "G35 V35",
+     "3.5L V6 · VQ35DE",
+     "",
+     ""
+    ],
+    [
+     "G35",
+     "G35 CV35",
+     "3.5L V6 · VQ35DE",
+     "",
+     ""
+    ],
+    [
+     "I35",
+     "I35 A33",
+     "3.5L V6 · VQ35DE",
+     "",
+     ""
+    ],
+    [
+     "JX35",
+     "JX35 L50",
+     "3.5L V6 · VQ35DE",
+     "",
+     ""
+    ],
+    [
+     "M35",
+     "M35 Y50",
+     "3.5L V6 · США, 2006–2008 · VQ35DE",
+     "",
+     ""
+    ],
+    [
+     "QX4",
+     "QX4 R50",
+     "3.5L V6 · VQ35DE",
+     "",
+     ""
+    ],
+    [
+     "QX60",
+     "QX60 L50",
+     "3.5L V6 · США, 2014–2016 · VQ35DE",
+     "",
+     ""
+    ],
+    [
+     "EX35",
+     "EX35 J50",
+     "3.5L V6 · VQ35HR",
+     "",
+     ""
+    ],
+    [
+     "FX35",
+     "FX35 S51",
+     "3.5L V6 · VQ35HR",
+     "",
+     ""
+    ],
+    [
+     "G35",
+     "G35 V36",
+     "3.5L V6 · VQ35HR",
+     "",
+     ""
+    ],
+    [
+     "M35",
+     "M35 Y50",
+     "3.5L V6 · США, 2009–2010 · VQ35HR",
+     "",
+     ""
+    ],
+    [
+     "M35h",
+     "M35h Y51",
+     "3.5L V6 Hybrid · VQ35HR",
+     "",
+     ""
+    ],
+    [
+     "Q50",
+     "Q50 V37",
+     "3.5L V6 Hybrid · VQ35HR",
+     "",
+     ""
+    ],
+    [
+     "Q70",
+     "Q70 Y51",
+     "3.5L V6 Hybrid · VQ35HR",
+     "",
+     ""
+    ],
+    [
+     "EX37",
+     "EX37 J50",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "FX37",
+     "FX37 S51",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "G37",
+     "G37 V36",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "G37",
+     "G37 CV36",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "G37",
+     "G37 HV36",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "M37",
+     "M37 Y51",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "Q40",
+     "Q40 V36",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "Q50",
+     "Q50 V37",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "Q60",
+     "Q60 CV36",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "Q60",
+     "Q60 HV36",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "Q70",
+     "Q70 Y51",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "QX50",
+     "QX50 J50",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
+    ],
+    [
+     "QX70",
+     "QX70 S51",
+     "3.7L V6 · VQ37VHR",
+     "",
+     ""
     ]
    ]
   },
@@ -183743,6 +186737,13 @@
      "Rear Wheel Drive"
     ],
     [
+     "Mentor",
+     "Mentor II (FB)",
+     "1.6L 16V S6D",
+     "",
+     ""
+    ],
+    [
      "Niro",
      "Niro (2026)",
      "1.6L GDI 6AT FWD (139 HP)",
@@ -185143,6 +188144,13 @@
      "Front Wheel Drive"
     ],
     [
+     "Sephia",
+     "Sephia II (FB)",
+     "1.6L 16V S6D",
+     "",
+     ""
+    ],
+    [
      "Shuma",
      "Shuma (2001)",
      "1.6L 16V 5MT (101 HP)",
@@ -185567,6 +188575,20 @@
      "Soul (2008)",
      "1.6L CRDi 6MT FWD (128 HP)",
      "6-speed manual",
+     "Front Wheel Drive"
+    ],
+    [
+     "Spectra",
+     "Spectra SD (2004–2011)",
+     "1.6L 16V S6D 5MT FWD (101 HP)",
+     "5-speed manual",
+     "Front Wheel Drive"
+    ],
+    [
+     "Spectra",
+     "Spectra SD (2004–2011)",
+     "1.6L 16V S6D 4AT FWD (101 HP)",
+     "4-speed automatic",
      "Front Wheel Drive"
     ],
     [
@@ -222045,6 +225067,13 @@
      "Rear Wheel Drive"
     ],
     [
+     "Almera",
+     "Almera N16 (рестайлинг)",
+     "2.2L dCi YD22DDTi 6MT FWD (136 HP)",
+     "6-speed manual",
+     "Front Wheel Drive"
+    ],
+    [
      "Almera / Pulsar",
      "Almera / Pulsar 3 Doors (2002)",
      "1.5L 16V 5MT FWD (98 HP)",
@@ -222385,6 +225414,13 @@
      "Almera / Pulsar Sedan (1995)",
      "2.0L D 5MT FWD (75 HP)",
      "5-speed manual",
+     "Front Wheel Drive"
+    ],
+    [
+     "Almera Tino",
+     "Almera Tino V10 (2003–2006)",
+     "2.2L dCi YD22DDTi 6MT FWD (136 HP)",
+     "6-speed manual",
      "Front Wheel Drive"
     ],
     [
@@ -226618,14 +229654,14 @@
     [
      "X-Trail",
      "X-Trail (2003)",
-     "2.2L dCi 6MT AWD (136 HP)",
+     "2.2L dCi YD22DDTi 6MT AWD (136 HP)",
      "6-Speed manual",
      "All Wheel Drive"
     ],
     [
      "X-Trail",
      "X-Trail (2003)",
-     "2.2L dCi 6MT FWD (136 HP)",
+     "2.2L dCi YD22DDTi 6MT FWD (136 HP)",
      "6-Speed manual",
      "Front Wheel Drive"
     ],
@@ -226660,7 +229696,7 @@
     [
      "X-Trail",
      "X-Trail (2001)",
-     "2.2L dCi 6MT AWD (114 HP)",
+     "2.2L Di YD22ETi 6MT AWD (114 HP)",
      "6-Speed manual",
      "All Wheel Drive"
     ],
@@ -283309,6 +286345,69 @@
      "1.4L D4-D 5MT FWD (75 HP)",
      "5-Speed manual",
      "Front Wheel Drive"
+    ],
+    [
+     "Corolla",
+     "Corolla E140/E150",
+     "1.8 л, 2ZR-FE; США, подтверждён 2010 модельный год",
+     "",
+     ""
+    ],
+    [
+     "Corolla Axio",
+     "Corolla Axio E140",
+     "1.8 л Dual VVT-i; Япония, версия при запуске в 2006 году",
+     "",
+     ""
+    ],
+    [
+     "Corolla Fielder",
+     "Corolla Fielder E140",
+     "1.8 л Dual VVT-i; Япония, версия при запуске в 2006 году",
+     "",
+     ""
+    ],
+    [
+     "Auris",
+     "Auris E150",
+     "1.8 л; ZRE152H/ZRE154H, Япония, 2006–2009 до перехода на 2ZR-FAE",
+     "",
+     ""
+    ],
+    [
+     "Allion",
+     "Allion T260",
+     "1.8 л Dual VVT-i; Япония, версия при запуске в 2007 году",
+     "",
+     ""
+    ],
+    [
+     "Premio",
+     "Premio T260",
+     "1.8 л Dual VVT-i; Япония, версия при запуске в 2007 году",
+     "",
+     ""
+    ],
+    [
+     "Corolla Rumion",
+     "Corolla Rumion E150",
+     "1.8 л; Япония, 2007–2009 до перехода на 2ZR-FAE",
+     "",
+     ""
+    ],
+    [
+     "Matrix",
+     "Matrix E140",
+     "1.8 л, 2ZR-FE; США, подтверждён 2010 модельный год",
+     "",
+     ""
+    ],
+    [
+     "ist",
+     "ist XP110",
+     "1.8 л; ZSP110, Япония, 07.2007–08.2010",
+     "",
+     ""
     ]
    ]
   },

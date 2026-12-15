@@ -13,10 +13,16 @@ const seen=new Set()
 for(const file of files.slice(1)){
  const html=read('dvigateli/'+file),make=html.match(/data-make="([^"]+)"/)[1]
  assert(makes.has(make)&&!seen.has(make),make);seen.add(make)
+ const cards=new Map([...html.split('<div class="brand-cards">')[1].split('</div>')[0].matchAll(/<a href="([^"]+)"><b>[^<]+<\/b><span>([^<]+)<\/span><\/a>/g)].map(m=>[m[1],m[2]]))
+ for(const [brand,model,,,href] of rows){
+  if(brand!==make)continue
+  const label=cards.get(href.split('#')[0])
+  assert(label&&label.includes(model.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')),make+' '+model+' '+href)
+ }
  assert(nav(html).includes('href="'+file+'" aria-current="page"'))
  assert.deepEqual(new Set(links(html)),new Set(files))
  const els={}
- for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:'',make},replaceChildren(){this.value=''},add(){},append(){},scrollIntoView(){},content:{cloneNode:()=>({querySelector:()=>({})})}}
+ for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:'',make},replaceChildren(){this.value=''},add(){},append(){},scrollIntoView(){},content:{querySelector:()=>null,cloneNode:()=>({querySelector:()=>({})})}}
  els.filterBrand.closest=()=>({})
  vm.runInNewContext(read('assets/js/dvs-search.js'),require('./catalog-dom.cjs')(els,window))
  const count=els.catalogCount.textContent
@@ -27,3 +33,16 @@ for(const file of files.slice(1)){
  els.resetDvs.onclick();assert.equal(els.catalogCount.textContent,count)
 }
 console.log('Verified brand pages:',seen.size)
+
+const infiniti=rows.filter(r=>r[0]==='Infiniti')
+const search=require('../assets/js/dvs-search.js')(rows)
+assert.deepEqual(new Set(infiniti.map(r=>r[2])),new Set(['VQ35DE','VQ35HR','VQ37VHR','K9K','V9X','HR16DE','MR16DDT']))
+const section=read('dvigateli/marka-infiniti.html')
+for(const [make,model,code,,target] of infiniti){
+ const file=target.split('#')[0]
+ assert(section.includes('href="'+file+'"')&&section.includes(model),model)
+ assert(rows.some(r=>r[0]==='Nissan'&&r[2]===code&&r[4].split('#')[0]===file),code)
+ assert(read('dvigateli/'+file).includes(model),model)
+ assert(read('spravochnik/68.html').includes('../dvigateli/'+file),file)
+ for(const q of ['Infiniti','Infinity','Инфинити'])assert(search(q,make,model,code).some(r=>r[4]===target),model)
+}

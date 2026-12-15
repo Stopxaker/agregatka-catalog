@@ -1,5 +1,5 @@
 const brandFile=b=>'marka-'+b.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
-module.exports=({brands,groups,stock,site,esc,dir})=>{
+module.exports=({brands,groups,fitments,stock,site,esc,dir})=>{
 
  const cta=`<section class="vin-box"><div><h2>Не знаете маркировку двигателя?</h2><p>Укажите VIN или номер кузова. Сверим модификацию, комплектацию и наличие, уточним цену и доставку.</p></div><button onclick="openCallbackModal('Подбор двигателя по VIN')">Подобрать по VIN</button></section>`
  const faq=`<section class="buy-guide"><h2>Перед заказом двигателя</h2><details><summary>Как проверить совместимость?</summary>Сверьте модель и поколение, затем отправьте VIN или номер кузова. У моторов с одной маркировкой могут отличаться навесное оборудование, датчики и крепления.</details><details><summary>Что входит в стоимость?</summary>Комплектация зависит от конкретного двигателя. Спросите, входят ли впуск, выпуск, генератор и стартер. Стоимость доставки рассчитывается отдельно.</details><details><summary>Какой срок гарантии?</summary>Срок зависит от агрегата. Проверьте строку «Документы и гарантия» в карточке и согласуйте условия проверки, установки и возврата до оплаты.</details><details><summary>Что означает «Цена по запросу»?</summary>Для этой позиции цена не опубликована. Запросите расчёт по артикулу, чтобы получить актуальную стоимость и фотографии.</details>${cta}</section>`
@@ -35,7 +35,7 @@ module.exports=({brands,groups,stock,site,esc,dir})=>{
 
  if(g||item){
  const crumbs=[['Главная',''],['Каталог двигателей',dir]]
- if(g)crumbs.push([g[0][0],dir+brandFile(g[0][0])])
+ if(g&&g.every(r=>r[0]===g[0][0]))crumbs.push([g[0][0],dir+brandFile(g[0][0])])
  crumbs.push([title,path])
  schema.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
  }
@@ -56,8 +56,14 @@ module.exports=({brands,groups,stock,site,esc,dir})=>{
  return html.replace("document.getElementById('callbackNote').value = subject || '';","document.getElementById('callbackNote').value = '';").replace('Например: нужен 2AZ-FE в сборе','Введите VIN или комментарий').replace('Код двигателя или автомобиль, например Ford Transit Custom','Марка, модель или код ДВС').replace('</body>','<script src="'+root+'assets/js/catalog-ui.js?v=8"></script></body>').replaceAll('type="search"','type="search" maxlength="90"').replace(/(<form id="(?:vinRequestForm|callbackRequestForm)"[^>]*class=")/g,'$1ym-hide-content ').replace(/(<input type="search"[^>]*class=")/g,'$1ym-disable-keys ')
  }
  function renderBrands(page,catalog){
+ const direct=Map.groupBy(fitments,r=>r[4])
  for(const [b,entries] of brands){
- const cards=entries.map(([f,c])=>`<a href="${f}"><b>${esc(c)}</b><span>${esc([...new Set(groups.get(f)?.map(r=>r[1])||[stock.find(e=>e.url===f)?.id||''])].join(', '))}</span></a>`).join('')
+ const cards=entries.map(([f,c])=>{
+  const rows=[...(groups.get(f)||[]),...(direct.get(f)||[])]
+  const models=new Set(rows.filter(r=>r[0]===b).map(r=>r[1]).filter(Boolean))
+  const label=[...models].join(', ')||stock.find(e=>e.url===f)?.id||c
+  return `<a href="${f}"><b>${esc(c)}</b><span>${esc(label)}</span></a>`
+ }).join('')
  page(dir+brandFile(b),'Двигатели '+b+' — модели и коды ДВС','Подбор двигателя '+b+' по поколению автомобиля и маркировке. Проверка по VIN перед заказом.',`<main>${catalog(false,b)}<section class="brand-page"><h2 class="text-xl font-bold">Маркировки и артикулы ${esc(b)}</h2><div class="brand-cards">${cards}</div>${cta}</section></main>`,true)
  }
  }

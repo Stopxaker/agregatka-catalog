@@ -18,5 +18,23 @@ for(const url of urls){
  blocks++
  }
 }
-assert(products>2100)
+global.window={}
+require('../assets/js/dvs-data.js')
+assert.equal(products,window.dvsProducts.length)
+const redirects=new Map(read('_redirects').trim().split('\n').map(line=>{
+ const [old,to,status]=line.split(' ')
+ assert.equal(status,'301')
+ const url='https://agregatka77.ru'+to
+ assert(urls.includes(url)&&!urls.includes('https://agregatka77.ru'+old),old)
+ const stub=read(old.slice(1))
+ assert(stub.includes('rel="canonical" href="'+url+'"')&&stub.includes('0;url='+to.split('/').pop()+'"'),old)
+ return [old.split('/').pop(),to.split('/').pop()]
+}))
+const source=require('./catalog.json').products.filter(p=>p.type==='engine')
+const expected=source.flatMap(p=>p.fitments).sort((a,b)=>a.index-b.index).map(r=>[r.brand,r.model,r.code,r.spec,redirects.get(r.url)||r.url])
+assert.deepEqual(window.dvsRows.map(r=>[...r.slice(0,4),r[4].split('#')[0]]),expected)
+const original=require('./cards.cjs')(null,null,source).stock
+const extra=require('./fitments.cjs')(source.flatMap(p=>p.fitments.map(r=>[r.brand,r.model,r.code,r.spec,r.url])),original)
+for(const row of extra)assert(window.dvsFitments.some(r=>JSON.stringify(r)===JSON.stringify(row)),row.join(' '))
+
 console.log({urls:urls.length,products,blocks})

@@ -49,18 +49,24 @@ for(const f of fs.readdirSync('assets/fonts').filter(f=>f.endsWith('woff2'))){
  assert(css.includes(f))
 }
 ;(async()=>{
-let sm=0,old=0,av=0,exact=0
+const expected=new Set()
+for(const p of require('./catalog.json').products){
+ if(p.thumbnail)expected.add('small:'+p.thumbnail)
+ for(const file of p.photos)expected.add(file)
+}
+assert.deepEqual(new Set(Object.keys(require('./media.json'))),expected)
+let sm=0,old=0,av=0
 for(const [k,a] of Object.entries(require('./media.json'))){
  if(k.startsWith('small:')){
  old+=fs.statSync(k.slice(6)).size
  sm+=fs.statSync(a.avif||a.webp).size
  if(a.avif)av++
  }
- if(a.exact)exact++
+ assert.equal(a.webp,k.replace(/^small:/,""))
  for(const p of [a.webp,a.avif].filter(Boolean)){
  const {info}=await sharp(p).raw().toBuffer({resolveWithObject:true})
  assert(info.width===a.width&&info.height===a.height)
  }
 }
-console.log({old,sm,av,exact})
+console.log({webpBytes:old,previewBytes:sm,avif:av})
 })().catch(e=>{console.error(e);process.exitCode=1})

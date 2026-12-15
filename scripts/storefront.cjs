@@ -39,7 +39,7 @@ module.exports=({brands,groups,stock,site,esc,dir})=>{
  crumbs.push([title,path])
  schema.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
  }
- if(g){
+ if(g&&!item){
  const [make,,code]=g[0]
  schema.push({'@type':'Product',name:'Двигатель '+make+' '+code,mpn:code,sku:'DVS-'+file.slice(0,-5).toUpperCase(),url:site+path,description:g.map(r=>r[1]).filter(Boolean).join(', ')})
  }

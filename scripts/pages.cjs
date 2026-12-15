@@ -1,5 +1,5 @@
 module.exports=({db,stock,rows,fitments,page,box,link,btn,esc,save})=>{
-const media=require('./media.json')
+const view=require('./product-view.cjs')
 require('fs').appendFileSync('assets/js/dvs-data.js','window.dvsFitments='+JSON.stringify(fitments)+';')
 const anchor=(url,t)=>`<a class="${link}" href="${url}">${esc(t)}</a>`
 const shell=(t,b)=>`<main class="${box}">${anchor('../dvigateli/index.html#catalog','← Каталог двигателей')}<h1 class="text-3xl font-bold my-6">${esc(t)}</h1>${b}</main>`
@@ -7,10 +7,6 @@ for(const e of stock){
  const title='Двигатель '+e.code+' · '+e.brand
  const price=e.price?e.price.toLocaleString('ru')+' ₽':'Цена по запросу'
  const specs={'Артикул':e.id,'Объём':e.volume,'Топливо':e.fuel,'Пробег':e.mileage,'Страна вывоза':e.origin,'Склад':e.warehouse,'Компрессия':e.compression?.length?e.compression.join(' / ')+' бар':'Уточняется','Эндоскопия':e.endoscopy,'Комплектация':e.completeness,'Документы и гарантия':e.docs}
- const photos=(e.photos||[]).map((f,i)=>{
- const a=media[f]
- return `<a href="../${a.exact||f}"><img width="${a.width}" height="${a.height}" loading="${i?'lazy':'eager'}" class="w-full rounded-xl" src="../${a.webp}" alt="${esc(e.code)} · фото ${i+1}"></a>`
- }).join('')
  const info=e.files.map(f=>{
  const entries=rows.filter(r=>r[4]===f)
  const make=entries[0][0]
@@ -22,9 +18,9 @@ for(const e of stock){
  ${info?'<p class="fit-label">Справочно · совпадение кода не гарантирует совместимость</p>'+info:''}
  <div class="fit-foot"><p>У одного кода ДВС бывают разные комплектации. Перед заказом сверим двигатель с вашим автомобилем.</p><button type="button" data-item="${esc(e.code+' ('+e.id+')')}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item)">Проверить по VIN</button></div></section>`
  const details=Object.entries(specs).filter(([,v])=>v).map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')
- const content=`<div class="product-info"><div class="price-line"><strong>${price}</strong><span>${esc(e.status)}</span></div>
+ const content=`<div class="product-info"><div class="price-line"><strong>${price}</strong>${view.status(e,esc)}</div>
  <button class="${btn}" data-item="${esc(e.code+' ('+e.id+')')}" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">Запросить двигатель</button></div>
- <div class="product-layout">${photos?'<div class="product-gallery">'+photos+'</div>':''}${fit}<section class="product-spec"><h2>Характеристики и проверка</h2><dl>${details}</dl></section></div>`
+ <div class="product-layout">${view.gallery(e,esc)}${fit}<section class="product-spec"><h2>Характеристики и проверка</h2><dl>${details}</dl></section></div>`
  page('dvigateli/'+e.url,title,title+' · '+price+' · '+e.status+' · '+e.id,shell(title,content))
 }
 const byBrand=Map.groupBy([...rows,...fitments],r=>r[0])

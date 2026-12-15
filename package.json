@@ -7,7 +7,7 @@
   },
   "private": true,
   "scripts": {
-    "build": "node scripts/media.cjs && node scripts/build-catalog.cjs",
+    "build": "node scripts/build-catalog.cjs",
     "test": "node scripts/check-dvs.cjs && node scripts/test-sales.cjs && node scripts/verify.cjs && node scripts/check-seo.cjs && node scripts/check-brands.cjs"
   }
 }

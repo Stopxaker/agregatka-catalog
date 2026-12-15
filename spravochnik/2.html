@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="../assets/images/engine.svg">
-    
-    
-    
 <title>Acura — модели и двигатели | Agregatka</title><meta name="description" content="Acura · поколения и модификации"><link rel="canonical" href="https://agregatka77.ru/spravochnik/2.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="Acura — модели и двигатели | Agregatka"><meta property="og:description" content="Acura · поколения и модификации"><meta property="og:url" content="https://agregatka77.ru/spravochnik/2.html">    <!-- Yandex.Metrika counter -->
     <script>
         (function(m,e,t,r,i,k,a){
@@ -27,13 +24,9 @@
         });
     </script>
     <!-- /Yandex.Metrika counter -->
-    <script src="../assets/js/vk-analytics.js?v=20261210-5" defer></script>
     
     
-    
-    
-    
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Справочник автомобилей","item":"https://agregatka77.ru/spravochnik/index.html"},{"@type":"ListItem","position":3,"name":"Acura — модели и двигатели","item":"https://agregatka77.ru/spravochnik/2.html"}]},{"@type":"CollectionPage","name":"Acura — модели и двигатели","url":"https://agregatka77.ru/spravochnik/2.html","inLanguage":"ru-RU"}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=99ee16a732"></head>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Справочник автомобилей","item":"https://agregatka77.ru/spravochnik/index.html"},{"@type":"ListItem","position":3,"name":"Acura — модели и двигатели","item":"https://agregatka77.ru/spravochnik/2.html"}]},{"@type":"CollectionPage","name":"Acura — модели и двигатели","url":"https://agregatka77.ru/spravochnik/2.html","inLanguage":"ru-RU"}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=3ab938915c"></head>
 <body class="antialiased selection:bg-[#2563EB] selection:text-white">
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
     <noscript><img class="analytics-fallback" src="https://top-fwz1.mail.ru/counter?id=3827485;js=na" width="1" height="1" alt=""></noscript>
@@ -128,16 +121,6 @@
         </div>
     </nav>
 
-    <!-- Modal: Engine Diagnostic Passport & Order -->
-    <div id="engineModal" role="dialog" aria-modal="true" aria-label="Карточка двигателя" onclick="if (event.target === this) closeEngineModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
-        <div class="bg-[#FFFFFF] border border-slate-300 rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
-            <button type="button" aria-label="Закрыть" onclick="closeEngineModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
-            <div id="modalContent">
-                <!-- Populated dynamically -->
-            </div>
-        </div>
-    </div>
-
     <!-- Modal: Callback / VIN Request -->
     <div id="callbackModal" role="dialog" aria-modal="true" aria-labelledby="callbackTitle" onclick="if (event.target === this) closeCallbackModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
         <div class="bg-[#FFFFFF] border border-slate-300 rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 relative shadow-2xl">
@@ -194,12 +177,6 @@
     </div>
 
     <script>
-        function closeEngineModal() {
-            const modal = document.getElementById('engineModal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
         // Callback Modal
         function openCallbackModal(subject) {
             if (document.getElementById('callbackRequestForm').getAttribute('aria-busy') === 'true') return;

@@ -29,8 +29,32 @@ for(const html of [cat,read('index.html')]){
  const handlers={}
  Object.assign(els.dvsGrid,{clientWidth:340,style:{},classList:{add(){},remove(){}},addEventListener(k,f){handlers[k]=f},setPointerCapture(){}})
  const ctx=require('./catalog-dom.cjs')(els,window)
+ const listeners={}
+ window.addEventListener=(type,fn)=>{listeners[type]=fn}
+ const link='https://example.org/'+(html===cat?'dvigateli/':'')+'?utm_source=demo&make=Toyota&q=2zr&page=2&size=1#catalog'
+ ctx.location=new URL(link)
+ ctx.history.replaceState=ctx.history.pushState=(_state,_title,url)=>{ctx.location.href=url}
+ window.performance={getEntriesByType:()=>[{type:html===cat?'navigate':'reload'}]}
  vm.runInNewContext(read('assets/js/dvs-search.js'),ctx)
  const count=n=>assert.equal(els.catalogCount.textContent,n.toLocaleString('ru'))
+ if(html===cat){
+  assert.equal(ctx.location.href,link)
+ }else{
+  assert.equal(ctx.location.search,'?utm_source=demo&make=Toyota')
+  assert.equal(ctx.location.hash,'#catalog')
+  assert.equal(els.filterBrand.value,'Toyota')
+  assert.equal(els.heroSearchInput.value,'')
+  assert.equal(els.filterSearch.value,'')
+  assert(els.dvsPage.textContent.startsWith('1 /'))
+  const total=els.catalogCount.textContent
+  els.resetDvs.onclick()
+  ctx.location.href=link
+  listeners.popstate()
+  assert.notEqual(els.catalogCount.textContent,total)
+ }
+ assert.equal(els.heroSearchInput.value,'2zr')
+ assert.equal(els.filterSearch.value,'2zr')
+ els.resetDvs.onclick()
  count(titles.size+window.dvsStock.filter(e=>!e.files.length).length-window.dvsStock.reduce((n,e)=>n+Math.max(0,e.files.length-1),0));els.nextDvs.onclick();assert(els.dvsPage.textContent.startsWith('2 /'));els.prevDvs.onclick()
  const drag=(x,y)=>{
  const e={button:0,isPrimary:true,pointerId:1,clientX:150,clientY:100}

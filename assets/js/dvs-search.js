@@ -435,6 +435,14 @@ if(currentMake){
  brand.closest('label').hidden=true
  hero.placeholder='Модель или код ДВС '+labelMake(currentMake)
 }
+// Clear the text query only on reload. Links and history still restore their searches.
+if(window.performance?.getEntriesByType?.('navigation')?.[0]?.type==='reload'){
+ const url=new URL(location.href)
+ if(url.searchParams.has('q')){
+  for(const key of ['q','page','size'])url.searchParams.delete(key)
+  history.replaceState(history.state,'',url)
+ }
+}
 restore()
 window.addEventListener('popstate',restore)
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()})

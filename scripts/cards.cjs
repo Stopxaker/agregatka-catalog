@@ -1,3 +1,4 @@
+const { photosFor } = require('./photos.cjs')
 function build(groups,esc,items){
  const products=items.map(e=>{
  const makes=(e.id==='DV-4B12'?'Mitsubishi / Peugeot / Citroën':e.brand).replace('VAG (','').replace(')','').split(' / ')
@@ -6,21 +7,22 @@ function build(groups,esc,items){
  if(!/^[a-z0-9-]+\.html$/.test(url))throw Error(url)
  // Фото товара автоматически означает наличие; правило общее для каталога,
  // страницы товара и данных фильтра «В наличии».
- const hasPhoto=Boolean(e.thumbnail||(e.photos||[]).some(Boolean))
- return {...e,status:hasPhoto?'В наличии':e.status,makes,files,url}
+ const gallery=photosFor(e)
+ const hasPhoto=gallery.length>0
+ return {...e,gallery,status:hasPhoto?'В наличии':e.status,makes,files,url}
  })
  const stock=products.filter(e=>e.stockItem)
  const byUrl=new Map(products.map(e=>[e.url,e]))
  function picture(e,p){
- const a=require('./media.json')['small:'+e.thumbnail]||require('./media.json')[e.photos[0]],root=p?'':'../'
- return '<picture>'+(a.avif?'<source type="image/avif" srcset="'+root+a.avif+'">':'')+'<img width="'+a.width+'" height="'+a.height+'" src="'+root+a.webp+'" alt="Двигатель '+esc(e.code)+'" loading="lazy" class="h-52 w-full object-contain object-center sm:h-60"></picture>'
+ const a=e.gallery[0],root=p?'':'../'
+ return '<picture>'+(a.avif?'<source type="image/avif" srcset="'+root+a.avif+'">':'')+'<img width="'+a.width+'" height="'+a.height+'" src="'+root+a.webp+'" alt="'+esc(a.alt)+'" loading="lazy" class="h-52 w-full object-contain object-center sm:h-60"></picture>'
  }
  function card(e,p=''){
  const href=e?p+e.url:'#',status=e?.status||'Уточнить наличие'
  const available=status==='В наличии'
  const price=e?.price>0?e.price.toLocaleString('ru')+' ₽':'Цена по запросу'
  const data=e?esc(e.code+' ('+e.id+')'):''
- const photo=(e?.thumbnail||e?.photos?.length)?picture(e,p):`<span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M9 20h9l6-8h29v26l-9 8H23l-6-7H9zM2 21v17M2 29h7M53 24h8m0-8v22M36 12V5M25 5h22"/><path d="M34 17l-7 13 7 1-2 10 8-14-7-1z" fill="currentColor" stroke="none"/></svg>Фото по запросу</span>`
+ const photo=e?.gallery?.length?picture(e,p):`<span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M9 20h9l6-8h29v26l-9 8H23l-6-7H9zM2 21v17M2 29h7M53 24h8m0-8v22M36 12V5M25 5h22"/><path d="M34 17l-7 13 7 1-2 10 8-14-7-1z" fill="currentColor" stroke="none"/></svg>Фото по запросу</span>`
  const spec=(name,value,cls)=>`<div><dt>${name}</dt><dd class="${cls}">${esc(value||'По запросу')}</dd></div>`
  return `<article class="glass-card motor-tile">
  <div class="motor-top"><span class="motor-id">${e?'Арт. '+esc(e.id):''}</span><span class="motor-state ${available?'ready':''}">${esc(status)}</span></div>

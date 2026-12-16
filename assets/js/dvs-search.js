@@ -1,6 +1,8 @@
 const aliases={'мерседес':'mercedes','мерседесбенц':'mercedesbenz','фольцваген':'vw','хёндай':'hyundai','хундай':'hyundai','ситроен':'citroen','субару':'subaru','хонда':'honda','шевроле':'chevrolet','лексус':'lexus','фольц':'vw','пежо':'peugeot','мицубиси':'mitsubishi','вольво':'volvo','лендровер':'landrover','сузуки':'suzuki','тигуан':'tiguan','камри':'camry','астра':'astra','зафира':'zafira','круз':'cruze','лансер':'lancer','королла':'corolla','поло':'polo','октавия':'octavia','гольф':'golf','газель':'gazel','солярис':'solaris','рио':'rio','фабия':'fabia','прадо':'prado','икстреил':'xtrail','рав4':'rav4','ниссан':'nissan','нисан':'nissan','кашкай':'qashqai','кашкаи':'qashqai','икстрейл':'xtrail','хтрейл':'xtrail','тойота':'toyota','тоёта':'toyota','форд':'ford','фокус':'focus','мазда':'mazda','опель':'opel','киа':'kia','хендай':'hyundai','фольксваген':'vw','volkswagen':'vw','шкода':'skoda','бмв':'bmw','ауди':'audi','рено':'renault','митсубиси':'mitsubishi'}
 
 Object.assign(aliases,{infinity:'infiniti',инфинити:'infiniti',
+ серена:'serena',дуалис:'dualis',блюберд:'bluebird',блюбирд:'bluebird',блуберд:'bluebird',силфи:'sylphy',сильфи:'sylphy',лафеста:'lafesta',джой:'joy',ланди:'landy',лэнди:'landy',кашкай2:'qashqai2',нв200:'nv200',
+ рог:'rogue',роуг:'rogue',кикс:'kicks',альтима:'altima',алтима:'altima',
  альфа:'alfa',ромео:'romeo',альфаромео:'alfaromeo',купра:'cupra',дачия:'dacia',фиат:'fiat',лянча:'lancia',ланча:'lancia',мини:'mini',порше:'porsche',сеат:'seat',смарт:'smart',инфинити:'infiniti',ягуар:'jaguar',хенде:'hyundai',хундай:'hyundai',киа:'kia',кия:'kia',шкода:'skoda',фолькс:'vw',фв:'vw',мерс:'mercedes',мицубиши:'mitsubishi',митсубиши:'mitsubishi',бенц:'benz',ленд:'land',ровер:'rover',
  трейл:'trail',икс:'x',хтреил:'xtrail',хтрейл:'xtrail',сентра:'sentra',жук:'juke',джук:'juke',тида:'tiida',тиида:'tiida',мурано:'murano',ноут:'note',альмера:'almera',алмера:'almera',тино:'tino',примера:'primera',примьера:'primera',теана:'teana',патфайндер:'pathfinder',авенсис:'avensis',аурис:'auris',рав:'rav',рав4:'rav4',пассат:'passat',туарег:'touareg',суперб:'superb',йети:'yeti',транзит:'transit',мондео:'mondeo',фиеста:'fiesta',куга:'kuga',инсигния:'insignia',корса:'corsa',авео:'aveo',аутлендер:'outlander',асх:'asx',соренто:'sorento',старекс:'starex',гранд:'grand',портер:'porter',бонго:'bongo',либеро:'libero',евро:'euro',евро3:'euro3',евро4:'euro4',евро5:'euro5',евро6:'euro6',porter2:'porterii',портер2:'porterii',bongo3:'bongoiii',бонго3:'bongoiii',спортейдж:'sportage',сид:'ceed',санта:'santa',фе:'fe',сантафе:'santafe',карнивал:'carnival',спектра:'spectra',каренс:'carens',карэнс:'carens',шума:'shuma',сефия:'sephia',сефиа:'sephia',ментор:'mentor',с6д:'s6d',с6d:'s6d',туссан:'tucson',логан:'logan',дастер:'duster',меган:'megane',сценик:'scenic',форестер:'forester',дискавери:'discovery',рендж:'range',спорт:'sport',цивик:'civic',аккорд:'accord'
 })
@@ -22,7 +24,13 @@ function terms(q){
  }).filter(a=>a.length)
 }
 function createSearch(rows){
- const all=rows.map(r=>({r,code:key(r[2]),text:[...r.slice(0,4),r[5]||''].map(key).join(' ')+' '+(r[4]?.includes('.html')?'dvs'+key(r[4].split('#')[0].slice(0,-5).replace(/^dvs-/,''))+' dvs'+key(r[0]+r[2]):'')}))
+ const all=rows.map(r=>{
+  // A shared page can have another make in its URL. Only match the URL as an article number.
+  const slug=r[4]?.split('#')[0]
+  const sku=slug?.endsWith('.html')?'dvs'+key(slug.slice(0,-5).replace(/^dvs-/,'')):''
+  const text=[...r.slice(0,4),r[5]||''].map(key).join(' ')+(sku?' dvs'+key(r[0]+r[2]):'')
+  return {r,code:key(r[2]),text,sku}
+ })
  const byBrand=new Map()
  for(const a of all){if(!byBrand.has(a.r[0]))byBrand.set(a.r[0],[]);byBrand.get(a.r[0]).push(a)}
  let last,found
@@ -30,7 +38,7 @@ function createSearch(rows){
  const words=terms(q),c=key(code)
  const narrow=last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
  const pool=narrow?found:brand?byBrand.get(brand)||[]:all
- found=pool.filter(a=>(!model||a.r[1]===model)&&a.code.includes(c)&&words.every(group=>group.some(w=>a.text.includes(w))))
+ found=pool.filter(a=>(!model||a.r[1]===model)&&a.code.includes(c)&&words.every(group=>group.some(w=>a.text.includes(w)||a.sku.startsWith(w))))
  last={brand,model,c,words}
  return found.map(a=>a.r)
  }
@@ -184,8 +192,13 @@ function renderCards(grid,index){
  title.href=card.querySelector('.motor-photo').href=card.querySelector('.more').href=href
  // Reference matches share the photo, but not stock status or pricing.
  const owner=products.get(owners.get(r[4]))
- const picture=owner&&$('item-'+owner.id)?.content.querySelector('picture')
- if(picture)card.querySelector('.motor-photo').replaceChildren(picture.cloneNode(true))
+ const source=owner&&$('item-'+owner.id)?.content
+ const picture=source?.querySelector('picture')
+ if(picture){
+  card.querySelector('.motor-photo').replaceChildren(picture.cloneNode(true))
+  const warehouse=source.querySelector('.motor-location')?.textContent
+  if(warehouse)card.querySelector('.motor-location').textContent='Склад предложения · '+warehouse
+ }
  const sku=r.id
  card.querySelector('.motor-state').textContent=r.status
  card.querySelector('.motor-id').textContent='Арт. '+sku

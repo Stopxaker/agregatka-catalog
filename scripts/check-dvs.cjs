@@ -1,6 +1,7 @@
 const fs=require('fs'),assert=require('assert'),vm=require('vm')
 process.chdir(__dirname+'/..')
 const read=p=>fs.readFileSync(p,'utf8')
+const previewFor=code=>require('./catalog.json').products.find(p=>p.code===code&&p.thumbnail).thumbnail
 global.window={}
 require('../assets/js/dvs-data.js')
 const rows=window.dvsRows.map(r=>[...r.slice(0,4),r[4].split('#')[0]]),cat=read('dvigateli/index.html'),map=read('sitemap.xml'),titles=new Set()
@@ -19,12 +20,12 @@ for(const html of [cat,read('index.html')]){
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:html===cat?'':'dvigateli/'},replaceChildren(){this.value='';this.cards=[]},add(){},append(c){this.cards.push(c)},scrollIntoView(){}}
  for(const el of Object.values(els))el.content={cloneNode(){return {querySelector(k){return this[k]??={replaceChildren(src){this.src=src}}}}}}
  for(const e of window.dvsStock){assert(html.includes('id="item-'+e.id+'"'));assert(html.includes('href="'+els.dvsGrid.dataset.prefix+e.url+'"'));for(const f of e.files)assert.equal(f,e.url)}
- for(const e of [...window.dvsStock,{id:'DVS-CAXA'}]){
+ for(const e of [...window.dvsStock,{id:'DVS-CAXA'},{id:'DVS-NISSAN-MR20DD'}]){
   const block=html.split('id="item-'+e.id+'"')[1].split('</template>')[0]
   const src=block.match(/<img [^>]*src="([^"]+)"/)?.[1]
   const template=els['item-'+e.id].content,clone=template.cloneNode
   template.cloneNode=()=>Object.assign(clone(),{templateHref:block.match(/<h3><a href="([^"]+)"/)?.[1],preview:src})
-  els['item-'+e.id].content.querySelector=()=>src?{cloneNode:()=>src}:null
+  els['item-'+e.id].content.querySelector=k=>k==='.motor-location'?{textContent:block.match(/class="motor-location">([^<]+)/)?.[1]}:src?{cloneNode:()=>src}:null
  }
  const handlers={}
  Object.assign(els.dvsGrid,{clientWidth:340,style:{},classList:{add(){},remove(){}},addEventListener(k,f){handlers[k]=f},setPointerCapture(){}})
@@ -74,7 +75,7 @@ for(const html of [cat,read('index.html')]){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
   assert.equal(els.dvsGrid.cards[0].templateHref,els.dvsGrid.dataset.prefix+'nissan-yd22ddti.html')
-  assert(els.dvsGrid.cards[0].preview.endsWith('assets/yd22ddti/yd22ddti-preview.webp'))
+  assert(els.dvsGrid.cards[0].preview.endsWith(previewFor('YD22DDTi')))
  }
  for(const query of ['YD22ETi','DVS-NISSAN-YD22ETI','Икс-Трейл 114 YD22ETi','X-Trail T30 114']){
   els.resetDvs.onclick()
@@ -90,22 +91,39 @@ for(const html of [cat,read('index.html')]){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
   assert(els.dvsGrid.cards[0]['h3 a'].href.endsWith('nissan-yd22ddti.html#fit-title'))
+  assert.equal(els.dvsGrid.cards[0]['.motor-location'].textContent,'Склад предложения · Москва')
   els.scope.value='stock';els.scope.onchange();count(0)
  }
- els.resetDvs.onclick()
- els.filterSearch.value='Nissan Qashqai J11 MR20DE';els.filterSearch.oninput();count(1)
- assert(els.dvsGrid.cards[0]['h3 a'].href.endsWith('#fit-title'))
- els.scope.value='stock';els.scope.onchange();count(0)
- for(const [make,model,code] of [['Nissan','Qashqai J11','MR20DE'],['Infiniti','ESQ','HR16DE'],['Infiniti','FX35','VQ35DE']]){
+ for(const query of ['Nissan Qashqai J11 MR20DE','Serena C26 MR20DE','Bluebird U14 MR20DE','Bluebird Sylphy G10 MR20DE','X-Trail T32 MR20DE','Suzuki Landy C26 MR20DE']){
+  els.resetDvs.onclick()
+  els.filterSearch.value=query;els.filterSearch.oninput();count(0)
+ }
+ for(const query of ['Nissan Qashqai J11','Ниссан Кашкай J11-FL','Qashqai J11-FL2','Икс-Трейл HNT32','Ниссан Серена FC26','Serena HFC26','Serena GFNC27','Serena FNC28','Сузуки Лэнди SNC26','Landy SHC26','Suzuki Landy SGNC27','Роуг Спорт J11','Rogue Hybrid T32H','Сентра B18','Sentra B19','Кикс P16','Альтима L34','Теана L33-FL','Teana L34']){
+  els.resetDvs.onclick()
+  els.filterSearch.value=query+' MR20DD';els.filterSearch.oninput();count(1)
+  assert.equal(els.dvsGrid.cards[0].templateHref,els.dvsGrid.dataset.prefix+'nissan-mr20dd.html',query)
+  assert(els.dvsGrid.cards[0].preview.endsWith(previewFor('MR20DD')),query)
+ }
+ for(const query of ['Serena C25','Serena e-POWER','Suzuki Landy C25','Nissan Landy','Suzuki Serena','X-Trail T31','Qashqai J10','Sentra B17','Rogue Sport T32','Teana L33T']){
+  els.resetDvs.onclick()
+  els.filterSearch.value=query+' MR20DD';els.filterSearch.oninput();count(0)
+ }
+ for(const query of ['Ниссан Серена CNC25','Дуалис KNJ10','Блюберд Силфи KG11','Лафеста NB30','Сузуки Лэнди SNC25','Кашкай+2 JJ10','Сентра B17','Теана L33T','NV200 M20X']){
+  els.resetDvs.onclick()
+  els.filterSearch.value=query+' MR20DE';els.filterSearch.oninput();count(1)
+  assert(els.dvsGrid.cards[0]['h3 a'].href.endsWith('mp-1152.html#fit-title'),query)
+  els.scope.value='stock';els.scope.onchange();count(0)
+ }
+ for(const [make,model,code] of [['Nissan','Serena C25','MR20DE'],['Suzuki','Landy C25','MR20DE'],['Infiniti','ESQ','HR16DE'],['Infiniti','FX35','VQ35DE']]){
   els.resetDvs.onclick()
   els.filterBrand.value=make;els.filterBrand.onchange()
   els.filterSearch.value=model+' '+code;els.filterSearch.oninput();count(1)
-  assert(els.dvsGrid.cards[0]['.motor-photo'].src.endsWith('/'+code.toLowerCase()+'-preview.webp'))
+  assert(els.dvsGrid.cards[0]['.motor-photo'].src.endsWith(previewFor(code)))
  }
  for(const [query,n] of [['cax',2],['CAXA',1],['DVS-SEAT-CAXA',1],['Audi Toledo CAXA',0],['VW Golf CAXA',1],['Seat Toledo CAXA',1]]){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(n)
-  if(n===1){const card=els.dvsGrid.cards[0];assert.equal(card.templateHref,els.dvsGrid.dataset.prefix+'dvs-caxa.html');assert(card.preview.endsWith('assets/caxa/caxa-preview.webp'))}
+  if(n===1){const card=els.dvsGrid.cards[0];assert.equal(card.templateHref,els.dvsGrid.dataset.prefix+'dvs-caxa.html');assert(card.preview.endsWith(previewFor('CAXA')))}
  }
  for(const id of ['DV-4B11','DV-4B12','DV-B4164T']){
  const product=window.dvsStock.find(e=>e.id===id)
@@ -132,7 +150,7 @@ for(const html of [cat,read('index.html')]){
  els.scope.value='request';els.scope.onchange();count(1)
  els.heroSearchInput.value='Chevrolet Astra';window.jumpToCatalogSearch();count(0)
  els.heroSearchInput.value='nissan xtrail mr-20dd';window.jumpToCatalogSearch();count(1)
- assert.equal(els.dvsGrid.cards[0]['h3 a'].href,els.dvsGrid.dataset.prefix+'nissan-mr20dd.html')
+ assert.equal(els.dvsGrid.cards[0].templateHref,els.dvsGrid.dataset.prefix+'nissan-mr20dd.html')
  els.resetDvs.onclick();els.filterBrand.value='Nissan';els.filterBrand.onchange();els.filterCode.value='mr20de';els.filterCode.oninput();count(1);assert(!els.dvsGrid.cards[0]['h3 a'])
  els.filterModel.value='X-Trail';els.filterModel.onchange();count(1)
  assert(els.generation.options.some(o=>o.value==='X-Trail T31'))

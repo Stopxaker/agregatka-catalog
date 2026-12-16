@@ -19,6 +19,7 @@ for(let i=0;i<50;i++)for(const q of ['n','ni','nis','niss','nissa','nissan'])loo
 console.log('300 lookups ms',Math.round(performance.now()-start),'index gzip bytes',z.gzipSync(read('assets/js/dvs-data.js')).length)
 const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
 const paths=new Set(),bad=new Set()
+const legacyPhotos=require('./legacy-photos.json')
 const searchAssets=['assets/js/dvs-data.js','assets/js/dvs-search.js'].map(file=>
  file+'?v='+require('node:crypto').hash('sha256',read(file).replaceAll('\r\n','\n')).slice(0,10))
 for(const file of files){
@@ -35,13 +36,18 @@ for(const file of files){
  assert.equal((s.match(/rel="stylesheet"/g)||[]).length,1,file)
  assert(!/fonts\.googleapis|cdn\.tailwindcss|search-index\.js|engine-catalog\.js|catalog-search\.js|<style>/.test(s),file)
  assert(s.includes('inter-cyrillic-wght-normal.woff2'),file)
- for(const m of s.matchAll(/(?:href|src|srcset)="([^"#?]+)[^"]*"/g)){
- const value=m[1]
+ for(const [,attribute,raw] of s.matchAll(/\b(href|src|srcset)="([^"]+)"/g)){
+ const targets=attribute==='srcset'?raw.split(',').map(part=>part.trim().split(/\s+/)[0]):[raw]
+ for(const target of targets){
+ const value=target.split(/[?#]/)[0]
+ if(!value)continue
  if(/^(?:https?:|tel:|mailto:|data:|\/\/)/.test(value))continue
  const p=require('path').join(require('path').dirname(file),value)
+ assert(!Object.hasOwn(legacyPhotos,p.replaceAll('\\','/')),file+' uses old image URL '+p)
  if(paths.has(p))continue
  paths.add(p)
  if(!fs.existsSync(p))bad.add(file+' '+p)
+ }
  }
 }
 console.log(files.length,'pages',paths.size,'links',bad.size,'broken',[...bad].slice(0,6))

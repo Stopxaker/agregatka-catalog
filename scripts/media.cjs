@@ -2,6 +2,7 @@ const fs = require('node:fs')
 const sharp = require('sharp')
 process.chdir(__dirname + '/..')
 const { products } = require('./catalog.json')
+const { photoFiles } = require('./photo-names.cjs')
 
 async function buildMedia() {
   const map = {}
@@ -9,16 +10,11 @@ async function buildMedia() {
   for (const product of products) {
     const { id, thumbnail, photos } = product
     if (!thumbnail && !photos.length) continue
-    const code = product.code.trim().split(/\s/)[0].toLowerCase().replace(/-/g, '')
-    if (!/^[a-z0-9]+$/.test(code) || folders.has(code)) {
-      throw Error('Invalid or duplicate photo folder for ' + id)
-    }
-    folders.add(code)
-    const base = 'assets/' + code + '/' + code + '-'
-    for (const [i, file] of [thumbnail, ...photos].entries()) {
+    const { folder, files } = photoFiles(product)
+    if (folders.has(folder)) throw Error('Duplicate photo folder for ' + id)
+    folders.add(folder)
+    for (const [i, file] of files.entries()) {
       if (!i && !file) continue
-      const expected = base + (i || 'preview') + '.webp'
-      if (file !== expected) throw Error(id + ' expected ' + expected)
       if (!fs.existsSync(file)) {
         const inputs = ['png', 'jpg', 'jpeg'].map(ext => file.slice(0, -4) + ext).filter(f => fs.existsSync(f))
         if (inputs.length !== 1) throw Error('Expected one source for ' + file)
@@ -30,7 +26,7 @@ async function buildMedia() {
       const { width, height, format } = await sharp(file).metadata()
       if (format !== 'webp') throw Error('Invalid WebP ' + file)
       const item = { webp: file, width, height }
-      const alt = base + 'preview.avif'
+      const alt = file.slice(0, -4) + 'avif'
       if (!i && fs.existsSync(alt)) {
         const a = await sharp(alt).metadata()
         if (width !== a.width || height !== a.height) throw Error('Invalid preview ' + alt)

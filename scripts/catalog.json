@@ -24,7 +24,7 @@
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Москва",
+   "warehouse": "Москва / Владивосток",
    "mileage": "66 000 км",
    "compression": [
     "13.4",
@@ -172,8 +172,8 @@
    "type": "transmission",
    "stockItem": true,
    "url": "jf011e.html",
-   "brand": "Nissan / Infiniti",
-   "code": "JF011E 4WD",
+   "brand": "Nissan",
+   "code": "JF011E",
    "models": "Nissan Qashqai, X-Trail, Serena",
    "volume": "",
    "price": 90000,
@@ -196,8 +196,99 @@
    "endoscopy": "",
    "completeness": "",
    "docs": "ГТД, гарантия 30 дней",
-   "fitments": [],
-   "fitment": "MR20DE, 2.0 л (141 л.с.)"
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10",
+     "engine": "MR20DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10",
+     "engine": "MR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "offer": true
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10-FL",
+     "engine": "MR20DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10-FL",
+     "engine": "MR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "offer": true
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31",
+     "engine": "MR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
+     "offer": true
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31",
+     "engine": "QR25DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31-FL",
+     "engine": "MR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
+     "offer": true
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31-FL",
+     "engine": "QR25DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Serena C25",
+     "engine": "MR20DE",
+     "drive": "4WD",
+     "source": "https://at-manuals.com/transmission/serena/",
+     "offer": true
+    },
+    {
+     "brand": "Nissan",
+     "model": "Juke F15",
+     "engine": "MR16DDT",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+    },
+    {
+     "brand": "Renault Samsung",
+     "model": "QM5",
+     "engine": "QR25DE",
+     "drive": "2WD",
+     "source": "https://www.transakpp.ru/232/opredelenie-akpp.html?manufacturer=samsung"
+    }
+   ],
+   "fitment": "MR20DE, 2.0 л (141 л.с.)",
+   "offerEngine": "MR20DE",
+   "offerDrive": "4WD",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "RE0F10A"
+   ],
+   "description": "Вариатор Jatco JF011E в этом исполнении предназначен для полноприводного Nissan с двигателем MR20DE 2,0 л. У Nissan встречается обозначение RE0F10A. Для Qashqai J10 с передним приводом, X-Trail 2,5 и Juke с турбомотором требуются другие исполнения. Перед заказом сверим полный номер на корпусе и VIN или номер кузова."
   },
   {
    "id": "MP-1140",
@@ -208,7 +299,7 @@
    "code": "AODA",
    "models": "Ford Focus II, Focus C-Max",
    "volume": "2.0 л Duratec HE (145 л.с.)",
-   "price": 74000,
+   "price": null,
    "status": "В наличии",
    "thumbnail": "assets/aoda/ford-aoda-2-0.webp",
    "photos": [
@@ -315,7 +406,7 @@
    "code": "276DT Euro 4",
    "models": "Land Rover Discovery 3 / 4, Range Rover Sport; Jaguar S-Type, XF, XJ",
    "volume": "2.7 л TDV6 (190 л.с.)",
-   "price": 220000,
+   "price": 229000,
    "status": "В наличии",
    "thumbnail": "assets/276dt/land-rover-276dt-2-7.webp",
    "photos": [
@@ -528,7 +619,7 @@
    ],
    "fuel": "Бензин",
    "origin": "Япония (аукцион USS)",
-   "warehouse": "Москва",
+   "warehouse": "Москва / Владивосток",
    "mileage": "74 000 км",
    "compression": [
     "13.2",
@@ -582,7 +673,7 @@
    ],
    "fuel": "Бензин",
    "origin": "Южная Корея",
-   "warehouse": "Москва",
+   "warehouse": "Москва / Владивосток",
    "mileage": "58 700 км",
    "compression": [
     "16.6",
@@ -622,8 +713,8 @@
    "code": "CAWA",
    "models": "VW Tiguan I",
    "volume": "2.0 л TSI (170 л.с.)",
-   "price": 168000,
-   "status": "В пути",
+   "price": 150000,
+   "status": "В наличии",
    "thumbnail": "assets/cawa/volkswagen-cawa-2-0.webp",
    "photos": [
     "assets/cawa/volkswagen-cawa-shkivy.webp",
@@ -671,8 +762,8 @@
    "code": "D4HB",
    "models": "Kia Sorento XM, Hyundai Santa Fe, Kia Carnival",
    "volume": "2.2 л CRDi (197 л.с.)",
-   "price": 195000,
-   "status": "В пути",
+   "price": 394000,
+   "status": "В наличии",
    "thumbnail": "assets/d4hb/hyundai-d4hb-2-2.webp",
    "photos": [
     "assets/d4hb/hyundai-d4hb-shkivy.webp",
@@ -685,7 +776,7 @@
    ],
    "fuel": "Дизель",
    "origin": "Южная Корея",
-   "warehouse": "Москва",
+   "warehouse": "Минск",
    "mileage": "88 000 км",
    "compression": [
     "29.0",
@@ -910,7 +1001,7 @@
    "code": "1ZR-FE",
    "models": "Toyota Corolla E150, Auris E150",
    "volume": "1.6 л",
-   "price": 105000,
+   "price": 98000,
    "status": "В наличии",
    "thumbnail": "assets/1zrfe/toyota-1zrfe-1-6.webp",
    "photos": [
@@ -923,7 +1014,7 @@
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Москва",
+   "warehouse": "Москва / Владивосток",
    "mileage": "61 270 км",
    "compression": [
     "12.8",
@@ -963,7 +1054,7 @@
    "code": "1AZ-FE",
    "models": "Toyota RAV4 XA20/XA30, Camry XV30/XV40, Avensis Verso XM20",
    "volume": "2.0 л",
-   "price": null,
+   "price": 99000,
    "status": "В наличии",
    "thumbnail": "assets/1azfe/toyota-1azfe-2-0.webp",
    "photos": [
@@ -1038,7 +1129,7 @@
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Москва",
+   "warehouse": "Москва / Владивосток",
    "mileage": "61400 км",
    "compression": [
     "14.5",
@@ -1084,7 +1175,7 @@
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Москва",
+   "warehouse": "Москва / Владивосток",
    "mileage": "68100 км",
    "compression": [
     "14.6",
@@ -1138,7 +1229,7 @@
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Москва",
+   "warehouse": "Москва / Владивосток",
    "mileage": "71420 км",
    "compression": [
     "14.4",
@@ -1210,7 +1301,7 @@
    "code": "204PT",
    "models": "Land Rover Freelander 2, Range Rover Evoque L538",
    "volume": "2.0 л Turbo",
-   "price": null,
+   "price": 170000,
    "status": "В наличии",
    "thumbnail": "assets/204pt/land-rover-204pt-2-0.webp",
    "photos": [
@@ -1288,7 +1379,7 @@
    "code": "508PS",
    "models": "Range Rover L322, Range Rover Sport L320",
    "volume": "5.0 л V8 с компрессором",
-   "price": null,
+   "price": 712000,
    "status": "В наличии",
    "thumbnail": "assets/508ps/land-rover-508ps-5-0.webp",
    "photos": [
@@ -1367,8 +1458,8 @@
    "code": "A5D",
    "models": "Kia Rio I (DC)",
    "volume": "1.5 л",
-   "price": null,
-   "status": "В пути",
+   "price": 90000,
+   "status": "В наличии",
    "thumbnail": "assets/a5d/kia-a5d-1-5.webp",
    "photos": [
     "assets/a5d/kia-a5d-grm.webp",
@@ -1381,7 +1472,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "84 680 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1399,8 +1490,8 @@
    "code": "S6D",
    "models": "Kia Spectra SD",
    "volume": "1.6 л (101 л.с.)",
-   "price": null,
-   "status": "В пути",
+   "price": 94000,
+   "status": "В наличии",
    "thumbnail": "assets/s6d/kia-s6d-1-6.webp",
    "photos": [
     "assets/s6d/kia-s6d-privod.webp",
@@ -1413,7 +1504,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "104 200 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1463,8 +1554,8 @@
    "code": "AWT",
    "models": "Volkswagen Passat B5, Skoda Superb I",
    "volume": "1.8 л Turbo",
-   "price": null,
-   "status": "В пути",
+   "price": 90000,
+   "status": "В наличии",
    "thumbnail": "assets/awt/volkswagen-awt-1-8.webp",
    "photos": [
     "assets/awt/volkswagen-awt-generator.webp",
@@ -1476,7 +1567,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "67 460 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1510,8 +1601,8 @@
    "code": "AWM",
    "models": "Volkswagen Passat B5",
    "volume": "1.8 л Turbo",
-   "price": null,
-   "status": "В пути",
+   "price": 90000,
+   "status": "В наличии",
    "thumbnail": "assets/awm/volkswagen-awm-1-8.webp",
    "photos": [
     "assets/awm/volkswagen-awm-grm.webp",
@@ -1527,7 +1618,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "68 640 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1553,8 +1644,8 @@
    "code": "BSE",
    "models": "Volkswagen Golf V, Skoda Octavia II",
    "volume": "1.6 л",
-   "price": null,
-   "status": "В пути",
+   "price": 78000,
+   "status": "В наличии",
    "thumbnail": "assets/bse/volkswagen-bse-1-6.webp",
    "photos": [
     "assets/bse/volkswagen-bse-grm.webp",
@@ -1570,7 +1661,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "69 370 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1644,8 +1735,8 @@
    "code": "BZB",
    "models": "Volkswagen Passat B6, Skoda Octavia II",
    "volume": "1.8 л TSI",
-   "price": null,
-   "status": "В пути",
+   "price": 148000,
+   "status": "В наличии",
    "thumbnail": "assets/bzb/volkswagen-bzb-1-8.webp",
    "photos": [
     "assets/bzb/volkswagen-bzb-torets-i-disk.webp",
@@ -1661,7 +1752,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "68 340 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1678,8 +1769,8 @@
    "code": "CDAA",
    "models": "Volkswagen Passat B6 и B7, Audi A3 8P, Skoda Octavia II",
    "volume": "1.8 л TSI (160 л.с.)",
-   "price": null,
-   "status": "В пути",
+   "price": 150000,
+   "status": "В наличии",
    "thumbnail": "assets/cdaa/volkswagen-cdaa-1-8.webp",
    "photos": [
     "assets/cdaa/volkswagen-cdaa-storona-generatora.webp",
@@ -1695,7 +1786,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "84 460 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1753,8 +1844,8 @@
    "code": "CDAB",
    "models": "Volkswagen Passat B7 и Passat CC, Skoda Octavia II, Superb II, Yeti I",
    "volume": "1.8 л TSI (152 л.с.)",
-   "price": null,
-   "status": "В пути",
+   "price": 150000,
+   "status": "В наличии",
    "thumbnail": "assets/cdab/volkswagen-cdab-1-8.webp",
    "photos": [
     "assets/cdab/volkswagen-cdab-vpusk.webp",
@@ -1770,7 +1861,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "81 270 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1788,7 +1879,7 @@
    "models": "Subaru Forester XT, Legacy GT",
    "volume": "2.5 л Turbo",
    "price": null,
-   "status": "В пути",
+   "status": "В наличии",
    "thumbnail": "assets/ej255/subaru-ej255-2-5.webp",
    "photos": [
     "assets/ej255/subaru-ej255-hvostovik-kpp.webp",
@@ -1801,8 +1892,8 @@
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Владивосток",
+   "mileage": "61 000 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1820,7 +1911,7 @@
    "models": "Chevrolet Cruze J300, Aveo T300",
    "volume": "1.6 л",
    "price": null,
-   "status": "В пути",
+   "status": "В наличии",
    "thumbnail": "assets/f16d4/chevrolet-f16d4-1-6.webp",
    "photos": [
     "assets/f16d4/chevrolet-f16d4-navesnoe.webp",
@@ -1835,7 +1926,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "64 700 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1854,7 +1945,7 @@
    "models": "Nissan Tiida C11, Note E11",
    "volume": "1.5 л",
    "price": null,
-   "status": "В пути",
+   "status": "В наличии",
    "thumbnail": "assets/hr15de/nissan-hr15de-1-5.webp",
    "photos": [
     "assets/hr15de/nissan-hr15de-vypusk.webp",
@@ -1864,8 +1955,8 @@
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Владивосток",
+   "mileage": "52 700 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1883,7 +1974,7 @@
    "models": "Nissan Qashqai J10, Juke F15",
    "volume": "1.6 л",
    "price": null,
-   "status": "В пути",
+   "status": "В наличии",
    "thumbnail": "assets/hr16de/nissan-hr16de-1-6.webp",
    "photos": [
     "assets/hr16de/nissan-hr16de-klapannaya-kryshka.webp",
@@ -1898,7 +1989,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "61 300 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1966,7 +2057,7 @@
    "models": "Nissan X-Trail T30, X-Trail T31, X-Trail T32, Altima 2.5",
    "volume": "2.5 л",
    "price": null,
-   "status": "В пути",
+   "status": "В наличии",
    "thumbnail": "assets/qr25de/nissan-qr25de-2-5.webp",
    "photos": [
     "assets/qr25de/nissan-qr25de-markirovka-ebu.webp",
@@ -1982,8 +2073,8 @@
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Москва / Владивосток",
+   "mileage": "82 640 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -2274,7 +2365,7 @@
    "models": "Nissan Murano Z50, Nissan 350Z (версии DE)",
    "volume": "3.5 л V6",
    "price": null,
-   "status": "В пути",
+   "status": "В наличии",
    "thumbnail": "assets/vq35de/nissan-vq35de-3-5.webp",
    "photos": [
     "assets/vq35de/nissan-vq35de-vpusknoy-kollektor.webp",
@@ -2288,8 +2379,8 @@
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Москва / Владивосток",
+   "mileage": "84 900 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -2387,8 +2478,8 @@
    "code": "Z6",
    "models": "Mazda 3 BK и BL",
    "volume": "1.6 л",
-   "price": null,
-   "status": "В пути",
+   "price": 78000,
+   "status": "В наличии",
    "thumbnail": "assets/z6/mazda-z6-1-6.webp",
    "photos": [
     "assets/z6/mazda-z6-vpusk.webp",
@@ -2399,8 +2490,8 @@
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Москва / Владивосток",
+   "mileage": "69 460 км",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -4585,7 +4676,7 @@
    "models": "A1 8X, A3 8P",
    "volume": "1.4L TSI",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/caxa/volkswagen-caxa-1-4.webp",
    "photos": [
     "assets/caxa/volkswagen-caxa-vpusk.webp",
@@ -4597,7 +4688,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "71 200 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -4721,7 +4812,7 @@
    "models": "A1 8X, A3 8P",
    "volume": "1.2L TSI",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cbza/volkswagen-cbza-1-2.webp",
    "photos": [
     "assets/cbza/volkswagen-cbza-forsunki.webp",
@@ -4736,7 +4827,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "72 100 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -4772,7 +4863,7 @@
    "models": "A1 8X, A3 8P",
    "volume": "1.2L TSI",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cbzb/volkswagen-cbzb-1-2.webp",
    "photos": [
     "assets/cbzb/volkswagen-cbzb-forsunki.webp",
@@ -4787,7 +4878,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "69 380 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -6319,7 +6410,7 @@
    "models": "A3 8V, A5 8T, TT 8S",
    "volume": "1.8L TFSI / TSI",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cjsa/audi-cjsa-1-8.webp",
    "photos": [
     "assets/cjsa/audi-cjsa-sverhu.webp",
@@ -6328,7 +6419,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "74 900 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -8867,7 +8958,7 @@
    "models": "A4 B8, A5 8T",
    "volume": "1.8L TFSI 170 л.с.",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cjeb/audi-cjeb-1-8.webp",
    "photos": [
     "assets/cjeb/audi-cjeb-markirovka-cje.webp",
@@ -8877,7 +8968,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "68 400 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -8984,7 +9075,7 @@
    "models": "A4 B8, A5 8T, A6 C7",
    "volume": "2.0L TFSI",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cncd/audi-cncd-2-0.webp",
    "photos": [
     "assets/cncd/audi-cncd-kanaly-gbts.webp",
@@ -8994,7 +9085,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "71 640 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -25710,7 +25801,7 @@
    "models": "Focus DYB, C-Max DXA, Grand C-Max DXA",
    "volume": "1.5L EcoBoost (150 л.с.)",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/m8da/ford-m8da-1-5.webp",
    "photos": [
     "assets/m8da/ford-m8da-maslozalivnaya-gorlovina.webp",
@@ -25720,7 +25811,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "72 980 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -25827,7 +25918,7 @@
    "models": "C-Max DXA, Focus DYB",
    "volume": "1.6L Ti-VCT",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/pnda/ford-pnda-1-6.webp",
    "photos": [
     "assets/pnda/ford-pnda-blok.webp",
@@ -25839,7 +25930,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "68 430 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -33425,8 +33516,8 @@
    "code": "G4EC",
    "models": "Accent LC",
    "volume": "1.5L MPI (Alpha II)",
-   "price": null,
-   "status": "Уточнить наличие",
+   "price": 64000,
+   "status": "В наличии",
    "thumbnail": "assets/g4ec/hyundai-g4ec-1-5.webp",
    "photos": [
     "assets/g4ec/hyundai-g4ec-shkiv.webp",
@@ -33437,7 +33528,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "74 000 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -33648,7 +33739,7 @@
    "models": "Accent RB, Avante HD, Elantra HD, i20 PB, i30 FD, i30 FD-FL, ix20 JC, Solaris RB",
    "volume": "1.6L MPI (Gamma)",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/g4fc/hyundai-g4fc-1-6.webp",
    "photos": [
     "assets/g4fc/hyundai-g4fc-perednyaya-kryshka.webp",
@@ -33662,7 +33753,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "78 000 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -33968,8 +34059,8 @@
    "code": "G6BA",
    "models": "Hyundai Coupe GK, Hyundai Tiburon GK, Hyundai Santa Fe SM, Hyundai Sonata EF-FL, Hyundai Trajet FO, Hyundai Tucson JM, Kia Sportage KM, Kia Magentis GD, Kia Optima GD, Kia Opirus GH",
    "volume": "2.7L V6 (Delta)",
-   "price": null,
-   "status": "Уточнить наличие",
+   "price": 98000,
+   "status": "В наличии",
    "thumbnail": "assets/g6ba/hyundai-g6ba-2-7.webp",
    "photos": [
     "assets/g6ba/hyundai-g6ba-kryshka.webp",
@@ -33983,7 +34074,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "84 600 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -34562,7 +34653,7 @@
    "models": "H-1 A1, H-1 TQ, H-1 TQ-FL, Starex A1, Grand Starex TQ, i800 TQ, iLoad TQ, iMax TQ, Porter II, H-100, Libero SR, H350",
    "volume": "2.5L CRDi",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/d4cb/hyundai-d4cb-2-5.webp",
    "photos": [
     "assets/d4cb/hyundai-d4cb-ventilyator.webp",
@@ -34576,8 +34667,8 @@
    ],
    "fuel": "Дизель",
    "origin": "",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Москва / Минск / Владивосток",
+   "mileage": "54 900 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -35758,7 +35849,7 @@
    "models": "Creta GS, Creta SU2, Elantra MD, Elantra AD, i40 VF, ix25 GS, ix35 LM-FL, Mistra CF, Sonata LF, Sonata DN8, Tucson TL",
    "volume": "2.0L MPI (Nu)",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/g4na/hyundai-g4na-2-0.webp",
    "photos": [
     "assets/g4na/hyundai-g4na-s-korobkoy.webp",
@@ -35772,7 +35863,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "68 600 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -36711,7 +36802,7 @@
    "models": "Hyundai Sonata NF-FL, Hyundai Sonata YF, Hyundai ix35 LM, Hyundai Tucson LM, Kia Cerato TD, Kia Forte TD, Kia K5 TF, Kia Magentis MG, Kia Optima TF, Kia Sportage SL",
    "volume": "2.0L MPI (Theta II)",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/g4kd/hyundai-g4kd-2-0.webp",
    "photos": [
     "assets/g4kd/hyundai-g4kd-vypusk.webp",
@@ -36724,7 +36815,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "74 380 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -43322,8 +43413,8 @@
    "code": "LF-VE",
    "models": "3 BK, 3 BL, 5 CR, 5 CW, 6 GH, Axela BK, Axela BL, Atenza GG, Atenza GH, Premacy CR, Premacy CW, MX-5 NC, Miata NC, Roadster NC",
    "volume": "2.0L MZR (щуп в голову)",
-   "price": null,
-   "status": "Уточнить наличие",
+   "price": 74000,
+   "status": "В наличии",
    "thumbnail": "assets/lfve/mazda-lfve-2-0.webp",
    "photos": [
     "assets/lfve/mazda-lfve-vpusk.webp",
@@ -43341,7 +43432,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "64 820 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -47872,7 +47963,7 @@
    "models": "ASX GA, Lancer CY",
    "volume": "1.6L MIVEC",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/4a92/mitsubishi-4a92-1-6.webp",
    "photos": [
     "assets/4a92/mitsubishi-4a92-krepleniya-bloka.webp",
@@ -47885,7 +47976,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "62 380 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -49180,7 +49271,7 @@
    "models": "Almera N16, Almera N16-FL, Primera P12, AD Y11, Almera Tino V10, Avenir W11, Bluebird U14, Bluebird Sylphy G10, Expert W11, Primera P11, Primera Camino P11, Pulsar N16, Sentra B15, Sunny N16, Tino V10, Wingroad Y11",
    "volume": "1.8L",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/qg18de/nissan-qg18de-1-8.webp",
    "photos": [
     "assets/qg18de/nissan-qg18de-klapannaya-kryshka.webp",
@@ -49193,7 +49284,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "82 970 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -49372,7 +49463,7 @@
    "models": "Nissan Almera N16-FL, Almera Tino V10, X-Trail T30-FL",
    "volume": "2.2 л dCi, 136 л.с. (100 кВт)",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/yd22ddti/nissan-yd22ddti-2-2.webp",
    "photos": [
     "assets/yd22ddti/nissan-yd22ddti-storona-stsepleniya.webp",
@@ -49386,8 +49477,8 @@
    ],
    "fuel": "Дизель",
    "origin": "Уточняется",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Минск / Москва",
+   "mileage": "102 000 км",
    "compression": [],
    "endoscopy": "Результаты уточняйте у менеджера",
    "completeness": "Состав навесного оборудования уточняйте при заказе",
@@ -50321,7 +50412,7 @@
    "models": "Primera P12, X-Trail T30, X-Trail T30-FL, Serena C24 (TC24 / TNC24), Avenir W11, Liberty M12, Wingroad Y11, Teana J31, Cefiro J31, Caravan E25, Caravan E26, NV350 Caravan E26, Atlas F24",
    "volume": "2.0L",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/qr20de/nissan-qr20de-2-0.webp",
    "photos": [
     "assets/qr20de/nissan-qr20de-vpusk.webp",
@@ -50339,8 +50430,8 @@
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Москва / Владивосток",
+   "mileage": "81 930 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -50846,8 +50937,8 @@
    "code": "MR20DD",
    "models": "Nissan Serena C26–C28, Qashqai J11, X-Trail T32, Rogue Hybrid, Rogue Sport, Sentra, Kicks, Teana, Altima и Suzuki Landy C26–C27",
    "volume": "2,0 л (1997 см³)",
-   "price": null,
-   "status": "Уточнить наличие",
+   "price": 98000,
+   "status": "В наличии",
    "thumbnail": "assets/mr20dd/nissan-mr20dd-2-0.webp",
    "photos": [
     "assets/mr20dd/nissan-mr20dd-privod.webp",
@@ -50864,8 +50955,8 @@
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Москва / Владивосток",
+   "mileage": "52 700 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -70472,7 +70563,7 @@
    "models": "S-Cross I, Swift IV, Swift V-FL, SX4 I, SX4 I-FL, Liana, Grand Vitara JT, Grand Vitara JT-FL, Vitara LY, Vitara LY-FL, Escudo III (3 двери), Escudo IV, S-Cross I-FL, SX4 II, SX4 II-FL, Swift V",
    "volume": "1.6L",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/m16a/suzuki-m16a-1-6.webp",
    "photos": [
     "assets/m16a/suzuki-m16a-kryshka-i-poddon.webp",
@@ -70486,7 +70577,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "66 740 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -71537,7 +71628,7 @@
    "models": "Avensis T250, Corolla E120, Corolla Verso R10",
    "volume": "1.8L",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/1zzfe/toyota-1zzfe-1-8.webp",
    "photos": [
     "assets/1zzfe/toyota-1zzfe-shkiv-kolenvala.webp",
@@ -71553,7 +71644,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "64 200 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -72116,7 +72207,7 @@
    "models": "Corolla E120",
    "volume": "1.4L VVT-i",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/4zzfe/toyota-4zzfe-1-4.webp",
    "photos": [
     "assets/4zzfe/toyota-4zzfe-blok.webp",
@@ -72126,8 +72217,8 @@
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Москва / Владивосток",
+   "mileage": "61 520 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -74109,8 +74200,8 @@
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по агрегату",
-   "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "warehouse": "Владивосток",
+   "mileage": "61 920 км",
    "compression": [],
    "endoscopy": "Данные проверки по запросу",
    "completeness": "Комплектация по фото; состав поставки уточняйте у менеджера",
@@ -82223,7 +82314,7 @@
    "models": "Polo V (6R)",
    "volume": "1.2L TSI",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cbzc/volkswagen-cbzc-1-2.webp",
    "photos": [
     "assets/cbzc/volkswagen-cbzc-forsunki.webp",
@@ -82238,7 +82329,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "64 960 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -85761,7 +85852,7 @@
    "fuel": "Бензин",
    "origin": "Уточняется по агрегату",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "61 400 км",
    "compression": [],
    "endoscopy": "Данные проверки по запросу",
    "completeness": "Комплектация по фото; состав поставки уточняйте у менеджера",
@@ -85860,8 +85951,8 @@
    "code": "CFNA",
    "models": "Polo Sedan (612), Jetta VI (1B), Polo V (6R)",
    "volume": "1.6L MPI 105 л.с.",
-   "price": null,
-   "status": "Уточнить наличие",
+   "price": 84000,
+   "status": "В наличии",
    "thumbnail": "assets/cfna/volkswagen-cfna-1-6.webp",
    "photos": [
     "assets/cfna/volkswagen-cfna-klapannaya-kryshka.webp",
@@ -85872,7 +85963,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "79 000 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -86002,8 +86093,8 @@
    "code": "CFNB",
    "models": "Polo Sedan (612), Jetta VI (1B)",
    "volume": "1.6L MPI 85 л.с.",
-   "price": null,
-   "status": "Уточнить наличие",
+   "price": 84000,
+   "status": "В наличии",
    "thumbnail": "assets/cfnb/volkswagen-cfnb-1-6.webp",
    "photos": [
     "assets/cfnb/volkswagen-cfnb-klapannaya-kryshka.webp",
@@ -86014,7 +86105,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "68 300 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -86049,7 +86140,7 @@
    "models": "A5 8T",
    "volume": "1.8L TFSI 144 л.с.",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cjed/audi-cjed-1-8.webp",
    "photos": [
     "assets/cjed/audi-cjed-markirovka-cje.webp",
@@ -86059,7 +86150,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "71 600 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -86086,7 +86177,7 @@
    "models": "A5 8T",
    "volume": "1.8L TFSI 177 л.с.",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cjee/audi-cjee-1-8.webp",
    "photos": [
     "assets/cjee/audi-cjee-markirovka-cje.webp",
@@ -86096,7 +86187,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "68 390 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -86123,7 +86214,7 @@
    "models": "A4 B8, A5 8T, A5 8F",
    "volume": "1.8L TFSI",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cjea/audi-cjea-1-8.webp",
    "photos": [
     "assets/cjea/audi-cjea-markirovka-cje.webp",
@@ -86133,7 +86224,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "62 700 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -86176,7 +86267,7 @@
    "models": "Q5 8R",
    "volume": "2.0L TFSI 180 л.с.",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cncb/audi-cncb-2-0.webp",
    "photos": [
     "assets/cncb/audi-cncb-kanaly-gbts.webp",
@@ -86186,7 +86277,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "74 900 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -86213,7 +86304,7 @@
    "models": "A5 8T, A5 8F, Q5 8R",
    "volume": "2.0L TFSI 230 л.с.",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/cnce/audi-cnce-2-0.webp",
    "photos": [
     "assets/cnce/audi-cnce-kanaly-gbts.webp",
@@ -86223,7 +86314,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "72 580 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -86266,7 +86357,7 @@
    "models": "Chevrolet Cruze J300, Cruze J305, Cruze J308, Orlando J309, Tracker, Trax; Daewoo Lacetti Premiere J300; Holden Cruze JH, Trax TJ",
    "volume": "1.8 л ECOTEC 16V",
    "price": null,
-   "status": "Уточнить наличие",
+   "status": "В наличии",
    "thumbnail": "assets/f18d4/chevrolet-f18d4-1-8.webp",
    "photos": [
     "assets/f18d4/chevrolet-f18d4-shkivy.webp",
@@ -86281,7 +86372,7 @@
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "Москва",
-   "mileage": "Уточняется",
+   "mileage": "66 900 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
@@ -86546,6 +86637,2777 @@
      "spec": "2.5L 2TR",
      "url": "renault-samsung-qr25de.html",
      "index": 4320
+    }
+   ]
+  },
+  {
+   "id": "KPP-JF015E",
+   "type": "transmission",
+   "url": "jf015e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "JF015E",
+   "brand": "Nissan",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "RE0F11A"
+   ],
+   "description": "Jatco JF015E встречается на Nissan Juke 1,6 и Qashqai с моторами HR16DE и HRA2DDT. У Qashqai J10 с двигателем 2,0 л используется другое семейство вариаторов.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10-FL",
+     "engine": "HR16DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Juke F15",
+     "engine": "HR16DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Juke F15-FL",
+     "engine": "HR16DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11",
+     "engine": "HRA2DDT",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-JF016E",
+   "type": "transmission",
+   "url": "jf016e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "JF016E",
+   "brand": "Nissan",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "RE0F10D"
+   ],
+   "description": "Вариатор Jatco JF016E ставили на Qashqai J11 и X-Trail T32 с непосредственным впрыском MR20DD. Для X-Trail с двигателем QR25DE и полноприводного Juke подбирают исполнение по заводскому номеру.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Juke F15-FL",
+     "engine": "MR16DDT",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11",
+     "engine": "MR20DD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11",
+     "engine": "MR20DD",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11-FL",
+     "engine": "MR20DD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11-FL",
+     "engine": "MR20DD",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32",
+     "engine": "MR20DD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32",
+     "engine": "MR20DD",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32",
+     "engine": "QR25DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32-FL",
+     "engine": "MR20DD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32-FL",
+     "engine": "MR20DD",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32-FL",
+     "engine": "QR25DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-JF017E",
+   "type": "transmission",
+   "url": "jf017e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "JF017E",
+   "brand": "Nissan",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [],
+   "description": "На Nissan Qashqai J11 с дизельным R9M встречается Jatco JF017E. Уточните привод и тип трансмиссии по VIN, у этой модели с тем же дизелем также встречается механика.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11",
+     "engine": "R9M",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11-FL",
+     "engine": "R9M",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-JF010E",
+   "type": "transmission",
+   "url": "jf010e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "JF010E",
+   "brand": "Nissan",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "RE0F09A"
+   ],
+   "description": "JF010E устанавливался на Nissan Murano Z50 с бензиновым V6 объёмом 3,5 л. Для сверки вариатора по каталогу Nissan понадобится полный индекс RE0F09 и номер кузова.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Murano Z50",
+     "engine": "VQ35DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/murano-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-JF613E",
+   "type": "transmission",
+   "url": "jf613e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "JF613E",
+   "brand": "Nissan",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Шестиступенчатый автомат JF613E встречается на дизельном X-Trail T31 с мотором M9R. В бензиновых версиях этого поколения с автоматической трансмиссией используется вариатор.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31",
+     "engine": "M9R",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31-FL",
+     "engine": "M9R",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-RS6F94R",
+   "type": "transmission",
+   "url": "rs6f94r.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "RS6F94R",
+   "brand": "Nissan",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Шестиступенчатая RS6F94R встречается на переднеприводных Nissan. У Qashqai J10 с двухлитровым двигателем и полным приводом применяется другая коробка RS6F52A.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10",
+     "engine": "MR20DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10-FL",
+     "engine": "MR20DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Juke F15",
+     "engine": "MR16DDT",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Juke F15-FL",
+     "engine": "MR16DDT",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11",
+     "engine": "MR20DD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11-FL",
+     "engine": "MR20DD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11",
+     "engine": "HRA2DDT",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32",
+     "engine": "MR20DD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32-FL",
+     "engine": "MR20DD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-RS6F52A",
+   "type": "transmission",
+   "url": "rs6f52a.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "RS6F52A",
+   "brand": "Nissan",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Механическая RS6F52A устанавливалась на полноприводные Nissan Qashqai и X-Trail. У бензиновых и дизельных модификаций нужно отдельно сверить индекс коробки и передаточные числа.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10",
+     "engine": "MR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10-FL",
+     "engine": "MR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31",
+     "engine": "MR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31",
+     "engine": "QR25DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31",
+     "engine": "M9R",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31-FL",
+     "engine": "MR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31-FL",
+     "engine": "M9R",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32",
+     "engine": "R9M",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T32-FL",
+     "engine": "R9M",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-RS5F92R",
+   "type": "transmission",
+   "url": "rs5f92r.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "RS5F92R",
+   "brand": "Nissan",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Пятиступенчатая RS5F92R сочетается с атмосферным HR16DE на Nissan Juke F15 и Qashqai J10. Для подбора укажите модель и год выпуска автомобиля.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10",
+     "engine": "HR16DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10-FL",
+     "engine": "HR16DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Juke F15",
+     "engine": "HR16DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Juke F15-FL",
+     "engine": "HR16DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-RS5F91R",
+   "type": "transmission",
+   "url": "rs5f91r.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "RS5F91R",
+   "brand": "Nissan",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "RS5F91R — механическая коробка переднеприводного Nissan Note E11 с двигателем CR14DE объёмом 1,4 л. При заказе пригодится фото маркировки на картере.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Note E11",
+     "engine": "CR14DE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/nissan/note-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-RE4F04A",
+   "type": "transmission",
+   "url": "re4f04a.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "RE4F04A",
+   "brand": "Nissan",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Автомат RE4F04A встречается на Nissan X-Trail T30 с мотором QR20DE. Для версии 2,5 л в каталоге выделена отдельная модификация RE4F04B.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T30",
+     "engine": "QR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T30-FL",
+     "engine": "QR20DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-RE4F04B",
+   "type": "transmission",
+   "url": "re4f04b.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "RE4F04B",
+   "brand": "Nissan",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "RE4F04B — четырёхступенчатая трансмиссия для X-Trail T30 с QR25DE. У следующего поколения T31 с этим же мотором встречается вариатор JF011E.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T30",
+     "engine": "QR25DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-1.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T30-FL",
+     "engine": "QR25DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/x-trail-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-RE5R05A",
+   "type": "transmission",
+   "url": "re5r05a.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "RE5R05A",
+   "brand": "Nissan",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "На Nissan Pathfinder R51 пятиступенчатая RE5R05A встречается с бензиновым VQ40DE и дизелем YD25DDTi. Уточните код мотора и маркировку коробки для своего автомобиля.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Pathfinder R51",
+     "engine": "VQ40DE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/pathfinder-3.html"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Pathfinder R51",
+     "engine": "YD25DDTi",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/pathfinder-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-RE7R01B",
+   "type": "transmission",
+   "url": "re7r01b.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "RE7R01B",
+   "brand": "Nissan",
+   "kind": "АКПП",
+   "gears": "7",
+   "aliases": [],
+   "description": "Семиступенчатая RE7R01B ставилась на обновлённый Pathfinder R51 с трёхлитровым дизелем V9X. Для версии с дизелем 2,5 л предусмотрена другая АКПП.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Pathfinder R51-FL",
+     "engine": "V9X",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/nissan/pathfinder-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-F1CJA",
+   "type": "transmission",
+   "url": "f1cja.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "F1CJA",
+   "brand": "Mitsubishi",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "JF011E"
+   ],
+   "description": "Mitsubishi обозначает переднеприводную версию вариатора Jatco JF011E кодом F1CJA. На полноприводных модификациях этого семейства встречается W1CJA.",
+   "fitments": [
+    {
+     "brand": "Mitsubishi",
+     "model": "Lancer X",
+     "engine": "4B10",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Lancer X",
+     "engine": "4B11",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "ASX",
+     "engine": "4B10",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander XL",
+     "engine": "4B11",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-2.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander XL",
+     "engine": "4B12",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-2.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander III",
+     "engine": "4B11",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander III",
+     "engine": "4B12",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-W1CJA",
+   "type": "transmission",
+   "url": "w1cja.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "W1CJA",
+   "brand": "Mitsubishi / Citroën",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "JF011E"
+   ],
+   "description": "W1CJA — исполнение Jatco JF011E для полноприводных Mitsubishi и Citroën C-Crosser. На Outlander III и ASX встречается также W1CJC, поэтому для подбора нужен год выпуска и индекс коробки.",
+   "fitments": [
+    {
+     "brand": "Mitsubishi",
+     "model": "Lancer X",
+     "engine": "4B11",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "ASX GA",
+     "engine": "4B11",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander XL",
+     "engine": "4B11",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-2.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander XL",
+     "engine": "4B12",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-2.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander III",
+     "engine": "4B11",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander III",
+     "engine": "4B12",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+    },
+    {
+     "brand": "Citroën",
+     "model": "C-Crosser I",
+     "engine": "4B12",
+     "drive": "4WD",
+     "source": "https://workshop-manuals.com/citroen/c_crosser_2007_2012/gearbox_and_clutch/gearbox/identification_data_automatic_gearbox/"
+    }
+   ]
+  },
+  {
+   "id": "KPP-F1CJC",
+   "type": "transmission",
+   "url": "f1cjc.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "F1CJC",
+   "brand": "Mitsubishi",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "JF016E"
+   ],
+   "description": "Вариатор F1CJC семейства Jatco JF016E устанавливался на переднеприводные Mitsubishi ASX и Outlander III. При подборе учитывают дату выпуска и код на табличке автомобиля.",
+   "fitments": [
+    {
+     "brand": "Mitsubishi",
+     "model": "ASX GA",
+     "engine": "4B11",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander III",
+     "engine": "4B11",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander III",
+     "engine": "4B12",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-W1CJC",
+   "type": "transmission",
+   "url": "w1cjc.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "W1CJC",
+   "brand": "Mitsubishi",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "JF016E"
+   ],
+   "description": "W1CJC относится к семейству Jatco JF016E и применяется на Mitsubishi с полным приводом. Для Outlander III важно различать раннюю W1CJA и более позднюю W1CJC.",
+   "fitments": [
+    {
+     "brand": "Mitsubishi",
+     "model": "ASX GA",
+     "engine": "4B11",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander III",
+     "engine": "4B11",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "Outlander III",
+     "engine": "4B12",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-W5MBB",
+   "type": "transmission",
+   "url": "w5mbb.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "W5MBB",
+   "brand": "Mitsubishi",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Пятиступенчатая механическая коробка W5MBB встречается на Mitsubishi ASX 2,0 с полным приводом. Для переднеприводного исполнения предусмотрен индекс F5MBB.",
+   "fitments": [
+    {
+     "brand": "Mitsubishi",
+     "model": "Lancer X",
+     "engine": "4B11",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "ASX GA",
+     "engine": "4B11",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-F5MBB",
+   "type": "transmission",
+   "url": "f5mbb.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "F5MBB",
+   "brand": "Mitsubishi",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "F5MBB — механика для переднеприводной версии Mitsubishi ASX с мотором 4B11. До заказа проверьте тип привода и полный код трансмиссии на табличке.",
+   "fitments": [
+    {
+     "brand": "Mitsubishi",
+     "model": "Lancer X",
+     "engine": "4B11",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html"
+    },
+    {
+     "brand": "Mitsubishi",
+     "model": "ASX GA",
+     "engine": "4B11",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-U250E",
+   "type": "transmission",
+   "url": "u250e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "U250E",
+   "brand": "Toyota",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Пятиступенчатая U250E устанавливалась на Toyota Camry XV40 с мотором 2AZ-FE объёмом 2,4 л. Для Camry с двигателем V6 нужна отдельная проверка маркировки.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Camry XV40",
+     "engine": "2AZ-FE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/toyota/camry-6.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-U341E",
+   "type": "transmission",
+   "url": "u341e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "U341E",
+   "brand": "Toyota",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Четырёхступенчатая U341E встречается на Toyota Avensis T250 с двигателем 1ZZ-FE. Для двухлитровой версии Avensis с непосредственным впрыском ищите U241E.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Avensis T250",
+     "engine": "1ZZ-FE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/toyota/avensis-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-U241E",
+   "type": "transmission",
+   "url": "u241e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "U241E",
+   "brand": "Toyota",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Переднеприводная U241E применялась на Avensis с мотором 1AZ-FSE и на отдельных версиях RAV4 2,4. Для подбора важны рынок поставки и номер кузова Toyota.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Avensis T250",
+     "engine": "1AZ-FSE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/toyota/avensis-2.html"
+    },
+    {
+     "brand": "Toyota",
+     "model": "RAV4 III",
+     "engine": "2AZ-FE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/toyota/rav4-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-U140F",
+   "type": "transmission",
+   "url": "u140f.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "U140F",
+   "brand": "Toyota",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Автомат U140F ставили на полноприводные Toyota RAV4 третьего поколения. Для выбора между версиями 2,0 и 2,4 л укажите код двигателя и дату выпуска.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "RAV4 XA30",
+     "engine": "1AZ-FE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/toyota/rav4-3.html"
+    },
+    {
+     "brand": "Toyota",
+     "model": "RAV4 III",
+     "engine": "2AZ-FE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/toyota/rav4-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-K111F",
+   "type": "transmission",
+   "url": "k111f.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "K111F",
+   "brand": "Toyota",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [],
+   "description": "K111F — вариатор для полноприводной Toyota RAV4 XA30 с мотором 3ZR-FAE. На ранних двухлитровых машинах с 1AZ-FE применялась ступенчатая АКПП.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "RAV4 XA30",
+     "engine": "3ZR-FAE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/toyota/rav4-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-K112",
+   "type": "transmission",
+   "url": "k112.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "K112",
+   "brand": "Toyota",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [],
+   "description": "Вариатор K112 встречается на переднеприводной Toyota RAV4 2,4 для японского рынка. На полноприводных автомобилях того же поколения применяется версия K112F.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "RAV4 III",
+     "engine": "2AZ-FE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/toyota/rav4-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-K112F",
+   "type": "transmission",
+   "url": "k112f.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "K112F",
+   "brand": "Toyota",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [],
+   "description": "Toyota K112F сочетается с двигателем 2AZ-FE на полноприводной RAV4. Уточните рынок поставки, на части машин с этим мотором устанавливали четырёхступенчатую АКПП.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "RAV4 III",
+     "engine": "2AZ-FE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/toyota/rav4-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-C50A",
+   "type": "transmission",
+   "url": "c50a.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "C50A",
+   "brand": "Toyota",
+   "kind": "Робот",
+   "gears": "5",
+   "aliases": [
+    "MMT"
+   ],
+   "description": "Toyota C50A — пятиступенчатая роботизированная коробка MultiMode для Corolla E150 с 1ZR-FE. Согласуйте комплект поставки, в том числе наличие актуаторов.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Corolla E150",
+     "engine": "1ZR-FE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/toyota/corolla-10.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-EC60",
+   "type": "transmission",
+   "url": "ec60.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "EC60",
+   "brand": "Toyota",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "EC60 — шестиступенчатая механика Toyota Corolla E150 с бензиновым мотором 1,6 л. Перед заказом уточните число передач и код на заводской табличке.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Corolla E150",
+     "engine": "1ZR-FE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/toyota/corolla-10.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-U340E",
+   "type": "transmission",
+   "url": "u340e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "U340E",
+   "brand": "Toyota",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "На Toyota Corolla E150 с 1ZR-FE встречается четырёхступенчатая U340E. Если автомобиль оборудован роботизированной MultiMode, для подбора потребуется другой индекс.",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Corolla E150",
+     "engine": "1ZR-FE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/toyota/corolla-10.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-M5CF1",
+   "type": "transmission",
+   "url": "m5cf1.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "M5CF1",
+   "brand": "Hyundai / Kia",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Пятиступенчатая механика M5CF1 встречается на Solaris, Rio и Ceed. Для Solaris RB и Rio QB с мотором 1,6 уточните количество передач, у этих машин была также шестиступенчатая версия.",
+   "fitments": [
+    {
+     "brand": "Hyundai",
+     "model": "Solaris RB",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/hyundai/solaris-1.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Rio QB",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/rio-3.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Ceed ED",
+     "engine": "G4FA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Ceed ED",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-A4CF1",
+   "type": "transmission",
+   "url": "a4cf1.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "A4CF1",
+   "brand": "Hyundai / Kia",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Четырёхступенчатая A4CF1 ставилась с бензиновым G4FC на Hyundai Solaris, Kia Rio и Ceed. У поздних Rio и Solaris с таким двигателем встречается шестиступенчатая A6GF1.",
+   "fitments": [
+    {
+     "brand": "Hyundai",
+     "model": "Solaris RB",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/hyundai/solaris-1.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Rio QB",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/rio-3.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Ceed ED",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-M6CF1",
+   "type": "transmission",
+   "url": "m6cf1.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "M6CF1",
+   "brand": "Hyundai / Kia",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Коробка M6CF1 с шестью передачами применялась на обновлённых Solaris RB и Rio QB с мотором G4FC. При подборе проверьте дату выпуска и номер агрегата.",
+   "fitments": [
+    {
+     "brand": "Hyundai",
+     "model": "Solaris RB",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/hyundai/solaris-1.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Rio QB",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/rio-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-A6GF1",
+   "type": "transmission",
+   "url": "a6gf1.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "A6GF1",
+   "brand": "Hyundai / Kia",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "A6GF1 — шестиступенчатый автомат Hyundai и Kia для версий с мотором G4FC. На первом поколении Solaris и на Rio QB важно учитывать переход с четырёх на шесть передач.",
+   "fitments": [
+    {
+     "brand": "Hyundai",
+     "model": "Solaris RB",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/hyundai/solaris-1.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Rio QB",
+     "engine": "G4FC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/rio-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-M5CF2",
+   "type": "transmission",
+   "url": "m5cf2.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "M5CF2",
+   "brand": "Kia",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "На Kia Ceed ED с двухлитровым G4GC встречается механическая M5CF2. Для моторов 1,4 и 1,6 л этого поколения в каталоге выделена M5CF1.",
+   "fitments": [
+    {
+     "brand": "Kia",
+     "model": "Ceed ED",
+     "engine": "G4GC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-A4CF2",
+   "type": "transmission",
+   "url": "a4cf2.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "A4CF2",
+   "brand": "Kia",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "На двухлитровом Kia Ceed ED с G4GC ставили четырёхступенчатую A4CF2. При подборе по модели важно отличить её от A4CF1 для двигателя 1,6 л.",
+   "fitments": [
+    {
+     "brand": "Kia",
+     "model": "Ceed ED",
+     "engine": "G4GC",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-M5GF1",
+   "type": "transmission",
+   "url": "m5gf1.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "M5GF1",
+   "brand": "Kia",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "На Kia Sportage SL с G4KD пятиступенчатая M5GF1 встречается с разными типами привода. Уточните, предусмотрено ли подключение задней оси.",
+   "fitments": [
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "G4KD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "G4KD",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-A6MF1",
+   "type": "transmission",
+   "url": "a6mf1.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "A6MF1",
+   "brand": "Kia / Hyundai",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "A6MF1 устанавливалась на бензиновые Sportage SL и Creta GS. Для двухлитровой Creta с полным приводом проверьте индекс A6MF2.",
+   "fitments": [
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "G4KD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "G4KD",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "G4NA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "G4NA",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Creta GS",
+     "engine": "G4NA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/hyundai/creta-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-M6GF2",
+   "type": "transmission",
+   "url": "m6gf2.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "M6GF2",
+   "brand": "Kia",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Шестиступенчатая M6GF2 встречается на дизельном Sportage SL и бензиновом Sorento XM. При подборе сверяют двигатель, привод и полный индекс на корпусе.",
+   "fitments": [
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "D4HA",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Sorento XM",
+     "engine": "G4KE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/kia/sorento-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-A6LF2",
+   "type": "transmission",
+   "url": "a6lf2.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "A6LF2",
+   "brand": "Kia",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Шестиступенчатая A6LF2 устанавливалась на полноприводный Kia Sportage SL с дизелем D4HA. Для выбора исполнения укажите мощность мотора и VIN.",
+   "fitments": [
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "D4HA",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-M6CF4",
+   "type": "transmission",
+   "url": "m6cf4.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "M6CF4",
+   "brand": "Kia",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Механическую M6CF4 ставили на обновлённый Kia Sportage SL с мотором G4NA. При подборе шестиступенчатой коробки уточните тип привода.",
+   "fitments": [
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "G4NA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage SL",
+     "engine": "G4NA",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-A6MF2",
+   "type": "transmission",
+   "url": "a6mf2.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "A6MF2",
+   "brand": "Hyundai / Kia",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "A6MF2 встречается на полноприводной Hyundai Creta 2,0 и Kia Sorento 2,4. У этих кроссоверов разные двигатели, поэтому для проверки понадобится полный индекс АКПП.",
+   "fitments": [
+    {
+     "brand": "Hyundai",
+     "model": "Creta GS",
+     "engine": "G4NA",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/hyundai/creta-1.html"
+    },
+    {
+     "brand": "Kia",
+     "model": "Sorento XM",
+     "engine": "G4KE",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/kia/sorento-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-A6LF3",
+   "type": "transmission",
+   "url": "a6lf3.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "A6LF3",
+   "brand": "Kia / Hyundai",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Автомат A6LF3 сочетается с дизелем D4HB объёмом 2,2 л на Hyundai Santa Fe DM и Kia Sorento XM. Для заказа укажите поколение и дату выпуска кроссовера.",
+   "fitments": [
+    {
+     "brand": "Kia",
+     "model": "Sorento XM",
+     "engine": "D4HB",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/kia/sorento-2.html"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Santa Fe DM",
+     "engine": "D4HB",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/hyundai/santa-fe-3.html"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Santa Fe DM-FL",
+     "engine": "D4HB",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/hyundai/santa-fe-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-iB5",
+   "type": "transmission",
+   "url": "ib5.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "iB5",
+   "brand": "Ford",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Механическая iB5 встречается на Ford Focus второго и третьего поколений с бензиновыми моторами 1,6 л. Для выбора версии укажите код двигателя и год выпуска.",
+   "fitments": [
+    {
+     "brand": "Ford",
+     "model": "Focus DA3",
+     "engine": "HWDA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/ford/focus-2.html"
+    },
+    {
+     "brand": "Ford",
+     "model": "Focus DYB",
+     "engine": "PNDA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/ford/focus-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-4F27E",
+   "type": "transmission",
+   "url": "4f27e.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "4F27E",
+   "brand": "Ford",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Автомат 4F27E ставили на Focus второго поколения с моторами HWDA и AODA. Для заказа укажите объём двигателя и номер коробки на табличке Ford.",
+   "fitments": [
+    {
+     "brand": "Ford",
+     "model": "Focus DA3",
+     "engine": "HWDA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/ford/focus-2.html"
+    },
+    {
+     "brand": "Ford",
+     "model": "Focus DA3",
+     "engine": "AODA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/ford/focus-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-MTX75",
+   "type": "transmission",
+   "url": "mtx75.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "MTX75",
+   "brand": "Ford",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Пятиступенчатая MTX75 устанавливалась на Ford Focus II с двухлитровым AODA. У версий 1,6 л того же поколения встречается механическая iB5.",
+   "fitments": [
+    {
+     "brand": "Ford",
+     "model": "Focus DA3",
+     "engine": "AODA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/ford/focus-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-DPS6",
+   "type": "transmission",
+   "url": "dps6.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "DPS6",
+   "brand": "Ford",
+   "kind": "Робот",
+   "gears": "6",
+   "aliases": [
+    "6DCT250",
+    "PowerShift"
+   ],
+   "description": "Ford DPS6 — шестиступенчатая PowerShift с двумя сухими сцеплениями. Для Focus III с мотором PNDA уточните, входят ли в комплект блок управления и сцепление.",
+   "fitments": [
+    {
+     "brand": "Ford",
+     "model": "Focus DYB",
+     "engine": "PNDA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/ford/focus-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-6F35",
+   "type": "transmission",
+   "url": "6f35.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "6F35",
+   "brand": "Ford",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Шестиступенчатая 6F35 устанавливалась на обновлённый Focus III с турбомотором EcoBoost 1,5 л. При заказе укажите код M8DA и дату выпуска автомобиля.",
+   "fitments": [
+    {
+     "brand": "Ford",
+     "model": "Focus DYB",
+     "engine": "M8DA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/ford/focus-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-B6",
+   "type": "transmission",
+   "url": "b6.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "B6",
+   "brand": "Ford",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "На европейских Ford Focus III с турбомотором M8DA встречается шестиступенчатая механическая коробка B6. Для проверки исполнения укажите рынок поставки и VIN.",
+   "fitments": [
+    {
+     "brand": "Ford",
+     "model": "Focus DYB",
+     "engine": "M8DA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/ford/focus-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-MQ200",
+   "type": "transmission",
+   "url": "mq200.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "MQ200",
+   "brand": "VW / Skoda / Audi",
+   "kind": "МКПП",
+   "gears": "5/6",
+   "aliases": [],
+   "description": "К семейству MQ200 относятся пяти- и шестиступенчатые механические коробки. Например, на Golf VI с CBZA ставили версию с пятью передачами, а с CBZB — с шестью.",
+   "fitments": [
+    {
+     "brand": "VW",
+     "model": "Golf VI",
+     "engine": "CBZA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/golf-6.html"
+    },
+    {
+     "brand": "VW",
+     "model": "Golf VI",
+     "engine": "CBZB",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/golf-6.html"
+    },
+    {
+     "brand": "Skoda",
+     "model": "Octavia 1Z",
+     "engine": "BSE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+    },
+    {
+     "brand": "Skoda",
+     "model": "Rapid NH",
+     "engine": "CFNA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/skoda/rapid-1.html"
+    },
+    {
+     "brand": "Skoda",
+     "model": "Yeti 5L",
+     "engine": "CBZB",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/skoda/yeti-1.html"
+    },
+    {
+     "brand": "Audi",
+     "model": "A3 8P",
+     "engine": "BGU",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/audi/a3-2.html"
+    },
+    {
+     "brand": "VW",
+     "model": "Polo Sedan (612)",
+     "engine": "CFNA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/polo-sedan-1.html"
+    },
+    {
+     "brand": "VW",
+     "model": "Polo Sedan (612)",
+     "engine": "CFNB",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/polo-sedan-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-MQ250",
+   "type": "transmission",
+   "url": "mq250.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "MQ250",
+   "brand": "VW / Skoda",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Шестиступенчатая MQ250 встречается на переднеприводных Golf VI 1,4 TSI и Octavia II 1,8 TSI. Для точного подбора нужен буквенный код конкретной коробки.",
+   "fitments": [
+    {
+     "brand": "VW",
+     "model": "Golf VI",
+     "engine": "CAXA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/golf-6.html"
+    },
+    {
+     "brand": "Skoda",
+     "model": "Octavia II",
+     "engine": "CDAB",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-MQ350",
+   "type": "transmission",
+   "url": "mq350.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "MQ350",
+   "brand": "VW / Skoda / Audi",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Механика MQ350 применялась на Golf GTI с CCZB и дизельной Audi A3 с BKD. Для Octavia с мотором CDAB проверьте тип привода и код коробки.",
+   "fitments": [
+    {
+     "brand": "VW",
+     "model": "Golf VI",
+     "engine": "CCZB",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/golf-6.html"
+    },
+    {
+     "brand": "Skoda",
+     "model": "Octavia II",
+     "engine": "CDAB",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+    },
+    {
+     "brand": "Audi",
+     "model": "A3 8P",
+     "engine": "BKD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/audi/a3-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-DQ200",
+   "type": "transmission",
+   "url": "dq200.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "DQ200",
+   "brand": "VW / Skoda",
+   "kind": "Робот",
+   "gears": "7",
+   "aliases": [
+    "0AM",
+    "DSG-7"
+   ],
+   "description": "Семиступенчатая DSG DQ200 встречается на Golf, Octavia и Yeti с турбомоторами. Уточните буквенную маркировку коробки и комплектацию мехатроником и сцеплением.",
+   "fitments": [
+    {
+     "brand": "VW",
+     "model": "Golf VI",
+     "engine": "CBZB",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/golf-6.html"
+    },
+    {
+     "brand": "VW",
+     "model": "Golf VI",
+     "engine": "CAXA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/golf-6.html"
+    },
+    {
+     "brand": "Skoda",
+     "model": "Octavia II",
+     "engine": "CDAB",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+    },
+    {
+     "brand": "Skoda",
+     "model": "Yeti 5L",
+     "engine": "CBZB",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/skoda/yeti-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-DQ250",
+   "type": "transmission",
+   "url": "dq250.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "DQ250",
+   "brand": "VW / Skoda / Audi",
+   "kind": "Робот",
+   "gears": "6",
+   "aliases": [
+    "02E",
+    "DSG-6"
+   ],
+   "description": "DQ250 — шестиступенчатая DSG с двумя мокрыми сцеплениями. Встречается на Golf GTI, Octavia RS и Audi A3. Сверьте привод и заводской код агрегата по VIN.",
+   "fitments": [
+    {
+     "brand": "VW",
+     "model": "Golf VI",
+     "engine": "CCZB",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/golf-6.html"
+    },
+    {
+     "brand": "Skoda",
+     "model": "Octavia 1Z-FL",
+     "engine": "CCZA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+    },
+    {
+     "brand": "Audi",
+     "model": "A3 8P",
+     "engine": "BKD",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/audi/a3-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-AQ250",
+   "type": "transmission",
+   "url": "aq250.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "AQ250",
+   "brand": "Skoda / Audi",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [
+    "09G"
+   ],
+   "description": "Шестиступенчатая AQ250 встречается на переднеприводных Octavia и Audi A3 с атмосферными двигателями 1,6 л. Для подбора понадобится буквенный код на корпусе АКПП.",
+   "fitments": [
+    {
+     "brand": "Skoda",
+     "model": "Octavia 1Z",
+     "engine": "BSE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+    },
+    {
+     "brand": "Audi",
+     "model": "A3 8P",
+     "engine": "BGU",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/audi/a3-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-AQ450",
+   "type": "transmission",
+   "url": "aq450.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "AQ450",
+   "brand": "VW",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [
+    "09M"
+   ],
+   "description": "Автомат AQ450 применяется на полноприводном Volkswagen Tiguan первого поколения с двухлитровым CAWA. Для заказа уточните код коробки и комплектность узла угловой передачи.",
+   "fitments": [
+    {
+     "brand": "VW",
+     "model": "Tiguan I",
+     "engine": "CAWA",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/vw/tiguan-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-AQ160",
+   "type": "transmission",
+   "url": "aq160.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "AQ160",
+   "brand": "Skoda / VW",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "На Skoda Rapid NH с мотором CFNA встречается шестиступенчатая AQ160. Для выбора версии автомата сверьте дату выпуска и буквенную маркировку трансмиссии.",
+   "fitments": [
+    {
+     "brand": "Skoda",
+     "model": "Rapid NH",
+     "engine": "CFNA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/skoda/rapid-1.html"
+    },
+    {
+     "brand": "VW",
+     "model": "Polo Sedan (612)",
+     "engine": "CFNA",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/vw/polo-sedan-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-JH3",
+   "type": "transmission",
+   "url": "jh3.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "JH3",
+   "brand": "Renault",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Пятиступенчатая JH3 работает с бензиновым K4M на Renault Megane II и III. У коробок одного семейства различаются индексы, поэтому укажите цифры после JH3 на табличке.",
+   "fitments": [
+    {
+     "brand": "Renault",
+     "model": "Megane II",
+     "engine": "K4M",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/renault/megane-2.html"
+    },
+    {
+     "brand": "Renault",
+     "model": "Megane III",
+     "engine": "K4M",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/renault/megane-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-DP0",
+   "type": "transmission",
+   "url": "dp0.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "DP0",
+   "brand": "Renault",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Четырёхступенчатая DP0 применялась на Renault Megane II с моторами 1,6 и 2,0 л. Для выбора версии автомата укажите обозначение K4M или F4R и полный индекс АКПП.",
+   "fitments": [
+    {
+     "brand": "Renault",
+     "model": "Megane II",
+     "engine": "K4M",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/renault/megane-2.html"
+    },
+    {
+     "brand": "Renault",
+     "model": "Megane II",
+     "engine": "F4R",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/renault/megane-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-ND0",
+   "type": "transmission",
+   "url": "nd0.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "ND0",
+   "brand": "Renault",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "На Renault Megane II с бензиновым F4R встречается шестиступенчатая механическая ND0. Уточните индекс после обозначения семейства и код двигателя.",
+   "fitments": [
+    {
+     "brand": "Renault",
+     "model": "Megane II",
+     "engine": "F4R",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/renault/megane-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-JR5",
+   "type": "transmission",
+   "url": "jr5.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "JR5",
+   "brand": "Renault",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Коробка JR5 встречается на дизельных Renault Megane II с мотором 1,5 dCi. Для сверки пятиступенчатой механики нужен полный индекс K9K и номер на картере КПП.",
+   "fitments": [
+    {
+     "brand": "Renault",
+     "model": "Megane II",
+     "engine": "K9K",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/renault/megane-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-DP2",
+   "type": "transmission",
+   "url": "dp2.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "DP2",
+   "brand": "Renault",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Автомат DP2 применялся на Renault Megane III с бензиновым K4M объёмом 1,6 л. Для предыдущего поколения с этим мотором отдельно указан индекс DP0.",
+   "fitments": [
+    {
+     "brand": "Renault",
+     "model": "Megane III",
+     "engine": "K4M",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/renault/megane-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-PK4",
+   "type": "transmission",
+   "url": "pk4.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "PK4",
+   "brand": "Renault",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Механическую PK4 с шестью передачами ставили на Megane III с дизелем M9R. При подборе укажите мощность двухлитрового dCi и номер агрегата.",
+   "fitments": [
+    {
+     "brand": "Renault",
+     "model": "Megane III",
+     "engine": "M9R",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/renault/megane-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-AJ0",
+   "type": "transmission",
+   "url": "aj0.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "AJ0",
+   "brand": "Renault",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [
+    "JF613E"
+   ],
+   "description": "Шестиступенчатый автомат AJ0 семейства Jatco JF613E встречается на Renault Megane III с дизельным M9R мощностью 150 л. с. Для подбора по Renault нужен индекс после AJ0.",
+   "fitments": [
+    {
+     "brand": "Renault",
+     "model": "Megane III",
+     "engine": "M9R",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/renault/megane-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-AW80-40LS",
+   "type": "transmission",
+   "url": "aw80-40ls.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "AW80-40LS",
+   "brand": "Suzuki",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Четырёхступенчатая AW80-40LS ставилась на Suzuki SX4 первого поколения с мотором M16A. При подборе для обновлённой версии важно указать передний или полный привод.",
+   "fitments": [
+    {
+     "brand": "Suzuki",
+     "model": "SX4 I",
+     "engine": "M16A",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/suzuki/sx4-1.html"
+    },
+    {
+     "brand": "Suzuki",
+     "model": "SX4 I",
+     "engine": "M16A",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/suzuki/sx4-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-F35M-R",
+   "type": "transmission",
+   "url": "f35m-r.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "F35M-R",
+   "brand": "Mazda",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Механическая F35M-R применялась на Mazda 3 BL с двигателем Z6 объёмом 1,6 л. Перед заказом сверим полный индекс пятиступенчатой коробки по VIN.",
+   "fitments": [
+    {
+     "brand": "Mazda",
+     "model": "3 BL",
+     "engine": "Z6",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mazda/3-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-FN4A-EL",
+   "type": "transmission",
+   "url": "fn4a-el.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "FN4A-EL",
+   "brand": "Mazda",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "FN4A-EL — четырёхступенчатый автомат Mazda 3 второго поколения с двигателем Z6. На версиях с мотором 2,5 л встречается пятиступенчатый FS5A-EL.",
+   "fitments": [
+    {
+     "brand": "Mazda",
+     "model": "3 BL",
+     "engine": "Z6",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mazda/3-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-C66M-R",
+   "type": "transmission",
+   "url": "c66m-r.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "C66M-R",
+   "brand": "Mazda",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Шестиступенчатая C66M-R встречается на переднеприводной Mazda CX-5 KE и Mazda 3 BL. У этих моделей разные двигатели, поэтому для подбора нужен заводской номер КПП.",
+   "fitments": [
+    {
+     "brand": "Mazda",
+     "model": "3 BL",
+     "engine": "L5-VE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mazda/3-2.html"
+    },
+    {
+     "brand": "Mazda",
+     "model": "CX-5 KE",
+     "engine": "PE-VPS",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mazda/cx-5-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-FS5A-EL",
+   "type": "transmission",
+   "url": "fs5a-el.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "FS5A-EL",
+   "brand": "Mazda",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "На Mazda 3 BL с бензиновым L5-VE объёмом 2,5 л встречается пятиступенчатая FS5A-EL. Для сверки укажите рынок поставки и номер кузова автомобиля.",
+   "fitments": [
+    {
+     "brand": "Mazda",
+     "model": "3 BL",
+     "engine": "L5-VE",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mazda/3-2.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-FW6A-EL",
+   "type": "transmission",
+   "url": "fw6a-el.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "FW6A-EL",
+   "brand": "Mazda",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "На переднеприводную Mazda CX-5 KE с двухлитровым PE-VPS ставили автомат FW6A-EL. У полноприводной версии этого кроссовера в индексе появляется буква X.",
+   "fitments": [
+    {
+     "brand": "Mazda",
+     "model": "CX-5 KE",
+     "engine": "PE-VPS",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mazda/cx-5-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-FW6AX-EL",
+   "type": "transmission",
+   "url": "fw6ax-el.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "FW6AX-EL",
+   "brand": "Mazda",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Шестиступенчатая FW6AX-EL применяется на полноприводных Mazda CX-5 KE с бензиновыми двигателями 2,0 и 2,5 л. Уточните объём мотора и номер трансмиссии.",
+   "fitments": [
+    {
+     "brand": "Mazda",
+     "model": "CX-5 KE",
+     "engine": "PE-VPS",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mazda/cx-5-1.html"
+    },
+    {
+     "brand": "Mazda",
+     "model": "CX-5 KE",
+     "engine": "PY-VPS",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mazda/cx-5-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-GW6AX-EL",
+   "type": "transmission",
+   "url": "gw6ax-el.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "GW6AX-EL",
+   "brand": "Mazda",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "GW6AX-EL — автомат для полноприводной Mazda CX-5 с дизельным двигателем SH-VPTS объёмом 2,2 л. На бензиновых версиях встречается похожая по обозначению FW6AX-EL.",
+   "fitments": [
+    {
+     "brand": "Mazda",
+     "model": "CX-5 KE",
+     "engine": "SH-VPTS",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/mazda/cx-5-1.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-MZJA",
+   "type": "transmission",
+   "url": "mzja.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "MZJA",
+   "brand": "Honda",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Пятиступенчатая MZJA встречается на переднеприводной Honda CR-V третьего поколения с мотором K24A. Для полноприводного варианта этой модели проверьте код MZHA.",
+   "fitments": [
+    {
+     "brand": "Honda",
+     "model": "CR-V RE",
+     "engine": "K24A",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/honda/cr-v-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-MZHA",
+   "type": "transmission",
+   "url": "mzha.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "MZHA",
+   "brand": "Honda",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "На Honda CR-V RE с полным приводом и мотором 2,4 л применялась MZHA. При подборе автомата важно различать исполнения с подключением задней оси и без него.",
+   "fitments": [
+    {
+     "brand": "Honda",
+     "model": "CR-V RE",
+     "engine": "K24A",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/honda/cr-v-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-ZWX1",
+   "type": "transmission",
+   "url": "zwx1.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "ZWX1",
+   "brand": "Honda",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "ZWX1 — шестиступенчатая механическая коробка для полноприводной Honda CR-V RE с двигателем R20A. Для двухлитровой версии с автоматом в каталоге указан индекс MR4A.",
+   "fitments": [
+    {
+     "brand": "Honda",
+     "model": "CR-V RE",
+     "engine": "R20A",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/honda/cr-v-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-MR4A",
+   "type": "transmission",
+   "url": "mr4a.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "MR4A",
+   "brand": "Honda",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Автомат MR4A ставили на полноприводную Honda CR-V третьего поколения с мотором R20A. У версии с бензиновым K24A применяется другой индекс коробки.",
+   "fitments": [
+    {
+     "brand": "Honda",
+     "model": "CR-V RE",
+     "engine": "R20A",
+     "drive": "4WD",
+     "source": "https://otoba.ru/auto/honda/cr-v-3.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-SM3M",
+   "type": "transmission",
+   "url": "sm3m.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "SM3M",
+   "brand": "Honda",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "На двухлитровом Honda Accord CU с R20A встречается шестиступенчатая SM3M. При заказе механической коробки уточните комплектацию сцеплением.",
+   "fitments": [
+    {
+     "brand": "Honda",
+     "model": "Accord CU",
+     "engine": "R20A",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/honda/accord-8.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-MM4A",
+   "type": "transmission",
+   "url": "mm4a.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "MM4A",
+   "brand": "Honda",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "Пятиступенчатая MM4A встречается на ранних Honda Accord CU с R20A. После обновления модели для двухлитрового двигателя встречается обозначение M8PA.",
+   "fitments": [
+    {
+     "brand": "Honda",
+     "model": "Accord CU",
+     "engine": "R20A",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/honda/accord-8.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-M8PA",
+   "type": "transmission",
+   "url": "m8pa.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "M8PA",
+   "brand": "Honda",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "M8PA ставили на обновлённый Accord восьмого поколения с мотором 2,0 л. Для различения с MM4A проверьте год выпуска и заводской номер АКПП.",
+   "fitments": [
+    {
+     "brand": "Honda",
+     "model": "Accord CU",
+     "engine": "R20A",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/honda/accord-8.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-ML5A",
+   "type": "transmission",
+   "url": "ml5a.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "ML5A",
+   "brand": "Honda",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [],
+   "description": "В отдельных комплектациях Honda Accord CU с 2,4-литровым двигателем K24A применяется пятиступенчатая ML5A. Уточните рынок поставки и маркировку на корпусе коробки.",
+   "fitments": [
+    {
+     "brand": "Honda",
+     "model": "Accord CU",
+     "engine": "K24A",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/honda/accord-8.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-AF17",
+   "type": "transmission",
+   "url": "af17.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "AF17",
+   "brand": "Opel",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "description": "Автомат AF17 устанавливался на Opel Astra H с двигателями Z18XER и A18XER. Табличка с обозначением находится сверху на корпусе коробки.",
+   "fitments": [
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "Z18XER",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/af17.html"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "A18XER",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/af17.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-F17",
+   "type": "transmission",
+   "url": "f17.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "F17",
+   "brand": "Opel",
+   "kind": "МКПП",
+   "gears": "5",
+   "aliases": [
+    "F17+CR",
+    "F17+SR"
+   ],
+   "description": "У механической коробки Opel F17 есть версии с разными передаточными числами. Например, на Astra H встречается F17+CR, а на Astra J с A16XER — F17+SR.",
+   "fitments": [
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "Z16XER",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "Z18XER",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "A18XER",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "Z14XEP",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra J",
+     "engine": "A16XER",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-F17-MTA",
+   "type": "transmission",
+   "url": "f17-mta.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "F17-MTA",
+   "brand": "Opel",
+   "kind": "Робот",
+   "gears": "5",
+   "aliases": [
+    "F17+ER",
+    "Easytronic"
+   ],
+   "description": "Роботизированная F17 MTA встречается на Astra H с двигателем Z16XER. Для проверки Easytronic уточните код исполнения и наличие исполнительного механизма в комплекте.",
+   "fitments": [
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "Z16XER",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "A18XER",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+    }
+   ]
+  },
+  {
+   "id": "KPP-M32",
+   "type": "transmission",
+   "url": "m32.html",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "",
+   "photos": [],
+   "code": "M32",
+   "brand": "Opel",
+   "kind": "МКПП",
+   "gears": "6",
+   "aliases": [],
+   "description": "Шестиступенчатая механическая M32 встречается на дизельной Astra H и бензиновой Astra J с A14NET. Для сравнения версий укажите код двигателя и идентификатор КПП.",
+   "fitments": [
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "Z19DT",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/m32.html"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "Z19DTH",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/m32.html"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra J",
+     "engine": "A14NET",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/m32.html"
     }
    ]
   }

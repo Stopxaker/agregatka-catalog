@@ -7,14 +7,16 @@ global.window={}
 require('../assets/js/dvs-data.js')
 const source=require('./catalog.json').products.filter(p=>p.type==='engine')
 const catalog=new Map(require('./consolidate.cjs')(source).products.map(p=>['dvigateli/'+p.url,p]))
-const indexed=new Map(window.dvsProducts.map(p=>[p.url,p]))
+require('../assets/js/kpp-data.js')
+for(const p of require('./catalog.json').products.filter(p=>p.type==='transmission'))catalog.set('kpp/'+p.url,p)
+const indexed=new Map([...window.dvsProducts.map(p=>['dvigateli/'+p.url,p]),...window.kppProducts.map(p=>['kpp/'+p.url,p])])
 const titles=new Set(),descriptions=new Set()
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function checkProduct(path,url,html,product,trail){
  const item=catalog.get(path)
  assert(item && trail,path)
- const search=indexed.get(item.url)
- const status=item.thumbnail||item.photos.length?'В наличии':item.status
+ const search=indexed.get(path)
+ const status=item.status
  assert.equal(search.id,item.id,path)
  assert.equal(search.status,status,path)
  assert.equal(search.price,item.price,path)
@@ -40,7 +42,7 @@ function checkProduct(path,url,html,product,trail){
   assert.equal(product.offers.url,url,path)
   assert.equal(product.offers.availability,'https://schema.org/'+(status==='В наличии'?'InStock':'PreOrder'),path)
  }
- const subject=esc(item.code+' ('+item.id+')')
+ const subject=esc(item.type==='transmission'?[item.code,item.offerEngine,item.offerDrive].filter(Boolean).join(' '):item.code+' ('+item.id+')')
  assert(html.includes('data-quote="'+subject+'"')&&html.split('data-item="'+subject+'"').length===3,path)
  for(const part of ['class="product-layout"','class="product-details"','id="fit-title"','<table class="fit-table" aria-labelledby="fit-title">','<tbody><tr><th scope="row">','<h2>Характеристики и проверка</h2>']){
   assert.equal(html.split(part).length,2,path+' '+part)
@@ -67,7 +69,7 @@ for(const url of urls){
  }
 }
 assert.equal(catalog.size,0,'Missing Product pages')
-assert.equal(products,window.dvsProducts.length)
+assert.equal(products,window.dvsProducts.length+window.kppProducts.length)
 const photoRedirects=new Map()
 const redirects=new Map()
 for(const line of read('_redirects').trim().split('\n')){

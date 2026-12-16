@@ -17,17 +17,21 @@ for(const e of window.dvsStock)assert(lookup(e.id).some(r=>r[4]===e.url))
 const start=performance.now()
 for(let i=0;i<50;i++)for(const q of ['n','ni','nis','niss','nissa','nissan'])lookup(q)
 console.log('300 lookups ms',Math.round(performance.now()-start),'index gzip bytes',z.gzipSync(read('assets/js/dvs-data.js')).length)
-const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
+const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','kpp','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
 const paths=new Set(),bad=new Set()
 const legacyPhotos=require('./legacy-photos.json')
-const searchAssets=['assets/js/dvs-data.js','assets/js/dvs-search.js'].map(file=>
+const searchAssets=['assets/js/dvs-data.js','assets/js/kpp-data.js','assets/js/dvs-search.js'].map(file=>
  file+'?v='+require('node:crypto').hash('sha256',read(file).replaceAll('\r\n','\n')).slice(0,10))
 for(const file of files){
  const s=read(file)
- if(s.includes('id="dvsGrid"'))for(const asset of searchAssets)assert(s.includes(asset),file+' '+asset)
+ if(s.includes('id="dvsGrid"'))for(const asset of searchAssets.slice(file.startsWith('kpp/')?1:0))assert(s.includes(asset),file+' '+asset)
  const ids=[...s.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
  assert.equal(new Set(ids).size,ids.length,'Duplicate HTML id in '+file)
  if(s.includes('<meta http-equiv="refresh"')){assert(read('_redirects').includes('/'+file+' '));continue}
+ if(/^google[a-f0-9]+[.]html$/i.test(file)){
+  assert.equal(s.trim(),'google-site-verification: '+file,file)
+  continue
+ }
  const verification=file.match(/^yandex_([a-f0-9]+)[.]html$/i)
  if(verification){
   assert(s.includes('Verification: '+verification[1]),file)

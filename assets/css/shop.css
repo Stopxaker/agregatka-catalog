@@ -69,16 +69,16 @@
 @media(max-width:1250px){
  .store-head{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;height:auto;padding:10px 0;row-gap:9px}
  .store-head>div{grid-area:1/2}
- .store-links{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1.35fr 1fr 1fr;gap:6px}
+ .store-links{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:1fr 1fr 1.35fr 1fr 1fr;gap:6px}
  .store-links a{display:flex;align-items:center;justify-content:center;text-align:center;color:#243953;background:#fff;border:1px solid #dbe3ef;border-radius:10px;font-size:14px;line-height:1.2;font-weight:600;min-height:44px;padding:4px}
- .store-links a:first-child,.store-links a:hover,.store-links a:active{background:#e4edff;border-color:#b8cdfa;color:#1d4ed8}
+ .store-links a[aria-current],.store-links a:hover,.store-links a:active{background:#e4edff;border-color:#b8cdfa;color:#1d4ed8}
  #catalog,#reviews,#diagnostics,#dvsGrid,#brands,#contacts{scroll-margin-top:186px}
 }
 @media(max-width:650px){
  .store-links a:last-of-type{min-width:0}
- .store-links a:nth-child(3) span:first-child{display:none}
+ .store-links .catalog-label,.store-links a:nth-child(4) span:first-child{display:none}
  .store-links .short-shipping{display:inline}
- .store-links{gap:4px;grid-template-columns:1fr 1.32fr 1fr .9fr}
+ .store-links{gap:4px;grid-template-columns:.68fr .68fr 1.42fr 1.12fr 1fr}
  .store-links a{font-size:clamp(11px,3.15vw,13px);padding:3px 2px;border-radius:8px}
 }
 @media(max-width:359px){.store-head button[data-vk-click-goal]{font-size:12px;padding:10px 8px}}

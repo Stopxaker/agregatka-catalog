@@ -27,8 +27,10 @@ const descriptions = new Set()
 const templates = ['index.html','dvigateli/index.html'].map(read)
 let total = 0
 
-for (const p of products) {
-  const page = 'dvigateli/' + p.url
+const gearTemplates = ['index.html','kpp/index.html','dvigateli/index.html'].map(read)
+for (const p of products.concat(db.products.filter(p=>p.type==='transmission'))) {
+  const gear = p.type==='transmission'
+  const page = (gear?'kpp/':'dvigateli/') + p.url
   const html = read(page)
   const gallery = html.match(/<div class="product-gallery">([\s\S]*?)<\/div>/)?.[1] || ''
   const srcs = [...gallery.matchAll(/<img [^>]*?src="\.\.\/([^"]+)"[^>]*>/g)]
@@ -41,7 +43,7 @@ for (const p of products) {
   const cover = p.thumbnail || p.photos[0]
   const { label } = photoIdentity(p)
   const expected = photosFor(p)
-  assert(p.fuel?.trim(), page)
+  assert(gear ? p.kind?.trim() : p.fuel?.trim(), page)
   if (captions[cover].full) {
     assert(srcs[0][0].includes('../' + captions[cover].full + ' '), 'Cover srcset ' + page)
   }
@@ -73,7 +75,7 @@ for (const p of products) {
     assert(labels[i].trim() && tag.includes('width="') && tag.includes('height="'),src)
     if (!i) {
       assert(html.includes('property="og:image:alt" content="'+alt+'"'),page)
-      for (const catalog of templates) {
+      for (const catalog of gear ? gearTemplates : templates) {
         const card = catalog.split('id="item-'+p.id+'">')[1]?.split('</template>')[0]
         assert(card?.includes(cover+'" alt="'+alt+'"'),page)
       }
@@ -93,6 +95,10 @@ for (const p of db.products.filter(p => p.type !== 'engine')) photosFor(p)
 
 // Exercise both fallback cases with a standalone test preview.
 const single = products.find(p => p.thumbnail && !captions[p.thumbnail].full && p.photos.length)
+// A gallery can be published while the engine is still on its way.
+const incoming = require('./cards.cjs')(esc, [{...single, status:'В пути'}])
+assert.equal(incoming.products[0].status, 'В пути')
+assert(incoming.templates('').includes('>В пути</span>'))
 assert.equal(photosFor({...single,photos:[]})[0].webp, single.thumbnail)
 assert.equal(photosFor({...single,thumbnail:''})[0].webp, single.photos[0])
 // Descriptive paths stay stable when gallery order changes.

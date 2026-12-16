@@ -26,7 +26,7 @@
  const observer=new MutationObserver(()=>{
  if(modal.classList.contains('hidden')){returnFocus?.focus({preventScroll:true});return}
  returnFocus=document.activeElement
- metric('request_open',{source:location.pathname.includes('dvigateli')?'catalog':'home'})
+ metric('request_open',{source:(/\/(dvigateli|kpp)\//.test(location.pathname))?'catalog':'home'})
  modal.querySelector('input[name="Имя"]')?.focus({preventScroll:true})
  })
  observer.observe(modal,{attributeFilter:['class']})
@@ -39,9 +39,9 @@
  })
  }
  if(!$('dvsGrid'))return
- const rows=window.dvsFitments.concat(window.dvsRows)
+ const rows=[...(window.dvsFitments||[]),...(window.dvsRows||[]),...(window.kppRows||[])]
  const known=new Map()
- for(const [make,model,code,id] of rows)for(const label of [make,model,code,...model.split(' '),...make.split(' '),...(/^(MP|DV)-/.test(id)?[id]:[])])if(label)known.set(key(label),label)
+ for(const [make,model,code,id,,engine,drive,kind] of rows)for(const label of [make,model,code,...(kind?[engine,drive,kind,...id.split(' ')]:[]),...model.split(' '),...make.split(' '),...(/^(MP|DV)-/.test(id)?[id]:[])])if(label)known.set(key(label),label)
  const safeQuery=v=>v.trim().split(/\s+/).map(key).map(w=>known.get(w)).filter(Boolean).slice(0,5).join(' ')||'other'
  let timer,previous,source='url'
  document.addEventListener('input',e=>{
@@ -54,9 +54,9 @@
  clearTimeout(timer)
  timer=setTimeout(()=>{
  const q=$('filterSearch').value+' '+$('filterCode').value
- const params={source,price_filter:!!($('priceMin').value||$('priceMax').value),query:safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,scope:$('scope').value,results:Number($('catalogCount').textContent.replace(/\D/g,''))}
+ const params={source,catalog:$('gearType')?'kpp':'dvs',type:$('gearType')?.value,engine:$('gearEngine')?.value,drive:$('gearDrive')?.value,price_filter:!!($('priceMin').value||$('priceMax').value),query:safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,scope:$('scope').value,results:Number($('catalogCount').textContent.replace(/\D/g,''))}
  const sig=JSON.stringify(params)
- if(!q.trim()&&!params.make&&!params.model&&!params.scope&&!params.price_filter){previous='';return}
+ if(!q.trim()&&!params.make&&!params.model&&!params.scope&&!params.price_filter&&!params.type&&!params.engine&&!params.drive){previous='';return}
  if(previous===sig)return
  previous=sig
  metric('catalog_search',params)

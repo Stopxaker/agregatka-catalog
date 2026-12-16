@@ -23,8 +23,16 @@ function terms(q){
  return !k?[]:[k,...(!Object.hasOwn(aliases,t)&&prefixes.has(t)?prefixes.get(t):[])]
  }).filter(a=>a.length)
 }
+const gearTerms={'Вариатор':'CVT вариатор','АКПП':'АКПП автомат AT','МКПП':'МКПП механика MT','Робот':'РКПП робот AMT'}
 function createSearch(rows){
  const all=rows.map(r=>{
+  if(r[7]){
+   const [brand,model,code,aliases,,engine,drive,kind]=r
+   const driveNames=drive==='4WD'?'4WD AWD 4x4 полный':'2WD FWD передний'
+   const names=[code,...aliases.split(' ')].filter(Boolean).map(key)
+   const text=[brand,model,engine,driveNames,'КПП коробка передач',gearTerms[kind],names.some(n=>/^jf\d/.test(n))?'Jatco':''].map(key).concat(names).join(' ')
+   return {r,code:names.join(' '),text,sku:'kpp'+key(code)}
+  }
   // A shared page can have another make in its URL. Only match the URL as an article number.
   const slug=r[4]?.split('#')[0]
   const sku=slug?.endsWith('.html')?'dvs'+key(slug.slice(0,-5).replace(/^dvs-/,'')):''
@@ -45,14 +53,18 @@ function createSearch(rows){
 }
 if(typeof module!=='undefined')module.exports=createSearch
 else {
-const $=id=>document.getElementById(id), rows=window.dvsRows,hero=$('heroSearchInput'),q=$('filterSearch'),brand=$('filterBrand'),model=$('filterModel'),code=$('filterCode')
-const stock=window.dvsStock
-const products=new Map(window.dvsProducts.map(p=>[p.url,p]))
+const $=id=>document.getElementById(id),hero=$('heroSearchInput'),q=$('filterSearch'),brand=$('filterBrand'),model=$('filterModel'),code=$('filterCode')
+const kind=$('gearType'),engine=$('gearEngine'),drive=$('gearDrive')
+const gearRows=window.kppRows||[],rows=kind?gearRows:window.dvsRows
+const stock=kind?[]:window.dvsStock
+const products=new Map((window.dvsProducts||[]).map(p=>[p.url,p]))
+const gearProducts=new Map((window.kppProducts||[]).map(p=>[p.url,p]))
 const owners=new Map(stock.map(e=>[e.url+'#fit-title',e.url]))
-const extra=window.dvsFitments,productRows=new Set(extra)
+const extra=kind?[]:window.dvsFitments,productRows=new Set(extra)
 const currentMake=$('dvsGrid').dataset.make||''
 const filterRows=rows.concat(extra).filter(r=>!currentMake||r[0]===currentMake)
 const lookup=createSearch(filterRows)
+const gearLookup=kind?lookup:createSearch(gearRows.filter(r=>!currentMake||r[0]===currentMake))
 const generation=$('generation'),sort=$('sortDvs'),toggle=$('makeToggle'),makeLinks=$('makeLinks')
 const labelMake=name=>name==='VW'?'Volkswagen':name
 const makeNames=[...new Set(rows.concat(extra).map(r=>r[0]))].sort((a,b)=>a.localeCompare(b,'ru'))
@@ -79,7 +91,16 @@ function matches(make,name,gen){
  const set=variants(make,name)
  return r=>gen?r[1]===gen:!name||(set?set.has(r[1]):r[1]===name)
 }
-window.lookupDvs=(text,make,name,c)=>lookup(text,make,'',c).filter(matches(make,name,generation.value))
+window.lookupDvs=(text,make,name,c)=>{
+ const match=matches(make,name,generation.value)
+ const hits=lookup(text,make,'',c).filter(match)
+ if(kind)return hits.filter(r=>(!kind.value||r[7]===kind.value)&&(!engine.value||r[5]===engine.value)&&(!drive.value||r[6]===drive.value))
+ // Keep the engine catalog intact. A transmission query can also start on the home page.
+ if(!text?.trim()&&!c?.trim())return hits
+ const gears=gearLookup(text,make,'',c).filter(match)
+ if(!hits.length||/(^|\s)(?:вариатор|кпп|акпп|мкпп|ркпп|робот|cvt|dsg)(?:\s|$)/i.test(text))return gears
+ return gears.filter(r=>[r[2],...r[3].split(' ')].some(v=>v&&(key(v)===key(c||'')||key(v)===key(text||'')))).concat(hits)
+}
 function cardsPerPage(){
  return window.innerWidth<620?1:window.innerWidth<930?2:12
 }
@@ -99,6 +120,15 @@ function generations(){
  const values=set?[...set].filter(v=>v!==model.value&&v!==model.value+' '+model.value&&!v.endsWith(' ---')):[]
  options(generation,values,'Все поколения')
  $('generationField').hidden=!values.length
+}
+function engineOptions(){
+ if(!kind)return
+ const old=engine.value
+ const compatible=filterRows.filter(matches(brand.value,model.value,generation.value))
+   .filter(r=>(!brand.value||r[0]===brand.value)&&(!kind.value||r[7]===kind.value)&&(!drive.value||r[6]===drive.value))
+ const codes=compatible.map(r=>r[5])
+ options(engine,codes,'Все двигатели')
+ engine.value=codes.includes(old)?old:''
 }
 function link(text,href,action){
  const a=document.createElement('a')
@@ -121,6 +151,7 @@ function select(make,name='',gen=''){
  model.value=name
  generations()
  generation.value=gen
+ engineOptions()
  renderPicker()
  search('push')
 }
@@ -162,18 +193,18 @@ function renderPicker(){
   b.onclick=action
   chips.append(b)
  }
- const title=[labelMake(make),gen||name].filter(Boolean).join(' ')
- const heading=document.querySelector('#catalog h1, #catalog h2')
- heading.textContent=title?'Двигатели '+title:'Каталог двигателей'
- if(!prefix)document.title=title?heading.textContent+' | Agregatka':originalTitle
- if(!prefix||title){
-  trail.append(link('Главная',prefix?'#':'../index.html'),' / ',title?link('Каталог ДВС',catalogHref,()=>select('')):'Каталог ДВС')
+ if(!prefix||make||name){
+  const label=kind?'Каталог КПП':'Каталог ДВС'
+  trail.append(link('Главная',prefix?'index.html':'../index.html'),' / ',make||name?link(label,catalogHref,()=>select('')):label)
   if(make)trail.append(' / ',name?link(labelMake(make),makeHref(make),()=>select(make)):labelMake(make))
   if(name)trail.append(' / ',gen||name)
  }
  if(make)chip('Марка: '+labelMake(make),'clearMake',()=>select(''))
  if(name)chip('Модель: '+name,'clearModel',()=>select(make))
  if(gen)chip('Поколение: '+gen.slice(name.length).trim(),'clearGeneration',()=>select(make,name))
+ if(kind)for(const [el,label,id] of [[kind,'Тип КПП','clearKind'],[engine,'Двигатель','clearEngine'],[drive,'Привод','clearDrive']]){
+  if(el.value)chip(label+': '+el.value,id,()=>{el.value='';el.onchange()})
+ }
 }
 toggle.onclick=()=>{
  const nav=toggle.closest('nav')
@@ -185,6 +216,27 @@ toggle.onclick=()=>{
 }
 function renderCards(grid,index){
  for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
+ if(r.kind){
+  const template=r.hasOffer&&$('item-'+r.id)
+  const card=(template||$('kppCard')).content.cloneNode(true)
+  if(!template){
+   const href=deck.dataset.kppPrefix+r.url+(r.reference?'#fit-title':'')
+   const find=selector=>card.querySelector(selector)
+   find('h3 a').href=find('.motor-photo').href=find('.more').href=href
+   find('h3 a').textContent=r.kind+' '+r.code
+   find('.motor-id').textContent='Арт. '+r.id
+   find('.make').textContent=[...r.makes].map(labelMake).join(' / ')
+   find('.motor-models').textContent=[...r.models].join(', ')
+   find('.gear-type').textContent=r.summarySpec
+   find('.gear-drive').textContent=[...r.drives].join(', ')
+   find('.gear-engine').textContent=[...r.engines].join(', ')
+   find('.gear-alias').textContent=r.aliases.join(', ')||'По VIN'
+   find('button').dataset.item=r.code+' · '+[...r.engines].join(', ')+' · '+[...r.drives].join(', ')
+   if(r.reference)find('.more').textContent='Применяемость'
+  }
+  grid.append(card)
+  continue
+ }
  const owner=products.get(owners.get(r[4]))
  const template=!owner&&$('item-'+r.id)
  const card=(template||$('dvsCard')).content.cloneNode(true)
@@ -228,12 +280,41 @@ function updateControls(){
  $('prevDvs').disabled=!page;$('nextDvs').disabled=(page+1)*pageSize>=list.length
  $('dvsPage').textContent=list.length?(page+1)+' / '+Math.ceil(list.length/pageSize):''
 }
+function updateHeading(items){
+ const hasGears=!!kind||items.some(p=>p.kind)
+ const onlyGears=hasGears&&items.every(p=>p.kind)
+ const title=[labelMake(brand.value),generation.value||model.value].filter(Boolean).join(' ')
+ const heading=document.querySelector('#catalog h1, #catalog h2')
+ const category=onlyGears?'КПП':hasGears?'Двигатели и КПП':'Двигатели'
+ heading.textContent=title?category+' '+title:onlyGears?'Каталог КПП':hasGears?category:'Каталог двигателей'
+ if(!prefix)document.title=title?heading.textContent+' | Agregatka':originalTitle
+ const cross=$('openGearCatalog')
+ if(cross){
+  const params=new URLSearchParams()
+  const sameMake=gearRows.filter(r=>r[0]===brand.value)
+  const sameModel=sameMake.filter(matches(brand.value,model.value,generation.value))
+  if(sameMake.length)params.set('make',brand.value)
+  if(sameModel.length&&model.value)params.set('model',model.value)
+  if(sameModel.length&&generation.value)params.set('gen',generation.value)
+  const query=[!sameMake.length&&brand.value,!sameModel.length&&(generation.value||model.value),q.value,code.value].filter(Boolean).join(' ').trim()
+  if(query)params.set('q',query)
+  cross.href=deck.dataset.kppPrefix+'index.html'+(params.toString()?'?'+params:'')+'#catalog'
+ }
+}
 function search(historyMode='replace',start=0){
  page=0
  const args=[q.value,brand.value,model.value,code.value]
  const results=new Map()
  const direct=new Set()
  for(const r of window.lookupDvs(...args)){
+ if(r[7]){
+  const p=gearProducts.get(r[4])
+  if(!results.has(p.url))results.set(p.url,{...p,hasOffer:false,models:new Set(),makes:new Set(),engines:new Set(),drives:new Set()})
+  const hit=results.get(p.url)
+  hit.hasOffer ||= r[8]
+  hit.makes.add(r[0]);hit.models.add(r[1]);hit.engines.add(r[5]);hit.drives.add(r[6])
+  continue
+ }
  if(productRows.has(r)){direct.add(r[4]);continue}
  if(!results.has(r[4])) results.set(r[4],Object.assign([...r],products.get(r[4]),{makes:new Set(),models:[],specs:new Set()}))
  results.get(r[4]).makes.add(r[0]);results.get(r[4]).models.push([r[0],r[1]]);if(r[3])results.get(r[4]).specs.add(r[3])
@@ -243,6 +324,9 @@ function search(historyMode='replace',start=0){
  const min=$('priceMin').value,max=$('priceMax').value,range=!!(min||max)
  invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
  for(const [file,row] of results){
+  if(row.kind&&!row.hasOffer&&gearProducts.get(file).hasOffer){
+   Object.assign(row,{reference:true,status:'Уточнить наличие',price:null,mileage:''})
+  }
   if(direct.has(owners.get(file)))results.delete(file)
   else if(!row.id){
    // A reference is the same product, not a second SKU or a verified offer.
@@ -251,6 +335,7 @@ function search(historyMode='replace',start=0){
   }
  }
  list=stock.filter(e=>direct.has(e.url)).concat([...results.values()])
+ updateHeading(list)
  if(scope==='goods')list=list.filter(e=>e.hasOffer)
  if(scope==='stock')list=list.filter(e=>e.status==='В наличии')
  if(scope==='request')list=list.filter(e=>!e.price)
@@ -271,6 +356,12 @@ function search(historyMode='replace',start=0){
  if(historyMode!=='restore')saveState(historyMode)
 }
 const fields={make:brand,model,gen:generation,q,code,min:$('priceMin'),max:$('priceMax'),scope:$('scope'),sort}
+if(kind){
+ Object.assign(fields,{type:kind,drive,engine})
+ options(kind,filterRows.map(r=>r[7]),'Все типы')
+ options(drive,filterRows.map(r=>r[6]),'Любой привод')
+ kind.onchange=drive.onchange=engine.onchange=()=>{engineOptions();renderPicker();search('push')}
+}
 function saveState(mode){
  const url=new URL(location.href)
  for(const [k,el] of Object.entries(fields)){
@@ -293,6 +384,7 @@ function restore(){
  for(const [k,el] of Object.entries(fields)){
   if(k==='model')models()
   if(k==='gen')generations()
+  if(k==='engine')engineOptions()
   el.value=k==='make'&&currentMake?currentMake:params.get(k)||''
   if(el.selectedIndex===-1)el.value=''
  }
@@ -454,15 +546,15 @@ if(carousel.addEventListener){
 options(brand,makeNames,'Все марки')
 if(currentMake){
  brand.closest('label').hidden=true
- hero.placeholder='Модель или код ДВС '+labelMake(currentMake)
+ hero.placeholder='Модель, код КПП или ДВС '+labelMake(currentMake)
 }
-// Clear the text query only on reload. Links and history still restore their searches.
+// Reload starts a fresh search. Direct links and Back/Forward keep their filters.
 if(window.performance?.getEntriesByType?.('navigation')?.[0]?.type==='reload'){
  const url=new URL(location.href)
- if(url.searchParams.has('q')){
-  for(const key of ['q','page','size'])url.searchParams.delete(key)
-  history.replaceState(history.state,'',url)
+ for(const key of [...Object.keys(fields),'page','size']){
+  if(url.searchParams.has(key))url.searchParams.delete(key)
  }
+ if(url.href!==location.href)history.replaceState(history.state,'',url)
 }
 restore()
 window.addEventListener('popstate',restore)

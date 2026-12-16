@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="icon" type="image/svg+xml" href="assets/images/engine.svg">
 <!-- section title -->
-    <title>Agregatka — Контрактные и б/у двигатели с гарантией и эндоскопией</title>
+    <title>Agregatka — Контрактные двигатели и КПП с подбором по VIN</title>
 <!-- section header -->
     <!-- Yandex.Metrika counter -->
     <script>
@@ -71,7 +71,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="store-head flex items-center justify-between h-20">
                 <!-- Logo -->
-                <a href="#" class="flex items-center gap-3 group">
+                <a href="index.html#" class="flex items-center gap-3 group">
                     <img src="assets/images/engine.svg" alt="" class="w-12 h-9 object-contain flex-none group-hover:scale-105 transition">
                     <div>
                         <span class="text-xl font-extrabold tracking-tight text-[#142338]"><span class="text-[#1D4ED8]">Agregatka</span></span>
@@ -80,8 +80,9 @@
                 </a>
 
                 <!-- Nav Links -->
-                <nav aria-label="Разделы сайта" class="store-links flex items-center gap-8 text-sm font-medium text-slate-700">
-                    <a href="dvigateli/index.html#catalog" class="hover:text-[#1D4ED8] transition">Каталог ДВС</a>
+                <nav aria-label="Разделы сайта" class="store-links flex items-center gap-4 text-sm font-medium text-slate-700">
+                    <a href="dvigateli/index.html#catalog" class="hover:text-[#1D4ED8] transition"><span class="catalog-label">Каталог&nbsp;</span>ДВС</a>
+                    <a href="kpp/index.html#catalog" class="hover:text-[#1D4ED8] transition"><span class="catalog-label">Каталог&nbsp;</span>КПП</a>
                     <a href="#diagnostics" class="hover:text-[#1D4ED8] transition">Проверка и гарантия</a>
                     <a href="dostavka.html" class="hover:text-[#1D4ED8] transition"><span>Калькулятор доставки</span><span class="short-shipping">Доставка</span></a>
                     <a href="#reviews" class="hover:text-[#1D4ED8] transition">Отзывы</a>
@@ -365,7 +366,8 @@
             </div>
             <div class="w-full md:w-auto flex flex-col gap-5 text-sm text-slate-600">
                 <nav class="flex flex-wrap gap-6">
-                    <a href="dvigateli/index.html#catalog" class="hover:text-[#142338] transition">Каталог</a>
+                    <a href="dvigateli/index.html#catalog" class="hover:text-[#142338] transition">Каталог ДВС</a>
+                    <a href="kpp/index.html#catalog" class="hover:text-[#142338] transition">Каталог КПП</a>
                     <a href="#diagnostics" class="hover:text-[#142338] transition">Гарантия до 180 дней</a>
                     <a href="dostavka.html" class="hover:text-[#142338] transition">Доставка и оплата</a>
                 </nav>

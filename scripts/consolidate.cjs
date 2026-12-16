@@ -14,7 +14,9 @@ module.exports=function consolidate(items){
   if(offers.length>1){products.push(...group);continue}
   const main=offers[0]||group[0]
   const merged=group.length>1
-  const url=merged&&!main.stockItem&&!main.price?'dvs-'+main.code.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html':main.url
+  // A price change must not change the public SKU or the canonical address.
+  const sharedPage=merged&&!main.stockItem
+  const url=sharedPage?'dvs-'+main.code.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html':main.url
   if(url!==main.url&&urls.has(url))throw Error('URL collision '+url)
   const fitments=group.flatMap(p=>p.fitments)
   for(const old of [...group,...fitments].map(p=>p.url)){
@@ -26,8 +28,10 @@ module.exports=function consolidate(items){
   const p={...main,url,fitments:fitments.map(f=>({...f,url}))}
   if(merged){
    p.brand=makes.join(' / ')
-   if(!main.stockItem)p.models=fitments.map(f=>f.brand+' '+f.model).join(', ')
-   if(!main.stockItem&&!main.price)p.id=url.slice(0,-5).toUpperCase()
+   if(sharedPage){
+    p.models=fitments.map(f=>f.brand+' '+f.model).join(', ')
+    p.id=url.slice(0,-5).toUpperCase()
+   }
   }
   products.push(p)
  }

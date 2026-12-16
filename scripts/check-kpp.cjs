@@ -1,0 +1,107 @@
+const assert = require('node:assert/strict')
+const fs = require('node:fs')
+const vm = require('node:vm')
+process.chdir(__dirname+'/..')
+const read = p => fs.readFileSync(p,'utf8')
+const data = {}
+for (const name of ['kpp','dvs']) vm.runInNewContext(read('assets/js/'+name+'-data.js'),{window:data})
+const items = require('./catalog.json').products.filter(p=>p.type==='transmission')
+const rows = data.kppRows
+const search = require('../assets/js/dvs-search.js')(rows)
+const home = read('index.html'), catalog = read('kpp/index.html')
+assert(home.includes('href="kpp/index.html#catalog"'))
+assert(!catalog.includes('/dvs-data.js'))
+assert.equal(items.length,data.kppProducts.length)
+assert.equal(rows.length,items.flatMap(p=>p.fitments).length)
+assert.equal(new Set(items.map(p=>p.description)).size,items.length)
+const engines = data.dvsRows.concat(data.dvsFitments)
+const brands = new Set(rows.map(r=>r[0]))
+for(const item of items){
+ const html = read('kpp/'+item.url)
+ assert(catalog.includes('href="'+item.url+'"'),item.id)
+ assert(html.includes('Описание КПП') && html.includes('Применяемость КПП '+item.code), item.id)
+ assert(!html.includes('>Рассчитать доставку</a>'),item.id)
+ assert(!/Компрессия|Эндоскопия|Запрос ДВС|Описание двигателя/.test(html), item.id)
+ assert.equal(html.split('<th scope="row">').length-1,item.fitments.length)
+ for(const name of [item.code,item.id,...item.aliases]){
+  assert(search(name).some(r=>r[4]===item.url),name)
+ }
+ for(const r of item.fitments){
+  const {brand,model,engine,drive}=r
+  const targets=engines.filter(x=>x[0]===brand&&x[1]===model&&x[2].toUpperCase()===engine.toUpperCase()).map(x=>x[4])
+  const files = new Set(targets.map(url=>url.split('#')[0]))
+  assert.equal(files.size,1,JSON.stringify(r))
+  const [file]=files
+  const target=targets.includes(file)?file:file+'#fit-title'
+  const reference=item.stockItem&&!item.fitments.some(row=>row.engine===engine&&row.offer)
+  assert(html.includes('href="../dvigateli/'+target+'">'+engine+'</a>'),item.id+' '+engine)
+  assert(read('dvigateli/'+file).includes('href="../kpp/'+item.url+(reference?'#fit-title':'')+'"'),file+' '+item.id)
+  assert(search(engine+' '+drive,brand,model,item.code).some(x=>x[4]===item.url&&x[8]===!!r.offer),JSON.stringify(r))
+ }
+}
+for(const make of brands){
+ const file='marka-'+make.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
+ const html=read('kpp/'+file)
+ assert(catalog.includes('href="'+file+'"'))
+ const links=html.split('<div class="brand-cards">')[1].split('</div>')[0]
+ for(const p of items){
+  const reference=p.stockItem&&!p.fitments.some(r=>r.brand===make&&r.offer)
+  assert.equal(links.includes('href="'+p.url+(reference?'#fit-title':'')+'"'),p.fitments.some(r=>r.brand===make),make+' '+p.code)
+ }
+}
+function visit(path, query='', navigation='navigate'){
+ const html=read(path),els={}
+ for(const [,id] of html.matchAll(/\bid="([^"]+)"/g)){
+  els[id]={value:'',dataset:{},replaceChildren(){this.cards=[]},add(){},append(node){this.cards.push(node)},scrollIntoView(){},
+   content:{querySelector(){return null},cloneNode(){return {id,querySelector(selector){return this[selector]??={dataset:{}}}}}}}
+ }
+ els.dvsGrid.dataset={prefix:path==='index.html'?'dvigateli/':'',kppPrefix:html.match(/data-kpp-prefix="([^"]*)"/)[1],make:html.match(/data-make="([^"]*)"/)[1]}
+ els.filterBrand.closest=()=>({})
+ const window={kppRows:rows,kppProducts:data.kppProducts,innerWidth:1350,performance:{getEntriesByType:()=>[{type:navigation}]}}
+ if(!els.gearType)Object.assign(window,data)
+ const ctx=require('./catalog-dom.cjs')(els,window)
+ ctx.location=new URL('https://example.org/'+path+query)
+ ctx.history.replaceState=ctx.history.pushState=(_state,_title,url)=>{ctx.location.href=url}
+ vm.runInNewContext(read('assets/js/dvs-search.js'),ctx)
+ return {els,window,ctx}
+}
+for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/marka-nissan.html']){
+ const {els,window}=visit(path)
+ for(const q of ['jf011e','вариатор JF-011E','RE0F10A','Ниссан Кашкай J10 JF011E','JF011E MR20DE 4WD']){
+  els.heroSearchInput.value=q
+  window.jumpToCatalogSearch()
+  assert.equal(els.dvsGrid.cards[0].id,'item-JF011E',q+' '+path)
+  if(els.openGearCatalog){
+   const url=new URL(els.openGearCatalog.href, 'https://example.org/'+path)
+   assert.equal(url.pathname,'/kpp/index.html')
+   assert.equal(url.searchParams.get('q'),q)
+  }
+ }
+ els.heroSearchInput.value='Nissan JF011E QR25DE'
+ window.jumpToCatalogSearch()
+ assert.equal(els.dvsGrid.cards[0]['.more'].href,els.dvsGrid.dataset.kppPrefix+'jf011e.html#fit-title')
+ els.scope.value='stock'
+ els.scope.onchange()
+ assert.equal(els.catalogCount.textContent,'0')
+ els.resetDvs.onclick()
+ assert.equal(els.heroSearchInput.value,'')
+}
+const query='?make=Nissan&model=Qashqai&gen=Qashqai+J10&type=Вариатор&engine=MR20DE&drive=4WD'
+const {els}=visit('kpp/index.html',query)
+assert.equal(els.catalogCount.textContent,'1')
+assert.equal(els.dvsGrid.cards[0].id,'item-JF011E')
+els.gearDrive.value='2WD'
+els.gearDrive.onchange()
+assert.equal(els.dvsGrid.cards[0].id,'kppCard')
+els.gearType.value='МКПП'
+els.gearType.onchange()
+assert.equal(els.dvsGrid.cards[0]['.more'].href,'rs6f94r.html')
+els.gearDrive.value='4WD'
+els.gearDrive.onchange()
+assert.equal(els.dvsGrid.cards[0]['.more'].href,'rs6f52a.html')
+els.resetDvs.onclick()
+assert.equal(+els.catalogCount.textContent,items.length)
+const fresh=visit('kpp/index.html',query+'&utm_source=demo','reload')
+assert.equal(fresh.ctx.location.search,'?utm_source=demo')
+assert.equal(+fresh.els.catalogCount.textContent,items.length)
+console.log('KPP OK',items.length,'products,',brands.size,'brands,',rows.length,'fitments')

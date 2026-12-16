@@ -1,7 +1,22 @@
 const fs=require('fs'),assert=require('assert'),vm=require('vm')
 process.chdir(__dirname+'/..')
 const read=p=>fs.readFileSync(p,'utf8')
-const previewFor=code=>require('./catalog.json').products.find(p=>p.code===code&&p.thumbnail).thumbnail
+const engines=require('./catalog.json').products.filter(p=>p.type==='engine')
+const consolidate=require('./consolidate.cjs')
+const catalog=consolidate(engines).products
+const byId=new Map(catalog.map(p=>[p.id,p]))
+const priced=catalog.filter(p=>p.price>0)
+const previewFor=code=>engines.find(p=>p.code===code&&p.thumbnail).thumbnail
+// A merged listing keeps its public links when switching to a quoted price.
+const cfna=engines.filter(p=>p.code==='CFNA')
+for(const price of [null,84000]){
+ const {products,redirects}=consolidate(cfna.map(p=>p.thumbnail?{...p,price}:p))
+ assert.equal(products.length,1)
+ assert.equal(products[0].id,'DVS-CFNA')
+ assert.equal(products[0].url,'dvs-cfna.html')
+ assert.equal(products[0].price,price)
+ for(const p of cfna)assert.equal(redirects.get(p.url),'dvs-cfna.html')
+}
 global.window={}
 require('../assets/js/dvs-data.js')
 const rows=window.dvsRows.map(r=>[...r.slice(0,4),r[4].split('#')[0]]),cat=read('dvigateli/index.html'),map=read('sitemap.xml'),titles=new Set()
@@ -31,6 +46,10 @@ for(const html of [cat,read('index.html')]){
  for(const e of window.dvsStock){assert(html.includes('id="item-'+e.id+'"'));assert(html.includes('href="'+els.dvsGrid.dataset.prefix+e.url+'"'));for(const f of e.files)assert.equal(f,e.url)}
  for(const e of window.dvsStock){
   const block=html.split('id="item-'+e.id+'"')[1].split('</template>')[0]
+  const item=byId.get(e.id)
+  assert(block.includes('class="motor-location">'+escaped(item.warehouse||'Склад уточняется')+'</div>'),e.id)
+  assert(block.includes('<strong>'+(item.price>0?item.price.toLocaleString('ru')+' ₽':'Цена по запросу')+'</strong>'),e.id)
+  assert(block.includes('class="motor-state '+(item.status==='В наличии'?'ready':'')+'">'+escaped(item.status)+'</span>'),e.id)
   const src=block.match(/<img [^>]*src="([^"]+)"/)?.[1]
   const template=els['item-'+e.id].content,clone=template.cloneNode
   template.cloneNode=()=>Object.assign(clone(),{templateHref:block.match(/<h3><a href="([^"]+)"/)?.[1],preview:src})
@@ -44,28 +63,43 @@ for(const html of [cat,read('index.html')]){
  const link='https://example.org/'+(html===cat?'dvigateli/':'')+'?utm_source=demo&make=Toyota&q=2zr&page=2&size=1#catalog'
  ctx.location=new URL(link)
  ctx.history.replaceState=ctx.history.pushState=(_state,_title,url)=>{ctx.location.href=url}
- window.performance={getEntriesByType:()=>[{type:html===cat?'navigate':'reload'}]}
- vm.runInNewContext(read('assets/js/dvs-search.js'),ctx)
- const count=n=>assert.equal(els.catalogCount.textContent,n.toLocaleString('ru'))
- if(html===cat){
-  assert.equal(ctx.location.href,link)
- }else{
-  assert.equal(ctx.location.search,'?utm_source=demo&make=Toyota')
-  assert.equal(ctx.location.hash,'#catalog')
-  assert.equal(els.filterBrand.value,'Toyota')
-  assert.equal(els.heroSearchInput.value,'')
-  assert.equal(els.filterSearch.value,'')
-  assert(els.dvsPage.textContent.startsWith('1 /'))
-  const total=els.catalogCount.textContent
-  els.resetDvs.onclick()
-  ctx.location.href=link
-  listeners.popstate()
-  assert.notEqual(els.catalogCount.textContent,total)
+ const loadSearch=type=>{
+  window.performance={getEntriesByType:()=>[{type}]}
+  vm.runInNewContext(read('assets/js/dvs-search.js'),{...ctx})
  }
+ let homeLink
+ els.catalogTrail.append=first=>{if(first.textContent==='Главная')homeLink=first.href}
+ const count=n=>assert.equal(els.catalogCount.textContent,n.toLocaleString('ru'))
+ const allCount=titles.size+window.dvsStock.filter(e=>!e.files.length).length-window.dvsStock.reduce((n,e)=>n+Math.max(0,e.files.length-1),0)
+ for(const filters of ['make=Nissan&model=Frontier','make=Nissan&model=Frontier&gen=Frontier+D40&q=qr&code=QR25DE&min=1&max=90000&scope=stock&sort=cheap&page=2&size=1','page=3&size=12']){
+  ctx.location.search='?utm_source=demo&'+filters+'&yclid=42'
+  loadSearch('reload')
+  assert.equal(ctx.location.search,'?utm_source=demo&yclid=42')
+  assert.equal(ctx.location.hash,'#catalog')
+  for(const id of ['filterBrand','filterModel','generation','heroSearchInput','filterSearch','filterCode','priceMin','priceMax','scope','sortDvs'])assert.equal(els[id].value,'',id)
+  count(allCount)
+  assert(els.dvsPage.textContent.startsWith('1 /'))
+ }
+ ctx.location.href=link
+ loadSearch('navigate')
+ assert.equal(ctx.location.href,link)
+ assert.equal(els.filterBrand.value,'Toyota')
+ assert.equal(els.filterSearch.value,'2zr')
+ const logo=html.match(/<header\b[^>]*>[\s\S]*?<a href="([^"]+)"/)[1]
+ for(const href of [logo,homeLink]){
+  const url=new URL(href,link)
+  assert.equal(url.pathname,'/index.html')
+  assert.equal(url.search,'')
+ }
+ els.resetDvs.onclick()
+ ctx.location.href=link
+ listeners.popstate()
+ assert.equal(els.filterBrand.value,'Toyota')
+ assert.notEqual(els.catalogCount.textContent,allCount.toLocaleString('ru'))
  assert.equal(els.heroSearchInput.value,'2zr')
  assert.equal(els.filterSearch.value,'2zr')
  els.resetDvs.onclick()
- count(titles.size+window.dvsStock.filter(e=>!e.files.length).length-window.dvsStock.reduce((n,e)=>n+Math.max(0,e.files.length-1),0));els.nextDvs.onclick();assert(els.dvsPage.textContent.startsWith('2 /'));els.prevDvs.onclick()
+ count(allCount);els.nextDvs.onclick();assert(els.dvsPage.textContent.startsWith('2 /'));els.prevDvs.onclick()
  const drag=(x,y)=>{
  const e={button:0,isPrimary:true,pointerId:1,clientX:150,clientY:100}
  handlers.pointerdown(e)
@@ -100,7 +134,7 @@ for(const html of [cat,read('index.html')]){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
   assert(els.dvsGrid.cards[0]['h3 a'].href.endsWith('nissan-yd22ddti.html#fit-title'))
-  assert.equal(els.dvsGrid.cards[0]['.motor-location'].textContent,'Склад предложения · Москва')
+  assert.equal(els.dvsGrid.cards[0]['.motor-location'].textContent,'Склад предложения · '+byId.get('DVS-NISSAN-YD22DDTI').warehouse)
   els.scope.value='stock';els.scope.onchange();count(0)
  }
  for(const query of ['Nissan Qashqai J11 MR20DE','Serena C26 MR20DE','Bluebird U14 MR20DE','Bluebird Sylphy G10 MR20DE','X-Trail T32 MR20DE','Suzuki Landy C26 MR20DE']){
@@ -150,19 +184,22 @@ for(const html of [cat,read('index.html')]){
  }
  }
  els.resetDvs.onclick()
- els.priceMin.value='74000';els.priceMin.oninput();count(12)
- els.priceMax.value='100000';els.priceMax.oninput();count(4)
+ els.priceMin.value='74000';els.priceMin.oninput();count(priced.filter(p=>p.price>=74000).length)
+ els.priceMax.value='100000';els.priceMax.oninput();count(priced.filter(p=>p.price>=74000&&p.price<=100000).length)
  els.priceMin.value='101000';els.priceMin.oninput();count(0)
  els.resetDvs.onclick()
- for(const [scope,n] of [['goods',window.dvsStock.length],['request',window.dvsProducts.filter(p=>!p.price).length],['priced',12],['stock',window.dvsProducts.filter(e=>e.status==='В наличии').length]]){
+ for(const [scope,n] of [['goods',window.dvsStock.length],['request',catalog.length-priced.length],['priced',priced.length],['stock',catalog.filter(e=>e.status==='В наличии').length]]){
  els.scope.value=scope;els.scope.onchange();count(n)
  }
  els.resetDvs.onclick()
  for(const e of window.dvsStock){els.heroSearchInput.value=e.id;window.jumpToCatalogSearch();count(1)}
  els.heroSearchInput.value='DVS-NISSAN-MR20DD';window.jumpToCatalogSearch();count(1)
  els.scope.value='goods';els.scope.onchange();count(1)
- els.scope.value='stock';els.scope.onchange();count(1)
- els.scope.value='request';els.scope.onchange();count(1)
+ const mr20dd=byId.get('DVS-NISSAN-MR20DD')
+ els.scope.value='stock';els.scope.onchange();count(Number(mr20dd.status==='В наличии'))
+ els.scope.value='request';els.scope.onchange();count(Number(!mr20dd.price))
+ els.scope.value='priced';els.scope.onchange();count(Number(mr20dd.price>0))
+ els.resetDvs.onclick()
  els.heroSearchInput.value='Chevrolet Astra';window.jumpToCatalogSearch();count(0)
  els.heroSearchInput.value='nissan xtrail mr-20dd';window.jumpToCatalogSearch();count(1)
  assert.equal(els.dvsGrid.cards[0].templateHref,els.dvsGrid.dataset.prefix+'nissan-mr20dd.html')
@@ -170,6 +207,6 @@ for(const html of [cat,read('index.html')]){
  els.filterModel.value='X-Trail';els.filterModel.onchange();count(1)
  assert(els.generation.options.some(o=>o.value==='X-Trail T31'))
  els.generation.value='X-Trail T31';els.generation.onchange();count(1)
- els.filterSearch.value='zzzz9999';els.filterSearch.oninput();count(0);els.resetDvs.onclick();count(titles.size+window.dvsStock.filter(e=>!e.files.length).length-window.dvsStock.reduce((n,e)=>n+Math.max(0,e.files.length-1),0))
+ els.filterSearch.value='zzzz9999';els.filterSearch.oninput();count(0);els.resetDvs.onclick();count(allCount)
 }
 console.log('OK',rows.length,titles.size,'home + catalog')

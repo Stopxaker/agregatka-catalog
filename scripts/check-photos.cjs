@@ -1,0 +1,105 @@
+const fs = require('node:fs')
+const assert = require('node:assert/strict')
+const { photosFor } = require('./photos.cjs')
+const { photoIdentity, photoFiles } = require('./photo-names.cjs')
+const captions = require('./photo-captions.json')
+const legacy = require('./legacy-photos.json')
+const media = require('./media.json')
+const db = require('./catalog.json')
+const { products } = require('./consolidate.cjs')(db.products.filter(p => p.type === 'engine'))
+process.chdir(__dirname + '/..')
+const read = file => fs.readFileSync(file, 'utf8')
+const esc = s => s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const site = 'https://agregatka77.ru/'
+const map = read('sitemap.xml')
+assert(map.includes('xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"'))
+assert(read('robots.txt').includes('Sitemap: ' + site + 'sitemap.xml'))
+const entries = new Map([...map.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/gs)]
+  .map(([,url,tags]) => [url, Array.from(tags.matchAll(/<image:image><image:loc>([^<]+)<\/image:loc><\/image:image>/g), m => m[1])]))
+// Existing image links must still load on a plain static host without redirect support.
+const current = new Set(Object.values(media).flatMap(m => [m.webp, m.avif].filter(Boolean)))
+for (const [old, target] of Object.entries(legacy)) {
+  assert(!current.has(old) && current.has(target), old)
+  assert(fs.readFileSync(old).equals(fs.readFileSync(target)), old + ' differs from ' + target)
+}
+const alts = new Set()
+const descriptions = new Set()
+const templates = ['index.html','dvigateli/index.html'].map(read)
+let total = 0
+
+for (const p of products) {
+  const page = 'dvigateli/' + p.url
+  const html = read(page)
+  const gallery = html.match(/<div class="product-gallery">([\s\S]*?)<\/div>/)?.[1] || ''
+  const srcs = [...gallery.matchAll(/<img [^>]*?src="\.\.\/([^"]+)"[^>]*>/g)]
+  const images = srcs.map(([,src]) => site + src)
+  assert.deepEqual(entries.get(site+page), images, page)
+  if (!p.thumbnail && !p.photos.length) {
+    assert(!gallery && !html.includes('property="og:image"'), page)
+    continue
+  }
+  const cover = p.thumbnail || p.photos[0]
+  const { label } = photoIdentity(p)
+  const expected = photosFor(p)
+  assert(p.fuel?.trim(), page)
+  if (captions[cover].full) {
+    assert(srcs[0][0].includes('../' + captions[cover].full + ' '), 'Cover srcset ' + page)
+  }
+  assert.equal(srcs[0][1], cover, page)
+  assert(p.description?.includes(p.code.split(' ')[0]) && !descriptions.has(p.description), page)
+  descriptions.add(p.description)
+  assert(html.includes('</figure></div><section class="product-spec product-description">'), page)
+  assert(html.includes('<p>'+esc(p.description)+'</p>'), page)
+  for (const [label, value] of [['Склад',p.warehouse],['Документы и гарантия',p.docs],['Пробег',p.mileage]]) {
+    assert(value && html.includes('<dt>'+label+'</dt><dd>'+esc(value)+'</dd>'),page+' '+label)
+  }
+
+  const links = Array.from(gallery.matchAll(/<a href="\.\.\/([^"]+)">/g), m => m[1])
+  const originals = new Set(p.photos)
+  if (!captions[cover].full) originals.add(cover)
+  assert.deepEqual(new Set(links), originals, page)
+  assert.equal(links.length, originals.size, page)
+  assert.equal(srcs.length, links.length, page)
+  assert.equal(images.length, new Set(images).size, page)
+  const labels = Array.from(gallery.matchAll(/<figcaption>([^<]+)<\/figcaption>/g),m => m[1])
+  assert.equal(labels.length, srcs.length, page)
+  assert.equal(new Set(labels).size, labels.length, page)
+  for (const [i,[tag,src]] of srcs.entries()) {
+    assert(tag.includes(i ? 'loading="lazy"' : 'loading="eager" fetchpriority="high"'),src)
+    const alt = tag.match(/alt="([^"]+)"/)?.[1]
+    assert.equal(alt, esc(expected[i].alt), src)
+    assert(alt.includes(esc(label)) && !/фото\s*\d+/i.test(alt) && !alts.has(alt), src)
+    alts.add(alt)
+    assert(labels[i].trim() && tag.includes('width="') && tag.includes('height="'),src)
+    if (!i) {
+      assert(html.includes('property="og:image:alt" content="'+alt+'"'),page)
+      for (const catalog of templates) {
+        const card = catalog.split('id="item-'+p.id+'">')[1]?.split('</template>')[0]
+        assert(card?.includes(cover+'" alt="'+alt+'"'),page)
+      }
+    }
+  }
+  assert(html.includes('property="og:image" content="'+images[0]+'"'),page)
+  const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
+  const schema = graph.find(e => e['@type'] === 'Product')
+  assert.deepEqual(schema.image, images, page)
+  assert.equal(schema.description, p.description, page)
+  total += images.length
+}
+assert.equal((map.match(/<image:image>/g)||[]).length, total)
+const files = db.products.flatMap(p => [p.thumbnail,...p.photos]).filter(Boolean)
+assert.deepEqual(new Set(Object.keys(captions)), new Set(files))
+for (const p of db.products.filter(p => p.type !== 'engine')) photosFor(p)
+
+// Exercise both fallback cases with a standalone test preview.
+const single = products.find(p => p.thumbnail && !captions[p.thumbnail].full && p.photos.length)
+assert.equal(photosFor({...single,photos:[]})[0].webp, single.thumbnail)
+assert.equal(photosFor({...single,thumbnail:''})[0].webp, single.photos[0])
+// Descriptive paths stay stable when gallery order changes.
+const mixed = {...single, photos: [...single.photos].reverse()}
+assert.deepEqual(photoFiles(mixed).files, [single.thumbnail, ...mixed.photos])
+const { prefix } = photoIdentity(single)
+for (const path of [single.thumbnail, prefix+'1.webp', prefix+'../file.webp', prefix+'a b.webp', 'other.webp']) {
+  assert.throws(() => photoFiles({...single, photos:[path]}), /invalid or duplicate photo/)
+}
+console.log('Photo SEO OK', descriptions.size, 'products,', total, 'frames,', alts.size, 'unique alt texts,', Object.keys(legacy).length, 'legacy paths')

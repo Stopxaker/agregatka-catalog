@@ -103,21 +103,27 @@ for(const [file,g] of groups){
  const sku=product?.id||'DVS-'+file.slice(0,-5).toUpperCase()
  const price=product?.price?product.price.toLocaleString('ru')+' ₽':'Цена по запросу'
  const subject=name+' ('+sku+')'
- page(dir+file,title+' — цена и подбор по VIN',[title,product.summarySpec||desc,models.filter(Boolean).slice(0,4).join(', '),'Цена и подбор по VIN'].filter(Boolean).join(' · '),`<main class="${box}">
+ const fitTable=`<h2 class="text-xl font-bold mb-4">Применяемость двигателя ${esc(c)}</h2>
+${g.some(r=>r[1])?`<table class="w-full text-left text-sm"><thead><tr class="text-slate-500"><th class="py-3">Модель и поколение</th>${desc?'<th>Характеристики ДВС</th>':''}</tr></thead><tbody>${g.filter(r=>r[1]).map(r=>'<tr class="border-t"><td class="py-4 pr-3 font-semibold">'+esc((product.makes.length>1?r[0]+' ':'')+r[1])+'</td>'+(desc?'<td>'+esc(r[3])+'</td>':'')+'</tr>').join('')}</tbody></table>`:('<p class="text-slate-700">'+(desc?esc(desc)+' · ':'')+'Укажите VIN или номер кузова, чтобы проверить совместимость.</p>')}`
+ const checkVin=`<aside class="${card}"><div class="text-sm text-slate-500">Маркировка двигателя</div><b class="text-2xl">${esc(c)}</b><p class="my-5 text-sm">Перед заказом сверим по VIN модификацию автомобиля и комплектацию двигателя.</p><button class="${btn}" data-engine="${esc(subject)}" onclick="openCallbackModal('Подбор по VIN — '+this.dataset.engine)">Проверить по VIN</button></aside>`
+ const details=product.gallery.length
+  ? view.layout(product,esc,`<section class="fit-panel">${fitTable}</section>${checkVin}`)
+  : `<div class="grid lg:grid-cols-3 gap-6 my-8 items-start"><section class="lg:col-span-2 ${card}">${product.description?'<h2 class="text-xl font-bold mb-4">Описание двигателя</h2><p class="mb-6">'+esc(product.description)+'</p>':''}${fitTable}</section>
+${checkVin}</div>`
+ page(dir+file,title+' — цена и подбор по VIN',product.metaDescription||[title,product.summarySpec||desc,models.filter(Boolean).slice(0,4).join(', '),'Цена и подбор по VIN'].filter(Boolean).join(' · '),`<main class="${box}">
 <nav class="text-sm mb-8"><a class="${link}" href="../index.html">Главная</a> / <a class="${link}" href="index.html#catalog">Каталог двигателей</a> / ${esc(name)}</nav>
 <h1 class="text-3xl lg:text-5xl font-extrabold tracking-tight">${esc(title)}</h1>
 <div class="product-info my-6"><div class="price-line"><strong>${price}</strong><span>Код товара · ${esc(sku)}</span>${product?view.status(product,esc):""}</div>
  <button class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос цены и наличия — '+this.dataset.item)">Запросить цену</button></div>
- ${product?view.gallery(product,esc):""}
- <div class="grid lg:grid-cols-3 gap-6 my-8 items-start"><section class="lg:col-span-2 ${card}">${product.description?'<h2 class="text-xl font-bold mb-4">Описание двигателя</h2><p class="mb-6">'+esc(product.description)+'</p>':''}<h2 class="text-xl font-bold mb-4">Применяемость двигателя ${esc(c)}</h2>
-${g.some(r=>r[1])?`<table class="w-full text-left text-sm"><thead><tr class="text-slate-500"><th class="py-3">Модель и поколение</th>${desc?'<th>Характеристики ДВС</th>':''}</tr></thead><tbody>${g.filter(r=>r[1]).map(r=>'<tr class="border-t"><td class="py-4 pr-3 font-semibold">'+esc((product.makes.length>1?r[0]+' ':'')+r[1])+'</td>'+(desc?'<td>'+esc(r[3])+'</td>':'')+'</tr>').join('')}</tbody></table>`:('<p class="text-slate-700">'+(desc?esc(desc)+' · ':'')+'Укажите VIN или номер кузова, чтобы проверить совместимость.</p>')}</section>
-<aside class="${card}"><div class="text-sm text-slate-500">Маркировка двигателя</div><b class="text-2xl">${esc(c)}</b><p class="my-5 text-sm">Перед заказом сверим по VIN модификацию автомобиля и комплектацию двигателя.</p><button class="${btn}" data-engine="${esc(subject)}" onclick="openCallbackModal('Подбор по VIN — '+this.dataset.engine)">Проверить по VIN</button></aside></div>
+
+ ${details}
 ${offers(file)}${related.length?'<h2 class="font-bold text-xl mb-4">Другие двигатели для этих моделей</h2><div class="flex flex-wrap gap-4">'+links(related)+'</div>':''}
 </main>`)
 }
 require('./pages.cjs')({db,stock,rows,fitments,groups,page,box,link,btn,esc,save})
 renderBrands(page,catalog)
-save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+['',dir,'dostavka.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)].map(p=>'<url><loc>'+site+p+'</loc></url>').join('\n')+'</urlset>')
+const urls=['',dir,'dostavka.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]
+save('sitemap.xml', require('./sitemap.cjs')({site, dir, urls, byUrl, esc}))
 save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
 console.log(rows.length,groups.size)
 
@@ -131,5 +137,9 @@ for(const [old,to] of redirects){
  const action=catalogLink?'Перейти в каталог марки':'Перейти к карточке двигателя'
  save(dir+old,'<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>'+label+'</title><link rel="canonical" href="'+site+dir+to+'"><meta http-equiv="refresh" content="0;url='+to+'"></head><body><a href="'+to+'">'+action+'</a></body></html>')
  rules.push('/'+dir+old+' /'+dir+to+' 301')
+}
+// Static hosts can serve the original files directly when rules are unsupported.
+for(const [old,to] of Object.entries(require('./legacy-photos.json'))){
+ rules.push('/'+old+' /'+to+' 301')
 }
 save('_redirects',rules.join('\n')+'\n')

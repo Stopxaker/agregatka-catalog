@@ -34,6 +34,24 @@ for(const file of files.slice(1)){
 }
 console.log('Verified brand pages:',seen.size)
 
+// The guide has separate Nissan Bluebird and Bluebird Sylphy families.
+function guideEngines(file,model){
+ const html=read('spravochnik/'+file+'.html')
+ const section=html.split('>'+model+'</summary>')[1]
+ assert(section,'Missing guide model '+model)
+ return section.split('<details')[0]
+}
+for(const model of ['Qashqai','Qashqai+2','X-Trail','Bluebird Sylphy','Dualis','Serena','Lafesta','Sylphy','Sentra','Teana','NV200']){
+ assert(guideEngines(105,model).includes('../dvigateli/mp-1152.html'),model)
+}
+assert(!guideEngines(105,'Bluebird').includes('../dvigateli/mp-1152.html'))
+assert(guideEngines(143,'Landy').includes('../dvigateli/mp-1152.html'))
+for(const model of ['Qashqai','X-Trail','Serena','Sentra','Teana','Altima','Kicks','Rogue','Rogue Sport']){
+ assert(guideEngines(105,model).includes('../dvigateli/nissan-mr20dd.html'),model)
+}
+assert(guideEngines(143,'Landy').includes('../dvigateli/nissan-mr20dd.html'))
+assert(!guideEngines(105,'Rogue Sport').includes('../dvigateli/dv-qr25de.html'))
+
 const infiniti=rows.filter(r=>r[0]==='Infiniti')
 const search=require('../assets/js/dvs-search.js')(rows)
 assert.deepEqual(new Set(infiniti.map(r=>r[2])),new Set(['VQ35DE','VQ35HR','VQ37VHR','K9K','V9X','HR16DE','MR16DDT']))

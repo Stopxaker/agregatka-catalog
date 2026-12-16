@@ -5,21 +5,17 @@ const shell=(t,b)=>`<main class="${box}">${anchor('../dvigateli/index.html#catal
 for(const e of stock){
  const title=e.displayName||'Двигатель '+e.code+' · '+e.brand
  const price=e.price?e.price.toLocaleString('ru')+' ₽':'Цена по запросу'
- const specs={'Артикул':e.id,'Объём':e.volume,'Топливо':e.fuel,'Пробег':e.mileage,'Страна вывоза':e.origin,'Склад':e.warehouse,'Компрессия':e.compression?.length?e.compression.join(' / ')+' бар':'Уточняется','Эндоскопия':e.endoscopy,'Комплектация':e.completeness,'Документы и гарантия':e.docs}
  const info=[...Map.groupBy(e.fitments,f=>f.brand)].map(([make,entries])=>{
  const models=[...new Set(entries.map(f=>f.model+' · '+f.spec))]
  return '<div class="fit-row"><span><b>'+esc(make)+'</b><span class="fit-models">'+models.map(m=>'<span>'+esc(m)+'</span>').join('')+'</span></span></div>'
  }).join('')
- const gallery=view.gallery(e,esc)
- const media=e.description?`<div class="product-media">${gallery}<section class="product-spec product-description"><h2 class="mb-4">Описание двигателя</h2><p>${esc(e.description)}</p></section></div>`:gallery
  const fit=`<section class="fit-panel" aria-labelledby="fit-title"><h2 id="fit-title">Применяемость двигателя ${esc(e.code)}</h2>
  <p class="fit-label">Модели из описания товара</p><p class="fit-listed">${esc(e.models)}</p>
  ${info?'<p class="fit-label">Справочно · совпадение кода не гарантирует совместимость</p>'+info:''}
  <div class="fit-foot"><p>У одного кода ДВС бывают разные комплектации. Перед заказом сверим двигатель с вашим автомобилем.</p><button type="button" data-item="${esc(e.code+' ('+e.id+')')}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item)">Проверить по VIN</button></div></section>`
- const details=Object.entries(specs).filter(([,v])=>v).map(([k,v])=>'<div><dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd></div>').join('')
  const content=`<div class="product-info"><div class="price-line"><strong>${price}</strong>${view.status(e,esc)}</div>
  <button class="${btn}" data-item="${esc(e.code+' ('+e.id+')')}" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">Запросить двигатель</button></div>
- <div class="product-layout">${media}${fit}<section class="product-spec"><h2>Характеристики и проверка</h2><dl>${details}</dl></section></div>`
+ ${view.layout(e,esc,fit)}`
  page('dvigateli/'+e.url,title,title+' · '+price+' · '+e.status+' · '+e.id,shell(title,content))
 }
 const byBrand=Map.groupBy([...rows,...fitments],r=>r[0])
@@ -41,7 +37,13 @@ for(const {name,file,data} of refs){
  let body=anchor('index.html','Все марки')
  for(const [model,list] of Map.groupBy(cars,r=>r[0])){
  const m=model.toLowerCase()
- const matches=index.filter(r=>r[1].toLowerCase()===m||r[1].toLowerCase().startsWith(m+' '))
+ // Separate model families that share their first word.
+ const matches=index.filter(r=>{
+  const variant=r[1].toLowerCase()
+  if(make==='Nissan'&&m==='bluebird'&&variant.startsWith('bluebird sylphy '))return false
+  if(make==='Nissan'&&m==='rogue'&&variant.startsWith('rogue sport '))return false
+  return variant===m||variant.startsWith(m+' ')
+ })
  body+=`<details class="border-b py-3"><summary class="font-bold cursor-pointer">${esc(model)}</summary>`
  if(matches.length)body+='<p>По модели, проверьте поколение и VIN</p><div class="flex gap-3 flex-wrap">'+[...new Set(matches.map(r=>anchor('../dvigateli/'+r[4],r[2]+(r[3]?.match(/^(MP|DV)-/)?' · '+r[3]:''))))].join('')+'</div>'
  for(const [gen,variants] of Map.groupBy(list,r=>r[1])){

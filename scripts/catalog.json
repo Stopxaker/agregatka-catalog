@@ -5,20 +5,20 @@
    "type": "engine",
    "stockItem": true,
    "url": "mp-1152.html",
-   "brand": "Nissan",
+   "brand": "Nissan / Suzuki",
    "code": "MR20DE",
-   "models": "Nissan Qashqai J10, X-Trail T31, Sentra",
+   "models": "Nissan Qashqai J10, X-Trail T31, Sentra B16",
    "volume": "2.0 л (141 л.с.)",
    "price": 102000,
    "status": "В наличии",
-   "thumbnail": "assets/mr20de/mr20de-preview.webp",
+   "thumbnail": "assets/mr20de/nissan-mr20de-2-0.webp",
    "photos": [
-    "assets/mr20de/mr20de-1.webp",
-    "assets/mr20de/mr20de-2.webp",
-    "assets/mr20de/mr20de-3.webp",
-    "assets/mr20de/mr20de-4.webp",
-    "assets/mr20de/mr20de-5.webp",
-    "assets/mr20de/mr20de-6.webp"
+    "assets/mr20de/nissan-mr20de-privod.webp",
+    "assets/mr20de/nissan-mr20de-blok.webp",
+    "assets/mr20de/nissan-mr20de-drossel.webp",
+    "assets/mr20de/nissan-mr20de-generator.webp",
+    "assets/mr20de/nissan-mr20de-privodnoy-disk.webp",
+    "assets/mr20de/nissan-mr20de-vypusk.webp"
    ],
    "fuel": "Бензин",
    "origin": "Япония",
@@ -38,7 +38,7 @@
      "brand": "Nissan",
      "model": "Qashqai J10",
      "code": "MR20DE",
-     "spec": "2.0L",
+     "spec": "2,0 л, J10E",
      "url": "nissan-mr20de.html",
      "index": 2347
     },
@@ -46,23 +46,15 @@
      "brand": "Nissan",
      "model": "Qashqai J10-FL",
      "code": "MR20DE",
-     "spec": "2.0L",
+     "spec": "2,0 л, J10E",
      "url": "nissan-mr20de.html",
      "index": 2351
     },
     {
      "brand": "Nissan",
-     "model": "Qashqai J11",
-     "code": "MR20DE",
-     "spec": "2.0L",
-     "url": "nissan-mr20de.html",
-     "index": 2356
-    },
-    {
-     "brand": "Nissan",
      "model": "X-Trail T31",
      "code": "MR20DE",
-     "spec": "2.0L",
+     "spec": "2,0 л, в Японии T31 / NT31",
      "url": "nissan-mr20de.html",
      "index": 2372
     },
@@ -70,11 +62,108 @@
      "brand": "Nissan",
      "model": "X-Trail T31-FL",
      "code": "MR20DE",
-     "spec": "2.0L",
+     "spec": "2,0 л, в Японии T31 / NT31",
      "url": "nissan-mr20de.html",
      "index": 2375
+    },
+    {
+     "brand": "Nissan",
+     "model": "Serena C25",
+     "code": "MR20DE",
+     "spec": "2,0 л, Япония. C25 / CC25 — 137 л. с., NC25 / CNC25 — 129 л. с.",
+     "url": "mp-1152.html",
+     "index": 4327
+    },
+    {
+     "brand": "Nissan",
+     "model": "Dualis J10",
+     "code": "MR20DE",
+     "spec": "2,0 л, Япония. J10 / NJ10 / KJ10 / KNJ10, 137 л. с.",
+     "url": "mp-1152.html",
+     "index": 4328
+    },
+    {
+     "brand": "Nissan",
+     "model": "Bluebird Sylphy G11",
+     "code": "MR20DE",
+     "spec": "2,0 л, Япония. Кузов KG11, 133 л. с.",
+     "url": "mp-1152.html",
+     "index": 4329
+    },
+    {
+     "brand": "Nissan",
+     "model": "Sylphy G11L",
+     "code": "MR20DE",
+     "spec": "2,0 л, отдельные азиатские рынки",
+     "url": "mp-1152.html",
+     "index": 4330
+    },
+    {
+     "brand": "Nissan",
+     "model": "Lafesta B30",
+     "code": "MR20DE",
+     "spec": "2,0 л, включая Lafesta Joy. B30 — 137 л. с., NB30 — 129 л. с.",
+     "url": "mp-1152.html",
+     "index": 4331
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai+2 JJ10",
+     "code": "MR20DE",
+     "spec": "2,0 л, JJ10E, 7 мест",
+     "url": "mp-1152.html",
+     "index": 4332
+    },
+    {
+     "brand": "Nissan",
+     "model": "Sentra B16",
+     "code": "MR20DE",
+     "spec": "2,0 л, США",
+     "url": "mp-1152.html",
+     "index": 4333
+    },
+    {
+     "brand": "Nissan",
+     "model": "Sentra B17",
+     "code": "MR20DE",
+     "spec": "2,0 л, B17U для Бразилии",
+     "url": "mp-1152.html",
+     "index": 4334
+    },
+    {
+     "brand": "Nissan",
+     "model": "Teana J32",
+     "code": "MR20DE",
+     "spec": "2,0 л, Таиланд",
+     "url": "mp-1152.html",
+     "index": 4335
+    },
+    {
+     "brand": "Nissan",
+     "model": "Teana L33",
+     "code": "MR20DE",
+     "spec": "2,0 л, L33T для Таиланда",
+     "url": "mp-1152.html",
+     "index": 4336
+    },
+    {
+     "brand": "Nissan",
+     "model": "NV200 M20X",
+     "code": "MR20DE",
+     "spec": "2,0 л, США, Compact Cargo и Taxi (M20XY)",
+     "url": "mp-1152.html",
+     "index": 4337
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Landy C25",
+     "code": "MR20DE",
+     "spec": "2,0 л, Япония. SC25 — 137 л. с., SNC25 — 129 л. с.",
+     "url": "mp-1152.html",
+     "index": 4338
     }
-   ]
+   ],
+   "description": "Nissan MR20DE — бензиновый четырёхцилиндровый двигатель объёмом 2,0 л (1997 см³) с распределённым впрыском. На Qashqai J10 встречается версия мощностью 141 л. с. В Японии MR20DE ставили на Serena C25, Dualis J10, Bluebird Sylphy KG11 и Lafesta B30. У Serena с передним приводом мощность составляет 137 л. с., с полным — 129 л. с. Предлагаемый двигатель идёт с навесным оборудованием. Для подбора пришлите VIN или номер кузова и укажите тип коробки и привода. Сверим опоры, впуск и разъёмы. Для российского Qashqai J11 с мотором 2,0 л нужна другая маркировка — MR20DD."
   },
   {
    "id": "JF011E",
@@ -87,15 +176,15 @@
    "volume": "",
    "price": 90000,
    "status": "В наличии",
-   "thumbnail": "assets/jf011e/jf011e-preview.webp",
+   "thumbnail": "assets/jf011e/nissan-jf011e-4wd.webp",
    "photos": [
-    "assets/jf011e/jf011e-1.webp",
-    "assets/jf011e/jf011e-2.webp",
-    "assets/jf011e/jf011e-3.webp",
-    "assets/jf011e/jf011e-4.webp",
-    "assets/jf011e/jf011e-5.webp",
-    "assets/jf011e/jf011e-6.webp",
-    "assets/jf011e/jf011e-7.webp"
+    "assets/jf011e/nissan-jf011e-korpus.webp",
+    "assets/jf011e/nissan-jf011e-sverhu.webp",
+    "assets/jf011e/nissan-jf011e-gidrotransformator.webp",
+    "assets/jf011e/nissan-jf011e-krepleniya.webp",
+    "assets/jf011e/nissan-jf011e-korpus-sboku.webp",
+    "assets/jf011e/nissan-jf011e-razemy.webp",
+    "assets/jf011e/nissan-jf011e-trubki.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
@@ -104,7 +193,7 @@
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [],
    "fitment": "MR20DE, 2.0 л (141 л.с.)"
   },
@@ -119,17 +208,17 @@
    "volume": "2.0 л Duratec HE (145 л.с.)",
    "price": 74000,
    "status": "В наличии",
-   "thumbnail": "assets/aoda/aoda-preview.webp",
+   "thumbnail": "assets/aoda/ford-aoda-2-0.webp",
    "photos": [
-    "assets/aoda/aoda-1.webp",
-    "assets/aoda/aoda-2.webp",
-    "assets/aoda/aoda-3.webp",
-    "assets/aoda/aoda-4.webp",
-    "assets/aoda/aoda-5.webp",
-    "assets/aoda/aoda-6.webp",
-    "assets/aoda/aoda-7.webp",
-    "assets/aoda/aoda-8.webp",
-    "assets/aoda/aoda-9.webp"
+    "assets/aoda/ford-aoda-rebra-bloka.webp",
+    "assets/aoda/ford-aoda-mahovik.webp",
+    "assets/aoda/ford-aoda-krepleniya-nad-mahovikom.webp",
+    "assets/aoda/ford-aoda-blok.webp",
+    "assets/aoda/ford-aoda-shchup.webp",
+    "assets/aoda/ford-aoda-klapannaya-kryshka.webp",
+    "assets/aoda/ford-aoda-venets-mahovika.webp",
+    "assets/aoda/ford-aoda-vid-so-shchupom.webp",
+    "assets/aoda/ford-aoda-shkiv-kolenvala.webp"
    ],
    "fuel": "Бензин",
    "origin": "Южная Корея",
@@ -161,7 +250,8 @@
      "url": "ford-aoda.html",
      "index": 1191
     }
-   ]
+   ],
+   "description": "Ford AODA — двухлитровый бензиновый Duratec HE объёмом 1999 см³ и мощностью 145 л. с. Применялся на Focus II и Focus C-Max. Для автомобилей с таким же объёмом встречаются и другие коды Duratec. Пришлите VIN и снимок маркировки на блоке. Двигатель по этому артикулу поставляется без навесного оборудования, поэтому отдельно сверим крепления вашего генератора и компрессора."
   },
   {
    "id": "MP-1104",
@@ -174,20 +264,20 @@
    "volume": "1.8 л Duratec-HE (125 л.с.)",
    "price": 86000,
    "status": "В наличии",
-   "thumbnail": "assets/qqdb/qqdb-preview.webp",
+   "thumbnail": "assets/qqdb/ford-qqdb-1-8.webp",
    "photos": [
-    "assets/qqdb/qqdb-1.webp",
-    "assets/qqdb/qqdb-2.webp",
-    "assets/qqdb/qqdb-3.webp",
-    "assets/qqdb/qqdb-4.webp",
-    "assets/qqdb/qqdb-5.webp",
-    "assets/qqdb/qqdb-6.webp",
-    "assets/qqdb/qqdb-7.webp",
-    "assets/qqdb/qqdb-8.webp",
-    "assets/qqdb/qqdb-9.webp",
-    "assets/qqdb/qqdb-10.webp",
-    "assets/qqdb/qqdb-11.webp",
-    "assets/qqdb/qqdb-12.webp"
+    "assets/qqdb/ford-qqdb-shkivy.webp",
+    "assets/qqdb/ford-qqdb-raspredval.webp",
+    "assets/qqdb/ford-qqdb-niz-bloka.webp",
+    "assets/qqdb/ford-qqdb-privod-sboku.webp",
+    "assets/qqdb/ford-qqdb-krepleniya-bloka.webp",
+    "assets/qqdb/ford-qqdb-mahovik.webp",
+    "assets/qqdb/ford-qqdb-privod-speredi.webp",
+    "assets/qqdb/ford-qqdb-gbts-so-storony-mahovika.webp",
+    "assets/qqdb/ford-qqdb-mahovik-i-trubki.webp",
+    "assets/qqdb/ford-qqdb-blok-i-kanaly.webp",
+    "assets/qqdb/ford-qqdb-patrubki.webp",
+    "assets/qqdb/ford-qqdb-klapannaya-kryshka.webp"
    ],
    "fuel": "Бензин",
    "origin": "Южная Корея",
@@ -211,7 +301,8 @@
      "url": "ford-qqdb.html",
      "index": 1137
     }
-   ]
+   ],
+   "description": "Ford QQDB — бензиновый Duratec HE объёмом 1,8 л (1798 см³), мощность 125 л. с. Устанавливался на Focus II и C-Max. В каталогах для Focus 1.8 также встречается обозначение QQDA. Перед заказом сверим полный код по VIN и расположение патрубков впуска. В стоимость этой позиции входит двигатель без навесного оборудования."
   },
   {
    "id": "MP-1115",
@@ -224,15 +315,15 @@
    "volume": "2.7 л TDV6 (190 л.с.)",
    "price": 220000,
    "status": "В наличии",
-   "thumbnail": "assets/276dt/276dt-preview.webp",
+   "thumbnail": "assets/276dt/land-rover-276dt-2-7.webp",
    "photos": [
-    "assets/276dt/276dt-1.webp",
-    "assets/276dt/276dt-2.webp",
-    "assets/276dt/276dt-3.webp",
-    "assets/276dt/276dt-4.webp",
-    "assets/276dt/276dt-5.webp",
-    "assets/276dt/276dt-6.webp",
-    "assets/276dt/276dt-7.webp"
+    "assets/276dt/land-rover-276dt-privod-sverhu.webp",
+    "assets/276dt/land-rover-276dt-navesnoe.webp",
+    "assets/276dt/land-rover-276dt-krylchatka-turbiny.webp",
+    "assets/276dt/land-rover-276dt-storona-kpp.webp",
+    "assets/276dt/land-rover-276dt-poddon.webp",
+    "assets/276dt/land-rover-276dt-maslozalivnaya-gorlovina.webp",
+    "assets/276dt/land-rover-276dt-v6-sverhu.webp"
    ],
    "fuel": "Дизель",
    "origin": "Южная Корея",
@@ -266,7 +357,8 @@
      "url": "land-rover-276dt.html",
      "index": 1863
     }
-   ]
+   ],
+   "description": "Land Rover 276DT — турбодизель V6 объёмом 2,7 л (2720 см³). В карточке представлено исполнение TDV6 Euro 4 мощностью 190 л. с. для подбора на Discovery и Range Rover Sport. Для Jaguar с дизелем 2.7 отдельно проверим систему наддува, поддон и опоры. Пришлите VIN, модель и год выпуска автомобиля, чтобы уточнить состав навесного оборудования."
   },
   {
    "id": "MP-1128",
@@ -279,16 +371,16 @@
    "volume": "1.8 л ECOTEC (140 л.с.)",
    "price": 98000,
    "status": "В наличии",
-   "thumbnail": "assets/z18xer/z18xer-preview.webp",
+   "thumbnail": "assets/z18xer/opel-z18xer-1-8.webp",
    "photos": [
-    "assets/z18xer/z18xer-1.webp",
-    "assets/z18xer/z18xer-2.webp",
-    "assets/z18xer/z18xer-3.webp",
-    "assets/z18xer/z18xer-4.webp",
-    "assets/z18xer/z18xer-5.webp",
-    "assets/z18xer/z18xer-6.webp",
-    "assets/z18xer/z18xer-7.webp",
-    "assets/z18xer/z18xer-8.webp"
+    "assets/z18xer/opel-z18xer-kryshka-i-shchup.webp",
+    "assets/z18xer/opel-z18xer-gbts-sverhu.webp",
+    "assets/z18xer/opel-z18xer-torets-i-disk.webp",
+    "assets/z18xer/opel-z18xer-raspredval.webp",
+    "assets/z18xer/opel-z18xer-privodnoy-disk.webp",
+    "assets/z18xer/opel-z18xer-blok.webp",
+    "assets/z18xer/opel-z18xer-krepleniya-kollektora.webp",
+    "assets/z18xer/opel-z18xer-grm.webp"
    ],
    "fuel": "Бензин",
    "origin": "Европа (Нидерланды)",
@@ -401,7 +493,7 @@
      "index": 4164
     }
    ],
-   "description": "Z18XER — атмосферный бензиновый двигатель ECOTEC объёмом 1 796 см³. Четыре цилиндра, 16 клапанов, распределённый впрыск и ременной привод ГРМ. Фазы газораспределения регулируются на впуске и выпуске. Мощность — 140 л. с. (103 кВт), крутящий момент — 175 Н·м. Этот двигатель продаётся без навесного оборудования. Если на вашем моторе указано A18XER или F18D4, перед заказом нужно сверить комплектацию по VIN."
+   "description": "Opel Z18XER — атмосферный бензиновый двигатель ECOTEC объёмом 1,8 л (1796 см³), мощностью 140 л. с. У него 16 клапанов, ременной привод ГРМ и регулировка фаз на впуске и выпуске. Встречается на Astra H и Zafira B. Двигатель продаётся без навесного оборудования. Если на вашем блоке выбито A18XER или F18D4, пришлите VIN и фото разъёмов для отдельной проверки."
   },
   {
    "id": "MP-1042",
@@ -414,23 +506,23 @@
    "volume": "2.4 л (167 л.с.)",
    "price": 121000,
    "status": "В наличии",
-   "thumbnail": "assets/2azfe/2azfe-preview.webp",
+   "thumbnail": "assets/2azfe/toyota-2azfe-2-4.webp",
    "photos": [
-    "assets/2azfe/2azfe-1.webp",
-    "assets/2azfe/2azfe-2.webp",
-    "assets/2azfe/2azfe-3.webp",
-    "assets/2azfe/2azfe-4.webp",
-    "assets/2azfe/2azfe-5.webp",
-    "assets/2azfe/2azfe-6.webp",
-    "assets/2azfe/2azfe-7.webp",
-    "assets/2azfe/2azfe-8.webp",
-    "assets/2azfe/2azfe-9.webp",
-    "assets/2azfe/2azfe-10.webp",
-    "assets/2azfe/2azfe-11.webp",
-    "assets/2azfe/2azfe-12.webp",
-    "assets/2azfe/2azfe-13.webp",
-    "assets/2azfe/2azfe-14.webp",
-    "assets/2azfe/2azfe-15.webp"
+    "assets/2azfe/toyota-2azfe-generator.webp",
+    "assets/2azfe/toyota-2azfe-klapannaya-kryshka.webp",
+    "assets/2azfe/toyota-2azfe-vpusknoy-kollektor.webp",
+    "assets/2azfe/toyota-2azfe-vpusk.webp",
+    "assets/2azfe/toyota-2azfe-navesnoe.webp",
+    "assets/2azfe/toyota-2azfe-sverhu.webp",
+    "assets/2azfe/toyota-2azfe-blok-i-kpp.webp",
+    "assets/2azfe/toyota-2azfe-krepleniya-generatora.webp",
+    "assets/2azfe/toyota-2azfe-privod.webp",
+    "assets/2azfe/toyota-2azfe-korpus-kpp.webp",
+    "assets/2azfe/toyota-2azfe-s-korobkoy.webp",
+    "assets/2azfe/toyota-2azfe-navesnoe-sboku.webp",
+    "assets/2azfe/toyota-2azfe-provodka-kpp.webp",
+    "assets/2azfe/toyota-2azfe-kanaly-vpuska.webp",
+    "assets/2azfe/toyota-2azfe-vypusk.webp"
    ],
    "fuel": "Бензин",
    "origin": "Япония (аукцион USS)",
@@ -462,7 +554,8 @@
      "url": "toyota-2az-fe.html",
      "index": 3418
     }
-   ]
+   ],
+   "description": "Toyota 2AZ-FE — четырёхцилиндровый бензиновый двигатель объёмом 2,4 л (2362 см³). На Camry XV40 встречается модификация мощностью 167 л. с. Для RAV4 и Previa важно сравнить поддон и точки крепления двигателя. При подборе по номеру кузова уточните тип привода и полный индекс после 2AZ. Цена указана без навесного оборудования."
   },
   {
    "id": "MP-1194",
@@ -475,15 +568,15 @@
    "volume": "1.6 л (98 л.с.)",
    "price": 79000,
    "status": "В наличии",
-   "thumbnail": "assets/4g18/4g18-preview.webp",
+   "thumbnail": "assets/4g18/mitsubishi-4g18-1-6.webp",
    "photos": [
-    "assets/4g18/4g18-1.webp",
-    "assets/4g18/4g18-2.webp",
-    "assets/4g18/4g18-3.webp",
-    "assets/4g18/4g18-4.webp",
-    "assets/4g18/4g18-5.webp",
-    "assets/4g18/4g18-6.webp",
-    "assets/4g18/4g18-7.webp"
+    "assets/4g18/mitsubishi-4g18-maslozalivnaya-gorlovina.webp",
+    "assets/4g18/mitsubishi-4g18-bez-kollektora.webp",
+    "assets/4g18/mitsubishi-4g18-dvigateli-na-poddone.webp",
+    "assets/4g18/mitsubishi-4g18-sklad.webp",
+    "assets/4g18/mitsubishi-4g18-gbts-i-blok.webp",
+    "assets/4g18/mitsubishi-4g18-krepleniya-kollektora.webp",
+    "assets/4g18/mitsubishi-4g18-vpusk.webp"
    ],
    "fuel": "Бензин",
    "origin": "Южная Корея",
@@ -515,35 +608,36 @@
      "url": "mitsubishi-4g18.html",
      "index": 2292
     }
-   ]
+   ],
+   "description": "Mitsubishi 4G18 — бензиновый двигатель объёмом 1,6 л (1584 см³) с ременным приводом ГРМ. Для Lancer IX с кузовом CS3A или CS3W в этой карточке указана версия на 98 л. с. Для сверки подойдут VIN и фотография старого двигателя со стороны впуска. Мотор поставляется без навесного оборудования."
   },
   {
    "id": "MP-1163",
    "type": "engine",
    "stockItem": true,
    "url": "mp-1163.html",
-   "brand": "VAG (VW / Skoda)",
+   "brand": "VW",
    "code": "CAWA",
-   "models": "VW Tiguan 2.0 TSI, Passat CC, Skoda Octavia",
-   "volume": "2.0 л TSI (170–200 л.с.)",
+   "models": "VW Tiguan I",
+   "volume": "2.0 л TSI (170 л.с.)",
    "price": 168000,
    "status": "В пути",
-   "thumbnail": "assets/cawa/cawa-preview.webp",
+   "thumbnail": "assets/cawa/volkswagen-cawa-2-0.webp",
    "photos": [
-    "assets/cawa/cawa-1.webp",
-    "assets/cawa/cawa-2.webp",
-    "assets/cawa/cawa-3.webp",
-    "assets/cawa/cawa-4.webp",
-    "assets/cawa/cawa-5.webp",
-    "assets/cawa/cawa-6.webp",
-    "assets/cawa/cawa-7.webp",
-    "assets/cawa/cawa-8.webp",
-    "assets/cawa/cawa-9.webp",
-    "assets/cawa/cawa-10.webp"
+    "assets/cawa/volkswagen-cawa-shkivy.webp",
+    "assets/cawa/volkswagen-cawa-blok-i-disk.webp",
+    "assets/cawa/volkswagen-cawa-navesnoe.webp",
+    "assets/cawa/volkswagen-cawa-gbts-i-blok.webp",
+    "assets/cawa/volkswagen-cawa-storona-kpp.webp",
+    "assets/cawa/volkswagen-cawa-krepleniya-gbts.webp",
+    "assets/cawa/volkswagen-cawa-kryshka-sverhu.webp",
+    "assets/cawa/volkswagen-cawa-korpus.webp",
+    "assets/cawa/volkswagen-cawa-maslozalivnaya-gorlovina.webp",
+    "assets/cawa/volkswagen-cawa-markirovka.webp"
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Прибытие через 4 дня",
+   "warehouse": "Москва",
    "mileage": "77 000 км",
    "compression": [
     "12.8",
@@ -563,7 +657,8 @@
      "url": "vw-cawa.html",
      "index": 3986
     }
-   ]
+   ],
+   "description": "Volkswagen CAWA — бензиновый турбомотор 2.0 TSI с непосредственным впрыском. На Tiguan первого поколения его мощность составляет 125 кВт (170 л. с.). У двухлитровой версии на 200 л. с. встречается маркировка CAWB. Проверьте последнюю букву кода на заводской наклейке и пришлите VIN для сверки турбокомпрессора, впуска и комплектации."
   },
   {
    "id": "MP-1174",
@@ -576,15 +671,15 @@
    "volume": "2.2 л CRDi (197 л.с.)",
    "price": 195000,
    "status": "В пути",
-   "thumbnail": "assets/d4hb/d4hb-preview.webp",
+   "thumbnail": "assets/d4hb/hyundai-d4hb-2-2.webp",
    "photos": [
-    "assets/d4hb/d4hb-1.webp",
-    "assets/d4hb/d4hb-2.webp",
-    "assets/d4hb/d4hb-3.webp",
-    "assets/d4hb/d4hb-4.webp",
-    "assets/d4hb/d4hb-5.webp",
-    "assets/d4hb/d4hb-6.webp",
-    "assets/d4hb/d4hb-7.webp"
+    "assets/d4hb/hyundai-d4hb-shkivy.webp",
+    "assets/d4hb/hyundai-d4hb-maslozalivnaya-gorlovina.webp",
+    "assets/d4hb/hyundai-d4hb-poddon.webp",
+    "assets/d4hb/hyundai-d4hb-patrubki.webp",
+    "assets/d4hb/hyundai-d4hb-blok.webp",
+    "assets/d4hb/hyundai-d4hb-storona-kpp.webp",
+    "assets/d4hb/hyundai-d4hb-toplivnye-trubki.webp"
    ],
    "fuel": "Дизель",
    "origin": "Южная Корея",
@@ -745,7 +840,8 @@
      "index": 1709
     }
    ],
-   "displayName": "D4HB Euro 5/6"
+   "displayName": "D4HB Euro 5/6",
+   "description": "Hyundai и Kia D4HB — дизель 2.2 CRDi объёмом 2199 см³. На Santa Fe и Sorento XM встречается версия мощностью 197 л. с. При подборе для автомобиля Euro 5 или Euro 6 нужны год выпуска, VIN и фотография топливной аппаратуры. Для Carnival дополнительно сравним расположение патрубков, поддон и кронштейны двигателя."
   },
   {
    "id": "MP-1185",
@@ -814,14 +910,14 @@
    "volume": "1.6 л",
    "price": 105000,
    "status": "В наличии",
-   "thumbnail": "assets/1zrfe/1zrfe-preview.webp",
+   "thumbnail": "assets/1zrfe/toyota-1zrfe-1-6.webp",
    "photos": [
-    "assets/1zrfe/1zrfe-1.webp",
-    "assets/1zrfe/1zrfe-2.webp",
-    "assets/1zrfe/1zrfe-3.webp",
-    "assets/1zrfe/1zrfe-4.webp",
-    "assets/1zrfe/1zrfe-5.webp",
-    "assets/1zrfe/1zrfe-6.webp"
+    "assets/1zrfe/toyota-1zrfe-s-korobkoy.webp",
+    "assets/1zrfe/toyota-1zrfe-privod.webp",
+    "assets/1zrfe/toyota-1zrfe-vypusk.webp",
+    "assets/1zrfe/toyota-1zrfe-vpusk-i-drossel.webp",
+    "assets/1zrfe/toyota-1zrfe-poddon.webp",
+    "assets/1zrfe/toyota-1zrfe-katushki.webp"
    ],
    "fuel": "Бензин",
    "origin": "Япония",
@@ -853,7 +949,8 @@
      "url": "toyota-1zr-fe.html",
      "index": 3393
     }
-   ]
+   ],
+   "description": "Toyota 1ZR-FE — бензиновый двигатель объёмом 1,6 л (1598 см³) с системой Dual VVT-i. Применялся на Corolla и Auris поколения E150. Если на крышке двигателя есть надпись Valvematic, уточните полный код по номеру кузова. Для версии 1ZR-FAE подбор проводится отдельно. Базовая комплектация этой позиции — без навесного оборудования."
   },
   {
    "id": "DV-1AZ-FE",
@@ -866,18 +963,18 @@
    "volume": "2.0 л",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "assets/1azfe/1azfe-preview.webp",
+   "thumbnail": "assets/1azfe/toyota-1azfe-2-0.webp",
    "photos": [
-    "assets/1azfe/1azfe-1.webp",
-    "assets/1azfe/1azfe-2.webp",
-    "assets/1azfe/1azfe-3.webp",
-    "assets/1azfe/1azfe-4.webp",
-    "assets/1azfe/1azfe-5.webp",
-    "assets/1azfe/1azfe-6.webp"
+    "assets/1azfe/toyota-1azfe-privod.webp",
+    "assets/1azfe/toyota-1azfe-klapannaya-kryshka.webp",
+    "assets/1azfe/toyota-1azfe-blok.webp",
+    "assets/1azfe/toyota-1azfe-gbts-sverhu.webp",
+    "assets/1azfe/toyota-1azfe-shkivy.webp",
+    "assets/1azfe/toyota-1azfe-kanaly-gbts.webp"
    ],
    "fuel": "Бензин",
    "origin": "Южная Корея",
-   "warehouse": "Москва/Владивосток",
+   "warehouse": "Москва",
    "mileage": "64 000 км",
    "compression": [
     "13.2",
@@ -913,7 +1010,8 @@
      "url": "toyota-1az-fe.html",
      "index": 3417
     }
-   ]
+   ],
+   "description": "Toyota 1AZ-FE — двухлитровый бензиновый двигатель объёмом 1998 см³ с распределённым впрыском. На RAV4 встречались разные исполнения в зависимости от поколения и привода. Для Camry и Avensis Verso сверим по VIN поддон, впуск и крепления. Обратите внимание на индекс FE или FSE в документах, поскольку системы впрыска различаются. Навесное оборудование согласуется отдельно."
   },
   {
    "id": "DV-4B10",
@@ -926,19 +1024,19 @@
    "volume": "1.8 л",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "assets/4b10/4b10-preview.webp",
+   "thumbnail": "assets/4b10/mitsubishi-4b10-1-8.webp",
    "photos": [
-    "assets/4b10/4b10-1.webp",
-    "assets/4b10/4b10-2.webp",
-    "assets/4b10/4b10-3.webp",
-    "assets/4b10/4b10-4.webp",
-    "assets/4b10/4b10-5.webp",
-    "assets/4b10/4b10-6.webp",
-    "assets/4b10/4b10-7.webp"
+    "assets/4b10/mitsubishi-4b10-shkivy.webp",
+    "assets/4b10/mitsubishi-4b10-privod-sboku.webp",
+    "assets/4b10/mitsubishi-4b10-markirovka.webp",
+    "assets/4b10/mitsubishi-4b10-gbts.webp",
+    "assets/4b10/mitsubishi-4b10-trubka-bloka.webp",
+    "assets/4b10/mitsubishi-4b10-krepleniya-bloka.webp",
+    "assets/4b10/mitsubishi-4b10-storona-kpp.webp"
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Москва/Владивосток",
+   "warehouse": "Москва",
    "mileage": "61400 км",
    "compression": [
     "14.5",
@@ -958,7 +1056,8 @@
      "url": "mitsubishi-4b10.html",
      "index": 2270
     }
-   ]
+   ],
+   "description": "Mitsubishi 4B10 — бензиновый двигатель 1,8 л (1798 см³) с системой MIVEC. На Lancer X встречается исполнение мощностью 143 л. с. Для ASX укажите год выпуска и тип коробки передач. По номеру кузова проверим опоры и расположение разъёмов, а по фотографии со стороны впуска уточним, какое оборудование нужно перенести с вашего двигателя. Базовый комплект поставляется без навесного оборудования."
   },
   {
    "id": "DV-4B11",
@@ -971,18 +1070,18 @@
    "volume": "2.0 л",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "assets/4b11/4b11-preview.webp",
+   "thumbnail": "assets/4b11/mitsubishi-4b11-2-0.webp",
    "photos": [
-    "assets/4b11/4b11-1.webp",
-    "assets/4b11/4b11-2.webp",
-    "assets/4b11/4b11-3.webp",
-    "assets/4b11/4b11-4.webp",
-    "assets/4b11/4b11-5.webp",
-    "assets/4b11/4b11-6.webp"
+    "assets/4b11/mitsubishi-4b11-privod.webp",
+    "assets/4b11/mitsubishi-4b11-vpusknoy-kollektor.webp",
+    "assets/4b11/mitsubishi-4b11-kryshka-mivec.webp",
+    "assets/4b11/mitsubishi-4b11-torets-i-ekran.webp",
+    "assets/4b11/mitsubishi-4b11-vypusk.webp",
+    "assets/4b11/mitsubishi-4b11-vypusk-i-poddon.webp"
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Москва/Владивосток",
+   "warehouse": "Москва",
    "mileage": "68100 км",
    "compression": [
     "14.6",
@@ -1010,7 +1109,8 @@
      "url": "mitsubishi-4b11.html",
      "index": 2279
     }
-   ]
+   ],
+   "description": "Mitsubishi 4B11 — четырёхцилиндровый бензиновый двигатель объёмом 2,0 л (1998 см³). Здесь подбираем атмосферную версию для Lancer X и Outlander XL. Для турбированного Lancer Evolution требуется отдельная проверка исполнения. Пришлите VIN или номер кузова, тип привода и фото поддона. Навесное оборудование в базовую комплектацию не входит."
   },
   {
    "id": "DV-4B12",
@@ -1023,18 +1123,18 @@
    "volume": "2.4 л",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "assets/4b12/4b12-preview.webp",
+   "thumbnail": "assets/4b12/mitsubishi-4b12-2-4.webp",
    "photos": [
-    "assets/4b12/4b12-1.webp",
-    "assets/4b12/4b12-2.webp",
-    "assets/4b12/4b12-3.webp",
-    "assets/4b12/4b12-4.webp",
-    "assets/4b12/4b12-5.webp",
-    "assets/4b12/4b12-6.webp"
+    "assets/4b12/mitsubishi-4b12-generator.webp",
+    "assets/4b12/mitsubishi-4b12-vpusknoy-kollektor.webp",
+    "assets/4b12/mitsubishi-4b12-blok.webp",
+    "assets/4b12/mitsubishi-4b12-kryshka-sverhu.webp",
+    "assets/4b12/mitsubishi-4b12-drossel.webp",
+    "assets/4b12/mitsubishi-4b12-vpusk-sverhu.webp"
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Москва/Владивосток",
+   "warehouse": "Москва",
    "mileage": "71420 км",
    "compression": [
     "14.4",
@@ -1094,7 +1194,8 @@
      "url": "peugeot-4b12.html",
      "index": 2662
     }
-   ]
+   ],
+   "description": "Mitsubishi 4B12 — бензиновый двигатель MIVEC объёмом 2,4 л (2359 см³). Устанавливался на Outlander XL, а также на версии Peugeot 4007 и Citroën C-Crosser с бензиновым мотором 2.4. Для подбора на Peugeot и Citroën понадобится VIN автомобиля. Сравним впуск, опоры и крепления навесного оборудования, которое можно заказать отдельно."
   },
   {
    "id": "DV-204PT",
@@ -1107,15 +1208,15 @@
    "volume": "2.0 л Turbo",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "assets/204pt/204pt-preview.webp",
+   "thumbnail": "assets/204pt/land-rover-204pt-2-0.webp",
    "photos": [
-    "assets/204pt/204pt-1.webp",
-    "assets/204pt/204pt-2.webp",
-    "assets/204pt/204pt-3.webp",
-    "assets/204pt/204pt-4.webp",
-    "assets/204pt/204pt-5.webp",
-    "assets/204pt/204pt-6.webp",
-    "assets/204pt/204pt-7.webp"
+    "assets/204pt/land-rover-204pt-shkivy.webp",
+    "assets/204pt/land-rover-204pt-maslozalivnaya-gorlovina.webp",
+    "assets/204pt/land-rover-204pt-rebra-bloka.webp",
+    "assets/204pt/land-rover-204pt-gbts.webp",
+    "assets/204pt/land-rover-204pt-privodnoy-disk.webp",
+    "assets/204pt/land-rover-204pt-storona-kpp.webp",
+    "assets/204pt/land-rover-204pt-klapannaya-kryshka.webp"
    ],
    "fuel": "Бензин",
    "origin": "Южная Корея",
@@ -1171,7 +1272,8 @@
      "url": "land-rover-204pt.html",
      "index": 1882
     }
-   ]
+   ],
+   "description": "Land Rover 204PT — четырёхцилиндровый бензиновый турбомотор Si4 объёмом 1999 см³. Для Range Rover Evoque L538 встречается исполнение на 240 л. с. При заказе для Freelander 2 или Evoque пришлите VIN и год выпуска, чтобы установить точный код двухлитрового двигателя. Турбокомпрессор и другое навесное оборудование уточняйте отдельно."
   },
   {
    "id": "DV-508PS",
@@ -1184,20 +1286,20 @@
    "volume": "5.0 л V8 с компрессором",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "assets/508ps/508ps-preview.webp",
+   "thumbnail": "assets/508ps/land-rover-508ps-5-0.webp",
    "photos": [
-    "assets/508ps/508ps-1.webp",
-    "assets/508ps/508ps-2.webp",
-    "assets/508ps/508ps-3.webp",
-    "assets/508ps/508ps-4.webp",
-    "assets/508ps/508ps-5.webp",
-    "assets/508ps/508ps-6.webp",
-    "assets/508ps/508ps-7.webp",
-    "assets/508ps/508ps-8.webp",
-    "assets/508ps/508ps-9.webp",
-    "assets/508ps/508ps-10.webp",
-    "assets/508ps/508ps-11.webp",
-    "assets/508ps/508ps-12.webp"
+    "assets/508ps/land-rover-508ps-privod-nagnetatelya.webp",
+    "assets/508ps/land-rover-508ps-v8-speredi.webp",
+    "assets/508ps/land-rover-508ps-teplozashchitnyy-ekran.webp",
+    "assets/508ps/land-rover-508ps-blok.webp",
+    "assets/508ps/land-rover-508ps-styk-korpusov.webp",
+    "assets/508ps/land-rover-508ps-krepleniya.webp",
+    "assets/508ps/land-rover-508ps-shkiv-kolenvala.webp",
+    "assets/508ps/land-rover-508ps-privod-sboku.webp",
+    "assets/508ps/land-rover-508ps-generator.webp",
+    "assets/508ps/land-rover-508ps-provodka.webp",
+    "assets/508ps/land-rover-508ps-nagnetatel.webp",
+    "assets/508ps/land-rover-508ps-privodnoy-disk.webp"
    ],
    "fuel": "Бензин",
    "origin": "Австралия",
@@ -1249,7 +1351,8 @@
      "url": "land-rover-508ps.html",
      "index": 1876
     }
-   ]
+   ],
+   "description": "Land Rover 508PS — бензиновый V8 объёмом 5,0 л с механическим нагнетателем. Применялся на версиях Supercharged моделей Range Rover и Range Rover Sport. Для этого кода встречается версия на 510 л. с. (375 кВт). Мощность конкретного автомобиля проверим по VIN. Для кузовов L322 и L320 сравним привод нагнетателя и патрубки охлаждения. Этот двигатель предлагается с навесным оборудованием."
   },
   {
    "id": "DV-A5D",
@@ -1262,24 +1365,26 @@
    "volume": "1.5 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/a5d/a5d-preview.webp",
+   "thumbnail": "assets/a5d/kia-a5d-1-5.webp",
    "photos": [
-    "assets/a5d/a5d-1.webp",
-    "assets/a5d/a5d-2.webp",
-    "assets/a5d/a5d-3.webp",
-    "assets/a5d/a5d-4.webp",
-    "assets/a5d/a5d-5.webp",
-    "assets/a5d/a5d-6.webp"
+    "assets/a5d/kia-a5d-grm.webp",
+    "assets/a5d/kia-a5d-privod.webp",
+    "assets/a5d/kia-a5d-vpusk.webp",
+    "assets/a5d/kia-a5d-sklad.webp",
+    "assets/a5d/kia-a5d-kollektor.webp",
+    "assets/a5d/kia-a5d-vypusk.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется по агрегату",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
    "docs": "ГТД, гарантия 30 дней",
-   "fitments": []
+   "fitments": [],
+   "description": "Kia A5D — бензиновый четырёхцилиндровый двигатель объёмом 1,5 л (1493 см³). Устанавливался на Kia Rio первого поколения с индексом кузова DC. Для подбора укажите год выпуска и тип коробки передач. На фотографии вашего двигателя должны быть видны клапанная крышка и впуск, чтобы можно было сравнить проводку и расположение патрубков.",
+   "photoBrand": "Kia"
   },
   {
    "id": "DV-S6D",
@@ -1292,19 +1397,19 @@
    "volume": "1.6 л (101 л.с.)",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/s6d/s6d-preview.webp",
+   "thumbnail": "assets/s6d/kia-s6d-1-6.webp",
    "photos": [
-    "assets/s6d/s6d-1.webp",
-    "assets/s6d/s6d-2.webp",
-    "assets/s6d/s6d-3.webp",
-    "assets/s6d/s6d-4.webp",
-    "assets/s6d/s6d-5.webp",
-    "assets/s6d/s6d-6.webp"
+    "assets/s6d/kia-s6d-privod.webp",
+    "assets/s6d/kia-s6d-kompressor.webp",
+    "assets/s6d/kia-s6d-klapannaya-kryshka.webp",
+    "assets/s6d/kia-s6d-s-korobkoy.webp",
+    "assets/s6d/kia-s6d-generator.webp",
+    "assets/s6d/kia-s6d-storona-kpp.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется по агрегату",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1343,7 +1448,7 @@
      "index": 4324
     }
    ],
-   "description": "Kia S6D — рядный четырёхцилиндровый бензиновый двигатель объёмом 1,6 л (1594 см³) с распределённым впрыском, 16 клапанами и ременным приводом ГРМ. На российской Kia Spectra SD 2004–2011 годов он развивает 101 л.с. и встречается с пятиступенчатой механической или четырёхступенчатой автоматической коробкой. Для подбора пришлите VIN, фото маркировки двигателя и укажите тип коробки. Сверим крепления, разъёмы и навесное оборудование."
+   "description": "Kia S6D — бензиновый двигатель объёмом 1,6 л (1594 см³) с 16 клапанами, распределённым впрыском и ременным приводом ГРМ. На российской Kia Spectra SD 2004–2011 годов версия мощностью 101 л. с. встречается с пятиступенчатой механической или четырёхступенчатой автоматической коробкой. Пришлите VIN и уточните тип коробки. Состав комплекта с учётом агрегатов на фото согласуем при заказе."
   },
   {
    "id": "DV-AWT",
@@ -1356,18 +1461,18 @@
    "volume": "1.8 л Turbo",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/awt/awt-preview.webp",
+   "thumbnail": "assets/awt/volkswagen-awt-1-8.webp",
    "photos": [
-    "assets/awt/awt-1.webp",
-    "assets/awt/awt-2.webp",
-    "assets/awt/awt-3.webp",
-    "assets/awt/awt-4.webp",
-    "assets/awt/awt-5.webp"
+    "assets/awt/volkswagen-awt-generator.webp",
+    "assets/awt/volkswagen-awt-navesnoe.webp",
+    "assets/awt/volkswagen-awt-shkivy.webp",
+    "assets/awt/volkswagen-awt-vpusk-sverhu.webp",
+    "assets/awt/volkswagen-awt-privodnoy-disk.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется по агрегату",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1389,7 +1494,8 @@
      "url": "vw-awt.html",
      "index": 3819
     }
-   ]
+   ],
+   "description": "Volkswagen AWT — бензиновый турбомотор 1.8 T с пятью клапанами на цилиндр. На Passat B5 мощность этой версии составляет 110 кВт (150 л. с.). Встречается и на Skoda Superb первого поколения. Уточните по наклейке автомобиля три буквы кода и тип коробки. Для продольной установки сверим расположение турбины, патрубков и опор."
   },
   {
    "id": "DV-AWM",
@@ -1402,22 +1508,22 @@
    "volume": "1.8 л Turbo",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/awm/awm-preview.webp",
+   "thumbnail": "assets/awm/volkswagen-awm-1-8.webp",
    "photos": [
-    "assets/awm/awm-1.webp",
-    "assets/awm/awm-2.webp",
-    "assets/awm/awm-3.webp",
-    "assets/awm/awm-4.webp",
-    "assets/awm/awm-5.webp",
-    "assets/awm/awm-6.webp",
-    "assets/awm/awm-7.webp",
-    "assets/awm/awm-8.webp",
-    "assets/awm/awm-9.webp"
+    "assets/awm/volkswagen-awm-grm.webp",
+    "assets/awm/volkswagen-awm-poddon.webp",
+    "assets/awm/volkswagen-awm-grm-sboku.webp",
+    "assets/awm/volkswagen-awm-storona-kpp.webp",
+    "assets/awm/volkswagen-awm-blok.webp",
+    "assets/awm/volkswagen-awm-privodnoy-disk.webp",
+    "assets/awm/volkswagen-awm-maslyanyy-filtr.webp",
+    "assets/awm/volkswagen-awm-filtr-i-blok.webp",
+    "assets/awm/volkswagen-awm-shkiv-kolenvala.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется по агрегату",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1431,7 +1537,8 @@
      "url": "vw-awm.html",
      "index": 3818
     }
-   ]
+   ],
+   "description": "Двигатель AWM объёмом 1,8 л устанавливался на Volkswagen Passat B5 для рынка США. Это бензиновая турбированная версия мощностью 125 кВт (170 л. с.). При заказе важны рынок поставки и заводской код, поскольку у близкого AWT другая мощность. По VIN и фото со стороны турбины проверим выпуск и разъёмы датчиков."
   },
   {
    "id": "DV-BSE",
@@ -1444,22 +1551,22 @@
    "volume": "1.6 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/bse/bse-preview.webp",
+   "thumbnail": "assets/bse/volkswagen-bse-1-6.webp",
    "photos": [
-    "assets/bse/bse-1.webp",
-    "assets/bse/bse-2.webp",
-    "assets/bse/bse-3.webp",
-    "assets/bse/bse-4.webp",
-    "assets/bse/bse-5.webp",
-    "assets/bse/bse-6.webp",
-    "assets/bse/bse-7.webp",
-    "assets/bse/bse-8.webp",
-    "assets/bse/bse-9.webp"
+    "assets/bse/volkswagen-bse-grm.webp",
+    "assets/bse/volkswagen-bse-shesternya-raspredvala.webp",
+    "assets/bse/volkswagen-bse-blok.webp",
+    "assets/bse/volkswagen-bse-patrubki.webp",
+    "assets/bse/volkswagen-bse-kozhuh-grm.webp",
+    "assets/bse/volkswagen-bse-teploobmennik.webp",
+    "assets/bse/volkswagen-bse-maslyanyy-filtr.webp",
+    "assets/bse/volkswagen-bse-mahovik.webp",
+    "assets/bse/volkswagen-bse-markirovka.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется по агрегату",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1521,7 +1628,8 @@
      "url": "vw-bse.html",
      "index": 4039
     }
-   ]
+   ],
+   "description": "Volkswagen BSE — атмосферный бензиновый двигатель 1.6 MPI объёмом 1595 см³, мощность 102 л. с. (75 кВт). Применялся на Golf V и Skoda Octavia II. На автомобилях этих поколений встречается несколько вариантов мотора 1.6. Если на наклейке в сервисной книжке указан BSF, пришлите VIN для отдельной сверки впуска и электрооборудования."
   },
   {
    "id": "DV-BZB",
@@ -1534,27 +1642,28 @@
    "volume": "1.8 л TSI",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/bzb/bzb-preview.webp",
+   "thumbnail": "assets/bzb/volkswagen-bzb-1-8.webp",
    "photos": [
-    "assets/bzb/bzb-1.webp",
-    "assets/bzb/bzb-2.webp",
-    "assets/bzb/bzb-3.webp",
-    "assets/bzb/bzb-4.webp",
-    "assets/bzb/bzb-5.webp",
-    "assets/bzb/bzb-6.webp",
-    "assets/bzb/bzb-7.webp",
-    "assets/bzb/bzb-8.webp",
-    "assets/bzb/bzb-9.webp"
+    "assets/bzb/volkswagen-bzb-torets-i-disk.webp",
+    "assets/bzb/volkswagen-bzb-blok.webp",
+    "assets/bzb/volkswagen-bzb-shkivy.webp",
+    "assets/bzb/volkswagen-bzb-krepleniya.webp",
+    "assets/bzb/volkswagen-bzb-gbts.webp",
+    "assets/bzb/volkswagen-bzb-trubki.webp",
+    "assets/bzb/volkswagen-bzb-privodnoy-disk.webp",
+    "assets/bzb/volkswagen-bzb-svechnye-kolodtsy.webp",
+    "assets/bzb/volkswagen-bzb-maslozalivnaya-gorlovina.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется по агрегату",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
    "docs": "ГТД, гарантия 30 дней",
-   "fitments": []
+   "fitments": [],
+   "description": "BZB — бензиновый турбомотор 1.8 TSI мощностью 160 л. с. (118 кВт). Такой код встречается у Volkswagen Passat B6 и Skoda Octavia II. При подборе по мощности его легко перепутать с CDAA. Чтобы определить исполнение, пришлите заводскую наклейку с кодом двигателя и фото впускного коллектора со стороны дроссельной заслонки."
   },
   {
    "id": "DV-CDAA",
@@ -1567,22 +1676,22 @@
    "volume": "1.8 л TSI (160 л.с.)",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/cdaa/cdaa-preview.webp",
+   "thumbnail": "assets/cdaa/volkswagen-cdaa-1-8.webp",
    "photos": [
-    "assets/cdaa/cdaa-1.webp",
-    "assets/cdaa/cdaa-2.webp",
-    "assets/cdaa/cdaa-3.webp",
-    "assets/cdaa/cdaa-4.webp",
-    "assets/cdaa/cdaa-5.webp",
-    "assets/cdaa/cdaa-6.webp",
-    "assets/cdaa/cdaa-7.webp",
-    "assets/cdaa/cdaa-8.webp",
-    "assets/cdaa/cdaa-9.webp"
+    "assets/cdaa/volkswagen-cdaa-storona-generatora.webp",
+    "assets/cdaa/volkswagen-cdaa-perednyaya-kryshka.webp",
+    "assets/cdaa/volkswagen-cdaa-generator.webp",
+    "assets/cdaa/volkswagen-cdaa-provodka.webp",
+    "assets/cdaa/volkswagen-cdaa-patrubok-vpuska.webp",
+    "assets/cdaa/volkswagen-cdaa-vpusk.webp",
+    "assets/cdaa/volkswagen-cdaa-vpusknoy-kollektor.webp",
+    "assets/cdaa/volkswagen-cdaa-vypusk.webp",
+    "assets/cdaa/volkswagen-cdaa-v-sbore.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется по агрегату",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1628,7 +1737,8 @@
      "url": "vw-cdaa.html",
      "index": 3835
     }
-   ]
+   ],
+   "description": "CDAA — бензиновый двигатель 1.8 TSI с турбонаддувом и непосредственным впрыском, мощность 118 кВт (160 л. с.). Встречается на Volkswagen Passat, Skoda Octavia II и Audi A3 8P. Для уточнения версии проверьте последнюю букву индекса. У CDAB паспортная мощность 112 кВт. Перед заказом сверим по VIN систему вентиляции картера и навесное оборудование."
   },
   {
    "id": "DV-CDAB",
@@ -1641,27 +1751,28 @@
    "volume": "1.8 л TSI (152 л.с.)",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/cdab/cdab-preview.webp",
+   "thumbnail": "assets/cdab/volkswagen-cdab-1-8.webp",
    "photos": [
-    "assets/cdab/cdab-1.webp",
-    "assets/cdab/cdab-2.webp",
-    "assets/cdab/cdab-3.webp",
-    "assets/cdab/cdab-4.webp",
-    "assets/cdab/cdab-5.webp",
-    "assets/cdab/cdab-6.webp",
-    "assets/cdab/cdab-7.webp",
-    "assets/cdab/cdab-8.webp",
-    "assets/cdab/cdab-9.webp"
+    "assets/cdab/volkswagen-cdab-vpusk.webp",
+    "assets/cdab/volkswagen-cdab-vpusknoy-kollektor.webp",
+    "assets/cdab/volkswagen-cdab-vypusk.webp",
+    "assets/cdab/volkswagen-cdab-patrubok-vpuska.webp",
+    "assets/cdab/volkswagen-cdab-generator.webp",
+    "assets/cdab/volkswagen-cdab-filtr.webp",
+    "assets/cdab/volkswagen-cdab-provodka.webp",
+    "assets/cdab/volkswagen-cdab-v-sbore.webp",
+    "assets/cdab/volkswagen-cdab-storona-generatora.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется по агрегату",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
    "docs": "ГТД, гарантия 30 дней",
-   "fitments": []
+   "fitments": [],
+   "description": "CDAB — турбированный бензиновый двигатель 1.8 TSI мощностью 152 л. с. (112 кВт). Применялся на Skoda Octavia II, Superb II, Yeti и Volkswagen Passat. На этих моделях встречаются разные версии 1.8 TSI. Укажите мощность из документов и пришлите фото заводской наклейки с четырьмя буквами кода. По ним проверим исполнение для вашей коробки передач."
   },
   {
    "id": "DV-EJ255",
@@ -1674,25 +1785,26 @@
    "volume": "2.5 л Turbo",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/ej255/ej255-preview.webp",
+   "thumbnail": "assets/ej255/subaru-ej255-2-5.webp",
    "photos": [
-    "assets/ej255/ej255-1.webp",
-    "assets/ej255/ej255-2.webp",
-    "assets/ej255/ej255-3.webp",
-    "assets/ej255/ej255-4.webp",
-    "assets/ej255/ej255-5.webp",
-    "assets/ej255/ej255-6.webp",
-    "assets/ej255/ej255-7.webp"
+    "assets/ej255/subaru-ej255-hvostovik-kpp.webp",
+    "assets/ej255/subaru-ej255-interkuler.webp",
+    "assets/ej255/subaru-ej255-maslozalivnaya-gorlovina.webp",
+    "assets/ej255/subaru-ej255-s-korobkoy.webp",
+    "assets/ej255/subaru-ej255-patrubki.webp",
+    "assets/ej255/subaru-ej255-privod.webp",
+    "assets/ej255/subaru-ej255-vypusk.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Владивосток",
-   "mileage": "Уточняется по агрегату",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
    "docs": "ГТД, гарантия 30 дней",
-   "fitments": []
+   "fitments": [],
+   "description": "Subaru EJ255 — бензиновый оппозитный турбомотор объёмом 2,5 л (2457 см³). Применялся на Forester XT и Legacy GT. Для подбора нужны номер кузова, год выпуска и рынок поставки. Сравним впускной коллектор, тип турбины и расположение патрубков интеркулера. Отдельно уточните, какие из показанных на фото агрегатов нужны в комплекте."
   },
   {
    "id": "DV-F16D4",
@@ -1705,26 +1817,28 @@
    "volume": "1.6 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/f16d4/f16d4-preview.webp",
+   "thumbnail": "assets/f16d4/chevrolet-f16d4-1-6.webp",
    "photos": [
-    "assets/f16d4/f16d4-1.webp",
-    "assets/f16d4/f16d4-2.webp",
-    "assets/f16d4/f16d4-3.webp",
-    "assets/f16d4/f16d4-4.webp",
-    "assets/f16d4/f16d4-5.webp",
-    "assets/f16d4/f16d4-6.webp",
-    "assets/f16d4/f16d4-7.webp",
-    "assets/f16d4/f16d4-8.webp"
+    "assets/f16d4/chevrolet-f16d4-navesnoe.webp",
+    "assets/f16d4/chevrolet-f16d4-blok.webp",
+    "assets/f16d4/chevrolet-f16d4-gbts.webp",
+    "assets/f16d4/chevrolet-f16d4-grm.webp",
+    "assets/f16d4/chevrolet-f16d4-storona-kpp.webp",
+    "assets/f16d4/chevrolet-f16d4-markirovka.webp",
+    "assets/f16d4/chevrolet-f16d4-raspredval.webp",
+    "assets/f16d4/chevrolet-f16d4-bez-kollektora.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
    "warehouse": "Москва",
-   "mileage": "Уточняется по агрегату",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
    "docs": "ГТД, гарантия 30 дней",
-   "fitments": []
+   "fitments": [],
+   "description": "Chevrolet F16D4 — бензиновый двигатель объёмом 1,6 л (1598 см³) с 16 клапанами и регулировкой фаз газораспределения. Устанавливался на Cruze J300 и Aveo T300. Для Cruze с мотором 1.6 проверьте индекс на блоке, поскольку встречается и F16D3. По VIN и фотографии головки блока сверим фазорегуляторы и разъёмы.",
+   "photoBrand": "Chevrolet"
   },
   {
    "id": "DV-HR15DE",
@@ -1737,22 +1851,23 @@
    "volume": "1.5 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/hr15de/hr15de-preview.webp",
+   "thumbnail": "assets/hr15de/nissan-hr15de-1-5.webp",
    "photos": [
-    "assets/hr15de/hr15de-1.webp",
-    "assets/hr15de/hr15de-2.webp",
-    "assets/hr15de/hr15de-3.webp",
-    "assets/hr15de/hr15de-4.webp"
+    "assets/hr15de/nissan-hr15de-vypusk.webp",
+    "assets/hr15de/nissan-hr15de-vpusk-i-generator.webp",
+    "assets/hr15de/nissan-hr15de-provodka.webp",
+    "assets/hr15de/nissan-hr15de-rezba.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва/Владивосток",
-   "mileage": "Уточняется по агрегату",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
    "docs": "ГТД, гарантия 30 дней",
-   "fitments": []
+   "fitments": [],
+   "description": "Nissan HR15DE — бензиновый двигатель 1,5 л (1498 см³) с четырьмя цилиндрами. Применялся на Tiida C11 и Note E11, в том числе на автомобилях японского рынка. Для подбора укажите номер кузова и тип привода. Фотография со стороны коробки передач поможет сравнить опоры и расположение стартера."
   },
   {
    "id": "DV-HR16DE",
@@ -1765,21 +1880,21 @@
    "volume": "1.6 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/hr16de/hr16de-preview.webp",
+   "thumbnail": "assets/hr16de/nissan-hr16de-1-6.webp",
    "photos": [
-    "assets/hr16de/hr16de-1.webp",
-    "assets/hr16de/hr16de-2.webp",
-    "assets/hr16de/hr16de-3.webp",
-    "assets/hr16de/hr16de-4.webp",
-    "assets/hr16de/hr16de-5.webp",
-    "assets/hr16de/hr16de-6.webp",
-    "assets/hr16de/hr16de-7.webp",
-    "assets/hr16de/hr16de-8.webp"
+    "assets/hr16de/nissan-hr16de-klapannaya-kryshka.webp",
+    "assets/hr16de/nissan-hr16de-privod-sverhu.webp",
+    "assets/hr16de/nissan-hr16de-krepleniya-bloka.webp",
+    "assets/hr16de/nissan-hr16de-shkiv-kolenvala.webp",
+    "assets/hr16de/nissan-hr16de-storona-kpp.webp",
+    "assets/hr16de/nissan-hr16de-blok-i-flanets.webp",
+    "assets/hr16de/nissan-hr16de-shchup.webp",
+    "assets/hr16de/nissan-hr16de-gbts.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва/Владивосток",
-   "mileage": "Уточняется по агрегату",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -1834,7 +1949,8 @@
      "index": 4077,
      "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
-   ]
+   ],
+   "description": "Nissan HR16DE — атмосферный бензиновый двигатель объёмом 1,6 л (1598 см³) с распределённым впрыском. Встречается на Qashqai J10 и Juke F15. Для Juke важно уточнить, есть ли турбонаддув, поскольку версия 1.6 DIG-T имеет другой код. По VIN сравним впускной коллектор, форсунки и разъёмы вашего двигателя."
   },
   {
    "id": "DV-QR25DE",
@@ -1847,23 +1963,23 @@
    "volume": "2.5 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/qr25de/qr25de-preview.webp",
+   "thumbnail": "assets/qr25de/nissan-qr25de-2-5.webp",
    "photos": [
-    "assets/qr25de/qr25de-1.webp",
-    "assets/qr25de/qr25de-2.webp",
-    "assets/qr25de/qr25de-3.webp",
-    "assets/qr25de/qr25de-4.webp",
-    "assets/qr25de/qr25de-5.webp",
-    "assets/qr25de/qr25de-6.webp",
-    "assets/qr25de/qr25de-7.webp",
-    "assets/qr25de/qr25de-8.webp",
-    "assets/qr25de/qr25de-9.webp",
-    "assets/qr25de/qr25de-10.webp"
+    "assets/qr25de/nissan-qr25de-markirovka-ebu.webp",
+    "assets/qr25de/nissan-qr25de-generator.webp",
+    "assets/qr25de/nissan-qr25de-vpusk.webp",
+    "assets/qr25de/nissan-qr25de-styk-kpp.webp",
+    "assets/qr25de/nissan-qr25de-plastikovyy-kollektor.webp",
+    "assets/qr25de/nissan-qr25de-shkivy.webp",
+    "assets/qr25de/nissan-qr25de-privod-i-vypusk.webp",
+    "assets/qr25de/nissan-qr25de-privodnoy-disk.webp",
+    "assets/qr25de/nissan-qr25de-patrubki.webp",
+    "assets/qr25de/nissan-qr25de-vypusk.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва/Владивосток",
-   "mileage": "Уточняется по агрегату",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -2142,7 +2258,7 @@
      "index": 4314
     }
    ],
-   "description": "Nissan QR25DE — бензиновый четырёхцилиндровый двигатель объёмом 2,5 л (2488 см³). Есть варианты с пластиковым и с алюминиевым впускным коллектором. Крепление стартера встречается как сзади, так и спереди. Для подбора пришлите VIN или номер кузова и фотографии впускного коллектора и места крепления стартера. Для Renault Koleos и Renault Samsung QM5 дополнительно сверим маркировку 2TR и комплектацию двигателя."
+   "description": "Nissan QR25DE — бензиновый четырёхцилиндровый двигатель объёмом 2,5 л (2488 см³). Устанавливался на X-Trail и Altima. Встречаются исполнения с пластиковым и алюминиевым впускным коллектором. Крепление стартера бывает спереди или сзади. Для подбора пришлите VIN или номер кузова и фотографии впуска и места крепления стартера. Для Renault Koleos и Renault Samsung QM5 дополнительно сверим маркировку 2TR и комплектацию."
   },
   {
    "id": "DV-VQ35DE",
@@ -2155,21 +2271,21 @@
    "volume": "3.5 л V6",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/vq35de/vq35de-preview.webp",
+   "thumbnail": "assets/vq35de/nissan-vq35de-3-5.webp",
    "photos": [
-    "assets/vq35de/vq35de-1.webp",
-    "assets/vq35de/vq35de-2.webp",
-    "assets/vq35de/vq35de-3.webp",
-    "assets/vq35de/vq35de-4.webp",
-    "assets/vq35de/vq35de-5.webp",
-    "assets/vq35de/vq35de-6.webp",
-    "assets/vq35de/vq35de-7.webp",
-    "assets/vq35de/vq35de-8.webp"
+    "assets/vq35de/nissan-vq35de-vpusknoy-kollektor.webp",
+    "assets/vq35de/nissan-vq35de-vypusk-i-patrubki.webp",
+    "assets/vq35de/nissan-vq35de-vypusk.webp",
+    "assets/vq35de/nissan-vq35de-styk-poddona.webp",
+    "assets/vq35de/nissan-vq35de-trubki-ohlazhdeniya.webp",
+    "assets/vq35de/nissan-vq35de-maslozalivnaya-gorlovina.webp",
+    "assets/vq35de/nissan-vq35de-storona-kpp.webp",
+    "assets/vq35de/nissan-vq35de-razem-datchika.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва/Владивосток",
-   "mileage": "Уточняется по агрегату",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -2255,7 +2371,8 @@
      "index": 4093,
      "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
-   ]
+   ],
+   "description": "Nissan VQ35DE — бензиновый V6 объёмом 3,5 л (3498 см³). На Murano Z50 двигатель расположен поперечно, а на 350Z — продольно. Поэтому для подбора важны модель донора, форма поддона и расположение опор. У 350Z проверьте полный индекс DE или HR и пришлите фото верхней части впуска."
   },
   {
    "id": "DV-Z6",
@@ -2268,18 +2385,18 @@
    "volume": "1.6 л",
    "price": null,
    "status": "В пути",
-   "thumbnail": "assets/z6/z6-preview.webp",
+   "thumbnail": "assets/z6/mazda-z6-1-6.webp",
    "photos": [
-    "assets/z6/z6-1.webp",
-    "assets/z6/z6-2.webp",
-    "assets/z6/z6-3.webp",
-    "assets/z6/z6-4.webp",
-    "assets/z6/z6-5.webp"
+    "assets/z6/mazda-z6-vpusk.webp",
+    "assets/z6/mazda-z6-privodnoy-disk.webp",
+    "assets/z6/mazda-z6-toplivnaya-rampa.webp",
+    "assets/z6/mazda-z6-markirovka.webp",
+    "assets/z6/mazda-z6-maslozalivnaya-gorlovina.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по партии",
-   "warehouse": "Москва/Владивосток",
-   "mileage": "Уточняется по агрегату",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
    "completeness": "Комплектацию уточняйте у менеджера",
@@ -2301,7 +2418,8 @@
      "url": "mazda-z6.html",
      "index": 1903
     }
-   ]
+   ],
+   "description": "Mazda Z6 — бензиновый двигатель серии MZR объёмом 1,6 л (1598 см³). Встречается на Mazda 3 поколений BK и BL. При подборе укажите поколение, год выпуска и тип коробки передач. По VIN и фото дроссельного узла сравним впуск, проводку и датчики. Если на блоке выбит другой индекс серии Z, сообщите его полностью."
   },
   {
    "id": "DV-3ZZ-FE",
@@ -2314,19 +2432,19 @@
    "volume": "1.6 л",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "assets/3zzfe/3zzfe-preview.webp",
+   "thumbnail": "assets/3zzfe/toyota-3zzfe-1-6.webp",
    "photos": [
-    "assets/3zzfe/3zzfe-1.webp",
-    "assets/3zzfe/3zzfe-2.webp",
-    "assets/3zzfe/3zzfe-3.webp",
-    "assets/3zzfe/3zzfe-4.webp",
-    "assets/3zzfe/3zzfe-5.webp",
-    "assets/3zzfe/3zzfe-6.webp",
-    "assets/3zzfe/3zzfe-7.webp"
+    "assets/3zzfe/toyota-3zzfe-kryshka-grm.webp",
+    "assets/3zzfe/toyota-3zzfe-shkiv-kolenvala.webp",
+    "assets/3zzfe/toyota-3zzfe-kanaly-gbts.webp",
+    "assets/3zzfe/toyota-3zzfe-trubka-ohlazhdeniya.webp",
+    "assets/3zzfe/toyota-3zzfe-blok.webp",
+    "assets/3zzfe/toyota-3zzfe-storona-kpp.webp",
+    "assets/3zzfe/toyota-3zzfe-flanets-kolenvala.webp"
    ],
    "fuel": "Бензин",
    "origin": "Япония",
-   "warehouse": "Владивосток",
+   "warehouse": "Москва",
    "mileage": "67 200 км",
    "compression": [
     "13.4",
@@ -2346,7 +2464,8 @@
      "url": "toyota-3zz-fe.html",
      "index": 3391
     }
-   ]
+   ],
+   "description": "Toyota 3ZZ-FE — бензиновый двигатель объёмом 1,6 л (1598 см³) с системой VVT-i. Для Corolla E120 встречается версия на 110 л. с. При заказе на Avensis T25 или Corolla пришлите VIN и снимок маркировки. Надпись 1.6 на автомобиле встречается и у следующего семейства ZR. В этом предложении двигатель идёт без навесного оборудования."
   },
   {
    "id": "DVS-ALFA-ROMEO-192A5-000",
@@ -4463,22 +4582,22 @@
    "volume": "1.4L TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/caxa/caxa-preview.webp",
+   "thumbnail": "assets/caxa/volkswagen-caxa-1-4.webp",
    "photos": [
-    "assets/caxa/caxa-1.webp",
-    "assets/caxa/caxa-2.webp",
-    "assets/caxa/caxa-3.webp",
-    "assets/caxa/caxa-4.webp",
-    "assets/caxa/caxa-5.webp"
+    "assets/caxa/volkswagen-caxa-vpusk.webp",
+    "assets/caxa/volkswagen-caxa-flanets-kolenvala.webp",
+    "assets/caxa/volkswagen-caxa-markirovka.webp",
+    "assets/caxa/volkswagen-caxa-vypusk.webp",
+    "assets/caxa/volkswagen-caxa-gbts.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -4496,7 +4615,9 @@
      "url": "audi-caxa.html",
      "index": 135
     }
-   ]
+   ],
+   "description": "Volkswagen CAXA — бензиновый 1.4 TSI мощностью 90 кВт (122 л. с.) с непосредственным впрыском и одной турбиной. Такой вариант встречается на Golf V и Golf VI. У части двигателей 1.4 семейства TSI используется комбинированный наддув. Пришлите VIN и фото впускной стороны, чтобы сверить код и расположение патрубков.",
+   "photoBrand": "Volkswagen"
   },
   {
    "id": "DVS-AUDI-CAYB",
@@ -4597,25 +4718,25 @@
    "volume": "1.2L TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cbza/cbza-preview.webp",
+   "thumbnail": "assets/cbza/volkswagen-cbza-1-2.webp",
    "photos": [
-    "assets/cbza/cbza-1.webp",
-    "assets/cbza/cbza-2.webp",
-    "assets/cbza/cbza-3.webp",
-    "assets/cbza/cbza-4.webp",
-    "assets/cbza/cbza-5.webp",
-    "assets/cbza/cbza-6.webp",
-    "assets/cbza/cbza-7.webp",
-    "assets/cbza/cbza-8.webp"
+    "assets/cbza/volkswagen-cbza-forsunki.webp",
+    "assets/cbza/volkswagen-cbza-blok.webp",
+    "assets/cbza/volkswagen-cbza-privod.webp",
+    "assets/cbza/volkswagen-cbza-krepleniya-kollektora.webp",
+    "assets/cbza/volkswagen-cbza-storona-kpp.webp",
+    "assets/cbza/volkswagen-cbza-flanets-kolenvala.webp",
+    "assets/cbza/volkswagen-cbza-kanaly-vypuska.webp",
+    "assets/cbza/volkswagen-cbza-vypusk.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -4633,7 +4754,9 @@
      "url": "audi-cbza.html",
      "index": 139
     }
-   ]
+   ],
+   "description": "CBZA — бензиновый турбомотор 1.2 TSI мощностью 63 кВт (86 л. с.). Встречается на Skoda Fabia II и Rapid. В одном кузове могут стоять внешне похожие двигатели CBZA и CBZB. Для заказа проверьте мощность в документах и код на наклейке автомобиля. По VIN уточним выпуск и крепления турбокомпрессора.",
+   "photoBrand": "Volkswagen"
   },
   {
    "id": "DVS-AUDI-CBZB",
@@ -4646,25 +4769,25 @@
    "volume": "1.2L TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cbzb/cbzb-preview.webp",
+   "thumbnail": "assets/cbzb/volkswagen-cbzb-1-2.webp",
    "photos": [
-    "assets/cbzb/cbzb-1.webp",
-    "assets/cbzb/cbzb-2.webp",
-    "assets/cbzb/cbzb-3.webp",
-    "assets/cbzb/cbzb-4.webp",
-    "assets/cbzb/cbzb-5.webp",
-    "assets/cbzb/cbzb-6.webp",
-    "assets/cbzb/cbzb-7.webp",
-    "assets/cbzb/cbzb-8.webp"
+    "assets/cbzb/volkswagen-cbzb-forsunki.webp",
+    "assets/cbzb/volkswagen-cbzb-blok.webp",
+    "assets/cbzb/volkswagen-cbzb-privod.webp",
+    "assets/cbzb/volkswagen-cbzb-krepleniya-kollektora.webp",
+    "assets/cbzb/volkswagen-cbzb-storona-kpp.webp",
+    "assets/cbzb/volkswagen-cbzb-flanets-kolenvala.webp",
+    "assets/cbzb/volkswagen-cbzb-kanaly-vypuska.webp",
+    "assets/cbzb/volkswagen-cbzb-vypusk.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -4682,7 +4805,9 @@
      "url": "audi-cbzb.html",
      "index": 140
     }
-   ]
+   ],
+   "description": "CBZB — бензиновый двигатель 1.2 TSI с турбонаддувом, мощность 77 кВт (105 л. с.). Устанавливался на Skoda Fabia II и Octavia II. При подборе для автомобиля с роботизированной коробкой укажите её код. Это поможет сверить соединение с коробкой и состав комплектации. Для версии 63 кВт отдельно проверим индекс CBZA.",
+   "photoBrand": "Volkswagen"
   },
   {
    "id": "DVS-AUDI-CHZD",
@@ -6191,19 +6316,19 @@
    "volume": "1.8L TFSI / TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cjsa/cjsa-preview.webp",
+   "thumbnail": "assets/cjsa/audi-cjsa-1-8.webp",
    "photos": [
-    "assets/cjsa/cjsa-1.webp",
-    "assets/cjsa/cjsa-2.webp"
+    "assets/cjsa/audi-cjsa-sverhu.webp",
+    "assets/cjsa/audi-cjsa-korpus-sboku.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -6229,7 +6354,8 @@
      "url": "audi-cjsa.html",
      "index": 512
     }
-   ]
+   ],
+   "description": "CJSA — бензиновый турбомотор 1.8 TSI мощностью 132 кВт (180 л. с.). Устанавливался на Skoda Octavia III и Seat Leon 5F. На Audi встречается обозначение 1.8 TFSI. Для подбора пришлите VIN и укажите привод автомобиля. Проверим расположение двигателя, поддон и подключение системы охлаждения."
   },
   {
    "id": "DVS-AUDI-CJXB",
@@ -8738,20 +8864,20 @@
    "volume": "1.8L TFSI 170 л.с.",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cjeb/cjeb-preview.webp",
+   "thumbnail": "assets/cjeb/audi-cjeb-1-8.webp",
    "photos": [
-    "assets/cjeb/cjeb-1.webp",
-    "assets/cjeb/cjeb-2.webp",
-    "assets/cjeb/cjeb-3.webp"
+    "assets/cjeb/audi-cjeb-markirovka-cje.webp",
+    "assets/cjeb/audi-cjeb-sverhu.webp",
+    "assets/cjeb/audi-cjeb-shkivy.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -8769,7 +8895,8 @@
      "url": "audi-cjeb.html",
      "index": 272
     }
-   ]
+   ],
+   "description": "Audi CJEB — бензиновый двигатель 1.8 TFSI мощностью 125 кВт (170 л. с.). Встречается на Audi A4 B8 и A5 8T с продольной установкой двигателя. На крышке агрегата может быть видна только часть обозначения CJE. Для уточнения последней буквы понадобится VIN либо заводская наклейка с данными автомобиля."
   },
   {
    "id": "DVS-AUDI-CLZB",
@@ -8854,20 +8981,20 @@
    "volume": "2.0L TFSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cncd/cncd-preview.webp",
+   "thumbnail": "assets/cncd/audi-cncd-2-0.webp",
    "photos": [
-    "assets/cncd/cncd-1.webp",
-    "assets/cncd/cncd-2.webp",
-    "assets/cncd/cncd-3.webp"
+    "assets/cncd/audi-cncd-kanaly-gbts.webp",
+    "assets/cncd/audi-cncd-klapannaya-kryshka.webp",
+    "assets/cncd/audi-cncd-provodka-sverhu.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -8893,7 +9020,8 @@
      "url": "audi-cncd.html",
      "index": 318
     }
-   ]
+   ],
+   "description": "Audi CNCD — двухлитровый бензиновый турбомотор TFSI мощностью 165 кВт (225 л. с.). Применялся на Audi A4 B8 и A5 8T. Перед заказом укажите тип привода и код коробки передач. У вариантов CNCB и CNCE отличаются паспортные характеристики, поэтому мощность и полный индекс двигателя сверим по VIN."
   },
   {
    "id": "DVS-AUDI-CNHA",
@@ -25579,21 +25707,21 @@
    "volume": "1.5L EcoBoost (150 л.с.)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/m8da/m8da-preview.webp",
+   "thumbnail": "assets/m8da/ford-m8da-1-5.webp",
    "photos": [
-    "assets/m8da/m8da-1.webp",
-    "assets/m8da/m8da-2.webp",
-    "assets/m8da/m8da-3.webp"
+    "assets/m8da/ford-m8da-maslozalivnaya-gorlovina.webp",
+    "assets/m8da/ford-m8da-shchup.webp",
+    "assets/m8da/ford-m8da-shkivy.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
-   "description": "Ford M8DA — четырёхцилиндровый бензиновый турбомотор 1.5 EcoBoost с непосредственным впрыском. Рабочий объём — 1 498 см³, мощность — 150 л.с. (110 кВт), крутящий момент — 240 Н·м. Его устанавливали на Ford Focus III (хэтчбек, седан и универсал), C-Max II и Grand C-Max. Перед заказом сверьте по VIN код двигателя и комплектацию навесного оборудования.",
+   "docs": "ГТД, гарантия 30 дней",
+   "description": "Ford M8DA — четырёхцилиндровый бензиновый турбомотор 1.5 EcoBoost с непосредственным впрыском. Рабочий объём — 1498 см³, мощность — 150 л. с. (110 кВт), крутящий момент — 240 Н·м. Применялся на Focus III, C-Max II и Grand C-Max. Для сверки комплектации пришлите VIN и фото двигателя со стороны турбины.",
    "fitments": [
     {
      "brand": "Ford",
@@ -25696,22 +25824,22 @@
    "volume": "1.6L Ti-VCT",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/pnda/pnda-preview.webp",
+   "thumbnail": "assets/pnda/ford-pnda-1-6.webp",
    "photos": [
-    "assets/pnda/pnda-1.webp",
-    "assets/pnda/pnda-2.webp",
-    "assets/pnda/pnda-3.webp",
-    "assets/pnda/pnda-4.webp",
-    "assets/pnda/pnda-5.webp"
+    "assets/pnda/ford-pnda-blok.webp",
+    "assets/pnda/ford-pnda-krepleniya.webp",
+    "assets/pnda/ford-pnda-raspredval.webp",
+    "assets/pnda/ford-pnda-flanets-kolenvala.webp",
+    "assets/pnda/ford-pnda-storona-kpp.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Ford",
@@ -25729,7 +25857,8 @@
      "url": "ford-pnda.html",
      "index": 1219
     }
-   ]
+   ],
+   "description": "Ford PNDA — атмосферный бензиновый двигатель 1.6 Ti-VCT объёмом 1596 см³, мощность 125 л. с. (92 кВт). На Focus III применялись разные версии 1.6. Если подбираете двигатель для Focus или C-Max, пришлите код с блока и VIN. Уточним исполнение фазорегуляторов и разъёмы на головке блока."
   },
   {
    "id": "DVS-FORD-T1DB",
@@ -33294,21 +33423,21 @@
    "volume": "1.5L MPI (Alpha II)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/g4ec/g4ec-preview.webp",
+   "thumbnail": "assets/g4ec/hyundai-g4ec-1-5.webp",
    "photos": [
-    "assets/g4ec/g4ec-1.webp",
-    "assets/g4ec/g4ec-2.webp",
-    "assets/g4ec/g4ec-3.webp",
-    "assets/g4ec/g4ec-4.webp"
+    "assets/g4ec/hyundai-g4ec-shkiv.webp",
+    "assets/g4ec/hyundai-g4ec-gbts.webp",
+    "assets/g4ec/hyundai-g4ec-na-poddone.webp",
+    "assets/g4ec/hyundai-g4ec-klapannye-kryshki.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Hyundai",
@@ -33319,7 +33448,7 @@
      "index": 1446
     }
    ],
-   "description": "G4EC — бензиновый двигатель объёмом 1 495 см³ с 16 клапанами и распределённым впрыском. Его устанавливали на Hyundai Accent второго поколения (LC), в том числе сборки ТагАЗ. Для подбора сверьте маркировку двигателя и VIN автомобиля."
+   "description": "Hyundai G4EC — бензиновый двигатель серии Alpha II объёмом 1,5 л (1495 см³) с 16 клапанами и распределённым впрыском. Встречается на Accent второго поколения LC, включая автомобили сборки ТагАЗ. Для подбора укажите год выпуска и приложите фото клапанной крышки. Это поможет отличить исполнение G4EC от других версий Accent 1.5."
   },
   {
    "id": "DVS-HYUNDAI-G4ED",
@@ -33516,24 +33645,24 @@
    "volume": "1.6L MPI (Gamma)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/g4fc/g4fc-preview.webp",
+   "thumbnail": "assets/g4fc/hyundai-g4fc-1-6.webp",
    "photos": [
-    "assets/g4fc/g4fc-1.webp",
-    "assets/g4fc/g4fc-2.webp",
-    "assets/g4fc/g4fc-3.webp",
-    "assets/g4fc/g4fc-4.webp",
-    "assets/g4fc/g4fc-5.webp",
-    "assets/g4fc/g4fc-6.webp",
-    "assets/g4fc/g4fc-7.webp"
+    "assets/g4fc/hyundai-g4fc-perednyaya-kryshka.webp",
+    "assets/g4fc/hyundai-g4fc-generator.webp",
+    "assets/g4fc/hyundai-g4fc-styk-kpp.webp",
+    "assets/g4fc/hyundai-g4fc-korobka-peredach.webp",
+    "assets/g4fc/hyundai-g4fc-vpusknoy-kollektor.webp",
+    "assets/g4fc/hyundai-g4fc-vypusk.webp",
+    "assets/g4fc/hyundai-g4fc-klapannaya-kryshka.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Hyundai",
@@ -33600,7 +33729,7 @@
      "index": 4193
     }
    ],
-   "description": "G4FC — бензиновый двигатель серии Gamma объёмом 1 591 см³ с распределённым впрыском и цепным приводом ГРМ. В России его ставили на Hyundai Solaris первого поколения и Kia Rio третьего поколения. Для подбора проверьте по VIN версию двигателя, разъёмы датчиков и навесное оборудование."
+   "description": "Hyundai и Kia G4FC — бензиновый двигатель семейства Gamma объёмом 1,6 л (1591 см³) с распределённым впрыском и цепным приводом ГРМ. В России его ставили на Solaris первого поколения и Rio третьего поколения. Пришлите VIN и фотографию впуска, чтобы сверить дроссельный узел, датчики и состав навесного оборудования."
   },
   {
    "id": "DVS-HYUNDAI-G4HC",
@@ -33837,24 +33966,24 @@
    "volume": "2.7L V6 (Delta)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/g6ba/g6ba-preview.webp",
+   "thumbnail": "assets/g6ba/hyundai-g6ba-2-7.webp",
    "photos": [
-    "assets/g6ba/g6ba-1.webp",
-    "assets/g6ba/g6ba-2.webp",
-    "assets/g6ba/g6ba-3.webp",
-    "assets/g6ba/g6ba-4.webp",
-    "assets/g6ba/g6ba-5.webp",
-    "assets/g6ba/g6ba-6.webp",
-    "assets/g6ba/g6ba-7.webp"
+    "assets/g6ba/hyundai-g6ba-kryshka.webp",
+    "assets/g6ba/hyundai-g6ba-vpusknoy-kollektor.webp",
+    "assets/g6ba/hyundai-g6ba-provodka.webp",
+    "assets/g6ba/hyundai-g6ba-patrubki.webp",
+    "assets/g6ba/hyundai-g6ba-korpus-kpp.webp",
+    "assets/g6ba/hyundai-g6ba-storona-kpp.webp",
+    "assets/g6ba/hyundai-g6ba-shkivy.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Hyundai",
@@ -33937,7 +34066,7 @@
      "index": 4205
     }
    ],
-   "description": "G6BA — бензиновый V6 серии Delta объёмом 2 656 см³ с распределённым впрыском и 24 клапанами. Его устанавливали, в частности, на Hyundai Tucson JM и Kia Sportage KM. Перед заказом сверьте маркировку G6BA и VIN автомобиля. Комплектацию, включая коробку передач и навесное оборудование на фото, уточните у продавца."
+   "description": "Hyundai и Kia G6BA — бензиновый V6 серии Delta объёмом 2,7 л (2656 см³) с распределённым впрыском и 24 клапанами. Применялся на Tucson JM и Sportage KM. При подборе для кроссовера уточните тип привода и коробки передач. Комплектацию, включая коробку и навесное оборудование на фотографиях, согласуем по артикулу двигателя."
   },
   {
    "id": "DVS-HYUNDAI-G4GF",
@@ -34430,25 +34559,25 @@
    "volume": "2.5L CRDi",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/d4cb/d4cb-preview.webp",
+   "thumbnail": "assets/d4cb/hyundai-d4cb-2-5.webp",
    "photos": [
-    "assets/d4cb/d4cb-1.webp",
-    "assets/d4cb/d4cb-2.webp",
-    "assets/d4cb/d4cb-3.webp",
-    "assets/d4cb/d4cb-4.webp",
-    "assets/d4cb/d4cb-5.webp",
-    "assets/d4cb/d4cb-6.webp",
-    "assets/d4cb/d4cb-7.webp",
-    "assets/d4cb/d4cb-8.webp"
+    "assets/d4cb/hyundai-d4cb-ventilyator.webp",
+    "assets/d4cb/hyundai-d4cb-toplivnye-trubki.webp",
+    "assets/d4cb/hyundai-d4cb-turbina.webp",
+    "assets/d4cb/hyundai-d4cb-blok.webp",
+    "assets/d4cb/hyundai-d4cb-storona-kpp.webp",
+    "assets/d4cb/hyundai-d4cb-mahovik.webp",
+    "assets/d4cb/hyundai-d4cb-ventilyator-sverhu.webp",
+    "assets/d4cb/hyundai-d4cb-toplivnaya-sistema.webp"
    ],
    "fuel": "Дизель",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Hyundai",
@@ -34548,7 +34677,8 @@
     }
    ],
    "displayName": "ДВС D4CB EURO 3/4/5/6",
-   "summarySpec": "2.5L CRDi"
+   "summarySpec": "2.5L CRDi",
+   "description": "Hyundai и Kia D4CB — четырёхцилиндровый турбодизель 2.5 CRDi объёмом 2497 см³. На H-1 и Grand Starex встречаются версии разной мощности и экологического класса. Перед заказом укажите VIN, год выпуска и мощность по документам. По маркировкам топливного насоса, форсунок и турбины уточним исполнение и совместимость навесного оборудования."
   },
   {
    "id": "DVS-HYUNDAI-G4JP",
@@ -35625,24 +35755,24 @@
    "volume": "2.0L MPI (Nu)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/g4na/g4na-preview.webp",
+   "thumbnail": "assets/g4na/hyundai-g4na-2-0.webp",
    "photos": [
-    "assets/g4na/g4na-1.webp",
-    "assets/g4na/g4na-2.webp",
-    "assets/g4na/g4na-3.webp",
-    "assets/g4na/g4na-4.webp",
-    "assets/g4na/g4na-5.webp",
-    "assets/g4na/g4na-6.webp",
-    "assets/g4na/g4na-7.webp"
+    "assets/g4na/hyundai-g4na-s-korobkoy.webp",
+    "assets/g4na/hyundai-g4na-storona-kpp.webp",
+    "assets/g4na/hyundai-g4na-krepleniya.webp",
+    "assets/g4na/hyundai-g4na-vypusk.webp",
+    "assets/g4na/hyundai-g4na-patrubki.webp",
+    "assets/g4na/hyundai-g4na-vpusk-i-generator.webp",
+    "assets/g4na/hyundai-g4na-shchup.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Hyundai",
@@ -35733,7 +35863,7 @@
      "index": 1642
     }
    ],
-   "description": "G4NA — четырёхцилиндровый бензиновый двигатель серии Nu объёмом 1 999 см³ с распределённым впрыском. На Hyundai ix35 LM и Kia Sportage SL его устанавливали на часть рестайлинговых автомобилей. В этих поколениях встречается и двухлитровый G4KD. Для подбора сверьте код двигателя и VIN автомобиля."
+   "description": "Hyundai и Kia G4NA — бензиновый двигатель семейства Nu объёмом 2,0 л (1999 см³) с распределённым впрыском. Встречается на Creta и части рестайлинговых ix35 LM и Sportage SL. На ix35 и Sportage устанавливался также двухлитровый G4KD. Для выбора между этими версиями пришлите VIN и снимок маркировки на блоке."
   },
   {
    "id": "DVS-HYUNDAI-HYUNDAI-INSTER-EM",
@@ -36578,23 +36708,23 @@
    "volume": "2.0L MPI (Theta II)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/g4kd/g4kd-preview.webp",
+   "thumbnail": "assets/g4kd/hyundai-g4kd-2-0.webp",
    "photos": [
-    "assets/g4kd/g4kd-1.webp",
-    "assets/g4kd/g4kd-2.webp",
-    "assets/g4kd/g4kd-3.webp",
-    "assets/g4kd/g4kd-4.webp",
-    "assets/g4kd/g4kd-5.webp",
-    "assets/g4kd/g4kd-6.webp"
+    "assets/g4kd/hyundai-g4kd-vypusk.webp",
+    "assets/g4kd/hyundai-g4kd-vpusk-i-kpp.webp",
+    "assets/g4kd/hyundai-g4kd-patrubki.webp",
+    "assets/g4kd/hyundai-g4kd-vpusk.webp",
+    "assets/g4kd/hyundai-g4kd-storona-kpp.webp",
+    "assets/g4kd/hyundai-g4kd-perednyaya-kryshka.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Hyundai",
@@ -36677,7 +36807,7 @@
      "index": 4190
     }
    ],
-   "description": "G4KD — четырёхцилиндровый бензиновый двигатель семейства Theta II объёмом 1 998 см³ с распределённым впрыском и цепным приводом ГРМ. На Hyundai ix35 и Kia Sportage третьего поколения встречаются и другие двухлитровые моторы. Перед заказом сверьте код двигателя и по VIN уточните исполнение поддона, креплений и навесного оборудования."
+   "description": "Hyundai и Kia G4KD — четырёхцилиндровый бензиновый мотор семейства Theta II объёмом 1998 см³ с распределённым впрыском и цепным приводом ГРМ. На ix35 и Sportage третьего поколения встречается несколько двухлитровых двигателей. По коду G4KD и VIN сверим исполнение поддона, опоры и крепления навесного оборудования под ваш тип привода."
   },
   {
    "id": "DVS-HYUNDAI-J3",
@@ -43190,28 +43320,28 @@
    "volume": "2.0L MZR (щуп в голову)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/lfve/lfve-preview.webp",
+   "thumbnail": "assets/lfve/mazda-lfve-2-0.webp",
    "photos": [
-    "assets/lfve/lfve-1.webp",
-    "assets/lfve/lfve-2.webp",
-    "assets/lfve/lfve-3.webp",
-    "assets/lfve/lfve-4.webp",
-    "assets/lfve/lfve-5.webp",
-    "assets/lfve/lfve-6.webp",
-    "assets/lfve/lfve-7.webp",
-    "assets/lfve/lfve-8.webp",
-    "assets/lfve/lfve-9.webp",
-    "assets/lfve/lfve-10.webp",
-    "assets/lfve/lfve-11.webp"
+    "assets/lfve/mazda-lfve-vpusk.webp",
+    "assets/lfve/mazda-lfve-shkivy.webp",
+    "assets/lfve/mazda-lfve-gbts.webp",
+    "assets/lfve/mazda-lfve-blok-sboku.webp",
+    "assets/lfve/mazda-lfve-mahovik.webp",
+    "assets/lfve/mazda-lfve-kanaly-vpuska.webp",
+    "assets/lfve/mazda-lfve-shchup.webp",
+    "assets/lfve/mazda-lfve-markirovka.webp",
+    "assets/lfve/mazda-lfve-maslozalivnaya-gorlovina.webp",
+    "assets/lfve/mazda-lfve-endoskopiya-tsilindra.webp",
+    "assets/lfve/mazda-lfve-klapany.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Mazda",
@@ -43326,7 +43456,7 @@
      "index": 4240
     }
    ],
-   "description": "На фото Mazda MZR 2,0 л с маркировкой LF. Масляный щуп входит в головку блока цилиндров (ГБЦ). При подборе проверьте вариант исполнения (щуп в голову / щуп в поддон). Точную модификацию нужно сверить по VIN или номеру кузова автомобиля-донора. В таблице приведены модели, на которых встречался LF-VE. Для замены дополнительно сравните систему впрыска, фазорегулятор на впуске, поддон и крепления. У MX-5, Miata и Roadster двигатель расположен продольно, поэтому совпадения кода недостаточно."
+   "description": "Mazda LF-VE — бензиновый двигатель MZR объёмом 2,0 л (1998 см³). На фото видна маркировка LF, масляный щуп входит в головку блока цилиндров. Встречается и вариант со щупом в поддон. Для подтверждения версии понадобятся VIN или номер кузова донора и фото впуска. Сверим систему впрыска, фазорегулятор, поддон и опоры. Для MX-5, Miata и Roadster учитываем продольное расположение двигателя."
   },
   {
    "id": "DVS-MAZDA-P5-VPR",
@@ -47739,23 +47869,23 @@
    "volume": "1.6L MIVEC",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/4a92/4a92-preview.webp",
+   "thumbnail": "assets/4a92/mitsubishi-4a92-1-6.webp",
    "photos": [
-    "assets/4a92/4a92-1.webp",
-    "assets/4a92/4a92-2.webp",
-    "assets/4a92/4a92-3.webp",
-    "assets/4a92/4a92-4.webp",
-    "assets/4a92/4a92-5.webp",
-    "assets/4a92/4a92-6.webp"
+    "assets/4a92/mitsubishi-4a92-krepleniya-bloka.webp",
+    "assets/4a92/mitsubishi-4a92-privodnoy-disk.webp",
+    "assets/4a92/mitsubishi-4a92-patrubki.webp",
+    "assets/4a92/mitsubishi-4a92-blok-i-gbts.webp",
+    "assets/4a92/mitsubishi-4a92-krepleniya-kollektora.webp",
+    "assets/4a92/mitsubishi-4a92-svechnye-kolodtsy.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Mitsubishi",
@@ -47773,7 +47903,8 @@
      "url": "mitsubishi-4a92.html",
      "index": 2269
     }
-   ]
+   ],
+   "description": "Mitsubishi 4A92 — бензиновый двигатель объёмом 1,6 л (1590 см³) с системой MIVEC. Устанавливался на ASX и Lancer X. На Lancer предыдущего поколения применялся другой двигатель 1.6 с индексом 4G18. Укажите кузов GA или CY и пришлите VIN, чтобы сверить кронштейны двигателя и расположение патрубков."
   },
   {
    "id": "DVS-MITSUBISHI-4J11",
@@ -49046,23 +49177,23 @@
    "volume": "1.8L",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/qg18de/qg18de-preview.webp",
+   "thumbnail": "assets/qg18de/nissan-qg18de-1-8.webp",
    "photos": [
-    "assets/qg18de/qg18de-1.webp",
-    "assets/qg18de/qg18de-2.webp",
-    "assets/qg18de/qg18de-3.webp",
-    "assets/qg18de/qg18de-4.webp",
-    "assets/qg18de/qg18de-5.webp",
-    "assets/qg18de/qg18de-6.webp"
+    "assets/qg18de/nissan-qg18de-klapannaya-kryshka.webp",
+    "assets/qg18de/nissan-qg18de-maslozalivnaya-gorlovina.webp",
+    "assets/qg18de/nissan-qg18de-vpusknoy-kollektor.webp",
+    "assets/qg18de/nissan-qg18de-gbts.webp",
+    "assets/qg18de/nissan-qg18de-blok-upravleniya.webp",
+    "assets/qg18de/nissan-qg18de-markirovka-ebu.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Nissan",
@@ -49193,7 +49324,7 @@
      "index": 4267
     }
    ],
-   "description": "Nissan QG18DE — бензиновый двигатель объёмом 1,8 л (1769 см³). Есть с пластиковой клапанной крышкой, есть с алюминиевой. Для подбора пришлите VIN или номер кузова и фото вашего двигателя сверху. Сверим тип крышки, разъёмы и навесное оборудование."
+   "description": "Nissan QG18DE — бензиновый двигатель объёмом 1,8 л (1769 см³). На Almera N16, Primera P12 и других моделях встречаются разные исполнения. Клапанная крышка бывает пластиковой или алюминиевой. Для сверки пришлите номер кузова и фото двигателя сверху, на котором видны крышка, катушки зажигания и разъёмы проводки."
   },
   {
    "id": "DVS-NISSAN-YD22DDT",
@@ -49238,25 +49369,25 @@
    "volume": "2.2 л dCi, 136 л.с. (100 кВт)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/yd22ddti/yd22ddti-preview.webp",
+   "thumbnail": "assets/yd22ddti/nissan-yd22ddti-2-2.webp",
    "photos": [
-    "assets/yd22ddti/yd22ddti-1.webp",
-    "assets/yd22ddti/yd22ddti-2.webp",
-    "assets/yd22ddti/yd22ddti-3.webp",
-    "assets/yd22ddti/yd22ddti-4.webp",
-    "assets/yd22ddti/yd22ddti-5.webp",
-    "assets/yd22ddti/yd22ddti-6.webp",
-    "assets/yd22ddti/yd22ddti-7.webp",
-    "assets/yd22ddti/yd22ddti-8.webp"
+    "assets/yd22ddti/nissan-yd22ddti-storona-stsepleniya.webp",
+    "assets/yd22ddti/nissan-yd22ddti-turbina.webp",
+    "assets/yd22ddti/nissan-yd22ddti-vpusk.webp",
+    "assets/yd22ddti/nissan-yd22ddti-common-rail.webp",
+    "assets/yd22ddti/nissan-yd22ddti-poddon-i-mahovik.webp",
+    "assets/yd22ddti/nissan-yd22ddti-generator.webp",
+    "assets/yd22ddti/nissan-yd22ddti-korzina-stsepleniya.webp",
+    "assets/yd22ddti/nissan-yd22ddti-markirovka-turbiny.webp"
    ],
    "fuel": "Дизель",
    "origin": "Уточняется",
-   "warehouse": "Уточняется",
+   "warehouse": "Москва",
    "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Результаты уточняйте у менеджера",
    "completeness": "Состав навесного оборудования уточняйте при заказе",
-   "docs": "Условия уточняйте при заказе",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Nissan",
@@ -49291,7 +49422,7 @@
      "index": 2341
     }
    ],
-   "description": "Nissan YD22DDTi 2.2 dCi — четырёхцилиндровый турбодизель объёмом 2184 см³ с системой впрыска Common Rail. Версия мощностью 136 л.с. (100 кВт) встречается на Nissan Almera N16, Almera Tino V10 и X-Trail T30. Для Primera P12 двигатель подбираем отдельно. Пришлите VIN, мощность по документам и фото маркировки ТНВД. Сверим топливную аппаратуру, турбину и крепления.",
+   "description": "Nissan YD22DDTi 2.2 dCi — четырёхцилиндровый турбодизель объёмом 2184 см³ с впрыском Common Rail. Версия мощностью 136 л. с. (100 кВт) встречается на Almera N16, Almera Tino V10 и X-Trail T30. Для Primera P12 и версии YD22ETi на 114 л. с. подбор проводится отдельно. Пришлите VIN и фото маркировки ТНВД, чтобы сверить топливную аппаратуру, турбину и крепления.",
    "displayName": "Двигатель Nissan YD22DDTi · 136 л.с."
   },
   {
@@ -50187,29 +50318,29 @@
    "volume": "2.0L",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/qr20de/qr20de-preview.webp",
+   "thumbnail": "assets/qr20de/nissan-qr20de-2-0.webp",
    "photos": [
-    "assets/qr20de/qr20de-1.webp",
-    "assets/qr20de/qr20de-2.webp",
-    "assets/qr20de/qr20de-3.webp",
-    "assets/qr20de/qr20de-4.webp",
-    "assets/qr20de/qr20de-5.webp",
-    "assets/qr20de/qr20de-6.webp",
-    "assets/qr20de/qr20de-7.webp",
-    "assets/qr20de/qr20de-8.webp",
-    "assets/qr20de/qr20de-9.webp",
-    "assets/qr20de/qr20de-10.webp",
-    "assets/qr20de/qr20de-11.webp",
-    "assets/qr20de/qr20de-12.webp"
+    "assets/qr20de/nissan-qr20de-vpusk.webp",
+    "assets/qr20de/nissan-qr20de-vypusk.webp",
+    "assets/qr20de/nissan-qr20de-generator.webp",
+    "assets/qr20de/nissan-qr20de-drosselnyy-uzel.webp",
+    "assets/qr20de/nissan-qr20de-vpusknoy-kollektor.webp",
+    "assets/qr20de/nissan-qr20de-katushki.webp",
+    "assets/qr20de/nissan-qr20de-provodka.webp",
+    "assets/qr20de/nissan-qr20de-maslozalivnaya-gorlovina.webp",
+    "assets/qr20de/nissan-qr20de-poddony.webp",
+    "assets/qr20de/nissan-qr20de-razem-drosselya.webp",
+    "assets/qr20de/nissan-qr20de-drossel.webp",
+    "assets/qr20de/nissan-qr20de-kryshka-gorloviny.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Nissan",
@@ -50316,7 +50447,7 @@
      "index": 4278
     }
    ],
-   "description": "Nissan QR20DE — бензиновый двигатель объёмом 2,0 л (1998 см³). Есть варианты с пластиковым и с алюминиевым впускным коллектором. Крепление стартера бывает сзади или спереди. На фото — двигатель с пластиковым коллектором и пометкой TC24 (Nissan Serena). Для подбора пришлите VIN или номер кузова и фото вашего двигателя со стороны стартера. Для фургонов и грузовиков исполнение двигателя подбираем отдельно."
+   "description": "Nissan QR20DE — бензиновый двигатель объёмом 2,0 л (1998 см³). Встречаются исполнения с пластиковым и алюминиевым впускным коллектором, с креплением стартера спереди или сзади. На фото видны пластиковый впуск и пометка TC24, обозначающая кузов Nissan Serena. Для подбора пришлите VIN или номер кузова и снимок со стороны стартера. Для фургонов и грузовиков отдельно сверим исполнение двигателя."
   },
   {
    "id": "DVS-NISSAN-QR25DD",
@@ -50707,28 +50838,64 @@
    "type": "engine",
    "stockItem": false,
    "url": "nissan-mr20dd.html",
-   "brand": "Nissan",
+   "brand": "Nissan / Suzuki",
    "code": "MR20DD",
-   "models": "X-Trail T32, X-Trail T32-FL",
-   "volume": "2.0L",
+   "models": "Nissan Serena C26–C28, Qashqai J11, X-Trail T32, Rogue Hybrid, Rogue Sport, Sentra, Kicks, Teana, Altima и Suzuki Landy C26–C27",
+   "volume": "2,0 л (1997 см³)",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/mr20dd/nissan-mr20dd-2-0.webp",
+   "photos": [
+    "assets/mr20dd/nissan-mr20dd-privod.webp",
+    "assets/mr20dd/nissan-mr20dd-generator.webp",
+    "assets/mr20dd/nissan-mr20dd-vpusknoy-kollektor.webp",
+    "assets/mr20dd/nissan-mr20dd-provodka.webp",
+    "assets/mr20dd/nissan-mr20dd-privodnoy-disk.webp",
+    "assets/mr20dd/nissan-mr20dd-drossel.webp",
+    "assets/mr20dd/nissan-mr20dd-vypusk-sboku.webp",
+    "assets/mr20dd/nissan-mr20dd-blok.webp",
+    "assets/mr20dd/nissan-mr20dd-perednyaya-kryshka.webp",
+    "assets/mr20dd/nissan-mr20dd-vpusk-sverhu.webp",
+    "assets/mr20dd/nissan-mr20dd-maslozalivnaya-gorlovina.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11",
+     "code": "MR20DD",
+     "spec": "2,0 л, Россия, 144 л. с.",
+     "url": "nissan-mr20dd.html",
+     "index": 2356
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11-FL",
+     "code": "MR20DD",
+     "spec": "2,0 л, рестайлинг, Россия, 144 л. с.",
+     "url": "nissan-mr20dd.html",
+     "index": 4339
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J11-FL2",
+     "code": "MR20DD",
+     "spec": "2,0 л, второй рестайлинг для Китая, 151 л. с.",
+     "url": "nissan-mr20dd.html",
+     "index": 4340
+    },
     {
      "brand": "Nissan",
      "model": "X-Trail T32",
      "code": "MR20DD",
-     "spec": "2.0L",
+     "spec": "2,0 л, Россия, 144 л. с. В Японии — T32 и NT32",
      "url": "nissan-mr20dd.html",
      "index": 2378
     },
@@ -50736,11 +50903,127 @@
      "brand": "Nissan",
      "model": "X-Trail T32-FL",
      "code": "MR20DD",
-     "spec": "2.0L",
+     "spec": "2,0 л, рестайлинг, Россия, 144 л. с. В Японии — T32 и NT32",
      "url": "nissan-mr20dd.html",
      "index": 2380
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail HT32",
+     "code": "MR20DD",
+     "spec": "2,0 л, Hybrid, Япония. HT32 / HNT32, электромотор RM31",
+     "url": "nissan-mr20dd.html",
+     "index": 4341
+    },
+    {
+     "brand": "Nissan",
+     "model": "Serena C26",
+     "code": "MR20DD",
+     "spec": "2,0 л, Япония. C26 / FC26 — 147 л. с., NC26 / FNC26 — 144 л. с. Также FPC26 / FNPC26 и S-Hybrid HC26 / HFC26",
+     "url": "nissan-mr20dd.html",
+     "index": 4342
+    },
+    {
+     "brand": "Nissan",
+     "model": "Serena C27",
+     "code": "MR20DD",
+     "spec": "2,0 л, Япония, 150 л. с. Бензиновая C27 и S-Hybrid GC27 / GFC27 / GNC27 / GFNC27",
+     "url": "nissan-mr20dd.html",
+     "index": 4343
+    },
+    {
+     "brand": "Nissan",
+     "model": "Serena C28",
+     "code": "MR20DD",
+     "spec": "2,0 л, Япония. Бензиновые C28 / FC28 / NC28 / FNC28",
+     "url": "nissan-mr20dd.html",
+     "index": 4344
+    },
+    {
+     "brand": "Nissan",
+     "model": "Rogue T32",
+     "code": "MR20DD",
+     "spec": "2,0 л, США. Только Rogue Hybrid (T32H)",
+     "url": "nissan-mr20dd.html",
+     "index": 4345
+    },
+    {
+     "brand": "Nissan",
+     "model": "Rogue Sport J11",
+     "code": "MR20DD",
+     "spec": "2,0 л, США, 141 л. с.",
+     "url": "nissan-mr20dd.html",
+     "index": 4346
+    },
+    {
+     "brand": "Nissan",
+     "model": "Sentra B18",
+     "code": "MR20DD",
+     "spec": "2,0 л, США, в том числе после рестайлинга",
+     "url": "nissan-mr20dd.html",
+     "index": 4347
+    },
+    {
+     "brand": "Nissan",
+     "model": "Sentra B19",
+     "code": "MR20DD",
+     "spec": "2,0 л, США, с 2026 модельного года",
+     "url": "nissan-mr20dd.html",
+     "index": 4348
+    },
+    {
+     "brand": "Nissan",
+     "model": "Kicks P16",
+     "code": "MR20DD",
+     "spec": "2,0 л, Северная Америка, передний или полный привод",
+     "url": "nissan-mr20dd.html",
+     "index": 4349
+    },
+    {
+     "brand": "Nissan",
+     "model": "Teana L33-FL",
+     "code": "MR20DD",
+     "spec": "2,0 л, Китай, рестайлинг 2016 года, 150 л. с.",
+     "url": "nissan-mr20dd.html",
+     "index": 4350
+    },
+    {
+     "brand": "Nissan",
+     "model": "Teana L34",
+     "code": "MR20DD",
+     "spec": "2,0 л, Китай, 156 л. с.",
+     "url": "nissan-mr20dd.html",
+     "index": 4351
+    },
+    {
+     "brand": "Nissan",
+     "model": "Altima L34",
+     "code": "MR20DD",
+     "spec": "2,0 л, Китай, атмосферная версия",
+     "url": "nissan-mr20dd.html",
+     "index": 4352
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Landy C26",
+     "code": "MR20DD",
+     "spec": "2,0 л, Япония. SC26 — 147 л. с., SNC26 — 144 л. с. Гибридная версия — SHC26",
+     "url": "nissan-mr20dd.html",
+     "index": 4353
+    },
+    {
+     "brand": "Suzuki",
+     "model": "Landy C27",
+     "code": "MR20DD",
+     "spec": "2,0 л, Япония, 150 л. с. SC27 и гибридные SGC27 / SGNC27",
+     "url": "nissan-mr20dd.html",
+     "index": 4354
     }
-   ]
+   ],
+   "displayName": "Двигатель Nissan MR20DD 2,0 л",
+   "summarySpec": "Бензин, непосредственный впрыск",
+   "description": "Nissan MR20DD — бензиновый четырёхцилиндровый двигатель объёмом 2,0 л (1997 см³) с непосредственным впрыском. У MR20DE с тем же объёмом впрыск распределённый. На впускном коллекторе на фото видна пометка FC26. Так обозначают Nissan Serena с двигателем на 147 л. с. Для российских Qashqai J11 и X-Trail T32 выпускали версию на 144 л. с. При подборе для Serena важно различать S-Hybrid с MR20DD и e-POWER с другим двигателем. Для проверки конкретного агрегата пришлите VIN или номер кузова. Сверим привод, крепления, разъёмы и навесное оборудование.",
+   "metaDescription": "Контрактный двигатель Nissan MR20DD 2,0 л. Фото и таблица применяемости для Nissan Serena, Qashqai, X-Trail и Suzuki Landy. Подбор по VIN или номеру кузова."
   },
   {
    "id": "DVS-OPEL-A12XER",
@@ -70186,24 +70469,24 @@
    "volume": "1.6L",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/m16a/m16a-preview.webp",
+   "thumbnail": "assets/m16a/suzuki-m16a-1-6.webp",
    "photos": [
-    "assets/m16a/m16a-1.webp",
-    "assets/m16a/m16a-2.webp",
-    "assets/m16a/m16a-3.webp",
-    "assets/m16a/m16a-4.webp",
-    "assets/m16a/m16a-5.webp",
-    "assets/m16a/m16a-6.webp",
-    "assets/m16a/m16a-7.webp"
+    "assets/m16a/suzuki-m16a-kryshka-i-poddon.webp",
+    "assets/m16a/suzuki-m16a-svechnye-kolodtsy.webp",
+    "assets/m16a/suzuki-m16a-privodnoy-disk.webp",
+    "assets/m16a/suzuki-m16a-trubka-ohlazhdeniya.webp",
+    "assets/m16a/suzuki-m16a-storona-kpp.webp",
+    "assets/m16a/suzuki-m16a-shchup.webp",
+    "assets/m16a/suzuki-m16a-gbts.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Suzuki",
@@ -70334,7 +70617,7 @@
      "index": 4254
     }
    ],
-   "description": "Suzuki M16A — бензиновый четырёхцилиндровый двигатель объёмом 1,6 л (1586 см³). Есть на 2 катушки, есть на 4 катушки зажигания. Перед заказом сверим по VIN модификацию двигателя, тип системы зажигания и крепления навесного оборудования. Для Swift Sport (ZC31S, ZC32S) и трёхдверной Grand Vitara (JB416) исполнение двигателя подбирается отдельно."
+   "description": "Suzuki M16A — бензиновый четырёхцилиндровый двигатель объёмом 1,6 л (1586 см³). Встречаются исполнения с двумя и четырьмя катушками зажигания. Пришлите VIN и снимок клапанной крышки, чтобы сверить систему зажигания и крепления навесного оборудования. Версии для Swift Sport ZC31S и ZC32S и трёхдверной Grand Vitara JB416 подбираем отдельно."
   },
   {
    "id": "DVS-SUZUKI-K14C",
@@ -71251,26 +71534,26 @@
    "volume": "1.8L",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/1zzfe/1zzfe-preview.webp",
+   "thumbnail": "assets/1zzfe/toyota-1zzfe-1-8.webp",
    "photos": [
-    "assets/1zzfe/1zzfe-1.webp",
-    "assets/1zzfe/1zzfe-2.webp",
-    "assets/1zzfe/1zzfe-3.webp",
-    "assets/1zzfe/1zzfe-4.webp",
-    "assets/1zzfe/1zzfe-5.webp",
-    "assets/1zzfe/1zzfe-6.webp",
-    "assets/1zzfe/1zzfe-7.webp",
-    "assets/1zzfe/1zzfe-8.webp",
-    "assets/1zzfe/1zzfe-9.webp"
+    "assets/1zzfe/toyota-1zzfe-shkiv-kolenvala.webp",
+    "assets/1zzfe/toyota-1zzfe-kanaly-gbts.webp",
+    "assets/1zzfe/toyota-1zzfe-patrubki.webp",
+    "assets/1zzfe/toyota-1zzfe-vypusk.webp",
+    "assets/1zzfe/toyota-1zzfe-storona-kpp.webp",
+    "assets/1zzfe/toyota-1zzfe-shchup.webp",
+    "assets/1zzfe/toyota-1zzfe-poddon.webp",
+    "assets/1zzfe/toyota-1zzfe-klapannaya-kryshka.webp",
+    "assets/1zzfe/toyota-1zzfe-grm.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Toyota",
@@ -71296,7 +71579,8 @@
      "url": "toyota-1zz-fe.html",
      "index": 3402
     }
-   ]
+   ],
+   "description": "Toyota 1ZZ-FE — бензиновый двигатель объёмом 1,8 л (1794 см³). Устанавливался на Corolla E120, Avensis T250 и Corolla Verso. Для автомобиля с мотором 1.8 проверьте полный индекс на блоке. На более поздних моделях встречается 2ZR-FE другого семейства. По номеру кузова уточним версию впуска и точки крепления двигателя."
   },
   {
    "id": "DVS-TOYOTA-2AD-FHV",
@@ -71829,21 +72113,21 @@
    "volume": "1.4L VVT-i",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/4zzfe/4zzfe-preview.webp",
+   "thumbnail": "assets/4zzfe/toyota-4zzfe-1-4.webp",
    "photos": [
-    "assets/4zzfe/4zzfe-1.webp",
-    "assets/4zzfe/4zzfe-2.webp",
-    "assets/4zzfe/4zzfe-3.webp",
-    "assets/4zzfe/4zzfe-4.webp"
+    "assets/4zzfe/toyota-4zzfe-blok.webp",
+    "assets/4zzfe/toyota-4zzfe-shkivy.webp",
+    "assets/4zzfe/toyota-4zzfe-mahovik.webp",
+    "assets/4zzfe/toyota-4zzfe-klapannaya-kryshka.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Toyota",
@@ -71853,7 +72137,8 @@
      "url": "toyota-4zz-fe.html",
      "index": 3392
     }
-   ]
+   ],
+   "description": "Toyota 4ZZ-FE — бензиновый двигатель 1.4 VVT-i объёмом 1398 см³. На Corolla E120 встречается исполнение мощностью 97 л. с. Близкий по обозначению 3ZZ-FE имеет объём 1,6 л. Для сверки перед заказом пришлите VIN и снимок площадки с маркировкой, на котором читается первая цифра кода."
   },
   {
    "id": "DVS-TOYOTA-M20A-FKS",
@@ -73810,22 +74095,22 @@
    "volume": "1.6 л (1596 см³), R4 GTDi Turbo, 180 л. с., 240 Н·м",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "assets/b4164t/b4164t-preview.webp",
+   "thumbnail": "assets/b4164t/volvo-b4164t-1-6.webp",
    "photos": [
-    "assets/b4164t/b4164t-1.webp",
-    "assets/b4164t/b4164t-2.webp",
-    "assets/b4164t/b4164t-3.webp",
-    "assets/b4164t/b4164t-4.webp",
-    "assets/b4164t/b4164t-5.webp"
+    "assets/b4164t/volvo-b4164t-provodka.webp",
+    "assets/b4164t/volvo-b4164t-vypusk.webp",
+    "assets/b4164t/volvo-b4164t-gbts.webp",
+    "assets/b4164t/volvo-b4164t-storona-kpp.webp",
+    "assets/b4164t/volvo-b4164t-gorlovina-i-shchup.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по агрегату",
-   "warehouse": "Уточняется",
-   "mileage": "Уточняется по агрегату",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Данные проверки по запросу",
    "completeness": "Комплектация по фото; состав поставки уточняйте у менеджера",
-   "docs": "Документы и условия гарантии уточняйте у менеджера",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Volvo",
@@ -73881,7 +74166,8 @@
      "index": 4076,
      "source": "https://www.volvocars.com/uk/support/car/v40-cross-country/14w46/article/4d76e576c58a3c76c0a801e801c396ac/"
     }
-   ]
+   ],
+   "description": "Volvo B4164T — четырёхцилиндровый бензиновый турбомотор GTDi объёмом 1596 см³. Для S60 T4 этой маркировке соответствуют 180 л. с. (132 кВт) и 240 Н·м. Обратите внимание на символы после буквы T. Например, в каталоге Volvo версия T4F имеет код B4164T2. По VIN проверим точное исполнение и согласуем состав оборудования на фото."
   },
   {
    "id": "DVS-VOLVO-B4204T19",
@@ -81934,25 +82220,25 @@
    "volume": "1.2L TSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cbzc/cbzc-preview.webp",
+   "thumbnail": "assets/cbzc/volkswagen-cbzc-1-2.webp",
    "photos": [
-    "assets/cbzc/cbzc-1.webp",
-    "assets/cbzc/cbzc-2.webp",
-    "assets/cbzc/cbzc-3.webp",
-    "assets/cbzc/cbzc-4.webp",
-    "assets/cbzc/cbzc-5.webp",
-    "assets/cbzc/cbzc-6.webp",
-    "assets/cbzc/cbzc-7.webp",
-    "assets/cbzc/cbzc-8.webp"
+    "assets/cbzc/volkswagen-cbzc-forsunki.webp",
+    "assets/cbzc/volkswagen-cbzc-blok.webp",
+    "assets/cbzc/volkswagen-cbzc-privod.webp",
+    "assets/cbzc/volkswagen-cbzc-krepleniya-kollektora.webp",
+    "assets/cbzc/volkswagen-cbzc-storona-kpp.webp",
+    "assets/cbzc/volkswagen-cbzc-flanets-kolenvala.webp",
+    "assets/cbzc/volkswagen-cbzc-kanaly-vypuska.webp",
+    "assets/cbzc/volkswagen-cbzc-vypusk.webp"
    ],
-   "fuel": "",
+   "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "VW",
@@ -81962,7 +82248,8 @@
      "url": "vw-cbzc.html",
      "index": 3889
     }
-   ]
+   ],
+   "description": "Volkswagen CBZC — бензиновый турбомотор 1.2 TSI мощностью 90 л. с. (66 кВт). Встречается на Polo V с индексом кузова 6R. В семействе CBZ есть также версии на 63 и 77 кВт. Для подбора проверьте последнюю букву обозначения двигателя и пришлите VIN, чтобы сверить выпуск и подключение турбины."
   },
   {
    "id": "DVS-VW-CFWA",
@@ -85455,26 +85742,26 @@
    "volume": "1.8 л (1797 см³), R4 DOHC 16V, Dual VVT-i",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "assets/2zrfe/2zrfe-preview.webp",
+   "thumbnail": "assets/2zrfe/toyota-2zrfe-1-8.webp",
    "photos": [
-    "assets/2zrfe/2zrfe-1.webp",
-    "assets/2zrfe/2zrfe-2.webp",
-    "assets/2zrfe/2zrfe-3.webp",
-    "assets/2zrfe/2zrfe-4.webp",
-    "assets/2zrfe/2zrfe-5.webp",
-    "assets/2zrfe/2zrfe-6.webp",
-    "assets/2zrfe/2zrfe-7.webp",
-    "assets/2zrfe/2zrfe-8.webp",
-    "assets/2zrfe/2zrfe-9.webp"
+    "assets/2zrfe/toyota-2zrfe-vpusk.webp",
+    "assets/2zrfe/toyota-2zrfe-svechnye-kolodtsy.webp",
+    "assets/2zrfe/toyota-2zrfe-perednyaya-kryshka.webp",
+    "assets/2zrfe/toyota-2zrfe-kanaly-vpuska.webp",
+    "assets/2zrfe/toyota-2zrfe-patrubki.webp",
+    "assets/2zrfe/toyota-2zrfe-flanets-kolenvala.webp",
+    "assets/2zrfe/toyota-2zrfe-vypusk.webp",
+    "assets/2zrfe/toyota-2zrfe-vypusk-i-shkivy.webp",
+    "assets/2zrfe/toyota-2zrfe-krepleniya-vypuska.webp"
    ],
    "fuel": "Бензин",
    "origin": "Уточняется по агрегату",
-   "warehouse": "Уточняется",
-   "mileage": "Уточняется по агрегату",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "Данные проверки по запросу",
    "completeness": "Комплектация по фото; состав поставки уточняйте у менеджера",
-   "docs": "Документы и условия гарантии уточняйте у менеджера",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Toyota",
@@ -85557,7 +85844,8 @@
      "index": 4075,
      "source": "https://www.ngk-sparkplugs.jp/ntk/radiator_cap/list.pdf"
     }
-   ]
+   ],
+   "description": "Toyota 2ZR-FE — бензиновый двигатель 1,8 л (1797 см³) с 16 клапанами и системой Dual VVT-i. Применялся на Auris, Corolla и Corolla Fielder. Для заказа укажите номер кузова и полный индекс после 2ZR. Версии FAE с системой Valvematic и FXE для гибридов подбираются отдельно. Комплектацию согласуем по фотографиям конкретного двигателя."
   },
   {
    "id": "DVS-VW-CFNA",
@@ -85570,21 +85858,21 @@
    "volume": "1.6L MPI 105 л.с.",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cfna/cfna-preview.webp",
+   "thumbnail": "assets/cfna/volkswagen-cfna-1-6.webp",
    "photos": [
-    "assets/cfna/cfna-1.webp",
-    "assets/cfna/cfna-2.webp",
-    "assets/cfna/cfna-3.webp",
-    "assets/cfna/cfna-4.webp"
+    "assets/cfna/volkswagen-cfna-klapannaya-kryshka.webp",
+    "assets/cfna/volkswagen-cfna-maslyanyy-filtr.webp",
+    "assets/cfna/volkswagen-cfna-blok-i-gbts.webp",
+    "assets/cfna/volkswagen-cfna-privod.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "VW",
@@ -85610,7 +85898,8 @@
      "url": "vw-cfna.html",
      "index": 4116
     }
-   ]
+   ],
+   "description": "Volkswagen CFNA — атмосферный бензиновый мотор 1.6 MPI объёмом 1598 см³. На Polo Sedan встречается исполнение на 105 л. с. (77 кВт). Для Jetta VI, Skoda Fabia или Rapid уточните код по наклейке автомобиля. У похожего CFNB мощность 85 л. с. Перед заказом сверим по VIN впуск и выпуск."
   },
   {
    "id": "DVS-SKODA-CFNA",
@@ -85711,21 +86000,21 @@
    "volume": "1.6L MPI 85 л.с.",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cfnb/cfnb-preview.webp",
+   "thumbnail": "assets/cfnb/volkswagen-cfnb-1-6.webp",
    "photos": [
-    "assets/cfnb/cfnb-1.webp",
-    "assets/cfnb/cfnb-2.webp",
-    "assets/cfnb/cfnb-3.webp",
-    "assets/cfnb/cfnb-4.webp"
+    "assets/cfnb/volkswagen-cfnb-klapannaya-kryshka.webp",
+    "assets/cfnb/volkswagen-cfnb-maslyanyy-filtr.webp",
+    "assets/cfnb/volkswagen-cfnb-blok-i-gbts.webp",
+    "assets/cfnb/volkswagen-cfnb-privod.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "VW",
@@ -85743,7 +86032,8 @@
      "url": "vw-cfnb.html",
      "index": 4123
     }
-   ]
+   ],
+   "description": "Volkswagen CFNB — бензиновый двигатель 1.6 MPI объёмом 1598 см³, мощность 85 л. с. Устанавливался на Polo Sedan и Jetta VI. Если в документах указано 105 л. с., проверьте маркировку CFNA. Чтобы выбрать нужную версию, пришлите VIN и фотографию наклейки с кодами двигателя и коробки передач."
   },
   {
    "id": "DVS-AUDI-CJED",
@@ -85756,20 +86046,20 @@
    "volume": "1.8L TFSI 144 л.с.",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cjed/cjed-preview.webp",
+   "thumbnail": "assets/cjed/audi-cjed-1-8.webp",
    "photos": [
-    "assets/cjed/cjed-1.webp",
-    "assets/cjed/cjed-2.webp",
-    "assets/cjed/cjed-3.webp"
+    "assets/cjed/audi-cjed-markirovka-cje.webp",
+    "assets/cjed/audi-cjed-sverhu.webp",
+    "assets/cjed/audi-cjed-shkivy.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -85779,7 +86069,8 @@
      "url": "audi-cjed.html",
      "index": 4124
     }
-   ]
+   ],
+   "description": "Audi CJED — бензиновый турбомотор 1.8 TFSI. В каталоге для A5 Sportback 8T указано исполнение мощностью 106 кВт (144 л. с.). На автомобилях с тем же обозначением 1.8 TFSI встречаются другие индексы CJE. Пришлите VIN и мощность из документов, чтобы подтвердить именно версию CJED."
   },
   {
    "id": "DVS-AUDI-CJEE",
@@ -85792,20 +86083,20 @@
    "volume": "1.8L TFSI 177 л.с.",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cjee/cjee-preview.webp",
+   "thumbnail": "assets/cjee/audi-cjee-1-8.webp",
    "photos": [
-    "assets/cjee/cjee-1.webp",
-    "assets/cjee/cjee-2.webp",
-    "assets/cjee/cjee-3.webp"
+    "assets/cjee/audi-cjee-markirovka-cje.webp",
+    "assets/cjee/audi-cjee-sverhu.webp",
+    "assets/cjee/audi-cjee-shkivy.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -85815,7 +86106,8 @@
      "url": "audi-cjee.html",
      "index": 4125
     }
-   ]
+   ],
+   "description": "Audi CJEE — бензиновый двигатель 1.8 TFSI с турбонаддувом. Для A5 Coupé 8T эта маркировка соответствует мощности 130 кВт (177 л. с.). При подборе уточните кузов и год выпуска. Фотография заводской наклейки с полным кодом поможет отличить CJEE от 170-сильного CJEB."
   },
   {
    "id": "DVS-AUDI-CJEA",
@@ -85828,20 +86120,20 @@
    "volume": "1.8L TFSI",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cjea/cjea-preview.webp",
+   "thumbnail": "assets/cjea/audi-cjea-1-8.webp",
    "photos": [
-    "assets/cjea/cjea-1.webp",
-    "assets/cjea/cjea-2.webp",
-    "assets/cjea/cjea-3.webp"
+    "assets/cjea/audi-cjea-markirovka-cje.webp",
+    "assets/cjea/audi-cjea-sverhu.webp",
+    "assets/cjea/audi-cjea-shkivy.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -85867,7 +86159,8 @@
      "url": "audi-cjea.html",
      "index": 4128
     }
-   ]
+   ],
+   "description": "Audi CJEA — обозначение бензинового турбомотора семейства 1.8 TFSI. При подборе для A4 или A5 важно подтвердить четвёртую букву кода. По надписи CJE на агрегате определить мощность и комплектацию конкретного автомобиля нельзя. Пришлите VIN и фото наклейки с данными двигателя и коробки передач для проверки по каталогу."
   },
   {
    "id": "DVS-AUDI-CNCB",
@@ -85880,20 +86173,20 @@
    "volume": "2.0L TFSI 180 л.с.",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cncb/cncb-preview.webp",
+   "thumbnail": "assets/cncb/audi-cncb-2-0.webp",
    "photos": [
-    "assets/cncb/cncb-1.webp",
-    "assets/cncb/cncb-2.webp",
-    "assets/cncb/cncb-3.webp"
+    "assets/cncb/audi-cncb-kanaly-gbts.webp",
+    "assets/cncb/audi-cncb-klapannaya-kryshka.webp",
+    "assets/cncb/audi-cncb-provodka-sverhu.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -85903,7 +86196,8 @@
      "url": "audi-cncb.html",
      "index": 4129
     }
-   ]
+   ],
+   "description": "Audi CNCB — бензиновый двигатель 2.0 TFSI с турбонаддувом. На Q5 первого поколения 8R с приводом quattro встречается версия мощностью 132 кВт (180 л. с.). Для подбора сверим по VIN полный буквенный код, исполнение поддона и соединение с коробкой передач. Приложите фотографию двигателя со стороны опор."
   },
   {
    "id": "DVS-AUDI-CNCE",
@@ -85916,20 +86210,20 @@
    "volume": "2.0L TFSI 230 л.с.",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/cnce/cnce-preview.webp",
+   "thumbnail": "assets/cnce/audi-cnce-2-0.webp",
    "photos": [
-    "assets/cnce/cnce-1.webp",
-    "assets/cnce/cnce-2.webp",
-    "assets/cnce/cnce-3.webp"
+    "assets/cnce/audi-cnce-kanaly-gbts.webp",
+    "assets/cnce/audi-cnce-klapannaya-kryshka.webp",
+    "assets/cnce/audi-cnce-provodka-sverhu.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Audi",
@@ -85955,7 +86249,8 @@
      "url": "audi-cnce.html",
      "index": 4132
     }
-   ]
+   ],
+   "description": "Audi CNCE — бензиновый турбомотор 2.0 TFSI. Для A5 Coupé quattro в каталоге указаны 169 кВт (230 л. с.). У версии CNCD мощность составляет 165 кВт, поэтому при заказе важна последняя буква маркировки. Для A5 Cabriolet и Q5 дополнительно проверим по VIN опоры и комплект навесного оборудования."
   },
   {
    "id": "DVS-CHEVROLET-F18D4",
@@ -85968,25 +86263,25 @@
    "volume": "1.8 л ECOTEC 16V",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "assets/f18d4/f18d4-preview.webp",
+   "thumbnail": "assets/f18d4/chevrolet-f18d4-1-8.webp",
    "photos": [
-    "assets/f18d4/f18d4-1.webp",
-    "assets/f18d4/f18d4-2.webp",
-    "assets/f18d4/f18d4-3.webp",
-    "assets/f18d4/f18d4-4.webp",
-    "assets/f18d4/f18d4-5.webp",
-    "assets/f18d4/f18d4-6.webp",
-    "assets/f18d4/f18d4-7.webp",
-    "assets/f18d4/f18d4-8.webp"
+    "assets/f18d4/chevrolet-f18d4-shkivy.webp",
+    "assets/f18d4/chevrolet-f18d4-vypusk.webp",
+    "assets/f18d4/chevrolet-f18d4-na-poddone.webp",
+    "assets/f18d4/chevrolet-f18d4-storona-kpp.webp",
+    "assets/f18d4/chevrolet-f18d4-privodnoy-disk.webp",
+    "assets/f18d4/chevrolet-f18d4-vpusk.webp",
+    "assets/f18d4/chevrolet-f18d4-kollektor.webp",
+    "assets/f18d4/chevrolet-f18d4-svechnye-kolodtsy.webp"
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "",
+   "warehouse": "Москва",
+   "mileage": "Уточняется",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Chevrolet",
@@ -86061,7 +86356,7 @@
      "index": 4181
     }
    ],
-   "description": "F18D4 — бензиновый атмосферный двигатель ECOTEC объёмом 1 796 см³ с распределённым впрыском. У него четыре цилиндра, 16 клапанов и ременной привод ГРМ. Фазы газораспределения регулируются на впуске и выпуске. Для Chevrolet Cruze с F18D4 указана мощность 141 л. с. (104 кВт). У Cruze 1.8 встречаются и другие коды двигателя. Для подбора нужны VIN и маркировка на блоке."
+   "description": "Chevrolet F18D4 — атмосферный бензиновый двигатель ECOTEC объёмом 1,8 л (1796 см³) с распределённым впрыском, 16 клапанами и ременным приводом ГРМ. Фазы регулируются на впуске и выпуске. Для Cruze встречается версия мощностью 141 л. с. (104 кВт). При подборе для Cruze или Orlando пришлите VIN и фото кода на блоке, чтобы сверить модификацию и навесное оборудование."
   },
   {
    "id": "DVS-MAZDA-QG18DE",
@@ -225447,6 +225742,13 @@
     [
      "Altima",
      "Altima (2022)",
+     "2.0L MR20DD L34 (Китай) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Altima",
+     "Altima (2022)",
      "2.0L Turbo CVT FWD (248 HP)",
      "CVT Xtronic",
      "Front Wheel Drive"
@@ -225463,6 +225765,13 @@
      "Altima (2022)",
      "2.5L CVT FWD (180 HP)",
      "CVT Xtronic",
+     "Front Wheel Drive"
+    ],
+    [
+     "Altima",
+     "Altima (2018)",
+     "2.0L MR20DD L34 (Китай) CVT FWD",
+     "CVT",
      "Front Wheel Drive"
     ],
     [
@@ -225879,6 +226188,13 @@
      "Front Wheel Drive"
     ],
     [
+     "Bluebird Sylphy",
+     "Bluebird Sylphy G11 (2005)",
+     "2.0L MR20DE KG11 CVT FWD (133 PS)",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
      "Bluebird Traveller",
      "Bluebird Traveller (1986)",
      "2.0i 5MT FWD (105 HP)",
@@ -225933,6 +226249,20 @@
      "1.6L CVT FWD (110 HP)",
      "CVT",
      "Front Wheel Drive"
+    ],
+    [
+     "Dualis",
+     "Dualis J10 (2007)",
+     "2.0L MR20DE J10 / KJ10 CVT FWD (137 PS)",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Dualis",
+     "Dualis J10 (2007)",
+     "2.0L MR20DE NJ10 / KNJ10 CVT AWD (137 PS)",
+     "CVT",
+     "All Wheel Drive"
     ],
     [
      "Elgrand",
@@ -226241,6 +226571,20 @@
      "1.6L CVT FWD (125 HP)",
      "CVT (Xtronic)",
      "Front Wheel Drive"
+    ],
+    [
+     "Lafesta",
+     "Lafesta B30 (2004)",
+     "2.0L MR20DE B30 CVT FWD (137 PS)",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Lafesta",
+     "Lafesta B30 (2004)",
+     "2.0L MR20DE NB30 CVT AWD (129 PS)",
+     "CVT",
+     "All Wheel Drive"
     ],
     [
      "Leaf",
@@ -227356,6 +227700,13 @@
      "Front Wheel Drive"
     ],
     [
+     "NV200",
+     "NV200 M20X (США)",
+     "2.0L MR20DE Compact Cargo CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
      "Pathfinder",
      "Pathfinder (2025)",
      "3.5L V6 AWD 9AT (288 HP)",
@@ -228162,6 +228513,13 @@
     ],
     [
      "Qashqai",
+     "Qashqai J11 Honor (2024)",
+     "2.0L MR20DD Китай (151 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Qashqai",
      "Qashqai (2024)",
      "1.3L DIG-T MHEV 6MT FWD (140 HP)",
      "6-manual speed",
@@ -228233,6 +228591,13 @@
     [
      "Qashqai",
      "Qashqai (2018)",
+     "2.0L MR20DD J11 (Россия, 144 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Qashqai",
+     "Qashqai (2018)",
      "1.3L 6MT FWD (140 HP)",
      "6-Speed manual",
      "Front Wheel Drive"
@@ -228278,6 +228643,13 @@
      "1.6L dCI CVT AWD (130 HP)",
      "Automatic CVT Transmission",
      "All Wheel Drive"
+    ],
+    [
+     "Qashqai",
+     "Qashqai (2013)",
+     "2.0L MR20DD J11 (Россия, 144 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
     ],
     [
      "Qashqai",
@@ -228469,6 +228841,13 @@
      "Front Wheel Drive"
     ],
     [
+     "Qashqai+2",
+     "Qashqai+2 JJ10 (2008)",
+     "2.0L MR20DE JJ10E CVT AWD",
+     "CVT",
+     "All Wheel Drive"
+    ],
+    [
      "Quest",
      "Quest (2011)",
      "3.5L CVT (260 HP)",
@@ -228525,17 +228904,17 @@
      "Front Wheel Drive"
     ],
     [
-     "Rogue",
-     "Rogue (2019)",
-     "2.0L 16V CVT AWD (141 HP)",
-     "CVT Xtronic",
+     "Rogue Sport",
+     "Rogue Sport J11 (2019)",
+     "2.0L MR20DD J11 (141 HP) CVT AWD",
+     "CVT",
      "All Wheel Drive"
     ],
     [
-     "Rogue",
-     "Rogue (2019)",
-     "2.0L 16V CVT FWD (141 HP)",
-     "CVT Xtronic",
+     "Rogue Sport",
+     "Rogue Sport J11 (2019)",
+     "2.0L MR20DD J11 (141 HP) CVT FWD",
+     "CVT",
      "Front Wheel Drive"
     ],
     [
@@ -228555,14 +228934,14 @@
     [
      "Rogue",
      "Rogue (2016)",
-     "2.0L CVT AWD (176 HP)",
+     "2.0L MR20DD T32H Hybrid CVT AWD",
      "CVT",
      "All Wheel Drive"
     ],
     [
      "Rogue",
      "Rogue (2016)",
-     "2.0L CVT FWD (176 HP)",
+     "2.0L MR20DD T32H Hybrid CVT FWD",
      "CVT",
      "Front Wheel Drive"
     ],
@@ -228660,6 +229039,13 @@
     [
      "Sentra",
      "Sentra (2012)",
+     "2.0L MR20DE B17U CVT (Бразилия)",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Sentra",
+     "Sentra (2012)",
      "1.8L 6MT (130 HP)",
      "6-speed manual",
      "Front Wheel Drive"
@@ -228743,6 +229129,27 @@
     ],
     [
      "Serena",
+     "Serena C28 (2022)",
+     "2.0L MR20DD C28 / FC28 CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Serena",
+     "Serena C28 (2022)",
+     "2.0L MR20DD NC28 / FNC28 CVT AWD",
+     "CVT",
+     "All Wheel Drive"
+    ],
+    [
+     "Serena",
+     "Serena (2016)",
+     "2.0L MR20DD C27 (150 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Serena",
      "Serena (2016)",
      "1.2L e-Power FWD (136 HP)",
      "",
@@ -228751,42 +229158,49 @@
     [
      "Serena",
      "Serena (2016)",
-     "2.0L S- CVT AWD (150 HP)",
-     "CVT (Xtronic)",
+     "2.0L MR20DD GNC27 / GFNC27 S-Hybrid (150 PS) CVT AWD",
+     "CVT",
      "All Wheel Drive"
     ],
     [
      "Serena",
      "Serena (2016)",
-     "2.0L S- CVT FWD (150 HP)",
-     "CVT (Xtronic)",
+     "2.0L MR20DD GC27 / GFC27 S-Hybrid (150 PS) CVT FWD",
+     "CVT",
      "Front Wheel Drive"
     ],
     [
      "Serena",
      "Serena (2010)",
-     "2.0L CVT FWD (129 HP)",
-     "CVT (Xtronic)",
+     "2.0L MR20DD HC26 / HFC26 S-Hybrid CVT FWD",
+     "CVT",
      "Front Wheel Drive"
     ],
     [
      "Serena",
      "Serena (2010)",
-     "2.0L CVT FWD (147 HP)",
-     "CVT (Xtronic)",
+     "2.0L MR20DD NC26 / FNC26 (144 PS) CVT AWD",
+     "CVT",
+     "All Wheel Drive"
+    ],
+    [
+     "Serena",
+     "Serena (2010)",
+     "2.0L MR20DD C26 / FC26 (147 PS) CVT FWD",
+     "CVT",
      "Front Wheel Drive"
     ],
     [
      "Serena",
      "Serena (2005)",
-     "2.0L CVT AWD (137 HP)",
+     "2.0L MR20DE NC25 / CNC25 CVT AWD (129 PS)",
      "CVT (Xtronic)",
      "All Wheel Drive"
     ],
     [
      "Serena",
      "Serena (2005)",
-     "2.0L CVT FWD (137 HP)",
+     "2.0L MR20DE C25 / CC25 CVT FWD (137 PS)",
      "CVT (Xtronic)",
      "Front Wheel Drive"
     ],
@@ -229026,6 +229440,34 @@
      "Sunny Traveller (1993)",
      "2.0d 5MT FWD (75 HP)",
      "5-Speed manual",
+     "Front Wheel Drive"
+    ],
+    [
+     "Sylphy",
+     "Sylphy G11L (2008)",
+     "2.0L MR20DE CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Teana",
+     "Teana L34 (2025)",
+     "2.0L MR20DD Китай (156 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Teana",
+     "Teana L33 (2016)",
+     "2.0L MR20DD Китай (150 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Teana",
+     "Teana L33 (2013)",
+     "2.0L MR20DE L33T CVT (Таиланд)",
+     "CVT",
      "Front Wheel Drive"
     ],
     [
@@ -229500,6 +229942,13 @@
     [
      "X-Trail",
      "X-Trail (2017)",
+     "2.0L MR20DD T32 (Россия, 144 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "X-Trail",
+     "X-Trail (2017)",
      "1.3L DIG-T 7AT FWD (159 HP)",
      "7-speed automatic DCT",
      "Front Wheel Drive"
@@ -229551,6 +230000,27 @@
      "X-Trail (2017)",
      "2.0L dCi CVT FWD (177 HP)",
      "CVT (Xtronic)",
+     "Front Wheel Drive"
+    ],
+    [
+     "X-Trail",
+     "X-Trail Hybrid (2015)",
+     "2.0L MR20DD HT32 Hybrid (Япония) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "X-Trail",
+     "X-Trail Hybrid (2015)",
+     "2.0L MR20DD HNT32 Hybrid (Япония) CVT AWD",
+     "CVT",
+     "All Wheel Drive"
+    ],
+    [
+     "X-Trail",
+     "X-Trail (2014)",
+     "2.0L MR20DD T32 (Россия, 144 PS) CVT FWD",
+     "CVT",
      "Front Wheel Drive"
     ],
     [
@@ -277147,6 +277617,62 @@
      "2.4L CVT FWD (180 HP)",
      "CVT",
      "Front Wheel Drive"
+    ],
+    [
+     "Landy",
+     "Landy C27 (2016)",
+     "2.0L MR20DD SC27 (150 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Landy",
+     "Landy C27 (2016)",
+     "2.0L MR20DD SGC27 Hybrid (150 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Landy",
+     "Landy C27 (2016)",
+     "2.0L MR20DD SGNC27 Hybrid (150 PS) CVT AWD",
+     "CVT",
+     "All Wheel Drive"
+    ],
+    [
+     "Landy",
+     "Landy C26 (2010)",
+     "2.0L MR20DD SC26 (147 PS) CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Landy",
+     "Landy C26 (2010)",
+     "2.0L MR20DD SNC26 (144 PS) CVT AWD",
+     "CVT",
+     "All Wheel Drive"
+    ],
+    [
+     "Landy",
+     "Landy C26 (2010)",
+     "2.0L MR20DD SHC26 Hybrid CVT FWD",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Landy",
+     "Landy C25 (2007)",
+     "2.0L MR20DE SC25 CVT FWD (137 PS)",
+     "CVT",
+     "Front Wheel Drive"
+    ],
+    [
+     "Landy",
+     "Landy C25 (2007)",
+     "2.0L MR20DE SNC25 CVT AWD (129 PS)",
+     "CVT",
+     "All Wheel Drive"
     ],
     [
      "Reno",

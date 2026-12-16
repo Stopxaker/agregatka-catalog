@@ -1,3 +1,4 @@
+const { imageUrls } = require('./photos.cjs')
 const brandFile=b=>'marka-'+b.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
 module.exports=({brands,groups,fitments,stock,site,esc,dir})=>{
 
@@ -22,9 +23,10 @@ module.exports=({brands,groups,fitments,stock,site,esc,dir})=>{
  }
  schema.push(collection)
  }
- if(item?.photos?.length){
- const image=site+require('./media.json')[item.photos[0]].webp
- html=html.replace('</head>','<meta property="og:image" content="'+esc(image)+'"><meta property="og:image:alt" content="'+esc(title)+'"></head>')
+ const images = item ? imageUrls(item,site) : []
+ if(images.length){
+ const image=images[0],cover=item.gallery[0]
+ html=html.replace('</head>','<meta property="og:image" content="'+esc(image)+'"><meta property="og:image:alt" content="'+esc(cover.alt)+'"><meta property="og:image:width" content="'+cover.width+'"><meta property="og:image:height" content="'+cover.height+'"></head>')
  }
  if(g||item){
  const ref=item?item.code+' · '+item.id:g[0][0]+' '+g[0][2]
@@ -45,7 +47,10 @@ module.exports=({brands,groups,fitments,stock,site,esc,dir})=>{
  }
  if(item){
  const product={'@type':'Product',name:title,sku:item.id,mpn:item.code,description:item.volume+' · '+item.models,url:site+path}
- if(item.photos?.length)product.image=item.photos.map(f=>site+require('./media.json')[f].webp)
+ if(images.length){
+   product.image=images
+   if(item.description) product.description=item.description
+ }
  if(item.price>0)product.offers={'@type':'Offer',price:item.price,priceCurrency:'RUB',url:site+path,itemCondition:'https://schema.org/UsedCondition',availability:'https://schema.org/'+(item.status==='В наличии'?'InStock':'PreOrder')}
  schema.push(product)
  }

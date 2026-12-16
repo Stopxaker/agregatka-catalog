@@ -48,7 +48,10 @@ for(const [ru,en] of [['тойота камри xv40','Toyota Camry XV40'],['х�
  assert.deepEqual(matches,find(en),ru)
 }
 assert(find('ниссан каш').some(r=>r[1]==='Qashqai J10'))
-assert(!find('ниссан кашкай J11 MR20DE').some(r=>r[4]==='mp-1152.html'))
+assert.equal(find('ниссан кашкай J11 MR20DE').length,0)
+assert(find('ниссан кашкай J11 MR20DD').some(r=>r[4]==='nissan-mr20dd.html'))
+assert.deepEqual(find('Ниссан Блюбирд Сильфи KG11'),find('Nissan Bluebird Sylphy KG11'))
+assert.deepEqual(find('Сузуки Ланди SC25'),find('Suzuki Landy SC25'))
 assert(!find('тойота камри XV30 XV40').length)
 assert(!find('ниссан икс трейл т30 т31 QR25DE').length)
 assert(find('QR25DE','Nissan','X-Trail T30').some(r=>r[4].startsWith('mp-')||r[4].startsWith('dv-')))

@@ -1,17 +1,19 @@
 const { photosFor } = require('./photos.cjs')
-function build(groups,esc,items){
+const { hasOffer } = require('./consolidate.cjs')
+function build(esc,items){
  const products=items.map(e=>{
- const makes=(e.id==='DV-4B12'?'Mitsubishi / Peugeot / Citroën':e.brand).replace('VAG (','').replace(')','').split(' / ')
+ const makes=[...new Set([...e.brand.replace('VAG (','').replace(')','').split(' / '),...e.fitments.map(r=>r.brand)])]
  const files=[...new Set(e.fitments.map(r=>r.url))]
  const url=e.url
  if(!/^[a-z0-9-]+\.html$/.test(url))throw Error(url)
  // Фото товара автоматически означает наличие; правило общее для каталога,
  // страницы товара и данных фильтра «В наличии».
  const gallery=photosFor(e)
- const hasPhoto=gallery.length>0
- return {...e,gallery,status:hasPhoto?'В наличии':e.status,makes,files,url}
+ // Only explicit offer model lists restrict stock matches. Never parse a reference summary as one.
+ const offerModels=e.stockItem?e.models:''
+ return {...e,gallery,status:gallery.length?'В наличии':e.status,hasOffer:hasOffer(e),offerModels,makes,files,url}
  })
- const stock=products.filter(e=>e.stockItem)
+ const stock=products.filter(e=>e.hasOffer)
  const byUrl=new Map(products.map(e=>[e.url,e]))
  function picture(e,p){
  const a=e.gallery[0],root=p?'':'../'
@@ -33,18 +35,17 @@ function build(groups,esc,items){
  <dl class="motor-specs">
  ${spec('Объём / тип',e?.volume,'volume')}
  ${spec('Пробег',e?.mileage,'mileage')}
- ${spec('Страна ввоза',e?.origin,'origin')}
+ ${spec('Страна вывоза',e?.origin,'origin')}
  ${spec('Компрессия',e?.compression?.length?e.compression.join(' / ')+' бар':'','compression')}
  </dl>
  <div class="motor-footer">
  <div><div class="motor-location">${esc(e?.warehouse||'Склад уточняется')}</div><strong>${price}</strong></div>
- <div class="motor-actions"><a class="more" href="${href}">Фото и детали</a><button type="button" data-item="${data}" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">Заказать</button></div>
+ <div class="motor-actions"><a class="more" href="${href}">Подробнее</a><button type="button" data-item="${data}" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">${e?.price>0?'Запросить двигатель':'Запросить цену'}</button></div>
  </div></article>`
  }
 
- const templates=p=>'<template id="dvsCard">'+card(null,p)+'</template>'+products.filter(e=>e.stockItem||e.thumbnail||e.photos.length||e.price||e.status!=='Уточнить наличие'||e.mileage||e.origin||e.warehouse||e.compression.length).map(e=>'<template id="item-'+e.id+'">'+card(e,p)+'</template>').join('')
- const offers=f=>stock.filter(e=>e.files.includes(f)).map(e=>'<section class="my-6 max-w-xl"><h2 class="text-xl font-bold mb-4">Предложение по коду · проверьте совместимость по VIN</h2>'+card(e)+'</section>').join('')
+ const templates=p=>'<template id="dvsCard">'+card(null,p)+'</template>'+products.filter(e=>e.hasOffer||e.status!=='Уточнить наличие'||e.mileage||e.origin||e.warehouse||e.compression.length).map(e=>'<template id="item-'+e.id+'">'+card(e,p)+'</template>').join('')
  console.log(stock.length,'items',stock.filter(e=>e.files.length).length,'matched',stock.filter(e=>e.thumbnail).length,'images')
- return {stock,products,byUrl,templates,offers}
+ return {stock,products,byUrl,templates}
 }
 module.exports=build

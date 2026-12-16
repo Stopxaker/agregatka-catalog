@@ -3,6 +3,50 @@ process.chdir(__dirname+'/..')
 const read=p=>fs.readFileSync(p,'utf8')
 const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 assert.equal(urls.length,new Set(urls).size)
+global.window={}
+require('../assets/js/dvs-data.js')
+const source=require('./catalog.json').products.filter(p=>p.type==='engine')
+const catalog=new Map(require('./consolidate.cjs')(source).products.map(p=>['dvigateli/'+p.url,p]))
+const indexed=new Map(window.dvsProducts.map(p=>[p.url,p]))
+const titles=new Set(),descriptions=new Set()
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+function checkProduct(path,url,html,product,trail){
+ const item=catalog.get(path)
+ assert(item && trail,path)
+ const search=indexed.get(item.url)
+ const status=item.thumbnail||item.photos.length?'В наличии':item.status
+ assert.equal(search.id,item.id,path)
+ assert.equal(search.status,status,path)
+ assert.equal(search.price,item.price,path)
+ assert.equal(product.sku,item.id,path)
+ assert.equal(product.mpn,item.code,path)
+ assert.equal(product.url,url,path)
+ assert.equal(product.name,trail.itemListElement.at(-1).name,path)
+ assert(html.includes('<h1>'+esc(product.name)+'</h1>'),path)
+ const nav=html.match(/<nav class="product-trail"[^>]*>(.*?)<\/nav>/)?.[1]
+ assert(nav && trail.itemListElement.every(c=>nav.includes(esc(c.name))),path)
+ const title=html.match(/<title>(.*?)<\/title>/)[1]
+ const meta=html.match(/<meta name="description" content="([^"]+)"/)[1]
+ assert(!titles.has(title)&&!descriptions.has(meta),path)
+ titles.add(title)
+ descriptions.add(meta)
+ assert.equal(esc(product.description),item.description?esc(item.description):meta,path)
+ assert(html.includes('<meta property="og:type" content="product">')&&html.includes('<meta property="og:description" content="'+meta+'">'),path)
+ const price=item.price>0?item.price.toLocaleString('ru')+' ₽':'Цена по запросу'
+ assert(html.includes('<strong>'+price+'</strong>')&&html.includes('>'+esc(status)+'</span>'),path)
+ assert.equal(Boolean(product.offers),item.price>0,path)
+ if(product.offers){
+  assert.equal(product.offers.price,item.price,path)
+  assert.equal(product.offers.url,url,path)
+  assert.equal(product.offers.availability,'https://schema.org/'+(status==='В наличии'?'InStock':'PreOrder'),path)
+ }
+ const subject=esc(item.code+' ('+item.id+')')
+ assert(html.includes('data-quote="'+subject+'"')&&html.split('data-item="'+subject+'"').length===3,path)
+ for(const part of ['class="product-layout"','class="product-details"','id="fit-title"','<table class="fit-table" aria-labelledby="fit-title">','<tbody><tr><th scope="row">','<h2>Характеристики и проверка</h2>']){
+  assert.equal(html.split(part).length,2,path+' '+part)
+ }
+ assert(!/class="fit-(row|models)\b/.test(html),path)
+}
 let products=0,blocks=0
 for(const url of urls){
  const p=new URL(url).pathname.slice(1)+(url.endsWith('/')?'index.html':'')
@@ -13,13 +57,16 @@ for(const url of urls){
  const graph=JSON.parse(match[1])['@graph']
  for(const entry of graph){
  if(entry['@type']==='BreadcrumbList')assert.equal(entry.itemListElement.at(-1).item,url)
- if(entry['@type']==='Product'){products++;assert(html.includes('data-quote='),p)}
+ if(entry['@type']==='Product'){
+  checkProduct(p,url,html,entry,graph.find(e=>e['@type']==='BreadcrumbList'))
+  catalog.delete(p)
+  products++
+ }
  }
  blocks++
  }
 }
-global.window={}
-require('../assets/js/dvs-data.js')
+assert.equal(catalog.size,0,'Missing Product pages')
 assert.equal(products,window.dvsProducts.length)
 const photoRedirects=new Map()
 const redirects=new Map()
@@ -38,7 +85,6 @@ for(const line of read('_redirects').trim().split('\n')){
  redirects.set(old.split('/').pop(),to.split('/').pop())
 }
 assert.deepEqual(Object.fromEntries(photoRedirects),require('./legacy-photos.json'))
-const source=require('./catalog.json').products.filter(p=>p.type==='engine')
 const expected=source.flatMap(p=>p.fitments).sort((a,b)=>a.index-b.index).map(r=>[r.brand,r.model,r.code,r.spec,redirects.get(r.url)||r.url])
 assert.deepEqual(window.dvsRows.map(r=>[...r.slice(0,4),r[4].split('#')[0]]),expected)
 for(const product of source.filter(p=>p.metaDescription)){
@@ -46,7 +92,7 @@ for(const product of source.filter(p=>p.metaDescription)){
  const meta=product.metaDescription.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  assert(html.includes('<meta name="description" content="'+meta+'">')&&html.includes('<meta property="og:description" content="'+meta+'">'),product.url)
 }
-const original=require('./cards.cjs')(null,null,source).stock
+const original=require('./cards.cjs')(null,source).stock
 const extra=require('./fitments.cjs')(source.flatMap(p=>p.fitments.map(r=>[r.brand,r.model,r.code,r.spec,r.url])),original)
 for(const row of extra)assert(window.dvsFitments.some(r=>JSON.stringify(r)===JSON.stringify(row)),row.join(' '))
 

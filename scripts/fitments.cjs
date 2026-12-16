@@ -12,10 +12,11 @@ const variants={
  '3 BK и BL':['3 BK','3 BL']
 }
 const fitments=stock.flatMap(e=>{
+ if(!e.offerModels)return []
  let b=e.makes[0]
- return e.models.split(/[,;]/).flatMap(raw=>{
+ return e.offerModels.split(/[,;]/).flatMap(raw=>{
  const m=raw.trim().replace(/^Volkswagen /,'VW ')
- b=makes.find(make=>m.startsWith(make+' '))||(m==='Carnival'?'Kia':b)
+ b=makes.find(make=>m.startsWith(make+' '))||b
  const model=m.startsWith(b+' ')?m.slice(b.length+1):m
  return (variants[model]||[model]).map(name=>{
  const match=e.fitments.find(r=>r.brand===b&&r.model===name)
@@ -26,11 +27,11 @@ const fitments=stock.flatMap(e=>{
  })
  })
 })
-// Attach the existing reference fitments to the photographed products.
-for(const e of stock.filter(e=>['DV-4B11','DV-4B12'].includes(e.id))){
- for(const r of rows.filter(r=>e.files.includes(r[4]))){
-  if(!fitments.some(f=>f[0]===r[0]&&f[1]===r[1]&&f[4]===e.url))
-   fitments.push([r[0],r[1],e.code,e.id,e.url])
+// Expand only offers explicitly covering every listed application.
+for(const e of stock.filter(e=>e.includeFitmentsInOffer)){
+ for(const {brand,model,spec} of e.fitments){
+  if(!fitments.some(f=>f[0]===brand&&f[1]===model&&f[4]===e.url))
+   fitments.push([brand,model,e.code,e.id,e.url,spec])
  }
 }
 return fitments

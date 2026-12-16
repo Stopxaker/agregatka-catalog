@@ -1,23 +1,6 @@
-module.exports=({db,stock,rows,fitments,page,box,link,btn,esc,save})=>{
-const view=require('./product-view.cjs')
+module.exports=({db,rows,fitments,page,box,link,esc,save})=>{
 const anchor=(url,t)=>`<a class="${link}" href="${url}">${esc(t)}</a>`
 const shell=(t,b)=>`<main class="${box}">${anchor('../dvigateli/index.html#catalog','← Каталог двигателей')}<h1 class="text-3xl font-bold my-6">${esc(t)}</h1>${b}</main>`
-for(const e of stock){
- const title=e.displayName||'Двигатель '+e.code+' · '+e.brand
- const price=e.price?e.price.toLocaleString('ru')+' ₽':'Цена по запросу'
- const info=[...Map.groupBy(e.fitments,f=>f.brand)].map(([make,entries])=>{
- const models=[...new Set(entries.map(f=>f.model+' · '+f.spec))]
- return '<div class="fit-row"><span><b>'+esc(make)+'</b><span class="fit-models">'+models.map(m=>'<span>'+esc(m)+'</span>').join('')+'</span></span></div>'
- }).join('')
- const fit=`<section class="fit-panel" aria-labelledby="fit-title"><h2 id="fit-title">Применяемость двигателя ${esc(e.code)}</h2>
- <p class="fit-label">Модели из описания товара</p><p class="fit-listed">${esc(e.models)}</p>
- ${info?'<p class="fit-label">Справочно · совпадение кода не гарантирует совместимость</p>'+info:''}
- <div class="fit-foot"><p>У одного кода ДВС бывают разные комплектации. Перед заказом сверим двигатель с вашим автомобилем.</p><button type="button" data-item="${esc(e.code+' ('+e.id+')')}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item)">Проверить по VIN</button></div></section>`
- const content=`<div class="product-info"><div class="price-line"><strong>${price}</strong>${view.status(e,esc)}</div>
- <button class="${btn}" data-item="${esc(e.code+' ('+e.id+')')}" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">Запросить двигатель</button></div>
- ${view.layout(e,esc,fit)}`
- page('dvigateli/'+e.url,title,title+' · '+price+' · '+e.status+' · '+e.id,shell(title,content))
-}
 const byBrand=Map.groupBy([...rows,...fitments],r=>r[0])
 const refs=db.vehicles
 save('assets/vehicles/index.json',JSON.stringify(refs.map(({name,file})=>({name,file}))))

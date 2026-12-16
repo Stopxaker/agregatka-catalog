@@ -185,13 +185,13 @@ toggle.onclick=()=>{
 }
 function renderCards(grid,index){
  for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
- const template=$('item-'+r.id)
+ const owner=products.get(owners.get(r[4]))
+ const template=!owner&&$('item-'+r.id)
  const card=(template||$('dvsCard')).content.cloneNode(true)
  if(!template){
  const href=grid.dataset.prefix+r[4],title=card.querySelector('h3 a')
  title.href=card.querySelector('.motor-photo').href=card.querySelector('.more').href=href
  // Reference matches share the photo, but not stock status or pricing.
- const owner=products.get(owners.get(r[4]))
  const source=owner&&$('item-'+owner.id)?.content
  const picture=source?.querySelector('picture')
  if(picture){
@@ -202,11 +202,15 @@ function renderCards(grid,index){
  const sku=r.id
  card.querySelector('.motor-state').textContent=r.status
  card.querySelector('.motor-id').textContent='Арт. '+sku
- title.textContent=products.get(r[4])?.displayName||'ДВС '+r[2]
+ title.textContent=owner?.displayName||r.displayName||'ДВС '+r[2]
+ if(owner){
+  card.querySelector('.more').textContent='Применяемость'
+  card.querySelector('button').textContent='Проверить'
+ }
  card.querySelector('.make').textContent=[...r.makes].map(labelMake).join(' / ')
  card.querySelector('p').textContent=r.models.map(([b,m])=>r.makes.size>1?labelMake(b)+' '+m:m).filter(Boolean).join(', ')||'Подбор по VIN'
  card.querySelector('.volume').textContent=r.summarySpec||[...r.specs].join(' · ')||'По запросу'
- card.querySelector('button').onclick=()=>openCallbackModal('Запрос ДВС '+[...r.makes].join(' / ')+' '+r[2]+' ('+sku+')')
+ card.querySelector('button').onclick=()=>openCallbackModal((owner?'Проверка по VIN — ':'Запрос ДВС ')+[...r.makes].join(' / ')+' '+r[2]+' ('+sku+')')
  }
  grid.append(card)}
 }
@@ -240,10 +244,14 @@ function search(historyMode='replace',start=0){
  invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
  for(const [file,row] of results){
   if(direct.has(owners.get(file)))results.delete(file)
-  else if(!row.id)row.id='DVS-'+key(row[2]).toUpperCase(),row.status='Уточнить наличие'
+  else if(!row.id){
+   // A reference is the same product, not a second SKU or a verified offer.
+   row.id=products.get(owners.get(file)).id
+   row.status='Уточнить наличие'
+  }
  }
  list=stock.filter(e=>direct.has(e.url)).concat([...results.values()])
- if(scope==='goods')list=list.filter(e=>e.stockItem||direct.has(e.url))
+ if(scope==='goods')list=list.filter(e=>e.hasOffer)
  if(scope==='stock')list=list.filter(e=>e.status==='В наличии')
  if(scope==='request')list=list.filter(e=>!e.price)
  if(scope==='priced')list=list.filter(e=>e.price>0)

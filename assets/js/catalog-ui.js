@@ -17,7 +17,7 @@
  if(!a)return
  if(a.matches('[data-quote]'))metric('quote_click')
  if(a.matches('a[href$="dostavka.html"]'))metric('delivery_click')
- if(a.matches('#dvsGrid a,.fit-row,.product-gallery a'))metric('catalog_open',{kind:a.closest('.product-gallery')?'photo':a.matches('.fit-row')?'fitment':'detail'})
+ if(a.matches('#dvsGrid a,.product-gallery a'))metric('catalog_open',{kind:a.closest('.product-gallery')?'photo':a.hash==='#fit-title'?'fitment':'detail'})
  if(a.matches('a[href^="tel:"]'))metric('contact_phone')
  if(a.matches('a[href^="https://wa.me"],a[href^="https://t.me"],a[href^="https://max.ru"]'))metric('contact_chat',{channel:a.hostname})
  if(a.closest('#dvsGrid')&&a.matches('button'))metric('catalog_order')

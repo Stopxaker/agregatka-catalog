@@ -6,12 +6,21 @@ global.window={}
 require('../assets/js/dvs-data.js')
 const rows=window.dvsRows.map(r=>[...r.slice(0,4),r[4].split('#')[0]]),cat=read('dvigateli/index.html'),map=read('sitemap.xml'),titles=new Set()
 const groups=Object.groupBy(rows,r=>r[4])
+const escaped=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+// Compare the values independently of decimal punctuation and non-breaking spaces.
+const normalized=s=>s.replace(/(\d)[.,](\d+)\s*(L\b|л(?![а-я.]))/gi,'$1,$2л').replace(/\s/g,'')
 for(const [file,g] of Object.entries(groups)){
  const html=read('dvigateli/'+file),url='https://agregatka77.ru/dvigateli/'+file
  assert(cat.includes('href="'+file+'"')&&map.includes('<loc>'+url+'</loc>')&&html.includes('rel="canonical" href="'+url+'"'),file)
  assert.equal(html.match(/<h1\b/g).length,1)
- if(!window.dvsStock.some(e=>e.url===file))assert.equal(html.match(/<tr\b/g).length,g.length+1)
- for(const r of g)for(const v of r.slice(0,4))assert(html.includes(v.replaceAll('&','&amp;').replaceAll('"','&quot;')),file)
+ assert.equal(html.match(/<tr\b/g).length,g.length+1,file)
+ const rendered=[...html.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)]
+ assert.equal(rendered.length,g.length,file)
+ for(const [brand,model,code,spec] of g){
+  assert(html.includes(escaped(code)),file)
+  const label=escaped(brand+' '+model.replace(/ ---$/,''))
+  assert(rendered.some(([,name,v])=>name===label&&(!spec||normalized(v)===normalized(escaped(spec)))),file+' '+label+' '+spec)
+ }
  titles.add(html.match(/<title>(.*?)<\/title>/)[1])
 }
 assert.equal(titles.size,Object.keys(groups).length)
@@ -20,7 +29,7 @@ for(const html of [cat,read('index.html')]){
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:html===cat?'':'dvigateli/'},replaceChildren(){this.value='';this.cards=[]},add(){},append(c){this.cards.push(c)},scrollIntoView(){}}
  for(const el of Object.values(els))el.content={cloneNode(){return {querySelector(k){return this[k]??={replaceChildren(src){this.src=src}}}}}}
  for(const e of window.dvsStock){assert(html.includes('id="item-'+e.id+'"'));assert(html.includes('href="'+els.dvsGrid.dataset.prefix+e.url+'"'));for(const f of e.files)assert.equal(f,e.url)}
- for(const e of [...window.dvsStock,{id:'DVS-CAXA'},{id:'DVS-NISSAN-MR20DD'}]){
+ for(const e of window.dvsStock){
   const block=html.split('id="item-'+e.id+'"')[1].split('</template>')[0]
   const src=block.match(/<img [^>]*src="([^"]+)"/)?.[1]
   const template=els['item-'+e.id].content,clone=template.cloneNode
@@ -112,6 +121,10 @@ for(const html of [cat,read('index.html')]){
   els.resetDvs.onclick()
   els.filterSearch.value=query+' MR20DE';els.filterSearch.oninput();count(1)
   assert(els.dvsGrid.cards[0]['h3 a'].href.endsWith('mp-1152.html#fit-title'),query)
+  assert.equal(els.dvsGrid.cards[0]['.motor-id'].textContent,'Арт. MP-1152')
+  assert.equal(els.dvsGrid.cards[0]['.more'].textContent,'Применяемость')
+  assert.equal(els.dvsGrid.cards[0].button.textContent,'Проверить')
+  els.scope.value='goods';els.scope.onchange();count(0)
   els.scope.value='stock';els.scope.onchange();count(0)
  }
  for(const [make,model,code] of [['Nissan','Serena C25','MR20DE'],['Suzuki','Landy C25','MR20DE'],['Infiniti','ESQ','HR16DE'],['Infiniti','FX35','VQ35DE']]){
@@ -147,6 +160,8 @@ for(const html of [cat,read('index.html')]){
  els.resetDvs.onclick()
  for(const e of window.dvsStock){els.heroSearchInput.value=e.id;window.jumpToCatalogSearch();count(1)}
  els.heroSearchInput.value='DVS-NISSAN-MR20DD';window.jumpToCatalogSearch();count(1)
+ els.scope.value='goods';els.scope.onchange();count(1)
+ els.scope.value='stock';els.scope.onchange();count(1)
  els.scope.value='request';els.scope.onchange();count(1)
  els.heroSearchInput.value='Chevrolet Astra';window.jumpToCatalogSearch();count(0)
  els.heroSearchInput.value='nissan xtrail mr-20dd';window.jumpToCatalogSearch();count(1)

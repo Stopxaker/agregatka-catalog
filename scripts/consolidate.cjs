@@ -1,3 +1,5 @@
+// The same offer rule protects records from consolidation and drives the catalog filter.
+const hasOffer = p => Boolean(p.stockItem || p.price > 0 || p.thumbnail || p.photos.length)
 // Keep source records intact. Collapse reference records only, never two offers.
 module.exports=function consolidate(items){
  const redirects=new Map(),products=[]
@@ -8,7 +10,7 @@ module.exports=function consolidate(items){
  }
  const urls=new Set(items.map(p=>p.url))
  for(const group of Map.groupBy(items,key).values()){
-  const offers=group.filter(p=>p.stockItem||p.price||p.thumbnail||p.photos.length)
+  const offers=group.filter(hasOffer)
   if(offers.length>1){products.push(...group);continue}
   const main=offers[0]||group[0]
   const merged=group.length>1
@@ -34,3 +36,4 @@ module.exports=function consolidate(items){
  for(const [old,to] of redirects)if(targets.has(old)||!targets.has(to))throw Error(old)
  return {products,redirects}
 }
+module.exports.hasOffer=hasOffer

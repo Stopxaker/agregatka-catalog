@@ -1,6 +1,13 @@
-exports.status=(e,esc)=>`<span class="${e.status==='В наличии'?'product-stock-ready':''}">${esc(e.status)}</span>`
+const status = (e, esc) => `<span class="${e.status === 'В наличии' ? 'product-stock-ready' : ''}">${esc(e.status)}</span>`
 
-exports.gallery = (product, esc) => {
+// Keep units with the number in narrow columns. The search index keeps the source notation.
+function engineSpec(value) {
+  return value.replace(/(\d+)[.,](\d+)\s*(?:L\b|л(?![а-я.]))/gi, '$1,$2\u00a0л')
+    .replace(/(\d)\s*л\.\s*с\./gi, '$1\u00a0л.\u00a0с.')
+    .replace(/(\d)\s+кВт/g, '$1\u00a0кВт')
+}
+
+function gallery(product, esc) {
   if (!product.gallery.length) return ''
   const frames = product.gallery.map(({ webp, width, height, original, alt, caption }, i) => {
     // When the preview is a scaled copy, keep one frame and link the full image.
@@ -12,25 +19,120 @@ exports.gallery = (product, esc) => {
   return `<div class="product-gallery">${frames.join('')}</div>`
 }
 
-exports.layout = (product, esc, fit) => {
-  const media = exports.gallery(product, esc) + exports.description(product, esc)
-  const specs = exports.specs(product, esc)
-  if (!media) return `<div class="product-layout">${fit}${specs}</div>`
-  return `<div class="product-layout"><div class="product-media">${media}</div><div class="product-details">${fit}${specs}</div></div>`
-}
-
-exports.description = (product, esc) => product.description
+const description = (product, esc) => product.description
   ? `<section class="product-spec product-description"><h2 class="mb-4">Описание двигателя</h2><p>${esc(product.description)}</p></section>`
   : ''
 
-exports.specs = (e, esc) => {
+function specs(e, esc) {
   const specs = {
-    'Артикул': e.id, 'Объём': e.volume, 'Топливо': e.fuel, 'Пробег': e.mileage,
+    'Артикул': e.id, 'Маркировка': e.code, 'Объём и тип': engineSpec(e.volume), 'Топливо': e.fuel,
+    'Модели в предложении': e.offerModels && e.fitments.length ? e.offerModels : '',
+    'Пробег': e.mileage,
     'Страна вывоза': e.origin, 'Склад': e.warehouse,
-    'Компрессия': e.compression?.length ? e.compression.join(' / ') + ' бар' : 'Уточняется',
+    'Компрессия': e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
     'Эндоскопия': e.endoscopy, 'Комплектация': e.completeness, 'Документы и гарантия': e.docs
   }
   const details = Object.entries(specs).filter(([,v]) => v)
     .map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')
   return `<section class="product-spec"><h2>Характеристики и проверка</h2><dl>${details}</dl></section>`
+}
+
+function fitPanel(item, listed, subject, esc) {
+  // A stock record can have only the seller's model list and no reference rows.
+  const rows = item.fitments.length ? item.fitments :
+    listed.map(([brand, model]) => ({ brand, model, spec: item.volume }))
+  const table = rows.length ? `<table class="fit-table" aria-labelledby="fit-title">
+    <thead><tr><th scope="col">Модель и поколение</th><th scope="col">Характеристики ДВС</th></tr></thead>
+    <tbody>${rows.map(({ brand, model, spec }) =>
+      `<tr><th scope="row">${esc(brand + ' ' + model.replace(/ ---$/, ''))}</th><td>${esc(engineSpec(spec || item.volume))}</td></tr>`).join('')}</tbody></table>` : ''
+  return `<section class="fit-panel" aria-labelledby="fit-title">
+    <h2 id="fit-title">Применяемость двигателя ${esc(item.code)}</h2>
+    <p class="fit-note">${item.fitments.length
+      ? 'В таблице указаны модели с этой маркировкой двигателя. Комплектация может отличаться.'
+      : 'Модели из описания товара. Точную модификацию уточним при подборе.'}</p>
+    ${table}
+    <div class="fit-foot"><p>Сверим совместимость по VIN или номеру кузова.</p>
+    <button type="button" data-item="${esc(subject)}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item)">Проверить по VIN</button></div>
+  </section>`
+}
+
+function layout(item, fit, esc) {
+  const photos = gallery(item, esc)
+  const text = description(item, esc)
+  const details = specs(item, esc)
+  return `<div class="product-layout">
+    <div class="product-media">${photos}${text}${photos ? '' : details}</div>
+    <div class="product-details">${fit}${photos ? details : ''}</div>
+  </div>`
+}
+
+// Limit cross-links to an exact make and generation, never a partial model match.
+function relatedIndex(products) {
+  const index = new Map()
+  const key = row => row.brand + '|' + row.model
+  for (const product of products) {
+    for (const row of product.fitments) {
+      if (!row.model) continue
+      if (!index.has(key(row))) index.set(key(row), [])
+      index.get(key(row)).push(product)
+    }
+  }
+  return item => {
+    const matches = new Set()
+    for (const row of item.fitments) {
+      for (const other of index.get(key(row)) || []) {
+        if (other !== item && other.code !== item.code) matches.add(other)
+        if (matches.size === 10) return [...matches]
+      }
+    }
+    return [...matches]
+  }
+}
+
+function pageInfo(item, listed, dir, brandFile) {
+  const brands = new Set([...item.fitments.map(r => r.brand), ...listed.map(r => r[0])])
+  const name = item.displayName || 'Двигатель ' + item.brand + ' ' + item.code
+  const title = name.length <= 48 ? name + ' — цена и подбор по VIN' : name
+  const crumbs = [['Главная', ''], ['Каталог двигателей', dir]]
+  if (brands.size === 1) {
+    const [make] = brands
+    crumbs.push([make, dir + brandFile(make)])
+  }
+  crumbs.push([name, dir + item.url])
+  const price = item.price > 0 ? item.price.toLocaleString('ru') + ' ₽' : 'Цена по запросу'
+  const models = [...new Set(item.fitments.map(r => r.model).filter(Boolean))]
+  const summary = engineSpec(item.summarySpec || item.volume).replaceAll('\u00a0', ' ')
+  const meta = [name, summary, models.length ? models.slice(0, 3).join(', ') : item.models, price, 'Подбор по VIN']
+  if (meta.join(' · ').length > 165) meta.splice(2, 1)
+  return { item, name, title, price, crumbs, description: item.metaDescription || meta.filter(Boolean).join(' · ') }
+}
+
+exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brandFile, esc }) => {
+  const direct = Map.groupBy(fitments, r => r[4])
+  const related = relatedIndex(products)
+  for (const item of products) {
+    const listed = direct.get(item.url) || []
+    const info = pageInfo(item, listed, dir, brandFile)
+    const { name, title, price, crumbs } = info
+    const subject = item.code + ' (' + item.id + ')'
+    const trail = crumbs.map(([label, path], i) => {
+      if (i === crumbs.length - 1) return `<li aria-current="page">${esc(label)}</li>`
+      const href = path === dir ? 'index.html#catalog' : path ? path.slice(dir.length) : '../index.html'
+      return `<li><a class="${link}" href="${href}">${esc(label)}</a></li>`
+    }).join('')
+    const alternatives = related(item).map(p =>
+      `<a class="${link}" href="${p.url}">${esc(p.code)}</a>`).join('')
+    const fit = fitPanel(item, listed, subject, esc)
+    const body = `<main class="product-page ${box}">
+      <nav class="product-trail" aria-label="Путь по каталогу"><ol>${trail}</ol></nav>
+      <h1>${esc(name)}</h1>
+      <div class="product-info"><div class="price-line"><strong>${price}</strong><span class="product-sku">Арт. ${esc(item.id)}</span>${status(item, esc)}</div>
+        <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">${item.price > 0 ? 'Запросить двигатель' : 'Запросить цену'}</button>
+      </div>
+      ${layout(item, fit, esc)}
+      ${alternatives ? `<section class="product-related"><h2>Другие двигатели для этих моделей</h2><div>${alternatives}</div></section>` : ''}
+      <section class="vin-box"><div><h2>Что входит в стоимость?</h2><p>Укажите VIN или номер кузова и город доставки. Уточним наличие, комплектацию и цену двигателя ${esc(subject)}.</p><a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a></div><button type="button" data-quote="${esc(subject)}" onclick="openCallbackModal(this.dataset.quote)">Запросить расчёт</button></section>
+    </main>`
+    page(dir + item.url, title, info.description, body, { product: info })
+  }
 }

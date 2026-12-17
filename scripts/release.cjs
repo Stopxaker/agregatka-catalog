@@ -44,7 +44,10 @@ const digest=f=>crypto.hash('sha256',fs.readFileSync(f))
 const identity={consent,old:old.size,urls:now.size,backend:null,revision:process.env.GITHUB_SHA||'local'}
 if(!siteOnly){
  run(backend,['--test',...fs.readdirSync(path.join(backend,'tests')).filter(f=>f.endsWith('.test.js')).map(f=>'tests/'+f)],{SITE_DIR:work})
- identity.backend={schema:3,files:Object.fromEntries(['index.js','package.json','package-lock.json'].map(f=>[f,digest(path.join(backend,f))]))}
+ // A full release cannot pass with a stale deployment package.
+ execFileSync(process.env.PYTHON||'python',['pack.py','--verify'],{cwd:backend,stdio:'inherit'})
+ copy('cloud-function.zip',backend,release)
+ identity.backend={schema:3,archive:digest(path.join(release,'cloud-function.zip')),files:Object.fromEntries(['index.js','package.json','package-lock.json'].map(f=>[f,digest(path.join(backend,f))]))}
 }
 const hashes={}
 const main=new Set([...fixed,'robots.txt','sitemap.xml','_redirects','index.html','dostavka.html'])

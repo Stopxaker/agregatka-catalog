@@ -55,6 +55,11 @@ const audiSeries=/^(?:a[1-8]|s[1345678]|rs[34567]|r8|(?:s|rs)?q[2345678]|tt(?:s|
 const bmwSeries=/^(?:[1-8]er|1erm|m[2-68]|x[1-7]|x[3456]m|xm|z[348]|z[34]m|i[3457]|ix[123]?)$/
 function terms(q){
  return q.toLowerCase()
+ // A legacy BMW listing encoded MINI twice. Keep old bookmarks searchable.
+ .replace(/^bmw\s+mini\/mini\s+countryman\b/,'mini countryman')
+ .replace(/(^|\s)бензинов(?:ый|ые|ого|ая|ое)(?=\s|$)/gu,'$1бензин')
+ .replace(/(^|\s)дизельн(?:ый|ые|ого|ая|ое)(?=\s|$)/gu,'$1дизель')
+ .replace(/(^|\s)(?:электрическ(?:ий|ие|ого|ая|ое)|электродвигатель|электродвигатели|электро|электромотор)(?=\s|$)/gu,'$1электричество')
  .replace(/(^|\s)([1-8])[- ]?(?:series|серия|серии)(?=\s|$)/gu,' $2er')
  .replace(/(^|\s)(?:х|икс|x)\s*([1-7])(?=\s|$)/gu,' x$2')
  .replace(/(^|\s)(x[3456]|z[34]|1er)\s+[mм](?=\s|$)/gu,' $2m')
@@ -67,7 +72,7 @@ function terms(q){
  .replace(/(^|\s)(?:полный\s+привод|4\s*[xх×]\s*4)(?=\s|$)/gu,' 4wd')
  .replace(/(^|\s)передний\s+привод(?=\s|$)/gu,' fwd')
  .replace(/(^|\s)задний\s+привод(?=\s|$)/gu,' rwd')
- .replace(/(евро|euro)\s+([3-6])(?=\s|$)/g,'$1$2').replace(/ё/g,'е').replace(/\b(?:engine)\b/g,' ').split(/\s+/).filter(t=>!['двс','двигатель','мотор','контрактный'].includes(t)).map(t=>{
+ .replace(/(евро|euro)\s+([3-6])(?=\s|$)/g,'$1$2').replace(/ё/g,'е').replace(/\b(?:engine)\b/g,' ').split(/\s+/).filter(t=>!['двс','двигатель','двигатели','мотор','моторы','контрактный'].includes(t)).map(t=>{
  // A displacement is a separate search term. Stripping the decimal point
  // would make "2.0" match the model code AJ20P3 on a 1.5-litre engine.
  const volume=t.match(/^(\d)[.,](\d{1,2})(?:л|l)?$/)
@@ -104,6 +109,7 @@ function fordGeneration(words){
   if(!Object.hasOwn(fordSeries,name)||!Object.hasOwn(fordSeries[name],n))continue
   const prefix=({cmax:'C-Max',smax:'S-Max'})[name]||name
   const models=fordSeries[name][n].map(suffix=>(prefix+' '+suffix).toLowerCase())
+  models.push(prefix.toLowerCase()+' '+roman[Number(n)])
   if(name==='cmax'&&Number(n)===2)models.push('grand c-max dxa')
   return {index:i,models}
  }
@@ -128,7 +134,11 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  for(const p of [...(catalog.dvsProducts||[]),...(catalog.kppProducts||[])]){
   meta.set(p.url,p)
   // A transmission SKU can also be the cross-reference of another gearbox.
-  if(p.id&&!p.kind)articles.set(p.id.toUpperCase(),p.url)
+  // Published numbers take precedence over a reactivated family member's internal id.
+  if(!p.kind){
+   if(p.id&&!articles.has(p.id.toUpperCase()))articles.set(p.id.toUpperCase(),p.url)
+   if(p.sku)articles.set(p.sku.toUpperCase(),p.url)
+  }
   for(const term of p.searchExclusions||[])exclusions.add(key(term))
   const title=p.searchTitle||p.displayName
   if(title&&(/ \/ |euro\s+\d\//i.test(title))){
@@ -155,13 +165,13 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
   // A shared page can have another make in its URL. Only match the URL as an article number.
   const slug=r[4]?.split('#')[0]
   const sku=slug?.endsWith('.html')?'dvs'+normalized(slug.slice(0,-5).replace(/^dvs-/,'')):''
-  const {fuel,searchAliases=[],engineAliases=[],searchExclusions}=meta.get(slug)||{}
+  const {fuel,fuelCell,searchAliases=[],engineAliases=[],searchExclusions}=meta.get(slug)||{}
   const excluded=searchExclusions?.map(normalized)
-  const text=[...r.slice(0,4),r[5]||'',...searchAliases,...engineAliases,fuel==='Дизель'?'дизель diesel':fuel==='Бензин'?'бензин petrol':''].map(normalized).join(' ')+(sku?' dvs'+normalized(r[0]+r[2]):'')
-  const volumes=(r[5]||r[3]||'').replaceAll(',','.').match(/\b\d\.\d{1,2}(?!\d)/g)
+  const text=[...r.slice(0,4),r[5]||'',...searchAliases,...engineAliases,fuelCell?'водород блок топливных элементов топливные элементы':fuel==='Электричество'?'электричество electric elektro':fuel==='Дизель'?'дизель diesel':fuel==='Бензин'?'бензин petrol':''].map(normalized).join(' ')+(sku?' dvs'+normalized(r[0]+r[2]):'')
+  const volumes=[r[1],r[5]||r[3]||''].join(' ').replaceAll(',','.').match(/\b\d\.\d{1,2}(?!\d)/g)
   const series=r[0]==='Audi'?normalized(r[1].match(/^(?:RS Q[38]|TT RS|\S+)/)[0]):''
   const bmw=r[0]==='BMW'?normalized(r[1].replace(/ [EFGIU]\d{2}(?:\/[78])?$/,'')):''
-  return {r,bmw,series,excluded,code:[r[2],...engineAliases].map(normalized).join(' '),text:volumes?text+' '+volumes.join(' '):text,sku}
+  return {r,bmw,series,excluded,nonIce:fuel==='Электричество'||fuelCell,code:[r[2],...engineAliases].map(normalized).join(' '),text:volumes?text+' '+volumes.join(' '):text,sku}
  }
  const byBrand=new Map(),all=[]
  function prepare(deadline){
@@ -209,7 +219,8 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
    })))
  // Adding a letter can turn an excluded code into a valid one (YD22DDT → YD22DDTi).
  last=exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.'))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
- return found.map(a=>a.r)
+ // Keep the cache independent of the category word, which terms() strips.
+ return (/(^|\s)двс(\s|$)/i.test(q)?found.filter(a=>!a.nonIce):found).map(a=>a.r)
  }
 }
 if(typeof module!=='undefined')module.exports=createSearch
@@ -254,12 +265,16 @@ function matches(make,name,gen){
  return r=>gen?r[1]===gen:!name||(set?set.has(r[1]):r[1]===name)
 }
 function rawMatches(text,make,name,c){
- if(text?.trim()&&!terms(text).length&&!c?.trim())return []
+ const combustionOnly=!kind&&/(^|\s)двс(\s|$)/i.test(text)
+ if(text?.trim()&&!terms(text).length&&!c?.trim()){
+  if(kind||!/(^|\s)(двс|двигатели|двигатель|моторы?|engine)(\s|$)/i.test(text))return []
+  if(!combustionOnly)text=''
+ }
  const match=matches(make,name,generation.value)
  const hits=lookup(text,make,'',c).filter(match)
  if(kind)return hits.filter(r=>(!kind.value||r[7]===kind.value)&&(!engine.value||r[5]===engine.value)&&(!drive.value||r[6]===drive.value))
  // Keep the engine catalog intact. A transmission query can also start on the home page.
- if(!text?.trim()&&!c?.trim())return hits
+ if(combustionOnly||!text?.trim()&&!c?.trim())return hits
  const gears=gearLookup(text,make,'',c).filter(match)
  if(!hits.length||/(^|\s)(?:вариатор|кпп|акпп|мкпп|ркпп|робот|cvt|dsg)(?:\s|$)/i.test(text))return gears
  return gears.filter(r=>[r[2],...r[3].split(' ')].some(v=>v&&(key(v)===key(c||'')||key(v)===key(text||'')))).concat(hits)
@@ -399,6 +414,14 @@ function appendCard(grid,card,sku){
 function cardContent(template){
  return document.importNode(template.content,true)
 }
+function bindRequest(card,r,subject){
+ const button=card.querySelector('button')
+ const context=r.context||{}
+ button.onclick=()=>openCallbackModal(subject,context,'catalog')
+ if(!context.selection)return
+ const label=card.querySelector('.motor-models')
+ label.textContent='Подбор для '+context.selection+' · '+(r.reference||owners.has(r[4])?'сверим по VIN':'проверить по VIN')
+}
 function renderCards(grid,index){
  for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
  if(r.kind){
@@ -419,10 +442,12 @@ function renderCards(grid,index){
    find('button').dataset.item=[r.code,[...r.makes].join(', '),[...r.models].join(', '),[...r.engines].join(', '),[...r.drives].join(', ')].join(' · ')
    if(r.reference)find('.more').textContent='Применяемость'
   }
+  bindRequest(card,r,'Подбор КПП '+r.code+' ('+r.id+')')
   appendCard(grid,card,r.id)
   continue
  }
  const owner=products.get(owners.get(r[4]))
+ const sku=r.sku||r.id
  const template=!owner&&$('item-'+r.id)
  let card=cardContent(template||$('dvsCard'))
  const summary=template&&card.querySelector('[data-summary]')?.dataset
@@ -440,15 +465,27 @@ function renderCards(grid,index){
   tile.querySelectorAll('.motor-specs dd').forEach((el,i)=>el.textContent=specs[i]||'По запросу')
   const button=tile.querySelector('button')
   button.dataset.item=summary.item
-  if(r.fuel==='Электричество'){
-   tile.querySelector('.volume').previousElementSibling.textContent='Тип двигателя'
-   tile.querySelector('.compression').parentElement.remove()
-   button.onclick=()=>openCallbackModal('Запрос электродвигателя '+button.dataset.item)
-  }
   button.textContent=r.price>0?'Запросить двигатель':'Запросить цену'
   card=tile
  }
- if(!template){
+ const compact=!owner&&r.tile
+ if(compact){
+  const href=grid.dataset.prefix+r.url
+  const pick=selector=>card.querySelector(selector)
+  pick('h3 a').href=pick('.motor-photo').href=pick('.more').href=href
+  pick('h3 a').textContent=r.displayName||'ДВС '+r.code
+  pick('.motor-id').textContent='Арт. '+sku
+  pick('.motor-state').textContent=r.status
+  if(r.status==='В наличии')pick('.motor-state').classList.add('ready')
+  const [make,models,volume,origin,compression,warehouse]=compact
+  pick('.make').textContent=make
+  pick('.motor-models').textContent=models
+  pick('.motor-location').textContent=warehouse||'Склад уточняется'
+  pick('strong').textContent=r.price>0?r.price.toLocaleString('ru')+' ₽':'Цена по запросу'
+  for(const [name,value] of Object.entries({volume,mileage:r.mileage,origin,compression}))pick('.'+name).textContent=value||'По запросу'
+  pick('button').textContent=r.price>0?'Запросить двигатель':'Запросить цену'
+ }
+ if(!template&&!compact){
  const href=grid.dataset.prefix+r[4],title=card.querySelector('h3 a')
  title.href=card.querySelector('.motor-photo').href=card.querySelector('.more').href=href
  // Reference matches share the photo, but not stock status or pricing.
@@ -459,7 +496,6 @@ function renderCards(grid,index){
   const warehouse=source.querySelector('.motor-location')?.textContent
   if(warehouse)card.querySelector('.motor-location').textContent='Склад предложения · '+warehouse
  }
- const sku=r.id
  card.querySelector('.motor-state').textContent=r.status
  card.querySelector('.motor-id').textContent='Арт. '+sku
  title.textContent=owner?.displayName||r.displayName||'ДВС '+r[2]
@@ -470,9 +506,25 @@ function renderCards(grid,index){
  card.querySelector('.make').textContent=[...r.makes].map(labelMake).join(' / ')
  card.querySelector('p').textContent=r.models.map(([b,m])=>r.makes.size>1?labelMake(b)+' '+m:m).filter(Boolean).join(', ')||'Подбор по VIN'
  card.querySelector('.volume').textContent=r.summarySpec||[...r.specs].join(' · ')||'По запросу'
- card.querySelector('button').onclick=()=>openCallbackModal((owner?'Проверка по VIN — ':'Запрос ДВС ')+[...r.makes].join(' / ')+' '+r[2]+' ('+sku+')')
+ if(owner){
+  const sourceName=owner.offerMake||owner.tile?.[0]||owner.displayName
+  card.querySelector('.motor-state').textContent='Проверить по VIN'
+  const note=card.querySelector('.motor-location')
+  const place=owner.tile?.[5]||note.textContent?.replace(/^Склад предложения · /,'')
+  note.textContent=['Предложение '+sku,sourceName,owner.status,place!=='Склад уточняется'?place:''].filter(Boolean).join(' · ')
+  title.textContent='Подбор '+r[2]+' для '+[...r.makes].map(labelMake).join(' / ')
+  card.querySelector('strong').textContent='Совместимость по VIN'
  }
- appendCard(grid,card,r.id)}
+ }
+ // Apply the same rules to reference, compact and photo tiles.
+ const engine=owner||r
+ if(engine.fuel==='Электричество'||engine.fuelCell){
+  card.querySelector('.volume').previousElementSibling.textContent=engine.fuelCell?'Узел':'Тип двигателя'
+  card.querySelector('.compression')?.parentElement.remove()
+ }
+ const family=owner?'Проверка по VIN':r.fuelCell?'Запрос блока топливных элементов':r.fuel==='Электричество'?'Запрос электродвигателя':'Запрос ДВС'
+ bindRequest(card,r,family+' '+(r.code||r[2])+' ('+sku+')')
+ appendCard(grid,card,sku)}
 }
 function draw(){
  clearSlide()
@@ -517,6 +569,12 @@ function updateHeading(items){
 function groupCards(rows){
  const results=new Map()
  const direct=new Set()
+ const selected=new Map()
+ for(const r of rows){
+  const key=r[4].split('#')[0]
+  if(!selected.has(key))selected.set(key,[])
+  selected.get(key).push(r)
+ }
  for(const r of rows){
  if(r[7]){
   const p=gearProducts.get(r[4])
@@ -535,16 +593,43 @@ function groupCards(rows){
   if(row.kind&&!row.hasOffer&&gearProducts.get(file).hasOffer){
    Object.assign(row,{reference:true,status:'Уточнить наличие',price:null,mileage:''})
   }
-  if(direct.has(owners.get(file)) || results.has(owners.get(file)))results.delete(file)
+  if(direct.has(file) || direct.has(owners.get(file)) || results.has(owners.get(file)))results.delete(file)
   else if(!row.id){
    // A reference is the same product, not a second SKU or a verified offer.
-   row.id=products.get(owners.get(file)).id
+   const owner=products.get(owners.get(file))
+   row.id=owner.id
+   row.sku=owner.sku
    row.status='Уточнить наличие'
   }
  }
- return stock.filter(e=>direct.has(e.url)).concat([...results.values()])
+ const raw=q.value.trim().toLowerCase()
+ const generic=!terms(raw).length || /^(бензин|бензиновый|дизель|дизельный|электро|электричество|электрический|petrol|diesel|electric)$/.test(raw)
+ return stock.filter(e=>direct.has(e.url)).map(e=>({...e})).concat([...results.values()]).map(item=>{
+  const variants=selected.get(item.url||owners.get(item[4])||item[4])||[]
+  const specific=variants.filter(r=>item.kind ? !item.hasOffer||r[8] : direct.has(item.url) ? productRows.has(r) : true)
+  const make=brand.value||currentMake
+  const filterActive=!!(model.value||generation.value||engine?.value||drive?.value||q.value.trim())
+  // No raw visitor input is sent. Keep only the matching catalog values.
+  const context={sku:item.sku||item.id}
+  const labels=[...new Set(specific.map(r=>[labelMake(r[0]),r[1]].join(' ')))]
+  const broad=!model.value&&!generation.value&&!engine?.value&&!drive?.value&&(
+    generic ||
+    [item.code,item.id,item.sku].some(code=>code?.toLowerCase()===raw))
+  if(filterActive && !broad && labels.length){
+   const one=labels.length===1
+   const target=one?labels[0]:model.value?[labelMake(make||''),model.value].filter(Boolean).join(' '):''
+   context.selection=target || (labels.length<=4?labels.join(' / '):'')
+   if(!one&&context.selection)context.selection+=' (уточнить исполнение)'
+   if(one)context.generation=specific[0][1].slice(0,64)
+   const versions=[...new Set(specific.map(r=>r[7]?[r[2],r[5],r[6]].join(' · '):r[2]))]
+   context.variant=(versions.length<=3?versions.join(' / '):item.code||'').slice(0,240)
+  }
+  item.context=context
+  return item
+ })
 }
 function search(historyMode='replace',start=0){
+ const began=window.performance?.now?.()
  page=0
  const min=$('priceMin').value,max=$('priceMax').value,range=!!(min||max)
  invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
@@ -562,6 +647,11 @@ function search(historyMode='replace',start=0){
  }
  page=Math.min(start,Math.max(0,Math.ceil(list.length/pageSize)-1))
  draw()
+ // Local, bounded timings only. Never include queries, URLs or form inputs.
+ if(began!==undefined&&window.performance?.measure&&window.performance.clearMeasures){
+  window.performance.clearMeasures('catalog-results')
+  window.performance.measure('catalog-results',{start:began})
+ }
  if(historyMode!=='restore')saveState(historyMode)
  const gears=list.some(p=>p.kind),motors=list.some(p=>!p.kind)
  const sensitive=!!(window.privateTerm?.(q.value)||window.privateTerm?.(code.value))

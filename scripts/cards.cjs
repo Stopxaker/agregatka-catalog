@@ -10,7 +10,9 @@ function build(esc,items){
  const gallery=photosFor(e)
  // Only explicit offer model lists restrict stock matches. Never parse a reference summary as one.
  const offerModels=e.stockItem?e.models:''
- return {...e,gallery,hasOffer:hasOffer(e),offerModels,makes,files,url}
+ // Text-only listings share one HTML template. JSON carries the varying fields.
+ const tile=!gear&&!gallery.length&&hasOffer(e)?[e.brand,e.models,e.volume,e.origin,e.compression?.length?e.compression.join(' / ')+' бар':'',e.warehouse]:undefined
+ return {...e,gallery,tile,hasOffer:hasOffer(e),offerModels,makes,files,url}
  })
  const stock=products.filter(e=>e.hasOffer)
  const byUrl=new Map(products.map(e=>[e.url,e]))
@@ -22,11 +24,11 @@ function build(esc,items){
  const href=e?p+e.url:'#',status=e?.status||'Уточнить наличие'
  const available=status==='В наличии'
  const price=e?.price>0?e.price.toLocaleString('ru')+' ₽':'Цена по запросу'
- const data=e?esc(gear?[e.code,e.offerEngine,e.offerDrive].filter(Boolean).join(' '):e.code+' ('+e.id+')'):''
+ const data=e?esc(gear?[e.code,e.offerEngine,e.offerDrive].filter(Boolean).join(' '):e.code+' ('+e.sku+')'):''
  const photo=e?.gallery?.length?picture(e,p):gear?`<span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 9v34m20-34v34M52 9v17H12"/><circle cx="32" cy="43" r="4" fill="currentColor"/></svg>Фото по запросу</span>`:`<span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M9 20h9l6-8h29v26l-9 8H23l-6-7H9zM2 21v17M2 29h7M53 24h8m0-8v22M36 12V5M25 5h22"/><path d="M34 17l-7 13 7 1-2 10 8-14-7-1z" fill="currentColor" stroke="none"/></svg>Фото по запросу</span>`
  // The engine tile layout exists once per page. Store only its changing values here.
  if(e&&!gear){
-  const summary=[e.id,e.brand,e.models,e.volume,e.mileage,e.origin,e.compression?.length?e.compression.join(' / ')+' бар':'']
+  const summary=[e.sku,e.brand,e.models,e.volume,e.mileage,e.origin,e.compression?.length?e.compression.join(' / ')+' бар':'']
   return `<div data-summary="${esc(JSON.stringify(summary))}" data-item="${data}">
 <span class="motor-state ${available?'ready':''}">${esc(status)}</span>
 <a class="motor-photo" href="${href}">${photo}</a>
@@ -46,7 +48,7 @@ function build(esc,items){
   spec('Компрессия',e?.compression?.length?e.compression.join(' / ')+' бар':'','compression')
  ]
  return `<article class="glass-card motor-tile">
- <div class="motor-top"><span class="motor-id">${e?'Арт. '+esc(e.id):''}</span><span class="motor-state ${available?'ready':''}">${esc(status)}</span></div>
+ <div class="motor-top"><span class="motor-id">${e?'Арт. '+esc(e.sku||e.id):''}</span><span class="motor-state ${available?'ready':''}">${esc(status)}</span></div>
  <a class="motor-photo" href="${href}">${photo}</a>
  <div class="make">${esc(e?.brand||'')}</div>
  <h3><a href="${href}">${e?esc(e.displayName||'ДВС '+e.code):''}</a></h3>
@@ -60,7 +62,7 @@ function build(esc,items){
  </div></article>`
  }
 
- const templates=p=>`<template id="${gear?'kppCard':'dvsCard'}">`+card(null,p)+'</template>'+products.filter(e=>e.hasOffer||e.gallery.length||e.status!=='Уточнить наличие'||e.mileage||e.origin||e.warehouse||e.compression?.length).map(e=>'<template id="item-'+e.id+'">'+card(e,p)+'</template>').join('')
+ const templates=p=>`<template id="${gear?'kppCard':'dvsCard'}">`+card(null,p)+'</template>'+products.filter(e=>!e.tile&&(e.hasOffer||e.gallery.length||e.status!=='Уточнить наличие'||e.mileage||e.origin||e.warehouse||e.compression?.length)).map(e=>'<template id="item-'+e.id+'">'+card(e,p)+'</template>').join('')
  console.log(stock.length,'items',stock.filter(e=>e.files.length).length,'matched',stock.filter(e=>e.thumbnail).length,'images')
  return {stock,products,byUrl,templates}
 }

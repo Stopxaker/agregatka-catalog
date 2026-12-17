@@ -36,5 +36,12 @@ for(const e of stock.filter(e=>e.includeFitmentsInOffer)){
    fitments.push([brand,model,e.code,e.id,e.url,spec])
  }
 }
+// These additional applications must exist in the source AND be approved for this listing.
+for(const e of stock)for(const model of e.offerApplications||[]){
+ const ref=e.fitments.find(r=>r.model===model&&r.brand===e.offerMake&&!r.referenceOnly&&r.source)
+ if(!ref)throw Error('Unverified application '+e.id+' '+model)
+ if(!fitments.some(f=>f[0]===ref.brand&&f[1]===model&&f[4]===e.url))
+   fitments.push([ref.brand,model,e.code,e.id,e.url,ref.spec])
+}
 return fitments
 }

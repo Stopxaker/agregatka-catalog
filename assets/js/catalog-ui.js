@@ -1,7 +1,7 @@
 (()=>{
  const $=id=>document.getElementById(id)
  const metric=(name,params={})=>{try{window.ym?.(114954399,'reachGoal',name,params)}catch{}}
- const context=f=>({form:formKind(f),...window.contactStats?.(),source:f.dataset.openedFrom||'inline'})
+ const context=f=>({form:formKind(f),...window.contactStats?.(f),source:f.dataset.openedFrom||'inline'})
  document.addEventListener('agregatka:request-open',e=>metric('request_open',context(e.target)))
  const invalid=new WeakSet()
  document.addEventListener('invalid',e=>{

@@ -8,7 +8,7 @@ function engineSpec(value) {
 }
 
 function gallery(product, esc) {
-  if (!product.gallery.length) return ''
+  if (!product.gallery.length) return product.hasOffer ? '<p class="fit-note">Фото экземпляра пока нет в карточке. Чтобы уточнить состояние и комплектацию, запросите снимки по артикулу '+esc(product.sku||product.id)+'.</p>' : ''
   const frames = product.gallery.map(({ webp, width, height, original, alt, caption }, i) => {
     // When the preview is a scaled copy, keep one frame and link the full image.
     const responsive = original.webp !== webp && original.width > width
@@ -20,26 +20,27 @@ function gallery(product, esc) {
 }
 
 const description = (product, esc, comparison) => product.description
-  ? `<section class="product-spec product-description"><h2 class="mb-4">${product.type==='transmission'?'Описание КПП':'Описание двигателя'}</h2><p>${esc(product.description)}</p>${comparison}</section>`
+  ? `<section class="product-spec product-description"><h2 class="mb-4">${product.type==='transmission'?'Описание КПП':product.fuelCell?'Описание блока':'Описание двигателя'}</h2><p>${esc(product.description)}</p>${comparison}</section>`
   : ''
 
 function specs(e, esc) {
+  const electric = e.fuel === 'Электричество' || e.fuelCell
   const specs = e.type === 'transmission' ? {
     'Артикул': e.id, 'Маркировка': e.code, 'Тип КПП': e.summarySpec,
     'Обозначения семейства': e.aliases.join(', '), 'Привод': e.offerDrive || e.drives,
     'Двигатель': e.offerEngine || e.enginesLabel, 'Пробег': e.mileage,
-    'Страна вывоза': e.origin, 'Склад': e.warehouse, 'Комплектация': e.completeness,
-    'Документы и гарантия': e.docs
+    'Страна вывоза': e.origin, 'Склад': e.warehouse || (e.hasOffer ? 'Уточните склад перед заказом' : ''), 'Комплектация': e.completeness,
+    'Документы и гарантия': e.docs || (e.hasOffer ? 'Уточните документы и срок гарантии до заказа' : '')
   } : {
-    'Артикул': e.id, [e.catalogDesignation ? 'Обозначение в каталоге' : 'Маркировка']: e.code,
+    'Артикул': e.sku, [e.catalogDesignation ? 'Обозначение в каталоге' : 'Маркировка']: e.code,
     'Другие обозначения': e.engineAliases?.join(', '),
-    [e.fuel === 'Электричество' ? 'Тип двигателя' : 'Объём и тип']: engineSpec(e.volume),
+    [e.fuelCell ? 'Узел' : electric ? 'Тип двигателя' : 'Объём и тип']: engineSpec(e.volume),
     [e.fuel === 'Электричество' ? 'Питание' : 'Топливо']: e.fuel,
-    'Модели в предложении': e.offerModels && e.fitments.length ? e.offerModels : '',
+    'Модели в предложении': e.offerModels && e.fitments.length ? [e.offerModels, ...(e.offerApplications || [])].join(', ') : '',
     'Пробег': e.mileage,
-    'Страна вывоза': e.origin, 'Склад': e.warehouse,
-    'Компрессия': e.fuel === 'Электричество' ? '' : e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
-    'Эндоскопия': e.endoscopy, 'Комплектация': e.completeness, 'Документы и гарантия': e.docs
+    'Страна вывоза': e.origin, 'Склад': e.warehouse || (e.hasOffer ? 'Уточните склад перед заказом' : ''),
+    'Компрессия': electric ? '' : e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
+    'Эндоскопия': electric ? '' : e.endoscopy, 'Комплектация': e.completeness, 'Документы и гарантия': e.docs || (e.hasOffer ? 'Уточните документы и срок гарантии до заказа' : '')
   }
   const details = Object.entries(specs).filter(([,v]) => v)
     .map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')
@@ -54,20 +55,23 @@ function fitPanel(item, listed, subject, esc) {
   const details = r => gear
     ? `<a class="text-[#1D4ED8] font-semibold hover:underline" href="../dvigateli/${r.engineUrl}">${esc(r.engine)}</a> · ${r.drive === '4WD' ? 'Полный привод' : r.axis === 'FWD' ? 'Передний привод' : r.axis === 'RWD' ? 'Задний привод' : 'Одна ведущая ось'} (${r.drive}) <button type="button" class="text-[#1D4ED8] font-semibold hover:underline" data-fitment="${esc([item.code,r.brand,r.model,r.engine,r.drive].join(' · '))}" onclick="openCallbackModal('Подбор КПП по VIN',{selection:this.dataset.fitment})">Уточнить это исполнение</button>`
     : esc(engineSpec(r.spec || item.volume))
+  const pending = rows.filter(r=>r.sourceScope==='review').map(r=>r.brand+' '+r.model)
+  const warning = pending.length ? '<p class="fit-note">Требуют проверки по VIN или номеру кузова — '+esc(pending.join(', '))+'. Совместимость с этими версиями пока не подтверждена.</p>' : ''
   const table = rows.length ? `<table class="fit-table" aria-labelledby="fit-title">
-    <thead><tr><th scope="col">Модель и поколение</th><th scope="col">${gear ? 'Двигатель и привод' : item.fuel === 'Электричество' ? 'Исполнение' : 'Характеристики ДВС'}</th></tr></thead>
+    <thead><tr><th scope="col">Модель и поколение</th><th scope="col">${gear ? 'Двигатель и привод' : item.fuel === 'Электричество' || item.fuelCell ? 'Исполнение' : 'Характеристики ДВС'}</th></tr></thead>
     <tbody>${rows.map(r =>
       `<tr><th scope="row">${esc(r.brand + ' ' + r.model.replace(/ ---$/, ''))}</th><td>${details(r)}</td></tr>`).join('')}</tbody></table>` : ''
   return `<section class="fit-panel" aria-labelledby="fit-title">
-    <h2 id="fit-title">Применяемость ${gear ? 'КПП' : 'двигателя'} ${esc(item.code)}</h2>
+    <h2 id="fit-title">Применяемость ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}</h2>
     <p class="fit-note">${gear
       ? (item.hasOffer ? `Цена и наличие указаны для ${esc(item.offerEngine)} ${esc(item.offerDrive)}. ` : '') + 'В таблице приведены варианты семейства. Сверьте исполнение по VIN и маркировке КПП.'
+      : item.fuelCell ? 'Сверьте маркировку блока и исполнение автомобиля по VIN.'
       : item.hasOffer && item.offerMake
       ? 'Наличие и пробег указаны для двигателя ' + esc([item.offerMake,...item.additionalOfferMakes||[]].join(' / ')) + '. Для других марок с этой же маркировкой проверим исполнение отдельно.'
       : item.fitments.length
       ? 'В таблице указаны модели с этой маркировкой двигателя. Комплектация может отличаться.'
       : 'Модели из описания товара. Точную модификацию уточним при подборе.'}</p>
-    ${table}
+    ${warning}${table}
     <div class="fit-foot"><p>Сверим совместимость по VIN или номеру кузова.</p>
     <button type="button" data-item="${esc(subject)}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item)">Проверить по VIN</button></div>
   </section>`
@@ -142,7 +146,7 @@ exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brand
     const info = pageInfo(item, listed, dir, brandFile)
     const { name, title, price, crumbs } = info
     const gear = item.type === 'transmission'
-    const subject = gear ? [item.code, item.offerEngine, item.offerDrive].filter(Boolean).join(' ') : item.code + ' (' + item.id + ')'
+    const subject = gear ? [item.code, item.offerEngine, item.offerDrive].filter(Boolean).join(' ') : item.code + ' (' + item.sku + ')'
     const pairs = [...(transmissions?.get(item.url) || [])].map(([url,p]) =>
       `<a class="${link}" href="../kpp/${url}${p.reference?'#fit-title':''}">${esc(p.kind + ' ' + p.code)} <span class="text-sm font-normal text-slate-600">${esc([...p.models].join(', '))}</span></a>`).join('')
     const trail = crumbs.map(([label, path], i) => {
@@ -159,19 +163,19 @@ exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brand
       : ''
     const alternatives = related(item).filter(p => p !== other).map(p =>
       `<a class="${link}" href="${p.url}">${esc(p.code)}</a>`).join('')
-    const versions = item.versions?.map(v=>`<a class="${link}" href="${v.url}">${esc(v.brand)} · ${esc(v.id)}</a>`).join(' ')
+    const versions = item.versions?.map(v=>`<a class="${link}" href="${v.url}">${esc(v.brand)} · ${esc(v.sku)}</a>`).join(' ')
     const fit = fitPanel(item, listed, subject, esc)
     const body = `<main class="product-page ${box}">
       <nav class="product-trail" aria-label="Путь по каталогу"><ol>${trail}</ol></nav>
       <h1>${esc(name)}</h1>
-      <div class="product-info"><div class="price-line"><strong>${price}</strong><span class="product-sku">Арт. ${esc(item.id)}</span>${status(item, esc)}</div>
-        <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':item.fuel==='Электричество'?'электродвигателя':'ДВС'} '+this.dataset.item)">${item.price > 0 ? (gear ? 'Запросить КПП' : 'Запросить двигатель') : 'Запросить цену'}</button>
+      <div class="product-info"><div class="price-line"><strong>${price}</strong><span class="product-sku">Арт. ${esc(item.sku||item.id)}</span>${status(item, esc)}</div>
+        <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':item.fuelCell?'блока топливных элементов':item.fuel==='Электричество'?'электродвигателя':'ДВС'} '+this.dataset.item)">${item.price > 0 ? (gear ? 'Запросить КПП' : 'Запросить двигатель') : 'Запросить цену'}</button>
       </div>
       ${versions ? `<section class="product-related"><h2>Другие исполнения ${esc(item.code)}</h2><div>${versions}</div></section>` : ''}
       ${layout(item, fit, esc, comparison)}
       ${pairs ? `<section class="product-related"><h2>Коробки передач для ${esc(item.code)}</h2><p class="fit-note">Выберите модель и проверьте привод и исполнение КПП в таблице применяемости.</p><div>${pairs}</div></section>` : ''}
       ${alternatives ? `<section class="product-related"><h2>Другие ${gear ? 'КПП' : 'двигатели'} для этих моделей</h2>${gear ? '<p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p>' : ''}<div>${alternatives}</div></section>` : ''}
-      <section class="vin-box"><div><h2>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите VIN или номер кузова и город доставки. ${gear ? 'Уточним комплектацию КПП, цену и стоимость доставки до вашего города.' : 'Уточним наличие, комплектацию и цену двигателя '+esc(subject)+'.'}</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}</div><button type="button" data-quote="${esc(subject)}" onclick="openCallbackModal(${gear ? "'Расчёт доставки КПП '+":''}this.dataset.quote)">Запросить расчёт</button></section>
+      <section class="vin-box"><div><h2>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите VIN или номер кузова и город доставки. ${gear ? 'Уточним комплектацию КПП, цену и стоимость доставки до вашего города.' : 'Уточним наличие, комплектацию и цену '+(item.fuelCell?'блока ':'двигателя ')+esc(subject)+'.'}</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}</div><button type="button" data-quote="${esc(subject)}" onclick="openCallbackModal(${gear ? "'Расчёт доставки КПП '+":''}this.dataset.quote)">Запросить расчёт</button></section>
     </main>`
     page(dir + item.url, title, info.description, body, { product: info })
   }

@@ -1,4 +1,4 @@
-module.exports=({db,rows,fitments,gearRows,page,box,link,esc,save})=>{
+module.exports=({db,rows,fitments,byUrl,gearRows,page,box,link,esc,save})=>{
 const anchor=(url,t)=>`<a href="${url}">${esc(t)}</a>`
 const shell=(t,b)=>`<main class="guide-index ${box}">${anchor('../dvigateli/index.html#catalog','← Каталог двигателей')}<h1 class="text-3xl font-bold my-6">${esc(t)}</h1>${b}</main>`
 const byBrand=Map.groupBy([...rows,...fitments],r=>r[0])
@@ -22,10 +22,10 @@ for(const {name,file,data} of refs){
  let body=anchor('index.html','Все марки')
  for(const [model,list] of Map.groupBy(cars,r=>r[0])){
  // Offer rows follow reference rows. Keep their SKU when both lead to one page.
- const matches=new Map(index.filter(r=>inModel(make,r[1],model,r[5]||r[3])).map(r=>[r[4],r]))
+ const matches=new Map(index.filter(r=>inModel(make,r[1],model,r[5]||r[3])).map(r=>[r[4].split('#')[0],r]))
  const boxes=(gearByBrand.get(make)||[]).filter(r=>inModel(make,r[1],model))
  body+=`<details class="border-b py-3"><summary class="font-bold cursor-pointer">${esc(model)}</summary>`
- if(matches.size)body+='<p>По модели, проверьте поколение и VIN</p><div class="flex gap-3 flex-wrap">'+[...matches.values()].map(r=>anchor('../dvigateli/'+r[4],r[2]+(r[3]?.match(/^(MP|DV)-/)?' · '+r[3]:''))).join('')+'</div>'
+ if(matches.size)body+='<p>По модели, проверьте поколение и VIN</p><div class="flex gap-3 flex-wrap">'+[...matches.values()].map(r=>anchor('../dvigateli/'+r[4],r[2]+(r[3]?.match(/^(MP|DV)-/)?' · '+byUrl.get(r[4].split('#')[0]).sku:''))).join('')+'</div>'
  if(boxes.length)body+='<p>КПП по модели. Сверьте поколение, двигатель и привод по VIN.</p><div class="flex gap-3 flex-wrap">'+
   [...new Set(boxes.map(r=>anchor('../kpp/'+r[4]+'#fit-title',[r[2],r[1],r[5],r[6]].join(' · '))))].join(' ')+'</div>'
  for(const [gen,variants] of Map.groupBy(list,r=>r[1])){

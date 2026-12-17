@@ -16,13 +16,15 @@ for(const file of files.slice(1)){
  const cards=new Map([...html.split('<div class="brand-cards">')[1].split('</div>')[0].matchAll(/<a href="([^"]+)"><b>[^<]+<\/b><span>([^<]+)<\/span><\/a>/g)].map(m=>[m[1],m[2]]))
  for(const [brand,model,,,href] of rows){
   if(brand!==make)continue
-  const label=cards.get(href.split('#')[0])
+  const file=href.split('#')[0]
+  const direct=rows.some(r=>r[0]===make&&r[4]===file)
+  const label=cards.get(direct?file:file+'#fit-title')
   assert(label&&label.includes(model.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')),make+' '+model+' '+href)
  }
  assert(nav(html).includes('href="'+file+'" aria-current="page"'))
  assert.deepEqual(new Set(links(html)),new Set(files))
  const els={}
- for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:'',make},replaceChildren(){this.value=''},add(){},append(){},scrollIntoView(){},content:{querySelector:()=>null,cloneNode:()=>({querySelector:()=>({})})}}
+ for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:'',make},replaceChildren(){this.value=''},add(){},append(){},scrollIntoView(){},content:{querySelector:()=>null,cloneNode:()=>({querySelector:()=>({dataset:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}}})})}}
  els.filterBrand.closest=()=>({})
  vm.runInNewContext(read('assets/js/dvs-search.js'),require('./catalog-dom.cjs')(els,window))
  const count=els.catalogCount.textContent
@@ -59,7 +61,7 @@ for(const [file,model,expected] of [
 ]){
  const section=guideEngines(file,model)
  for(const target of ['dv-204pt.html','land-rover-pt204.html']){
-  const count=section.split('href="../dvigateli/'+target+'"').length-1
+  const count=section.replaceAll('#fit-title','').split('href="../dvigateli/'+target+'"').length-1
   assert.equal(count,Number(expected.includes(target)),model+' '+target)
  }
 }
@@ -70,7 +72,7 @@ assert.deepEqual(new Set(infiniti.map(r=>r[2])),new Set(['VQ35DE','VQ35HR','VQ37
 const section=read('dvigateli/marka-infiniti.html')
 for(const [make,model,code,,target] of infiniti){
  const file=target.split('#')[0]
- assert(section.includes('href="'+file+'"')&&section.includes(model),model)
+ assert(section.includes('href="'+target+'"')&&section.includes(model),model)
  assert(rows.some(r=>r[0]==='Nissan'&&r[2]===code&&r[4].split('#')[0]===file),code)
  assert(read('dvigateli/'+file).includes(model),model)
  assert(read('spravochnik/68.html').includes('../dvigateli/'+file),file)

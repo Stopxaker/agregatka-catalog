@@ -1,5 +1,8 @@
 name: Catalog checks
-on: [pull_request, push]
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -19,6 +22,7 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           RELEASE_DIR: ${{ runner.temp }}/release
         run: |
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" ]]; then BASE=$(git rev-parse HEAD^); fi
           if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
             git show "$BASE:sitemap.xml" > "$RUNNER_TEMP/previous.xml"
             export PREVIOUS_SITEMAP="$RUNNER_TEMP/previous.xml"
@@ -31,3 +35,21 @@ jobs:
             ${{ runner.temp }}/release/public
             ${{ runner.temp }}/release/manifest.json
           if-no-files-found: error
+
+      - name: Stage the verified public directory
+        if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/release/public
+  publish:
+    needs: verify
+    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    concurrency: pages
+    environment: github-pages
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    steps:
+      - uses: actions/deploy-pages@v4

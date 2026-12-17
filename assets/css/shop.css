@@ -132,3 +132,59 @@ body :is(.motor-id,.motor-state,.motor-location,.motor-actions>*,.motor-specs dt
 @media(max-height:600px){header.sticky{position:static}header .store-head+div{display:none}html{scroll-padding-top:12px}}
 
 .guide-index a{color:#1d4ed8;font-weight:600}.guide-index a:hover{text-decoration:underline}
+
+/* Keep the accessible rating together, even with text zoom. */
+#reviews .review-heading{flex-wrap:wrap;gap:.45rem}
+#reviews [role="img"]{display:inline-flex;flex:none;white-space:nowrap;align-items:center}
+#reviews [role="img"] svg{flex-shrink:0}
+:where(main,footer,form,header) :is(a,button,summary):focus-visible{outline:3px solid #1648b5;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+:where(.guide-index,.brand-cards,.fit-panel,footer,.product-spec) a{display:inline-flex;align-items:center;min-height:28px;max-width:100%;overflow-wrap:anywhere}
+:where(main,footer,header) summary{min-height:28px;cursor:pointer}
+:where(main,footer,header,[role="dialog"]) button{min-width:24px;min-height:24px}
+@media(max-width:1023px){
+ form :is(input,textarea,select),#catalog :is(input,select){font-size:16px}
+ .store-head button[data-vk-click-goal],.fit-panel button,form button[type="submit"]{min-height:44px}
+ header .store-head+div a{min-height:36px}
+ header.sticky{top:var(--collapse-top,0px)}
+ header.sticky:has(.store-head>a:focus-visible,.store-head>div :focus-visible){top:0}
+ .store-links a{overflow-wrap:anywhere}
+}
+@media(max-height:600px){header.sticky{position:static}header .store-head+div{display:grid}}
+
+.compact-contact{display:none}
+@media(max-width:1023px) and (min-height:601px){
+ header.is-compact .store-head+div:not(:focus-within){display:none}
+ header.is-compact:not(:has(.store-head+div:focus-within)) .compact-contact{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap}
+ .compact-contact :is(button,a){display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#1746a3}
+ .compact-contact button{border-radius:10px;padding:0 10px}
+ form[data-lead-form] :is(input:not([type="checkbox"]),textarea),#catalog aside :is(select,input){font-size:max(16px,1rem)}
+}
+@media(max-width:1023px){header .store-links a{min-height:40px}}
+
+@media(min-width:1024px) and (max-width:1250px) and (min-height:601px){
+ header.sticky{top:var(--collapse-top,0px)}
+ header.sticky:has(.store-head>a:focus-visible,.store-head>div :focus-visible){top:0}
+ header.is-compact .compact-contact{display:flex;justify-content:center;align-items:center;gap:32px}
+ header.is-compact .compact-contact :is(button,a){display:inline-flex;align-items:center;min-height:36px;color:#1746a3;font-size:15px;font-weight:700}
+ header.is-compact .store-head{padding-bottom:4px}
+}
+
+/* Allow text-only zoom without clipping fields, long headings or links. */
+#reviews .glass-card,#diagnostics .glass-card,#delivery .grid>*,.shop-hero .grid>*,.store-head>*{min-width:0;overflow-wrap:anywhere}
+#reviews .glass-card,#diagnostics .glass-card{padding:clamp(16px,1.5rem,6vw)}
+@media(max-width:767px){
+ #reviews .grid,#diagnostics .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:1251px){
+ header .store-head{height:auto;min-height:80px;flex-wrap:wrap;gap:8px}
+ header .store-links{flex-wrap:wrap}
+}
+
+body{overflow-wrap:anywhere}
+main .grid>*,footer .grid>*{min-width:0}
+@media(min-width:1024px) and (max-width:1250px){
+ .shop-hero>div>.grid,.shop-hero .grid.lg\:grid-cols-12{column-gap:24px}
+}
+@media(min-width:1024px){
+ #delivery .grid.lg\:grid-cols-12,.shop-hero .grid.lg\:grid-cols-12{column-gap:min(2.5vw,2.5rem)}
+}

@@ -10,11 +10,12 @@
     window.openCallbackModal = (subject, context = {}, source) => {
         if (form.getAttribute('aria-busy') === 'true' || !modal.classList.contains('hidden')) return;
         trigger = document.activeElement;
-        form.dataset.sku = trigger?.closest?.('.motor-tile')?.dataset?.sku || '';
+        const {sku,...detailsForLead} = context;
+        form.dataset.sku = sku || trigger?.closest?.('.motor-tile')?.dataset?.sku || '';
         form.dataset.openedFrom = source || (context.delivery ? 'delivery' : context.variant ? 'variant'
             : trigger?.closest?.('#dvsGrid') ? 'catalog' : trigger?.closest?.('header') ? 'header'
             : document.body.dataset?.page || 'page');
-        form.leadDetails = context;
+        form.leadDetails = detailsForLead;
         get('callbackTitle').textContent = subject || 'Заказать звонок специалиста';
         const requestKey = JSON.stringify([subject,context]);
         if (form.currentRequestKey !== requestKey) get('callbackNote').value = '';

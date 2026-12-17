@@ -38,7 +38,9 @@ function checkProduct(path,url,html,product,trail){
  assert.equal(search.id,item.id,path)
  assert.equal(search.status,status,path)
  assert.equal(search.price,item.price,path)
- assert.equal(product.sku,item.id,path)
+ const sku=item.sku||item.id
+ assert.equal(product.sku,sku,path)
+ assert(html.includes('data-sku="'+sku+'"')&&html.includes('class="product-sku">Арт. '+sku+'</span>'),path)
  assert.equal(product.model,item.code,path)
  assert.equal(product.mpn,item.mpnSource?item.mpn:undefined,path)
  assert.equal(product.url,url,path)
@@ -66,7 +68,7 @@ function checkProduct(path,url,html,product,trail){
   assert.equal(product.offers.url,url,path)
   assert.equal(product.offers.availability,status==='В наличии'?'https://schema.org/InStock':item.preorderConfirmed&&status==='Под заказ'?'https://schema.org/PreOrder':undefined,path)
  }
- const subject=esc(item.type==='transmission'?[item.code,item.offerEngine,item.offerDrive].filter(Boolean).join(' '):item.code+' ('+item.id+')')
+ const subject=esc(item.type==='transmission'?[item.code,item.offerEngine,item.offerDrive].filter(Boolean).join(' '):item.code+' ('+sku+')')
  assert(html.includes('data-quote="'+subject+'"')&&html.split('data-item="'+subject+'"').length===3,path)
  for(const part of ['class="product-layout"','class="product-details"','id="fit-title"','<table class="fit-table" aria-labelledby="fit-title">','<tbody><tr><th scope="row">','<h2>Характеристики и проверка</h2>']){
   assert.equal(html.split(part).length,2,path+' '+part)

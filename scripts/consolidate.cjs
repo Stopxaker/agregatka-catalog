@@ -13,12 +13,25 @@ for (const family of families) {
 function hasOffer(p) {
   return !!p.stockItem || p.price > 0 || ['В наличии','В пути'].includes(p.status)
 }
+// Keep the internal id for photos, family membership and existing URLs.
+// One public article belongs to the whole listing, regardless of the active filter.
+function engineSku(item,family) {
+  const part=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase()
+    .replace(/[^A-Z0-9]+/g,'-').replace(/^-|-$/g,'')
+  const makes=item.brand.replace('VAG (','').replace(')','').split(' / ')
+  const make=item.skuMake||item.offerMake||makes[0]
+  if (!makes.includes(make)&&!family.some(p=>p.fitments.some(f=>f.brand===make))) throw Error('Unknown SKU make for '+item.id+' '+make)
+  const brand=part(make),code=part(item.code)
+  if (!brand||!code) throw Error('Incomplete SKU for '+item.id)
+  const name=code.startsWith(brand+'-')?code:brand+'-'+code
+  return 'DVS-'+name+(item.skuSuffix?'-'+part(item.skuSuffix):'')
+}
 function consolidate(items) {
   const products=[], redirects=new Map()
   const ids=new Set(items.map(p=>p.id))
   for (const family of families)if(!ids.has(family.primary)&&family.members.some(id=>ids.has(id)))
     throw Error('Missing family primary '+family.url)
-  function register(item,rows,identity) {
+  function register(item,rows,identity,family=rows) {
     const {url,id}=identity
     const fitments=rows.flatMap(p=>p.fitments)
     const previous = rows.flatMap(p => p.legacyUrls || [])
@@ -32,6 +45,7 @@ function consolidate(items) {
       p.brand=[...new Set([...item.brand.replace('VAG (','').replace(')','').split(' / '),...fitments.map(f=>f.brand)])].join(' / ')
       if (item.id!==id && !item.offerMake) p.models=fitments.map(f=>f.brand+' '+f.model).join(', ')
     }
+    p.sku=engineSku(p,family)
     products.push(p)
     return p
   }
@@ -43,11 +57,24 @@ function consolidate(items) {
     // Keep the published SKU on the primary record. A new offer gets its
     // own source address instead of replacing that SKU or inheriting its price.
     const extra=rows.filter(p=>p!==primary&&hasOffer(p))
-    const main=register(primary,rows.filter(p=>!extra.includes(p)),family)
+    const main=register(primary,rows.filter(p=>!extra.includes(p)),family,rows)
     if (extra.length) {
       const entries=[main,...extra.map(p=>register(p,[p],p))]
-      for (const entry of entries) entry.versions=entries.filter(p=>p!==entry).map(({id,url,brand})=>({id,url,brand}))
+      // A formerly merged row may have the same make and code as the primary.
+      // Its source id was never a separate public number. Reserve the original for main.
+      for (const entry of entries.slice(1)) if (entry.sku===main.sku) entry.sku+='-V2'
+      for (const entry of entries) entry.versions=entries.filter(p=>p!==entry).map(({id,url,brand,sku})=>({id,url,brand,sku}))
     }
+  }
+  const articles=new Map()
+  for (const p of products) {
+    if (!/^DVS-[A-Z0-9]+(?:-[A-Z0-9]+)+$/.test(p.sku)) throw Error('Invalid SKU '+p.sku)
+    if (articles.has(p.sku)) throw Error('Duplicate SKU '+p.sku)
+    articles.set(p.sku,p)
+  }
+  for (const p of products) {
+    const owner=articles.get(p.id.toUpperCase())
+    if (owner&&owner!==p&&!p.versions?.some(v=>v.url===owner.url)) throw Error('Ambiguous old SKU '+p.id)
   }
   const targets=new Set(products.map(p=>p.url))
   if (targets.size!==products.length||new Set(products.map(p=>p.id)).size!==products.length)throw Error('Duplicate target')

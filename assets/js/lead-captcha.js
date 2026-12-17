@@ -98,7 +98,9 @@
             const sent = await sendLeadForm(form, getSubject(form), token);
             if (!sent && currentAttempt === attempt) {
                 resetCaptcha();
-                status.textContent = 'Нажмите кнопку отправки, чтобы повторить.';
+                // Only the submission result knows whether another attempt is safe.
+                status.textContent = '';
+                step.hidden = true;
             }
         }
 

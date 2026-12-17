@@ -10,6 +10,9 @@ function published(href,path){
 }
 module.exports=(html,path,sku)=>{
  const type=sku?'product':!path?'home':path.startsWith('spravochnik/')?'guide':path==='dostavka.html'?'delivery':'catalog'
+ for(const tag of ['body','main']){
+  if(html.split(new RegExp('<'+tag+'\\b','g')).length!==2)throw Error('Invalid '+tag+' in '+path)
+ }
  html=html.replace(/<body\b/,`<body data-page="${type}"${sku?' data-sku="'+sku+'"':''}`)
   .replace(/<body[^>]*>/,'$&<a class="skip-main" href="#main-content">К содержимому</a>')
   .replace(/<main\b/,'<main id="main-content" tabindex="-1"')

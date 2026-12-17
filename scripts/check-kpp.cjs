@@ -53,7 +53,7 @@ function visit(path, query='', navigation='navigate'){
  const html=read(path),els={}
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g)){
   els[id]={value:'',dataset:{},replaceChildren(){this.cards=[]},add(){},append(node){this.cards.push(node)},scrollIntoView(){},
-   content:{querySelector(){return null},cloneNode(){return {id,querySelector(selector){return this[selector]??={dataset:{}}}}}}}
+   content:{querySelector(){return null},cloneNode(){return {id,querySelector(selector){return this[selector]??={dataset:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}}}}}}}}
  }
  els.dvsGrid.dataset={prefix:path==='index.html'?'dvigateli/':'',kppPrefix:html.match(/data-kpp-prefix="([^"]*)"/)[1],make:html.match(/data-make="([^"]*)"/)[1]}
  els.filterBrand.closest=()=>({})

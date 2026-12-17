@@ -9,15 +9,30 @@ const create=require('../assets/js/dvs-search.js')
 let n=0
 for(const [folder,items,rows] of [['dvigateli',window.dvsProducts,window.dvsRows.concat(window.dvsFitments)],['kpp',window.kppProducts,window.kppRows]]){
  const find=create(rows)
+ const published=new Set(items.map(p=>p.sku))
  for(const p of items){
   const html=read(folder+'/'+p.url)
   const title=html.match(/<h1[^>]*>(.*?)<\/h1>/)[1].replaceAll('&amp;','&').replaceAll('&#39;',"'")
-  for(const term of [p.id,p.code,title,...p.aliases||[]]){
+  if(folder==='dvigateli'){
+   assert.match(p.sku,/^DVS-[A-Z0-9]+(?:-[A-Z0-9]+)+$/)
+   for(const number of published.has(p.id)?[p.sku]:[p.id,p.sku]){
+    const urls=find(number.toLowerCase()).map(r=>r[4].split('#')[0])
+    assert.deepEqual([...new Set(urls)],[p.url],number)
+   }
+  }
+  for(const term of [p.sku||p.id,p.code,title,...p.aliases||[]]){
    assert(find(term).some(r=>r[4].split('#')[0]===p.url),term+' → '+p.url)
    n++
   }
  }
 }
+const skuById=new Map(window.dvsProducts.map(p=>[p.id,p.sku]))
+assert.equal(new Set(skuById.values()).size,window.dvsProducts.length)
+for(const [id,sku] of [
+ ['DVS-TOYOTA-1WW','DVS-TOYOTA-1WW'],['MP-1140','DVS-FORD-AODA'],['DVS-1KR-FE','DVS-TOYOTA-1KR-FE'],
+ ['DV-4B11','DVS-MITSUBISHI-4B11'],['DVS-BMW-BMW-I3-EDRIVE','DVS-BMW-I3-EDRIVE'],
+ ['DVS-AUDI-CGGA','DVS-VW-CGGA-GOLF-PLUS'],['DVS-FORD-G8DA-HATCHBACK','DVS-FORD-G8DA-HATCHBACK']
+])assert.equal(skuById.get(id),sku)
 const {inModel}=require('./guide-links.cjs')
 for(const [make,label,model,expected] of [
  ['Mazda','2 DE','2 / Demio',true],['Mazda','Demio DY','2 / Demio',true],
@@ -147,9 +162,10 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
   ['Mazda','Фамилия Y12 1.5','HR15DE','Familia Van Y12'],
   ['Datsun','GO+','HR12DE','GO+ I']
  ])assert(find(q,make).some(r=>r[2]===code && r[1]===model),make+' '+q)
- for(const p of base.products.filter(p=>p.fuel==='Электричество')){
+ for(const p of base.products.filter(p=>p.fuel==='Электричество'||p.fuelCell)){
   const html=read('dvigateli/'+p.url)
-  assert(!html.includes('<dt>Компрессия</dt>') && !html.includes('Характеристики ДВС'),p.code)
+  assert(!/компресси|ДВС/i.test(html),p.code)
+  assert(html.includes(p.fuelCell?'Блоки топливных элементов':'Электродвигатели'),p.code)
  }
  for(const sku of ['DVS-ALFA-ROMEO-939A-000','DVS-ALFA-ROMEO-939A000']){
   const page=window.dvsProducts.find(p=>p.id===sku).url
@@ -281,7 +297,7 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
 }
 const offers=new Map(base.products.filter(join.hasOffer).map(p=>[p.url,p.id]))
 const pool=engines.filter(x=>!join.hasOffer(x)&&offers.has(base.redirects.get(x.url)))
-const identity=result=>result.products.map(p=>[p.url,p.id,p.status])
+const identity=result=>result.products.map(p=>[p.url,p.id,p.sku,p.status])
 assert.deepEqual(identity(join(engines.map(p=>({...p,photos:[],thumbnail:''})))),identity(base))
 for(const item of pool){
  const url=base.redirects.get(item.url)
@@ -289,6 +305,12 @@ for(const item of pool){
  const result=join(updated)
  assert(result.products.some(p=>p.url===url&&p.id===offers.get(url)),url)
  assert(result.products.some(p=>p.url===item.url&&p.price===123456),item.url)
+ const main=result.products.find(p=>p.url===url),extra=result.products.find(p=>p.url===item.url)
+ assert.equal(main.sku,skuById.get(main.id))
+ assert.notEqual(main.sku,extra.sku)
+ const testRows=[main,extra].map(p=>[p.brand,p.fitments[0]?.model||p.models,p.code,'',p.url])
+ const lookup=create(testRows,{dvsProducts:[extra,main]})
+ for(const p of [main,extra])assert.deepEqual(lookup(p.sku).map(r=>r[4]),[p.url])
  assert(!result.redirects.has(item.url))
  const undo=join(updated.map(p=>p.id===item.id?item:p))
  assert.deepEqual(identity(undo),identity(base))
@@ -366,7 +388,7 @@ for(const p of db.products)for(const r of p.fitments){
 // The privacy guard must run before analytics, even for an incoming URL.
 const home=read('index.html')
 const scrub=home.match(/<script>\s*(\/\/ Remove personal search terms[\s\S]*?)<\/script>/)[1]
-for(const [q,kept] of [['+7 (999) 555-12-34',false],['ABC123456789DEF12',false],['JF011E',true],['Nissan Qashqai J11 MR20DD',true]]){
+for(const [q,kept] of [['+7 (999) 555-12-34',false],['ABC123456789DEF12',false],['ABC12-1234567',false],['test@example.invalid',false],['JF011E',true],['Nissan Qashqai J11 MR20DD',true]]){
  const url=new URL('https://example.test/?utm_source=test#catalog')
  url.searchParams.set('q',q)
  let actual=url
@@ -389,3 +411,60 @@ assert.equal(report.canonical['google/filtered/canonical'],1)
 assert.equal(report.sales['google/mobile/product_entry/vin/won'],1)
 assert.equal(report.sales['unknown/unknown/unknown/chat/lost'],1)
 assert(!/private|JF011E|local/.test(JSON.stringify(report)))
+
+// Every published make/model/code query must retain its own target, including direct offers.
+{
+ const rows=window.dvsRows.concat(window.dvsFitments)
+ const motor=create(rows)
+ assert(motor('BMW MINI/MINI Countryman F60 B38A15').some(r=>r[4].split('#')[0]==='bmw-b38a15.html'))
+ let paths=0
+ for(const [data,find] of [[rows,motor],[window.kppRows,create(window.kppRows)]]){
+  for(const [b,m,c,,file] of data){
+   const q=[b,m,c].join(' ')
+   assert(find(q).some(r=>r[4].split('#')[0]===file.split('#')[0]),q+' -> '+file)
+   paths++
+  }
+ }
+ for(const [left,right] of [['дизельный','дизель'],['бензиновый','бензин'],['электрический','электричество']])
+  assert.deepEqual(motor(left),motor(right))
+ const electric=new Set(base.products.filter(p=>p.fuel==='Электричество').map(p=>p.url))
+ const nonIce=new Set([...electric,...base.products.filter(p=>p.fuelCell).map(p=>p.url)])
+ const urls=rs=>new Set(rs.map(r=>r[4].split('#')[0]))
+ assert.deepEqual(urls(motor('электромотор')),electric)
+ assert.deepEqual(motor('двс'),motor('двигатели').filter(r=>!nonIce.has(r[4].split('#')[0])))
+ assert(urls(motor('Citroen электро')).has('citroen-em-100.html'))
+ assert(!urls(motor('Citroen ДВС')).has('citroen-em-100.html'))
+ assert(urls(motor('Citroen')).has('citroen-em-100.html'))
+ for(const q of ['Ford Focus II седан QQDB','Ford Focus II универсал QQDB'])assert(motor(q).some(r=>r[4]==='mp-1104.html'),q)
+ assert(!motor('Ford Focus II кабриолет QQDB').some(r=>r[4]==='mp-1104.html'))
+ for(const [make,model,code,sku] of window.dvsFitments){
+  const item=window.dvsStock.find(x=>x.id===sku)
+  assert(motor([make,model,code].join(' ')).some(r=>r[4]===item.url),sku+' '+model)
+ }
+ const css=read('assets/css/site.min.css')
+ assert(css.includes('.review-heading')&&css.includes('.compact-contact')&&css.includes('overflow-wrap:anywhere'))
+ assert.equal((home.match(/aria-label="5 из 5"/g)||[]).length,3)
+ assert(!home.includes('до 180 дней')&&!home.includes('3827485'))
+ for(const [file,budget] of [['index.html',180000],['dvigateli/index.html',260000],['dvigateli/marka-isuzu.html',135000]])
+  assert(Buffer.byteLength(read(file))<budget,'Over template budget '+file)
+ assert(require('node:zlib').gzipSync(read('assets/js/dvs-data.js')).length<125000,'Over search index budget')
+ for(const r of engines.flatMap(p=>p.fitments))assert(r.source||(r.sourceScope==='review'&&r.referenceOnly),r.model)
+ for(const p of base.products)assert(p.description?.trim(),p.id)
+ const redirects=new Map()
+ for(const line of read('_redirects').trim().split('\n')){
+  const [from,to,status]=line.split(/\s+/)
+  if(!from.startsWith('/dvigateli/')||from.endsWith('/index.html'))continue
+  assert(!redirects.has(from)&&status==='301',from)
+  redirects.set(from,to)
+ }
+ const map=read('sitemap.xml')
+ for(const [from,to] of redirects){
+  assert(!redirects.has(to)&&map.includes('agregatka77.ru'+to+'</loc>'),from)
+  assert(read(from.slice(1)).includes('content="0;url='+to.split('/').pop()+'"'),from)
+ }
+ for(const key of ['min=1','max=2','size=12','sort=cheap']){
+  const report=require('./measurements.cjs')({pages:[{url:'https://agregatka77.ru/dvigateli/?'+key,system:'google'}]})
+  assert.equal(report.canonical['google/filtered/unreported'],1,key)
+ }
+ console.log('Audit checks:',paths,'queries,',redirects.size,'single-hop redirects')
+}

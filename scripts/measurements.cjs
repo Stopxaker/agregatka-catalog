@@ -15,7 +15,7 @@ function inspect({pages=[],vitals=[],requests=[],outcomes=[]}){
  for(const {url,selected,system} of pages){
   const u=canonical(url)
   if(!u)continue
-  const type=['make','model','gen','q','code','scope','drive','engine','type','page'].some(k=>u.searchParams.has(k))
+  const type=['make','model','gen','q','code','scope','drive','engine','type','page','min','max','sort','size'].some(k=>u.searchParams.has(k))
    ? 'filtered' : u.search?'other_params':'plain'
   const choice=selected&&canonical(selected)
   const expected=u.pathname.replace(/^\/((?:dvigateli\/|kpp\/)?)index\.html$/,'/$1')

@@ -1,9 +1,21 @@
 (() => {
     const header = document.querySelector('header.sticky');
+    const pinned = () => {
+        if(header?.classList?.toggle && !header.querySelector?.('.compact-contact')?.contains(document.activeElement))
+            header.classList.toggle('is-compact', window.scrollY > 115);
+    };
+    window.addEventListener('scroll', pinned, {passive:true});
+    header?.addEventListener?.('focusout', () => requestAnimationFrame(pinned));
+    pinned();
     function measure() {
         const height = header && getComputedStyle(header).position === 'sticky'
             ? Math.ceil(header.getBoundingClientRect().height) : 0;
-        document.documentElement.style.setProperty('--header-offset', (height + 12) + 'px');
+        // The top row scrolls away, leaving navigation and contacts in reach.
+        const nav = header?.querySelector?.('.store-links');
+        const offset = height && nav && window.innerWidth <= 1250
+            ? Math.max(0, Math.round(nav.getBoundingClientRect().top - header.getBoundingClientRect().top)) : 0;
+        document.documentElement.style.setProperty('--collapse-top', -offset+'px');
+        document.documentElement.style.setProperty('--header-offset', (height - offset + 12) + 'px');
     }
     function anchor() {
         const hash = location.hash.slice(1);
@@ -67,7 +79,7 @@
     save();
     window.markCatalogSearch = () => { visit.search = true; save(); };
     window.leadAttribution = form => ({attribution:{...visit,sku:form?.dataset?.sku || sku}});
-    window.contactStats = () => ({template,device:device(),internal_search:visit.search===true,sku:sku||undefined});
+    window.contactStats = form => ({template,device:device(),internal_search:visit.search===true,sku:form?.dataset?.sku || sku || undefined});
     // Keep only numeric measurements and finite classifications. No entries, URLs or element selectors.
     document.addEventListener('DOMContentLoaded', () => {
         const vitals = window.webVitals;

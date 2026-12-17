@@ -1,6 +1,6 @@
 const { imageUrls } = require('./photos.cjs')
 const brandFile=b=>'marka-'+b.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
-module.exports=({brands,groups,fitments,byUrl,site,esc,dir,gear=false})=>{
+module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false})=>{
  const noun=gear?'КПП':'двигателя'
 
  const cta=`<section class="vin-box"><div><h2>Не знаете маркировку ${noun}?</h2><p>Укажите VIN или номер кузова. Сверим модификацию, комплектацию и наличие, уточним цену и доставку.</p></div><button onclick="openCallbackModal('Подбор ${noun} по VIN')">Подобрать по VIN</button></section>`
@@ -34,12 +34,19 @@ module.exports=({brands,groups,fitments,byUrl,site,esc,dir,gear=false})=>{
  if(item){
    const {name, crumbs, description} = productPage
    schema.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
-   const product={'@type':'Product',name,sku:item.id,model:item.code,description:item.description||description,url:site+path}
+   const product={'@type':'Product',name,sku:item.sku||item.id,model:item.code,description:item.description||description,url:site+path}
    if(gear){
      product.category='Коробки передач'
      product.additionalProperty=[['Тип КПП',item.summarySpec],['Привод',item.offerDrive||item.drives],['Двигатель',item.offerEngine||item.enginesLabel]].map(([name,value])=>({'@type':'PropertyValue',name,value}))
    }
-   if(item.manufacturerSource&&item.manufacturer)product.manufacturer={'@type':'Organization',name:item.manufacturer}
+   if(item.manufacturerSource&&item.manufacturer){
+    product.manufacturer={'@type':'Organization',name:item.manufacturer}
+    if(item.brandSource&&item.productBrand)product.brand={'@type':'Brand',name:item.productBrand}
+   }
+   if(!gear){
+    product.category=item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели'
+    product.additionalProperty=[['Маркировка',item.code],['Тип питания',item.fuel],['Исполнение',item.volume]].filter(([,v])=>v).map(([name,value])=>({'@type':'PropertyValue',name,value}))
+   }
    if(item.mpnSource&&item.mpn)product.mpn=item.mpn
    if(images.length)product.image=images
    if(item.price>0)product.offers={'@type':'Offer',price:item.price,priceCurrency:'RUB',url:site+path,itemCondition:'https://schema.org/UsedCondition'}
@@ -59,7 +66,9 @@ module.exports=({brands,groups,fitments,byUrl,site,esc,dir,gear=false})=>{
  if(schema.length)html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':schema}).replaceAll('<','\\u003c')+'</script></head>')
  return html
  }
+ const directTargets=new Set(gear?[]:[...searchRows,...fitments].filter(r=>!r[4].includes('#')).map(r=>r[0]+'|'+r[4]))
  function brandHref(make,file){
+  if(!gear)return file+(byUrl.get(file).hasOffer&&!directTargets.has(make+'|'+file)?'#fit-title':'')
   const reference=gear && byUrl.get(file).hasOffer && !groups.get(file).some(r=>r[0]===make&&r[8])
   return file+(reference?'#fit-title':'')
  }
@@ -69,7 +78,7 @@ module.exports=({brands,groups,fitments,byUrl,site,esc,dir,gear=false})=>{
  const cards=entries.map(([f,c])=>{
   const rows=[...(groups.get(f)||[]),...(direct.get(f)||[])]
   const models=new Set(rows.filter(r=>r[0]===b).map(r=>r[1]).filter(Boolean))
-  const label=[...models].join(', ')||byUrl.get(f)?.id||c
+  const label=[...models].join(', ')||byUrl.get(f)?.sku||byUrl.get(f)?.id||c
   return `<a href="${brandHref(b,f)}"><b>${esc(c)}</b><span>${esc(label)}</span></a>`
  }).join('')
  page(dir+brandFile(b),gear?'КПП '+b+' — коробки передач по модели и двигателю':'Двигатели '+b+' — модели и коды ДВС','Подбор '+noun+' '+b+(gear?' по двигателю, приводу и поколению автомобиля.':' по поколению автомобиля и маркировке.')+' Проверка по VIN перед заказом.',`<main>${catalog(false,b)}<section class="brand-page"><h2 class="text-xl font-bold">Маркировки и артикулы ${esc(b)}</h2><div class="brand-cards">${cards}</div>${cta}</section></main>`,{search:true})

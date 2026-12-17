@@ -7,7 +7,9 @@
 <title>e.GO — модели и двигатели | Agregatka</title><meta name="description" content="e.GO · поколения и модификации"><link rel="canonical" href="https://agregatka77.ru/spravochnik/46.html"><meta property="og:type" content="website"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="e.GO — модели и двигатели | Agregatka"><meta property="og:description" content="e.GO · поколения и модификации"><meta property="og:url" content="https://agregatka77.ru/spravochnik/46.html">    <script>
         // Remove personal search terms before analytics or navigation requests.
         window.privateTerm = function(value) {
-            const flat = String(value).toUpperCase().replace(/[\s()+.\u2010-\u2015-]/g, '');
+            const q = String(value).normalize('NFKC').toUpperCase();
+            if (/@|%40|(?:^|[^A-Z0-9])[A-Z0-9]{2,9}[\s\u2010-\u2015-]+\d{6,9}(?!\d)/.test(q)) return true;
+            const flat = q.toUpperCase().replace(/[\s()+.\u2010-\u2015-]/g, '');
             return /[A-HJ-NPR-Z0-9]{13}\d{4}/.test(flat) || /[A-HJ-NPR-Z0-9]{17}/.test(String(value).toUpperCase()) || /\d{10,}/.test(flat);
         };
         (function() {
@@ -34,16 +36,15 @@
             }
         }, true);
         document.addEventListener('agregatka:lead-success',function(event){
-            if (event.target.matches('form[data-lead-form]')) ym(114954399,'reachGoal','lead_submit_success',{form:event.target.id==='vinRequestForm'?'vin':'callback',stage:'accepted',source:event.target.dataset.openedFrom||'inline',...window.contactStats?.()});
+            if (event.target.matches('form[data-lead-form]')) ym(114954399,'reachGoal','lead_submit_success',{form:event.target.id==='vinRequestForm'?'vin':'callback',stage:'accepted',source:event.target.dataset.openedFrom||'inline',...window.contactStats?.(event.target)});
         });
     </script>
     <!-- /Yandex.Metrika counter -->
 
 
-<meta property="og:image" content="https://agregatka77.ru/assets/images/share-home.jpg"><meta property="og:image:alt" content="Agregatka — двигатели и КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Справочник автомобилей","item":"https://agregatka77.ru/spravochnik/index.html"},{"@type":"ListItem","position":3,"name":"e.GO — модели и двигатели","item":"https://agregatka77.ru/spravochnik/46.html"}]},{"@type":"CollectionPage","name":"e.GO — модели и двигатели","url":"https://agregatka77.ru/spravochnik/46.html","inLanguage":"ru-RU"}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=d45b2b6a9c"></head>
+<meta property="og:image" content="https://agregatka77.ru/assets/images/share-home.jpg"><meta property="og:image:alt" content="Agregatka — двигатели и КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Справочник автомобилей","item":"https://agregatka77.ru/spravochnik/index.html"},{"@type":"ListItem","position":3,"name":"e.GO — модели и двигатели","item":"https://agregatka77.ru/spravochnik/46.html"}]},{"@type":"CollectionPage","name":"e.GO — модели и двигатели","url":"https://agregatka77.ru/spravochnik/46.html","inLanguage":"ru-RU"}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=d476be559a"></head>
 <body data-page="guide" class="antialiased selection:bg-[#2563EB] selection:text-white"><a class="skip-main" href="#main-content">К содержимому</a>
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
-    <noscript><img class="analytics-fallback" src="https://top-fwz1.mail.ru/counter?id=3827485;js=na" width="1" height="1" alt=""></noscript>
 
     <!-- Top Bar / Header -->
     <header class="sticky top-0 z-40 border-b border-slate-200 bg-[#EDF0F4]/90 backdrop-blur-md">
@@ -84,6 +85,10 @@
                 <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#2563EB] px-2 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]">MAX</a>
             </div>
         </div>
+        <div class="compact-contact">
+            <a href="tel:+79850461219">+7 (985) 046-12-19</a>
+            <button type="button" onclick="openCallbackModal('Подбор по VIN')" data-vk-click-goal="vin_pick_click">Подбор по VIN</button>
+        </div>
     </header>
 <main id="main-content" tabindex="-1" class="guide-index max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]"><a href="../dvigateli/#catalog"><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Каталог двигателей</a><h1 class="text-3xl font-bold my-6">e.GO</h1><a href="index.html">Все марки</a><details class="border-b py-3"><summary class="font-bold cursor-pointer">E.WAVE X</summary><details id="g-1978" class="p-3"><summary>E.WAVE X</summary><p>44 kW Electric · <a href="../#engine-request=engine-request=e.GO+E.WAVE+X&amp;generation=g-1978&amp;variant=44+kW+Electric">Подобрать по VIN</a></p></details></details><details class="border-b py-3"><summary class="font-bold cursor-pointer">LIFE</summary><details id="g-1979" class="p-3"><summary>LIFE</summary><p>Electric · <a href="../#engine-request=engine-request=e.GO+LIFE&amp;generation=g-1979&amp;variant=Electric">Подобрать по VIN</a></p></details></details><details class="border-b py-3"><summary class="font-bold cursor-pointer">LIFE FIRST EDITION</summary><details id="g-1980" class="p-3"><summary>LIFE FIRST EDITION</summary><p>53 kW Electric · <a href="../#engine-request=engine-request=e.GO+LIFE+FIRST+EDITION&amp;generation=g-1980&amp;variant=53+kW+Electric">Подобрать по VIN</a></p><p>57 kW Electric · <a href="../#engine-request=engine-request=e.GO+LIFE+FIRST+EDITION&amp;generation=g-1980&amp;variant=57+kW+Electric">Подобрать по VIN</a></p><p>41 kW Electric · <a href="../#engine-request=engine-request=e.GO+LIFE+FIRST+EDITION&amp;generation=g-1980&amp;variant=41+kW+Electric">Подобрать по VIN</a></p><p>75 kW Electric · <a href="../#engine-request=engine-request=e.GO+LIFE+FIRST+EDITION&amp;generation=g-1980&amp;variant=75+kW+Electric">Подобрать по VIN</a></p></details></details><p class="mt-6">Справочник моделей · <a href="https://github.com/gor3a/vehicle-makes-models">vehicle-makes-models</a>, autoevolution.com · <a href="../assets/vehicles/LICENSE-DATA.txt">ODbL 1.0</a> · <a href="../assets/vehicles/index.json">JSON</a></p><script>const target=document.getElementById(location.hash.slice(1));if(target?.matches("details")){target.parentElement.open=true;target.open=true;target.scrollIntoView()}</script></main>
     <!-- Footer -->
@@ -98,7 +103,7 @@
                 <nav class="flex flex-wrap gap-6">
                     <a href="../dvigateli/#catalog" class="hover:text-[#142338] transition">Каталог ДВС</a>
                     <a href="../kpp/#catalog" class="hover:text-[#142338] transition">Каталог КПП</a>
-                    <a href="../#diagnostics" class="hover:text-[#142338] transition">Гарантия до 180 дней</a>
+                    <a href="../#diagnostics" class="hover:text-[#142338] transition">Условия гарантии</a>
                     <a href="../dostavka.html" class="hover:text-[#142338] transition">Доставка и оплата</a>
                 </nav>
                 <div class="grid w-full grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
@@ -188,6 +193,6 @@
         </div>
     </div>
 
-    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=564d4e096b"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=65bb147a7b"></script><script src="../assets/js/lead-captcha.js?v=eb20f4f956"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=b90ec62c77"></script><script src="../assets/js/requests.js?v=ee7e2c35a6"></script>
+    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=79fa0ab1b1"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=65bb147a7b"></script><script src="../assets/js/lead-captcha.js?v=f3b7e588e5"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=8052df65f3"></script><script src="../assets/js/requests.js?v=7da797366f"></script>
 </body>
 </html>

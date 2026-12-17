@@ -39,7 +39,11 @@ for(const r of rows){
 }
 const {stock,products,byUrl,templates}=require('./cards.cjs')(esc,items)
 // Reference-only hits link to the compatibility section, not the offer.
-const searchRows=rows.map(r=>byUrl.get(r[4]).offerModels?[...r.slice(0,4),r[4]+'#fit-title']:r)
+const searchRows=rows.map(r=>{
+ const item=byUrl.get(r[4])
+ const reference=item.offerModels || (item.hasOffer && item.offerMake && item.offerMake!==r[0] && !item.additionalOfferMakes?.includes(r[0]))
+ return reference ? [...r.slice(0,4),r[4]+'#fit-title'] : r
+})
 const fitments=require('./fitments.cjs')(rows,stock)
 const kppDir='kpp/'
 fs.mkdirSync(kppDir,{recursive:true})
@@ -47,8 +51,8 @@ const gears=require('./transmissions.cjs')(db.products.filter(p=>p.type==='trans
 save('assets/js/kpp-data.js','window.kppProducts='+JSON.stringify(gears.index)+';window.kppRows='+JSON.stringify(gears.rows)+';')
 const searchData={
  dvsRows:searchRows,
- dvsProducts:products.map(({id,url,price,status,mileage,hasOffer,displayName,summarySpec,code,files,brand,fuel})=>
-   ({id,url,price,status,mileage,displayName,summarySpec,fuel:fuel||undefined,searchTitle:brand.includes(" / ") ? (displayName||"Двигатель "+brand+" "+code) : undefined,...(hasOffer?{hasOffer,code,files}:{})})),
+ dvsProducts:products.map(({id,url,price,status,mileage,hasOffer,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,code,files,brand,fuel})=>
+   ({id,url,price,status,mileage,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,fuel:fuel||undefined,searchTitle:brand.includes(" / ") ? (displayName||"Двигатель "+brand+" "+code) : undefined,...(hasOffer?{hasOffer,code,files}:{})})),
  dvsFitments:fitments
 }
 save('assets/js/dvs-data.js',Object.entries(searchData).map(([name,value])=>'window.'+name+'='+JSON.stringify(value)+';').join('')+

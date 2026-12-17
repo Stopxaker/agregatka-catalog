@@ -20,6 +20,9 @@ for(const [folder,items,rows] of [['dvigateli',window.dvsProducts,window.dvsRows
 }
 const {inModel}=require('./guide-links.cjs')
 for(const [make,label,model,expected] of [
+ ['Mazda','2 DE','2 / Demio',true],['Mazda','Demio DY','2 / Demio',true],
+ ['Mazda','Axela BL','3 / Axela',true],['Mazda','3 BK','3 / Axela',true],
+ ['Mazda','Axela BL','2 / Demio',false],['Mazda','3 MPS BK','3 / Axela',false],
  ['Nissan','Rogue Sport J11','Rogue',false],['Nissan','Almera Tino V10','Almera',false],
  ['Toyota','Corolla Cross XG10','Corolla',false],['Opel','Astra H','Astra',true],
  ['Nissan','Serena C26','Serena',true],['Nissan','Qashqai+2 JJ10','Qashqai',false]
@@ -43,6 +46,239 @@ for(const code of ['EP6','DCBE','198A4000','CNKA','CUPA','A25A-FXS']){
 assert(base.products.some(p=>p.code==='M16A'&&p.brand.includes('Suzuki')&&p.brand.includes('Fiat')))
 for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
  assert(base.products.some(p=>p.code.toUpperCase()===code),code)
+// Toyota Aygo X shares the 1KR-FE listing. Keep old URLs out of the index.
+{
+ const old='toyota-1kr-fe2.html',page='dvs-1kr-fe.html'
+ const find=create(window.dvsRows.concat(window.dvsFitments))
+ const urls=q=>[...new Set(find(q).map(r=>r[4].split('#')[0]))]
+ assert.equal(base.redirects.get(old),page)
+ assert(read('_redirects').includes('/dvigateli/'+old+' /dvigateli/'+page+' 301'))
+ assert(read('dvigateli/'+old).includes('content="0;url='+page+'"'))
+ assert(!read('sitemap.xml').includes('/'+old+'</loc>'))
+ assert(!window.dvsRows.some(r=>r[2]==='1KR-FE2'||r[4]===old))
+ for(const q of ['1KR-FE2','1krfe','DVS-TOYOTA-1KR-FE2','Aygo X KGB70','Тойота Пассо M700A','Дайхатсу Бун M700S','Субару Джасти M910F','Peugeot 108 1KR-FE','Citroën C1 1KR-FE'])
+  assert.deepEqual(urls(q),[page],q)
+ for(const q of ['Toyota M700S 1KR-FE','Daihatsu M700A 1KR-FE','Toyota RAV4 XA40 A25A-FXS','RAV4 XA50 M20A-FXS','RAV4 XA30 1AD-FTV','Avensis T250 2AZ-FE','Avensis T250 1AZ-FE','bZ4X AWD XEAM10','bZ4X FWD YEAM15','C-HR AX50','GR86 FA20','GT86 FA24','Lexus IS 220d 2AD-FTV'])
+  assert.deepEqual(urls(q),[],q)
+ for(const [q,code] of [
+  ['Тойота Рав4 XA40 гибрид','2AR-FXE'],['Тойота Приус ZVW60','2ZR-FXE'],['Лексус NX 300h','2AR-FXE'],
+  ['Landy ZWR90C','2ZR-FXE'],['C-HR MAXH21','M20A-FXS (PHEV)'],['C-HR ZYX20','2ZR-FXE'],
+  ['Солтерра YEAM15X','1YM'],['bZ4X XEAM10','1XM'],['Ленд Крузер Прадо J150 2.8','1GD-FTV'],
+  ['Toyota Supra 3.0','B58B30'],['Subaru BRZ ZC6','4U-GSE'],['Subaru BRZ ZD8','FA24']
+ ])assert.deepEqual([...new Set(find(q).map(r=>r[2]))],[code],q)
+ const guide=read('spravochnik/150.html')
+ for(const [model,url] of [['Aygo X',page],['GR Supra','dvs-b48b20.html'],['GR 86','toyota-fa24.html'],['GT 86','toyota-4u-gse.html'],['Land Cruiser / Prado','toyota-1gd-ftv.html']]){
+  const section=guide.split('>'+model+'</summary>')[1]?.split('<details')[0]
+  assert(section?.includes('../dvigateli/'+url),model)
+ }
+}
+// P300e is a vehicle designation. The combustion engine depends on the model.
+{
+ const find=create(window.dvsRows.concat(window.dvsFitments))
+ const codes=query=>[...new Set(find(query,'Land Rover').map(r=>r[2]))]
+ for(const q of ['Discovery Sport P300e','Evoque P270e','PT153 1.5','AJ20P3 1,5л','DVS-LAND-ROVER-PT153'])
+  assert.deepEqual(codes(q),['PT153'],q)
+ for(const q of ['Defender P300e','Range Rover L405 P400e','Velar P400e','PT204 2,0','AJ20P4 2.0L'])
+  assert.deepEqual(codes(q),['PT204'],q)
+ for(const q of ['PT153 2.0','PT204 1,5','PT153 Defender','PT204 Evoque P300e','PT204 Discovery Sport PHEV'])
+  assert.deepEqual(codes(q),[],q)
+ assert.deepEqual(codes('204PT'),['204PT'])
+ const previous='land-rover-pt204-phev.html',current='land-rover-pt153.html'
+ assert.equal(base.redirects.get(previous),current)
+ assert(!window.dvsRows.some(r=>r[2]==='PT204-PHEV'||r[4]===previous))
+ assert(read('dvigateli/'+previous).includes('content="0;url='+current+'"'))
+ const sitemap=read('sitemap.xml')
+ assert(sitemap.includes('/'+current+'</loc>')&&!sitemap.includes('/'+previous+'</loc>'))
+}
+{
+ const find=create(window.dvsRows.concat(window.dvsFitments))
+ const page='mazda-zy-ve.html'
+ const models=q=>find(q,'Mazda').filter(r=>r[4]===page).map(r=>r[1])
+ for(const [q,model] of [
+  ['ZYVE BK5P','Axela BK'],['Аксела BL5FW','Axela BL'],['ZY-VE BL5FP','Axela BL'],
+  ['Демио DY5R','Demio DY'],['ZYVE DY5W','Demio DY'],['DE5FS 1.5','Demio DE'],
+  ['Вериса DC5R','Verisa DC'],['ZYVE DC5W','Verisa DC']
+ ])assert.deepEqual(models(q),[model],q)
+ for(const q of ['Axela DE5FS','Demio BL5FW','ZY-VE 1.3'])assert.deepEqual(models(q),[],q)
+ const guide=read('spravochnik/94.html')
+ for(const name of ['2 / Demio','3 / Axela','Verisa']){
+  const section=guide.split('>'+name+'</summary>')[1]?.split('<details')[0]
+  assert(section?.includes('../dvigateli/'+page),name)
+ }
+}
+{
+ const find=create(window.dvsRows.concat(window.dvsFitments))
+ const page='nissan-vq25de.html'
+ const applications=(q,brand)=>find(q,brand).filter(r=>r[4]===page).map(r=>r[1])
+ for(const [q,make,model] of [
+  ['Теана J32 2.5 V6','Nissan','Teana J32'],['Цефиро WPA32','Nissan','Cefiro Wagon WA32'],
+  ['Элгранд MNE51','Nissan','Elgrand E51'],['Фуга 250GT','Nissan','Fuga Y50'],
+  ['Самсунг SM525V','Renault Samsung','SM5 KPQ'],['СМ7 L47','Renault Samsung','SM7 L47'],
+  ['Галю J32','Mitsuoka','Galue J32']
+ ])assert.deepEqual(applications(q,make),[model],q)
+ for(const q of ['Teana J32 4WD','TNJ32','Cefiro A33','Fuga Y51','SM7 EX2','VQ25HR','VQ25DD','QR25DE'])
+  assert.deepEqual(applications(q),[],q)
+ assert(find('Teana J32 4WD','Nissan').some(r=>r[2]==='QR25DE'))
+ assert(!applications('VQ25DE','Infiniti').length)
+ assert(read('spravochnik/105.html').includes('../dvigateli/'+page))
+ const samsung=read('spravochnik/132.html')
+ for(const name of ['SM 5','SM 7']){
+  const section=samsung.split('>'+name+'</summary>')[1]?.split('<details')[0]
+  assert(section?.includes('../dvigateli/'+page),name)
+ }
+ assert(!inModel('Renault Samsung','SM7 L47','SM 5'))
+ const qr=base.products.find(p=>p.id==='DV-QR25DE')
+ assert(read('dvigateli/'+page).includes('href="'+qr.url+'"'))
+ assert(read('dvigateli/'+qr.url).includes('href="'+page+'"'))
+}
+{
+ const find=create(window.dvsRows.concat(window.dvsFitments))
+ for(const [make,q,code,model] of [
+  ['Nissan','Кубик YGZ11','HR15DE','Cube Cubic Z11'],
+  ['Nissan','Ноут E12 DIG-S','HR12DDR','Note E12'],
+  ['Nissan','Мурано Z51 3.5','VQ35DE','Murano Z51'],
+  ['Nissan','Патрол Y62','VQ40DE','Patrol Y62'],
+  ['Nissan','Лиф AZE0','EM57','Leaf AZE0'],
+  ['Nissan','Серена HC27 e-POWER','EM57','Serena C27'],
+  ['Nissan','Микра HR09DET','H4Bt','Micra K14'],
+  ['Nissan','Таунстар XFK EV','5AQ 60','Townstar NFK'],
+  ['Nissan','Таунстар DIG-T','H5H E4','Townstar NFK'],
+  ['Nissan','Примастар X83 1.9','F9Q','Primastar X83'],
+  ['Mazda','Фамилия Y12 1.5','HR15DE','Familia Van Y12'],
+  ['Datsun','GO+','HR12DE','GO+ I']
+ ])assert(find(q,make).some(r=>r[2]===code && r[1]===model),make+' '+q)
+ for(const p of base.products.filter(p=>p.fuel==='Электричество')){
+  const html=read('dvigateli/'+p.url)
+  assert(!html.includes('<dt>Компрессия</dt>') && !html.includes('Характеристики ДВС'),p.code)
+ }
+ for(const sku of ['DVS-ALFA-ROMEO-939A-000','DVS-ALFA-ROMEO-939A000']){
+  const page=window.dvsProducts.find(p=>p.id===sku).url
+  assert.deepEqual([...new Set(find(sku.toLowerCase()).map(r=>r[4]))],[page])
+ }
+ for(const name of ['DVS-NISSAN-YD22DDT','YD22DDT','Ниссан Альмера YD22DDT'])
+  assert.deepEqual([...new Set(find(name).map(r=>r[2]))],['YD22DDT'],name)
+ assert(find('YD22DDT').length)
+ assert(find('YD22DDTi').some(r=>r[2]==='YD22DDTi'))
+ for(const q of ['Ariya EM57','Leaf ZE0','Leaf E12 EM57','Note E13 EM57','Townstar JE0','Serena C28 HR12DE'])
+  assert(!find(q,'Nissan').length,q)
+ for(const [label,model] of [['Frontier D40','Navara / Frontier'],['Tiida C11','Tiida / Versa'],['Pulsar C13','Almera / Pulsar']])
+  assert(inModel('Nissan',label,model),label)
+ assert(!inModel('Nissan','Almera Classic B10','Almera / Pulsar'))
+ for(const p of base.products.filter(p=>p.offerMake && join.hasOffer(p))){
+  const rows=window.dvsRows.filter(r=>r[4].split('#')[0]===p.url)
+  const makes=[p.offerMake,...p.additionalOfferMakes||[]]
+  for(const make of makes)assert(rows.some(r=>r[0]===make),p.code+' '+make)
+  for(const row of rows)assert.equal(row[4].endsWith('#fit-title'),!makes.includes(row[0]),p.code+' '+row[0])
+ }
+}
+{
+ const find=create(window.dvsRows.concat(window.dvsFitments))
+ const mitsubishi=q=>[...new Set(find(q,'Mitsubishi').map(r=>r[2]))]
+ for(const [q,code] of [
+  ['Дигнити VQ35HR','VQ35HR'],['Лансер Эволюшн X','4B11T'],['Лансер Эво 9','4G63T'],['Паджеро 4 V93W','6G72'],['Спейс Стар A05A','3A90'],['Space Star A03A','3A92'],['Кольт M134.910','3A91'],['Colt M135.930','4A90'],
+  ['Лансер CS3W','4G18'],['Лансер Эволюшн CT9A','4G63T'],['Эволюшн CZ4A','4B11T'],
+  ['Делика D5 CV4W','4B11'],['Делика CV2W','4J11'],['Галант Фортис CY3A','4B10'],
+  ['Паджеро V64W','4D56'],['Паджеро Спорт 3.2','4M41'],['eK Space B11A','3B20'],
+  ['Эклипс Кросс GL3W','4B12'],['i-MiEV HA3W','Y4F1'],['Лансер Карго CVAY12','CR12DE']
+ ])assert.deepEqual(mitsubishi(q),[code],q)
+ for(const q of ['Space Star 3B20','Space Star 3A91','Space Star A05A 3A92','Lancer Evolution X 4G63T','Lancer Evolution CZ4A 4G63T','Lancer 10 4G18','Паджеро 3 4N15','Lancer 4G18 VIII','ASX 4B11T','Colt 3A90'])
+  assert.deepEqual(mitsubishi(q),[],q)
+ for(const [label,model] of [['L200 IV','L 200'],['Airtrek CU2W','Outlander / Airtrek'],['RVR GA3W','ASX / RVR / Outlander Sport'],['3000GT Z16','3000 GT'],['Pajero iO','Pajero Pinin / Shogun Pinin / Montero iO']])
+  assert(inModel('Mitsubishi',label,model),label)
+ assert(!inModel('Mitsubishi','Pajero Sport KS','Pajero'))
+ assert(!inModel('Mitsubishi','Outlander Sport GA','Outlander / Airtrek'))
+ for(const [alias,page] of [['mitsubishi-m134-910.html','mitsubishi-3a91.html'],['mitsubishi-m135-930.html','mitsubishi-4a90.html']]){
+  assert.equal(base.redirects.get(alias),page)
+  assert(!read('sitemap.xml').includes('/'+alias+'</loc>'))
+  assert(read('dvigateli/'+alias).includes('content="0;url='+page+'"'))
+ }
+}
+{
+ const find=create(window.dvsRows.concat(window.dvsFitments))
+ const unique=(q,b='Ford')=>[...new Set(find(q,b).map(r=>r[2]))]
+ for(const [q,code] of [
+  ['Форд Ка FD4','169A1000'],['Ka RU8 BAAA','169A1000'],['Ка 2 169A1.000','169A1000'],
+  ['Фиеста 1.25','SNJA'],['Фиеста 1,25','SNJA'],['Фокус 3 SFDB','SFDB'],['Мондео IV HUBA','HUBA'],['Фиеста 6 SFJA','SFJA'],
+  ['Галакси 1 AFN','AFN'],['Куга 2 TXDA','TXDA'],['Эверест 3.2','Duratorq-3.2-TDCi'],
+  ['Focus 2 HYDA','HYDA'],['Гранд С-Макс XWDB','XWDB'],['Пума ST 1.5 YZJA-PUMA','YZJA-PUMA']
+ ])assert.deepEqual(unique(q),[code],q)
+ assert.deepEqual(unique('Форд Ка+').sort(),['B2KA','YSKD'])
+ assert.deepEqual(unique('Ford Ka').sort(),['169A1000','JAJA'])
+ for(const q of ['Ka RU8 199A3000','Фокус 4 TXDA','Fiesta 1.5 SFJA','Puma XWDB','Focus 3 HYDA','Kuga III M8MA','Focus III HJBA','Galaxy HUWA'])
+  assert.deepEqual(unique(q),[],q)
+ unique('Ford Ka')
+ assert.deepEqual(unique('Ford Ka+').sort(),['B2KA','YSKD'])
+ unique('Фиеста 1.2')
+ assert.deepEqual(unique('Фиеста 1.25'),['SNJA'])
+ for(const id of ['FD4','BAAA','169A1000'])assert(find('','Ford','Ka RU8',id).some(r=>r[2]==='169A1000'),id)
+ for(const [brand,q,code] of [['Fiat','Panda 169','169A1000'],['Fiat','500 312','169A1000'],['Seat','Alhambra 7M','AFN'],['VW','Sharan I','1Z']])
+  assert(unique(q,brand).includes(code),q)
+ assert.equal(base.redirects.get('ford-199a3000.html'),'ford-169a1000.html')
+ assert(!inModel('Ford','Capri EV','Capri'))
+ for(const [label,model] of [['Capri EV','Capri SUV'],['Fusion JU2','Fusion European'],['Focus ST DYB','Focus ST'],['Ranger Raptor III','Raptor Ranger']])
+  assert(inModel('Ford',label,model),label)
+}
+{
+ const find=create(window.dvsRows.concat(window.dvsFitments))
+ const unique=q=>[...new Set(find(q,'Audi').map(r=>r[2]))]
+ for(const [q,code] of [
+  ['Ауди А3 8P BSE','BSE'],['A3 8P BZB','BZB'],['A4 B5 AWT','AWT'],['A4 B5 AFN','AFN'],
+  ['A3 8L ASZ','ASZ'],['A4 B6 2,0 AWA','AWA'],['S4 B7 BBK','BBK'],['RS 4 B8 CFSA','CFSA'],
+  ['RS5 CFSA','CFSA'],['Ку 7 4M CVZA','CVZA'],['Ауди Ку5 CTBA','CTBA'],['A3 8Y DGEA','DGEA'],
+  ['РС 3 8V CZGB','CZGB'],['RS Q3 8U CTSA','CTSA'],['TT RS CEPB','CEPB'],['Q6 е-трон 285','Audi-Q6ET-285']
+ ])assert.deepEqual(unique(q),[code],q)
+ for(const q of ['A3 8L BSE','A4 B7 BSE','A3 8L AFN','A1 8X CAVE','A4 B7 BMP','A4 B6 BBK',
+  'S4 B8 CFSA','Q7 CZAC','TT 8J CCZB','S3 8V CZGB','A6 C7 CNCD','S5 CFSA','A4 1.8 AWA'])
+  assert.deepEqual(unique(q),[],q)
+ for(const [label,name] of [['RS4 B8','RS 4 Avant'],['Q6 e-tron J3','Q6'],['S8 D4','S8 Plus'],['RS3 8Y','RS 3']])
+  assert(inModel('Audi',label,name),name)
+ assert(!inModel('Audi','RS4 B8','S4'))
+}
+{
+ const search=create(window.dvsRows.concat(window.dvsFitments))
+ const unique=q=>[...new Set(search(q,'BMW').map(r=>r[2]))]
+ for(const [q,code] of [
+  ['БМВ 3 серия F30 318i','B38B15'],['BMW 3 Series F30 320i N20B20A','N20B20A'],
+  ['BMW M550d F10','N57D30S1'],['M550d G30','B57D30'],['X3 M F97','S58B30'],
+  ['БМВ Х5 М F85','S63B44'],['М8 F92','S63B44T4'],['iX I20','BMW-Gen5-Dual'],
+  ['iX3 G08','BMW-Gen5-Single'],['BMW X1 F48 B48A20','B48A20'],['X2 F39 18i','B38A15M1'],
+  ['F87 Competition','S55B30'],['Z3 M E36/8 S54B32','S54B32'],['BMW i3 IB1P25B','BMW-i3-eDrive']
+ ])assert.deepEqual(unique(q),[code],q)
+ for(const q of ['M3 G20','X3 F97','X5 M E53','X3 G08','G30 N57D30S1','M8 G15','E65 N74B60',
+  'F48 B48B20','F45 B38B15','F40 B47D20','X1 E84 N13B16','iX I20 Gen5-Single'])
+  assert.deepEqual(unique(q),[],q)
+ for(const [label,name] of [['1er F20','1 Series'],['2er F45','2 Series Active Tourer'],
+  ['2er F46','2 Series Gran Tourer'],['4er F36','4 Series Gran'],['M8 F93','M8 Gran']])
+  assert(inModel('BMW',label,name),name)
+ assert(!inModel('BMW','M3 E90','3 Series'))
+ assert(!inModel('BMW','2er F44','2 Series Active Tourer'))
+ assert(!inModel('BMW','M2 F87','M2 CS','базовая версия'))
+}
+{
+ const search=create(window.dvsRows.concat(window.dvsFitments))
+ const unique=(q,b='Audi')=>[...new Set(search(q,b).map(r=>r[2]))]
+ assert(!inModel('Audi','A6 C7','A6 Avant','седан 4G25CA, Северная Америка'))
+ assert(inModel('Audi','A6 C7','A6','седан 4G25CA, Северная Америка'))
+ assert(inModel('VW','Golf VIII','Golf R','Golf R 20 Years 4Motion'))
+ assert(!inModel('VW','Golf VIII','Golf R','GTD'))
+ assert(inModel('Seat','Leon 1M','Leon Cupra R','Cupra R'))
+ for(const [old,page] of [
+  ['audi-dkzf-150.html','dvs-dkza.html'],['audi-awx-176.html','audi-awx.html'],
+  ['audi-dnxb.html','vw-dxnb.html'],['audi-cxza.html','vw-cxxa.html'],
+  ['audi-dhnf.html','vw-dnnf.html'],['audi-ctga-w12.html','audi-ctga.html']
+ ])assert.equal(base.redirects.get(old),page,old)
+ for(const [q,code,brand] of [
+  ['A3 8P 1.4 CMSA','CMSA'],['A6 C5 1.9 AWX','AWX'],['Q3 F3 DXNB','DXNB'],
+  ['SQ7 DCUE','DCUE'],['RS4 B9 DECC','DECC'],['RS7 DJPB','DJPB'],['SQ8 DHVA','DHVA'],
+  ['Q5 8R CPNB','CPNB'],['A5 8F CDHB','CDHB'],['Q3 Sportback DTHA','DTHA'],
+  ['A8 D4 CTGA','CTGA'],['TT 8N BAM','BAM'],['A7 4K DTPA','DTPA'],
+  ['Golf VIII DNNF','DNNF','VW'],['Octavia 5E CXXA','CXXA','Skoda'],
+  ['Leon 5F CXXA','CXXA','Seat'],['CXZA','CXZA','Porsche']
+ ])assert.deepEqual(unique(q,brand),[code],q)
+ for(const q of ['A1 CXXA','A3 DNNF','R8 CMSA','TT AWX','A8 6.3 CTGA','S6 DECC','RS6 DCUE',
+  'S8 DHVA','A6 3.0 DTHA','RS4 DXNB','A3 8Y DKZA','A5 8T CVMD','S6 DTPA','RS Q8 DJPB','A5 DKWB'])
+  assert.deepEqual(unique(q),[],q)
+}
 const offers=new Map(base.products.filter(join.hasOffer).map(p=>[p.url,p.id]))
 const pool=engines.filter(x=>!join.hasOffer(x)&&offers.has(base.redirects.get(x.url)))
 const identity=result=>result.products.map(p=>[p.url,p.id,p.status])

@@ -21,10 +21,11 @@ for(const {name,file,data} of refs){
  const index=byBrand.get(make)||[]
  let body=anchor('index.html','Все марки')
  for(const [model,list] of Map.groupBy(cars,r=>r[0])){
- const matches=index.filter(r=>inModel(make,r[1],model))
+ // Offer rows follow reference rows. Keep their SKU when both lead to one page.
+ const matches=new Map(index.filter(r=>inModel(make,r[1],model,r[5]||r[3])).map(r=>[r[4],r]))
  const boxes=(gearByBrand.get(make)||[]).filter(r=>inModel(make,r[1],model))
  body+=`<details class="border-b py-3"><summary class="font-bold cursor-pointer">${esc(model)}</summary>`
- if(matches.length)body+='<p>По модели, проверьте поколение и VIN</p><div class="flex gap-3 flex-wrap">'+[...new Set(matches.map(r=>anchor('../dvigateli/'+r[4],r[2]+(r[3]?.match(/^(MP|DV)-/)?' · '+r[3]:''))))].join('')+'</div>'
+ if(matches.size)body+='<p>По модели, проверьте поколение и VIN</p><div class="flex gap-3 flex-wrap">'+[...matches.values()].map(r=>anchor('../dvigateli/'+r[4],r[2]+(r[3]?.match(/^(MP|DV)-/)?' · '+r[3]:''))).join('')+'</div>'
  if(boxes.length)body+='<p>КПП по модели. Сверьте поколение, двигатель и привод по VIN.</p><div class="flex gap-3 flex-wrap">'+
   [...new Set(boxes.map(r=>anchor('../kpp/'+r[4]+'#fit-title',[r[2],r[1],r[5],r[6]].join(' · '))))].join(' ')+'</div>'
  for(const [gen,variants] of Map.groupBy(list,r=>r[1])){

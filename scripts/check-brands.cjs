@@ -52,6 +52,18 @@ for(const model of ['Qashqai','X-Trail','Serena','Sentra','Teana','Altima','Kick
 assert(guideEngines(143,'Landy').includes('../dvigateli/nissan-mr20dd.html'))
 assert(!guideEngines(105,'Rogue Sport').includes('../dvigateli/dv-qr25de.html'))
 
+for(const [file,model,expected] of [
+ [81,'Freelander',['dv-204pt.html']],[81,'Range Rover Evoque',['dv-204pt.html','land-rover-pt204.html']],
+ [81,'Range Rover Velar',['land-rover-pt204.html']],[71,'XJ',['dv-204pt.html']],
+ [71,'XE',['dv-204pt.html','land-rover-pt204.html']],[71,'XF Sportbrake',['land-rover-pt204.html']]
+]){
+ const section=guideEngines(file,model)
+ for(const target of ['dv-204pt.html','land-rover-pt204.html']){
+  const count=section.split('href="../dvigateli/'+target+'"').length-1
+  assert.equal(count,Number(expected.includes(target)),model+' '+target)
+ }
+}
+
 const infiniti=rows.filter(r=>r[0]==='Infiniti')
 const search=require('../assets/js/dvs-search.js')(rows)
 assert.deepEqual(new Set(infiniti.map(r=>r[2])),new Set(['VQ35DE','VQ35HR','VQ37VHR','K9K','V9X','HR16DE','MR16DDT']))

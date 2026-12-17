@@ -19,8 +19,8 @@ function gallery(product, esc) {
   return `<div class="product-gallery">${frames.join('')}</div>`
 }
 
-const description = (product, esc) => product.description
-  ? `<section class="product-spec product-description"><h2 class="mb-4">${product.type==='transmission'?'Описание КПП':'Описание двигателя'}</h2><p>${esc(product.description)}</p></section>`
+const description = (product, esc, comparison) => product.description
+  ? `<section class="product-spec product-description"><h2 class="mb-4">${product.type==='transmission'?'Описание КПП':'Описание двигателя'}</h2><p>${esc(product.description)}</p>${comparison}</section>`
   : ''
 
 function specs(e, esc) {
@@ -31,11 +31,14 @@ function specs(e, esc) {
     'Страна вывоза': e.origin, 'Склад': e.warehouse, 'Комплектация': e.completeness,
     'Документы и гарантия': e.docs
   } : {
-    'Артикул': e.id, 'Маркировка': e.code, 'Объём и тип': engineSpec(e.volume), 'Топливо': e.fuel,
+    'Артикул': e.id, [e.catalogDesignation ? 'Обозначение в каталоге' : 'Маркировка']: e.code,
+    'Другие обозначения': e.engineAliases?.join(', '),
+    [e.fuel === 'Электричество' ? 'Тип двигателя' : 'Объём и тип']: engineSpec(e.volume),
+    [e.fuel === 'Электричество' ? 'Питание' : 'Топливо']: e.fuel,
     'Модели в предложении': e.offerModels && e.fitments.length ? e.offerModels : '',
     'Пробег': e.mileage,
     'Страна вывоза': e.origin, 'Склад': e.warehouse,
-    'Компрессия': e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
+    'Компрессия': e.fuel === 'Электричество' ? '' : e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
     'Эндоскопия': e.endoscopy, 'Комплектация': e.completeness, 'Документы и гарантия': e.docs
   }
   const details = Object.entries(specs).filter(([,v]) => v)
@@ -52,13 +55,15 @@ function fitPanel(item, listed, subject, esc) {
     ? `<a class="text-[#1D4ED8] font-semibold hover:underline" href="../dvigateli/${r.engineUrl}">${esc(r.engine)}</a> · ${r.drive === '4WD' ? 'Полный привод' : r.axis === 'FWD' ? 'Передний привод' : r.axis === 'RWD' ? 'Задний привод' : 'Одна ведущая ось'} (${r.drive}) <button type="button" class="text-[#1D4ED8] font-semibold hover:underline" data-fitment="${esc([item.code,r.brand,r.model,r.engine,r.drive].join(' · '))}" onclick="openCallbackModal('Подбор КПП по VIN',{selection:this.dataset.fitment})">Уточнить это исполнение</button>`
     : esc(engineSpec(r.spec || item.volume))
   const table = rows.length ? `<table class="fit-table" aria-labelledby="fit-title">
-    <thead><tr><th scope="col">Модель и поколение</th><th scope="col">${gear ? 'Двигатель и привод' : 'Характеристики ДВС'}</th></tr></thead>
+    <thead><tr><th scope="col">Модель и поколение</th><th scope="col">${gear ? 'Двигатель и привод' : item.fuel === 'Электричество' ? 'Исполнение' : 'Характеристики ДВС'}</th></tr></thead>
     <tbody>${rows.map(r =>
       `<tr><th scope="row">${esc(r.brand + ' ' + r.model.replace(/ ---$/, ''))}</th><td>${details(r)}</td></tr>`).join('')}</tbody></table>` : ''
   return `<section class="fit-panel" aria-labelledby="fit-title">
     <h2 id="fit-title">Применяемость ${gear ? 'КПП' : 'двигателя'} ${esc(item.code)}</h2>
     <p class="fit-note">${gear
       ? (item.hasOffer ? `Цена и наличие указаны для ${esc(item.offerEngine)} ${esc(item.offerDrive)}. ` : '') + 'В таблице приведены варианты семейства. Сверьте исполнение по VIN и маркировке КПП.'
+      : item.hasOffer && item.offerMake
+      ? 'Наличие и пробег указаны для двигателя ' + esc([item.offerMake,...item.additionalOfferMakes||[]].join(' / ')) + '. Для других марок с этой же маркировкой проверим исполнение отдельно.'
       : item.fitments.length
       ? 'В таблице указаны модели с этой маркировкой двигателя. Комплектация может отличаться.'
       : 'Модели из описания товара. Точную модификацию уточним при подборе.'}</p>
@@ -68,9 +73,9 @@ function fitPanel(item, listed, subject, esc) {
   </section>`
 }
 
-function layout(item, fit, esc) {
+function layout(item, fit, esc, comparison) {
   const photos = gallery(item, esc)
-  const text = description(item, esc)
+  const text = description(item, esc, comparison)
   const details = specs(item, esc)
   return `<div class="product-layout">
     <div class="product-media">${photos}${text}${photos ? '' : details}</div>
@@ -131,6 +136,7 @@ function pageInfo(item, listed, dir, brandFile) {
 exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brandFile, esc, transmissions }) => {
   const direct = Map.groupBy(fitments, r => r[4])
   const related = relatedIndex(products)
+  const byId = new Map(products.map(p => [p.id, p]))
   for (const item of products) {
     const listed = direct.get(item.url) || []
     const info = pageInfo(item, listed, dir, brandFile)
@@ -144,7 +150,14 @@ exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brand
       const href = path === dir ? 'index.html#catalog' : path ? path.slice(dir.length) : '../index.html'
       return `<li><a class="${link}" href="${href}">${esc(label)}</a></li>`
     }).join('')
-    const alternatives = related(item).map(p =>
+    // A similar marking is not an alias or another offer of this product.
+    const other = byId.get(item.compareWith)
+    if (item.compareWith && (!other || other === item || other.compareWith !== item.id || !item.description))
+      throw Error('Invalid comparison for ' + item.id)
+    const comparison = other
+      ? `<p class="mt-3">Похожая маркировка у другого двигателя — <a class="${link} underline" href="${other.url}">${esc(other.code + ' · ' + engineSpec(other.volume))}</a>.</p>`
+      : ''
+    const alternatives = related(item).filter(p => p !== other).map(p =>
       `<a class="${link}" href="${p.url}">${esc(p.code)}</a>`).join('')
     const versions = item.versions?.map(v=>`<a class="${link}" href="${v.url}">${esc(v.brand)} · ${esc(v.id)}</a>`).join(' ')
     const fit = fitPanel(item, listed, subject, esc)
@@ -152,10 +165,10 @@ exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brand
       <nav class="product-trail" aria-label="Путь по каталогу"><ol>${trail}</ol></nav>
       <h1>${esc(name)}</h1>
       <div class="product-info"><div class="price-line"><strong>${price}</strong><span class="product-sku">Арт. ${esc(item.id)}</span>${status(item, esc)}</div>
-        <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':'ДВС'} '+this.dataset.item)">${item.price > 0 ? (gear ? 'Запросить КПП' : 'Запросить двигатель') : 'Запросить цену'}</button>
+        <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':item.fuel==='Электричество'?'электродвигателя':'ДВС'} '+this.dataset.item)">${item.price > 0 ? (gear ? 'Запросить КПП' : 'Запросить двигатель') : 'Запросить цену'}</button>
       </div>
       ${versions ? `<section class="product-related"><h2>Другие исполнения ${esc(item.code)}</h2><div>${versions}</div></section>` : ''}
-      ${layout(item, fit, esc)}
+      ${layout(item, fit, esc, comparison)}
       ${pairs ? `<section class="product-related"><h2>Коробки передач для ${esc(item.code)}</h2><p class="fit-note">Выберите модель и проверьте привод и исполнение КПП в таблице применяемости.</p><div>${pairs}</div></section>` : ''}
       ${alternatives ? `<section class="product-related"><h2>Другие ${gear ? 'КПП' : 'двигатели'} для этих моделей</h2>${gear ? '<p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p>' : ''}<div>${alternatives}</div></section>` : ''}
       <section class="vin-box"><div><h2>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите VIN или номер кузова и город доставки. ${gear ? 'Уточним комплектацию КПП, цену и стоимость доставки до вашего города.' : 'Уточним наличие, комплектацию и цену двигателя '+esc(subject)+'.'}</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}</div><button type="button" data-quote="${esc(subject)}" onclick="openCallbackModal(${gear ? "'Расчёт доставки КПП '+":''}this.dataset.quote)">Запросить расчёт</button></section>

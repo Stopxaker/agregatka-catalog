@@ -21,7 +21,8 @@ function consolidate(items) {
   function register(item,rows,identity) {
     const {url,id}=identity
     const fitments=rows.flatMap(p=>p.fitments)
-    for (const old of new Set([...rows,...fitments].map(p=>p.url))) {
+    const previous = rows.flatMap(p => p.legacyUrls || [])
+    for (const old of new Set([...rows,...fitments].map(p=>p.url).concat(previous))) {
       if (old===url) continue
       if (!valid(old) || redirects.has(old)&&redirects.get(old)!==url) throw Error('Ambiguous old URL '+old)
       redirects.set(old,url)
@@ -29,7 +30,7 @@ function consolidate(items) {
     const p={...item,url,id,fitments:fitments.map(f=>({...f,url}))}
     if (rows.length>1) {
       p.brand=[...new Set([...item.brand.replace('VAG (','').replace(')','').split(' / '),...fitments.map(f=>f.brand)])].join(' / ')
-      if (item.id!==id) p.models=fitments.map(f=>f.brand+' '+f.model).join(', ')
+      if (item.id!==id && !item.offerMake) p.models=fitments.map(f=>f.brand+' '+f.model).join(', ')
     }
     products.push(p)
     return p

@@ -1,14 +1,46 @@
 const aliases={'мерседес':'mercedes','мерседесбенц':'mercedesbenz','фольцваген':'vw','хёндай':'hyundai','хундай':'hyundai','ситроен':'citroen','субару':'subaru','хонда':'honda','шевроле':'chevrolet','лексус':'lexus','фольц':'vw','пежо':'peugeot','мицубиси':'mitsubishi','вольво':'volvo','лендровер':'landrover','сузуки':'suzuki','тигуан':'tiguan','камри':'camry','астра':'astra','зафира':'zafira','круз':'cruze','лансер':'lancer','королла':'corolla','поло':'polo','октавия':'octavia','гольф':'golf','газель':'gazel','солярис':'solaris','рио':'rio','фабия':'fabia','прадо':'prado','икстреил':'xtrail','рав4':'rav4','ниссан':'nissan','нисан':'nissan','кашкай':'qashqai','кашкаи':'qashqai','икстрейл':'xtrail','хтрейл':'xtrail','тойота':'toyota','тоёта':'toyota','форд':'ford','фокус':'focus','мазда':'mazda','опель':'opel','киа':'kia','хендай':'hyundai','фольксваген':'vw','volkswagen':'vw','шкода':'skoda','бмв':'bmw','ауди':'audi','рено':'renault','митсубиси':'mitsubishi'}
 
 Object.assign(aliases,{infinity:'infiniti',инфинити:'infiniti',
+ марч:'march',микра:'micra',куб:'cube',кубик:'cubic',латио:'latio',верса:'versa',вингроад:'wingroad',вингроуд:'wingroad',
+ санни:'sunny',сани:'sunny',скаилайн:'skyline',скайлайн:'skyline',стейджа:'stagea',стейджиа:'stagea',стагеа:'stagea',максима:'maxima',фэйрледи:'fairlady',фейрледи:'fairlady',
+ навара:'navara',фронтир:'frontier',фронтиер:'frontier',патрол:'patrol',патруль:'patrol',террано:'terrano',икстерра:'xterra',икстера:'xterra',сафари:'safari',терра:'terra',
+ лиф:'leaf',таунстар:'townstar',караван:'caravan',кабстар:'cabstar',атлас:'atlas',примастар:'primastar',пресаж:'presage',бассара:'bassara',квест:'quest',
+ пульсар:'pulsar',пулсар:'pulsar',классик:'classic',фамилия:'familia',фамилиа:'familia',исузу:'isuzu',датсун:'datsun',датсан:'datsun',дайгнити:'dignity',праудиа:'proudia',
+ цефиро:'cefiro',сефиро:'cefiro',элгранд:'elgrand',эльгранд:'elgrand',фуга:'fuga',седрик:'cedric',глория:'gloria',леопард:'leopard',
+ самсунг:'samsung',см5:'sm5',см7:'sm7',мицуока:'mitsuoka',митсуока:'mitsuoka',галю:'galue',галуэ:'galue',
+ аксела:'axela',демио:'demio',вериса:'verisa',
  серена:'serena',дуалис:'dualis',блюберд:'bluebird',блюбирд:'bluebird',блуберд:'bluebird',силфи:'sylphy',сильфи:'sylphy',лафеста:'lafesta',джой:'joy',ланди:'landy',лэнди:'landy',кашкай2:'qashqai2',нв200:'nv200',
  рог:'rogue',роуг:'rogue',кикс:'kicks',альтима:'altima',алтима:'altima',
  альфа:'alfa',ромео:'romeo',альфаромео:'alfaromeo',купра:'cupra',дачия:'dacia',фиат:'fiat',лянча:'lancia',ланча:'lancia',мини:'mini',порше:'porsche',сеат:'seat',смарт:'smart',инфинити:'infiniti',ягуар:'jaguar',хенде:'hyundai',хундай:'hyundai',киа:'kia',кия:'kia',шкода:'skoda',фолькс:'vw',фв:'vw',мерс:'mercedes',мицубиши:'mitsubishi',митсубиши:'mitsubishi',бенц:'benz',ленд:'land',ровер:'rover',
  трейл:'trail',икс:'x',хтреил:'xtrail',хтрейл:'xtrail',сентра:'sentra',жук:'juke',джук:'juke',тида:'tiida',тиида:'tiida',мурано:'murano',ноут:'note',альмера:'almera',алмера:'almera',тино:'tino',примера:'primera',примьера:'primera',теана:'teana',патфайндер:'pathfinder',авенсис:'avensis',аурис:'auris',рав:'rav',рав4:'rav4',пассат:'passat',туарег:'touareg',суперб:'superb',йети:'yeti',транзит:'transit',мондео:'mondeo',фиеста:'fiesta',куга:'kuga',инсигния:'insignia',корса:'corsa',авео:'aveo',аутлендер:'outlander',асх:'asx',соренто:'sorento',старекс:'starex',гранд:'grand',портер:'porter',бонго:'bongo',либеро:'libero',евро:'euro',евро3:'euro3',евро4:'euro4',евро5:'euro5',евро6:'euro6',porter2:'porterii',портер2:'porterii',bongo3:'bongoiii',бонго3:'bongoiii',спортейдж:'sportage',сид:'ceed',санта:'santa',фе:'fe',сантафе:'santafe',карнивал:'carnival',спектра:'spectra',каренс:'carens',карэнс:'carens',шума:'shuma',сефия:'sephia',сефиа:'sephia',ментор:'mentor',с6д:'s6d',с6d:'s6d',туссан:'tucson',логан:'logan',дастер:'duster',меган:'megane',сценик:'scenic',форестер:'forester',дискавери:'discovery',рендж:'range',спорт:'sport',цивик:'civic',аккорд:'accord'
 })
+// Old Aygo X references resolve to the single 1KR-FE page.
+Object.assign(aliases,{
+ '1krfe2':'1krfe','dvstoyota1krfe2':'dvstoyota1krfe',
+ дайхатсу:'daihatsu',дайхацу:'daihatsu',даихатсу:'daihatsu',сайон:'scion',понтиак:'pontiac',лотус:'lotus',
+ айго:'aygo',аиго:'aygo',ярис:'yaris',витц:'vitz',виц:'vitz',белта:'belta',пассо:'passo',руми:'roomy',танк:'tank',бун:'boon',тор:'thor',джасти:'justy',сирион:'sirion',
+ аква:'aqua',приус:'prius',приусс:'prius',филдер:'fielder',фильдер:'fielder',аксио:'axio',румион:'rumion',аллион:'allion',премио:'premio',ист:'ist',калдина:'caldina',виш:'wish',
+ хайлендер:'highlander',хайландер:'highlander',харриер:'harrier',харьер:'harrier',клюгер:'kluger',крузер:'cruiser',круизер:'cruiser',крузэр:'cruiser',лендкрузер:'landcruiser',ландкрузер:'landcruiser',ланд:'land',хайлюкс:'hilux',хайлакс:'hilux',фортунер:'fortuner',секвойя:'sequoia',тундра:'tundra',такома:'tacoma',
+ пробокс:'probox',саксид:'succeed',ноах:'noah',ноа:'noah',вокси:'voxy',сиента:'sienta',альфард:'alphard',алфард:'alphard',веллфайр:'vellfire',эстима:'estima',превия:'previa',версо:'verso',рактис:'ractis',хайс:'hiace',хайэйс:'hiace',спейд:'spade',порте:'porte',ипсум:'ipsum',солтерра:'solterra',супра:'supra',селика:'celica',кросс:'cross',краун:'crown',венза:'venza',матрикс:'matrix'
+})
+Object.assign(aliases,{
+ дигнити:'dignity',праудия:'proudia',миев:'miev',аймиев:'imiev',паджеро:'pajero',пажеро:'pajero',паджэро:'pajero',пинин:'pinin',монтеро:'montero',делика:'delica',деликад5:'delicad5',д5:'d5',
+ кольт:'colt',колт:'colt',ланцер:'lancer',лансэр:'lancer',каризма:'carisma',мираж:'mirage',миражг4:'mirageg4',
+ эволюшн:'evolution',эволюшен:'evolution',эволюция:'evolution',эво:'evolution',раллиарт:'ralliart',
+ легнум:'legnum',галант:'galant',фортис:'fortis',грандис:'grandis',шариот:'chariot',диамант:'diamante',диамантэ:'diamante',
+ эклипс:'eclipse',эклипскросс:'eclipsecross',экспандер:'xpander',аутлэндер:'outlander',хл:'xl',аиртрек:'airtrek',аиртрэк:'airtrek',эйртрек:'airtrek',
+ спейс:'space',спэйс:'space',стар:'star',спейсстар:'spacestar',спэйсстар:'spacestar',вагон:'wagon',раннер:'runner',тритон:'triton',
+ л200:'l200',эл200:'l200',рвр:'rvr',протон:'proton',додж:'dodge',крайслер:'chrysler',фулбек:'fullback',карго:'cargo',мив:'miev',аймив:'imiev'
+})
+Object.assign(aliases,{
+ галакси:'galaxy',гэлэкси:'galaxy',мустанг:'mustang',рейнджер:'ranger',рэйнджер:'ranger',рейнжер:'ranger',
+ фьюжн:'fusion',фьюжен:'fusion',фьюжэн:'fusion',экоспорт:'ecosport',эксплорер:'explorer',эксплорэр:'explorer',эдж:'edge',
+ смакс:'cmax',симакс:'cmax',эсмакс:'smax',бимакс:'bmax',бмакс:'bmax',коннект:'connect',турнео:'tourneo',пума:'puma',эверест:'everest',
+ ка:'ka',капри:'capri',раптор:'raptor',панда:'panda',альхамбра:'alhambra',шаран:'sharan',экобуст:'ecoboost',экоблю:'ecoblue'
+})
 const letters={а:'a',б:'b',в:'b',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'h',о:'o',п:'p',р:'r',с:'c',т:'t',у:'y',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'}
 function key(s){
- const raw=s.toLowerCase().replace(/ё/g,'е').normalize('NFD').replace(/и\u0306/g,'й').replace(/\p{M}/gu,'').replace(/[^a-zа-я0-9]/g,'')
+ const raw=s.toLowerCase().replace(/^(?:ka|ка)\+(?=\s|$)/,'kaplus').replace(/ё/g,'е').normalize('NFD').replace(/и\u0306/g,'й').replace(/\p{M}/gu,'').replace(/[^a-zа-я0-9]/g,'')
  return Object.hasOwn(aliases,raw)?aliases[raw]:raw.replace(/[а-я]/g,c=>letters[c]??c)
 }
 const prefixes=new Map()
@@ -17,23 +49,87 @@ for(const [name,value] of Object.entries(aliases))for(let i=2;i<name.length;i++)
  if(!prefixes.has(part))prefixes.set(part,new Set())
  prefixes.get(part).add(value)
 }
+// Keep Audi S, RS and SUV model names distinct even when one is a suffix of another.
+const audiSeries=/^(?:a[1-8]|s[1345678]|rs[34567]|r8|(?:s|rs)?q[2345678]|tt(?:s|rs)?)$/
+// BMW X3, X3 M, iX3 and M3 are separate model families.
+const bmwSeries=/^(?:[1-8]er|1erm|m[2-68]|x[1-7]|x[3456]m|xm|z[348]|z[34]m|i[3457]|ix[123]?)$/
 function terms(q){
  return q.toLowerCase()
+ .replace(/(^|\s)([1-8])[- ]?(?:series|серия|серии)(?=\s|$)/gu,' $2er')
+ .replace(/(^|\s)(?:х|икс|x)\s*([1-7])(?=\s|$)/gu,' x$2')
+ .replace(/(^|\s)(x[3456]|z[34]|1er)\s+[mм](?=\s|$)/gu,' $2m')
+ .replace(/(^|\s)(rs|рс|эрэс)\s*(?:q|ку)\s*([38])(?=\s|$)/gu,' rsq$3')
+ .replace(/(^|\s)(?:sq|эску|эс\s*ку)\s*([578])(?=\s|$)/gu,' sq$2')
+ .replace(/(^|\s)(?:rs|рс|эрэс)\s*([34567])(?=\s|$)/gu,' rs$2')
+ .replace(/(^|\s)(?:ку|кью)\s*([2-8])(?=\s|$)/gu,' q$2')
+ .replace(/(^|\s)(?:tt|тт)\s+(?:rs|рс)(?=\s|$)/gu,' ttrs')
+ .replace(/(^|\s)(?:е|и|э)[ -]?трон(?=\s|$)/gu,' etron')
  .replace(/(^|\s)(?:полный\s+привод|4\s*[xх×]\s*4)(?=\s|$)/gu,' 4wd')
  .replace(/(^|\s)передний\s+привод(?=\s|$)/gu,' fwd')
  .replace(/(^|\s)задний\s+привод(?=\s|$)/gu,' rwd')
  .replace(/(евро|euro)\s+([3-6])(?=\s|$)/g,'$1$2').replace(/ё/g,'е').replace(/\b(?:engine)\b/g,' ').split(/\s+/).filter(t=>!['двс','двигатель','мотор','контрактный'].includes(t)).map(t=>{
+ // A displacement is a separate search term. Stripping the decimal point
+ // would make "2.0" match the model code AJ20P3 on a 1.5-litre engine.
+ const volume=t.match(/^(\d)[.,](\d{1,2})(?:л|l)?$/)
+ if(volume)return [volume[1]+'.'+volume[2]]
  const k=key(t)
  return !k?[]:[k,...(!Object.hasOwn(aliases,t)&&prefixes.has(t)?prefixes.get(t):[])]
  }).filter(a=>a.length)
 }
 const gearTerms={'Вариатор':'CVT вариатор','АКПП':'АКПП автомат AT','МКПП':'МКПП механика MT','Робот':'РКПП робот AMT'}
+// A generation belongs to the preceding model, never to a partial engine code
+// or displacement. IX and X, for example, must not match each other.
+const mitsubishiSeries={
+ lancer:{6:['C6'],7:['CB'],8:['CK'],9:['IX','CS'],10:['X','Ralliart','Sportback']},
+ evolution:{1:['I'],2:['II'],3:['III'],4:['IV'],5:['V'],6:['VI'],7:['VII'],8:['VIII'],9:['IX','Wagon'],10:['X']},
+ pajero:{1:['L040'],2:['V30'],3:['V60'],4:['V80']},
+ 'pajero sport':{1:['K90'],2:['KH'],3:['KS']},
+ outlander:{1:['I'],2:['XL'],3:['III'],4:['IV']},
+ 'space star':{1:['DG0'],2:['A03A','A05A']},
+ l200:{1:['L020'],2:['K10'],3:['K70'],4:['IV','KB'],5:['V','KK']},
+ colt:{2:['C1'],3:['C5'],4:['CA'],5:['CJ'],6:['Z30','CZC','Ralliart']}
+}
+const fordSeries={
+ focus:{1:['DAW','ST DAW'],2:['DA3','ST DA3','CC'],3:['DYB','ST DYB','RS DYB'],4:['DEH','ST DEH']},
+ fiesta:{5:['JH','ST JH'],6:['JA8','ST JA8'],7:['HJ','ST HJ']},
+ mondeo:{2:['BAP'],3:['B4Y'],4:['BA7'],5:['CD391']},
+ galaxy:{1:['WGR'],2:['WA6'],3:['III']},smax:{1:['WA6'],2:['II']},cmax:{1:['DM2'],2:['DXA']},
+ kuga:{1:['I'],2:['II'],3:['III']},ka:{1:['RBT'],2:['RU8']},mustang:{5:['S197'],6:['S550']}
+}
+function fordGeneration(words){
+ const roman=['','i','ii','iii','iv','v','vi','vii']
+ for(let i=1;i<words.length;i++){
+  const name=words[i-1][0],token=words[i][0].replace(/^mk/,'')
+  const n=roman.indexOf(token)>0?roman.indexOf(token):token
+  if(!Object.hasOwn(fordSeries,name)||!Object.hasOwn(fordSeries[name],n))continue
+  const prefix=({cmax:'C-Max',smax:'S-Max'})[name]||name
+  const models=fordSeries[name][n].map(suffix=>(prefix+' '+suffix).toLowerCase())
+  if(name==='cmax'&&Number(n)===2)models.push('grand c-max dxa')
+  return {index:i,models}
+ }
+}
+function mitsubishiGeneration(words){
+ const roman=['','i','ii','iii','iv','v','vi','vii','viii','ix','x']
+ for(let i=1;i<words.length;i++){
+  const token=words[i][0]
+  const n=roman.indexOf(token)>0?roman.indexOf(token):token
+  const pair=i>1?words[i-2][0]+' '+words[i-1][0]:''
+  const name=Object.hasOwn(mitsubishiSeries,pair)?pair:words[i-1][0]
+  if(!Object.hasOwn(mitsubishiSeries,name)||!Object.hasOwn(mitsubishiSeries[name],n))continue
+  const family=name==='evolution'?'lancer evolution':name
+  const models=mitsubishiSeries[name][n].map(gen=>family+' '+gen.toLowerCase())
+  return {index:i,models}
+ }
+}
 function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  // Expand only complete multi-brand or multiple Euro titles.
  // Free-text terms and filters must still match a single fitment.
- const meta=new Map(),titles=new Map()
+ const meta=new Map(),titles=new Map(),articles=new Map(),exclusions=new Set()
  for(const p of [...(catalog.dvsProducts||[]),...(catalog.kppProducts||[])]){
   meta.set(p.url,p)
+  // A transmission SKU can also be the cross-reference of another gearbox.
+  if(p.id&&!p.kind)articles.set(p.id.toUpperCase(),p.url)
+  for(const term of p.searchExclusions||[])exclusions.add(key(term))
   const title=p.searchTitle||p.displayName
   if(title&&(/ \/ |euro\s+\d\//i.test(title))){
    const id=key(title)
@@ -59,9 +155,13 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
   // A shared page can have another make in its URL. Only match the URL as an article number.
   const slug=r[4]?.split('#')[0]
   const sku=slug?.endsWith('.html')?'dvs'+normalized(slug.slice(0,-5).replace(/^dvs-/,'')):''
-  const fuel=meta.get(slug)?.fuel
-  const text=[...r.slice(0,4),r[5]||'',fuel==='Дизель'?'дизель diesel':fuel==='Бензин'?'бензин petrol':''].map(normalized).join(' ')+(sku?' dvs'+normalized(r[0]+r[2]):'')
-  return {r,code:normalized(r[2]),text,sku}
+  const {fuel,searchAliases=[],engineAliases=[],searchExclusions}=meta.get(slug)||{}
+  const excluded=searchExclusions?.map(normalized)
+  const text=[...r.slice(0,4),r[5]||'',...searchAliases,...engineAliases,fuel==='Дизель'?'дизель diesel':fuel==='Бензин'?'бензин petrol':''].map(normalized).join(' ')+(sku?' dvs'+normalized(r[0]+r[2]):'')
+  const volumes=(r[5]||r[3]||'').replaceAll(',','.').match(/\b\d\.\d{1,2}(?!\d)/g)
+  const series=r[0]==='Audi'?normalized(r[1].match(/^(?:RS Q[38]|TT RS|\S+)/)[0]):''
+  const bmw=r[0]==='BMW'?normalized(r[1].replace(/ [EFGIU]\d{2}(?:\/[78])?$/,'')):''
+  return {r,bmw,series,excluded,code:[r[2],...engineAliases].map(normalized).join(' '),text:volumes?text+' '+volumes.join(' '):text,sku}
  }
  const byBrand=new Map(),all=[]
  function prepare(deadline){
@@ -81,12 +181,34 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  return (q='',brand='',model='',code='')=>{
  if(!q&&!brand&&!model&&!code)return rows
  if(all.length<rows.length)prepare()
- const words=terms(q),c=key(code),exact=titles.get(key(q))
- const narrow=!exact&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
+ const words=terms(q),c=key(code),query=key(q),article=articles.get(q.trim().toUpperCase())
+ // Full SKUs identify a single listing even when another SKU starts with the same characters.
+ const exact=article?new Set([article]):titles.get(query)
+ const generation=!exact && (!brand||brand==='Mitsubishi') && mitsubishiGeneration(words)
+ const ford=!exact && (!brand||brand==='Ford') && fordGeneration(words)
+ const audi=!exact&&(!brand||brand==='Audi')&&words.some(group=>audiSeries.test(group[0]))
+ const bmw=!exact&&(!brand||brand==='BMW')&&words.some(([t])=>bmwSeries.test(t))
+ const narrow=!bmw&&!audi&&!exact&&!generation&&!ford&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
  const pool=narrow?found:brand?byBrand.get(brand)||[]:all
  found=pool.filter(a=>(!model||a.r[1]===model)&&a.code.includes(c)&&
-   (exact?.has(a.r[4].split('#')[0])||words.every(group=>group.some(w=>a.text.includes(w)||a.sku.startsWith(w)))))
- last=exact?null:{brand,model,c,words}
+   (!a.excluded || (!a.excluded.includes(c) && !words.some(group=>a.excluded.includes(group[0])))) &&
+   (exact ? exact.has(a.r[4].split('#')[0]) : words.every((group,i)=>{
+    if(bmw&&a.bmw&&bmwSeries.test(group[0]))return a.bmw===group[0]
+    if(audi&&a.series&&audiSeries.test(group[0]))return a.series===group[0]
+    if(ford&&ford.index===i&&a.r[0]==='Ford'&&!a.r[7]){
+     const label=a.r[1].toLowerCase()
+     return ford.models.some(m=>label===m||label.startsWith(m+' '))
+    }
+    if(generation&&generation.index===i&&a.r[0]==='Mitsubishi'&&!a.r[7]){
+     const label=a.r[1].toLowerCase()
+     return generation.models.some(m=>label===m||label.startsWith(m+' '))
+    }
+    if(group[0]==='ka'&&a.r[0]==='Ford')return a.r[1].startsWith('Ka ')
+    if(group[0].includes('.'))return a.text.endsWith(' '+group[0])||a.text.includes(' '+group[0]+' ')
+    return group.some(w=>a.text.includes(w)||a.sku.startsWith(w))
+   })))
+ // Adding a letter can turn an excluded code into a valid one (YD22DDT → YD22DDTi).
+ last=exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.'))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
  return found.map(a=>a.r)
  }
 }
@@ -272,11 +394,16 @@ function appendCard(grid,card,sku){
  if(tile)tile.dataset.sku=sku
  grid.append(card)
 }
+// Instantiate templates in the live document so controls belong to the page
+// from the start, including when a stock photo and summary are combined.
+function cardContent(template){
+ return document.importNode(template.content,true)
+}
 function renderCards(grid,index){
  for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
  if(r.kind){
   const template=r.hasOffer&&$('item-'+r.id)
-  const card=(template||$('kppCard')).content.cloneNode(true)
+  const card=cardContent(template||$('kppCard'))
   if(!template){
    const href=deck.dataset.kppPrefix+r.url+(r.reference?'#fit-title':'')
    const find=selector=>card.querySelector(selector)
@@ -297,10 +424,10 @@ function renderCards(grid,index){
  }
  const owner=products.get(owners.get(r[4]))
  const template=!owner&&$('item-'+r.id)
- let card=(template||$('dvsCard')).content.cloneNode(true)
+ let card=cardContent(template||$('dvsCard'))
  const summary=template&&card.querySelector('[data-summary]')?.dataset
  if(summary?.summary){
-  const tile=$('dvsCard').content.cloneNode(true)
+  const tile=cardContent($('dvsCard'))
   const [id,make,models,...specs]=JSON.parse(summary.summary)
   const href=card.querySelector('.motor-photo').getAttribute('href')
   for(const key of ['.motor-state','.motor-photo','h3','.motor-location','strong']){
@@ -313,6 +440,11 @@ function renderCards(grid,index){
   tile.querySelectorAll('.motor-specs dd').forEach((el,i)=>el.textContent=specs[i]||'По запросу')
   const button=tile.querySelector('button')
   button.dataset.item=summary.item
+  if(r.fuel==='Электричество'){
+   tile.querySelector('.volume').previousElementSibling.textContent='Тип двигателя'
+   tile.querySelector('.compression').parentElement.remove()
+   button.onclick=()=>openCallbackModal('Запрос электродвигателя '+button.dataset.item)
+  }
   button.textContent=r.price>0?'Запросить двигатель':'Запросить цену'
   card=tile
  }
@@ -403,7 +535,7 @@ function groupCards(rows){
   if(row.kind&&!row.hasOffer&&gearProducts.get(file).hasOffer){
    Object.assign(row,{reference:true,status:'Уточнить наличие',price:null,mileage:''})
   }
-  if(direct.has(owners.get(file)))results.delete(file)
+  if(direct.has(owners.get(file)) || results.has(owners.get(file)))results.delete(file)
   else if(!row.id){
    // A reference is the same product, not a second SKU or a verified offer.
    row.id=products.get(owners.get(file)).id

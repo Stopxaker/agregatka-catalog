@@ -114,6 +114,33 @@ for(const html of [cat,read('index.html')]){
  assert(blocked)
  drag(95,3);assert(els.dvsPage.textContent.startsWith('1 /'))
  els.resetDvs.onclick()
+ // Similar JLR markings must keep separate offers on the home and catalog pages.
+ for(const query of ['204PT','Freelander L359 GTDi','Evoque 204PT','EcoBoost 1999']){
+  els.resetDvs.onclick()
+  els.filterSearch.value=query;els.filterSearch.oninput();count(1)
+  assert.equal(els.dvsGrid.cards[0].templateHref,els.dvsGrid.dataset.prefix+'dv-204pt.html',query)
+  assert(els.dvsGrid.cards[0].preview.endsWith(previewFor('204PT')))
+ }
+ for(const [query,target] of [
+  ['PT204','land-rover-pt204.html'],['Evoque L551 AJ200P','land-rover-pt204.html'],
+  ['Jaguar XF Sportbrake AJ20P4','land-rover-pt204.html'],['Defender Ingenium 1997','land-rover-pt204.html'],
+  ['Jaguar XE 204PT','dv-204pt.html#fit-title'],['Discovery Sport GTDi','dv-204pt.html#fit-title']
+ ]){
+  els.resetDvs.onclick()
+  els.filterSearch.value=query;els.filterSearch.oninput();count(1)
+  assert.equal(els.dvsGrid.cards[0]['h3 a'].href,els.dvsGrid.dataset.prefix+target,query)
+  els.scope.value='stock';els.scope.onchange();count(0)
+ }
+ for(const query of ['204PT Ingenium','PT204 GTDi','L551 204PT','Velar 204PT','XJ PT204','Freelander PT204']){
+  els.resetDvs.onclick()
+  els.filterSearch.value=query;els.filterSearch.oninput();count(0)
+ }
+ for(const [id,target] of [['DV-204PT','DVS-LAND-ROVER-PT204'],['DVS-LAND-ROVER-PT204','DV-204PT']]){
+  const item=byId.get(id),other=byId.get(target)
+  const detail=read('dvigateli/'+item.url)
+  assert(detail.split('class="product-spec product-description"')[1].split('</section>')[0].includes('href="'+other.url+'"'))
+  assert(!detail.includes('data-item="'+other.code+' ('+target+')"'))
+ }
  for(const query of ['YD22DDTi 136','X-Trail 136 Common Rail','Ниссан Альмера Тино YD22DDTi','Nissan X-Trail T30-FL YD22DDTi','Almera N16 YD22DDTi']){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
@@ -180,7 +207,11 @@ for(const html of [cat,read('index.html')]){
  els.filterCode.value=r[2];els.filterCode.oninput()
  els.filterSearch.value=r[1];els.filterSearch.oninput()
  count(1)
- assert(!els.dvsGrid.cards[0]['h3 a'],'Expected photographed product for '+r.slice(0,3))
+ // The newly listed PSA 2.0 models share the code, but only Mitsubishi has this offer.
+ if(id==='DV-4B11' && ['Peugeot','Citroën'].includes(r[0])){
+  assert(els.dvsGrid.cards[0]['h3 a'],'Expected reference hit for '+r.slice(0,3))
+  assert(!window.dvsFitments.some(f=>f[0]===r[0] && f[4]===product.url))
+ }else assert(!els.dvsGrid.cards[0]['h3 a'],'Expected photographed product for '+r.slice(0,3))
  }
  }
  els.resetDvs.onclick()

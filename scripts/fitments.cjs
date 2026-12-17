@@ -1,6 +1,7 @@
 module.exports=(rows,stock)=>{
 const makes=[...new Set(rows.map(r=>r[0]).concat(stock.flatMap(e=>e.makes)))].sort((a,b)=>b.length-a.length)
 const variants={
+ 'Freelander 2':['Freelander L359'],
  'Discovery 3 / 4':['Discovery 3','Discovery 4'],
  'E-Class W212/W213':['E-Class W212','E-Class W213'],
  '320i/328i F30':['320i F30','328i F30'],
@@ -29,7 +30,8 @@ const fitments=stock.flatMap(e=>{
 })
 // Expand only offers explicitly covering every listed application.
 for(const e of stock.filter(e=>e.includeFitmentsInOffer)){
- for(const {brand,model,spec} of e.fitments){
+ for(const {brand,model,spec,referenceOnly} of e.fitments){
+  if(referenceOnly)continue
   if(!fitments.some(f=>f[0]===brand&&f[1]===model&&f[4]===e.url))
    fitments.push([brand,model,e.code,e.id,e.url,spec])
  }

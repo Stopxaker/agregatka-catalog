@@ -1,7 +1,7 @@
 // Minimal controls for the catalog's VM checks. Browser checks cover layout and history.
 module.exports=(els,window)=>{
  const node=()=>({dataset:{},classList:{add(){}},replaceChildren(){},append(){},setAttribute(){}})
- const document={getElementById:id=>els[id],createElement:node,querySelector:node}
+ const document={importNode:(source,deep)=>source.cloneNode(deep),getElementById:id=>els[id],createElement:node,querySelector:node}
  for(const id of ['makeToggle','makeLinks','activeSelection','catalogTrail'])Object.assign(els[id],node())
  els.makeToggle.closest=node
  els.filterModel.closest=()=>({firstChild:{}})

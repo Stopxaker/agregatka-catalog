@@ -81,6 +81,7 @@
         function retryCaptcha() {
             if (!awaiting || step.hidden || button.disabled) return;
             awaiting = false;
+            reportLeadError(form, 'captcha_failed');
             status.textContent = 'Проверка не завершена. Нажмите кнопку отправки, чтобы повторить.';
         }
 
@@ -128,6 +129,7 @@
             } catch (error) {
                 if (currentAttempt !== attempt) return;
                 awaiting = false;
+                reportLeadError(form, 'captcha_load');
                 status.textContent = 'Не удалось загрузить проверку. Нажмите кнопку отправки ещё раз.';
             }
         }

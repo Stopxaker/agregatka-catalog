@@ -24,6 +24,15 @@ function build(esc,items){
  const price=e?.price>0?e.price.toLocaleString('ru')+' ₽':'Цена по запросу'
  const data=e?esc(gear?[e.code,e.offerEngine,e.offerDrive].filter(Boolean).join(' '):e.code+' ('+e.id+')'):''
  const photo=e?.gallery?.length?picture(e,p):gear?`<span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 9v34m20-34v34M52 9v17H12"/><circle cx="32" cy="43" r="4" fill="currentColor"/></svg>Фото по запросу</span>`:`<span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M9 20h9l6-8h29v26l-9 8H23l-6-7H9zM2 21v17M2 29h7M53 24h8m0-8v22M36 12V5M25 5h22"/><path d="M34 17l-7 13 7 1-2 10 8-14-7-1z" fill="currentColor" stroke="none"/></svg>Фото по запросу</span>`
+ // The engine tile layout exists once per page. Store only its changing values here.
+ if(e&&!gear){
+  const summary=[e.id,e.brand,e.models,e.volume,e.mileage,e.origin,e.compression?.length?e.compression.join(' / ')+' бар':'']
+  return `<div data-summary="${esc(JSON.stringify(summary))}" data-item="${data}">
+<span class="motor-state ${available?'ready':''}">${esc(status)}</span>
+<a class="motor-photo" href="${href}">${photo}</a>
+<h3><a href="${href}">${esc(e.displayName||'ДВС '+e.code)}</a></h3>
+<div class="motor-location">${esc(e.warehouse||'Склад уточняется')}</div><strong>${price}</strong></div>`
+ }
  const spec=(name,value,cls)=>`<div><dt>${name}</dt><dd class="${cls}">${esc(value||'По запросу')}</dd></div>`
  const specs=gear?[
   spec('Тип КПП',e?.summarySpec,'gear-type'),

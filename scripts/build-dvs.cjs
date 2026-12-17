@@ -5,8 +5,15 @@ const save=(p,s)=>fs.writeFileSync(p,s)
 const sections=read('scripts/home-template.txt').replaceAll('\r\n','\n').split(/^<!-- section (\w+) -->\n/gm)
 const layout={}
 for(let i=1;i<sections.length;i+=2)layout[sections[i]]=sections[i+1]
-for(const key of 'head title header intro searchForm content footer deliverySetup callback delivery request scripts'.split(' '))if(!layout[key]?.trim())throw Error('Empty section '+key)
-layout.intro=layout.intro.replace('{{searchForm}}\n',layout.searchForm)
+for(const key of 'head title header intro searchForm content footer scripts'.split(' '))if(!layout[key]?.trim())throw Error('Empty section '+key)
+function fill(text, key, value) {
+ const token='{{'+key+'}}'
+ if(text.split(token).length!==2)throw Error('Missing or repeated template field '+key)
+ return text.replace(token,()=>value)
+}
+layout.intro=fill(layout.intro,'searchForm',layout.searchForm)
+const calculator=read('scripts/calculator.html')
+layout.content=fill(layout.content,'calculator',calculator)
 const view=require('./product-view.cjs')
 const db=require('./catalog.json')
 const {products:items,redirects}=require('./consolidate.cjs')(db.products.filter(p=>p.type==='engine'))
@@ -40,19 +47,28 @@ const gears=require('./transmissions.cjs')(db.products.filter(p=>p.type==='trans
 save('assets/js/kpp-data.js','window.kppProducts='+JSON.stringify(gears.index)+';window.kppRows='+JSON.stringify(gears.rows)+';')
 const searchData={
  dvsRows:searchRows,
- dvsProducts:products.map(({id,url,price,status,mileage,hasOffer,displayName,summarySpec,code,files})=>
-   ({id,url,price,status,mileage,displayName,summarySpec,...(hasOffer?{hasOffer,code,files}:{})})),
+ dvsProducts:products.map(({id,url,price,status,mileage,hasOffer,displayName,summarySpec,code,files,brand,fuel})=>
+   ({id,url,price,status,mileage,displayName,summarySpec,fuel:fuel||undefined,searchTitle:brand.includes(" / ") ? (displayName||"Двигатель "+brand+" "+code) : undefined,...(hasOffer?{hasOffer,code,files}:{})})),
  dvsFitments:fitments
 }
 save('assets/js/dvs-data.js',Object.entries(searchData).map(([name,value])=>'window.'+name+'='+JSON.stringify(value)+';').join('')+
  'window.dvsStock=window.dvsProducts.filter(p=>p.hasOffer);')
 function script(file){
  const version=require('node:crypto').hash('sha256',read(file).replaceAll('\r\n','\n')).slice(0,10)
- return '<script src="'+file+'?v='+version+'"></script>'
+ // Footer scripts run in dependency order. Only field monitoring waits for the full document.
+ const timing=file==='assets/js/vitals.js'?' defer':''
+ return '<script'+timing+' src="'+file+'?v='+version+'"></script>'
 }
 const gearScripts=['assets/js/kpp-data.js','assets/js/dvs-search.js'].map(script).join('')
 const searchScripts=script('assets/js/dvs-data.js')+gearScripts
-layout.scripts=layout.scripts.replace('</body>',script('assets/js/catalog-ui.js')+'</body>')
+function sharedScripts(calculator) {
+ const names=['site','lead-config','lead-forms','lead-captcha','contact-dock','catalog-ui','requests']
+ if(calculator)names.push('calculator')
+ return fill(layout.scripts,'scripts',script('assets/js/vitals.js')+names.map(n=>script('assets/js/'+n+'.js')).join(''))
+}
+const vitalsRoot=require('path').dirname(require.resolve('web-vitals'))
+save('assets/js/vitals.js','/* web-vitals 5.3.0\n'+read(vitalsRoot+'/../LICENSE')+'\n*/\n'+read(vitalsRoot+'/web-vitals.iife.js'))
+const commonScripts=sharedScripts(false),deliveryScripts=sharedScripts(true)
 const site='https://agregatka77.ru/',dir='dvigateli/'
 const box='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]',btn='bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl',card='glass-card bg-white border border-slate-200 rounded-2xl p-5',link='text-[#1D4ED8] font-semibold hover:underline'
 
@@ -78,13 +94,17 @@ function page(path,title,desc,body,{search=false,product}={}){
  const head=layout.head+(home?layout.title:'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="${product?'product':'website'}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+layout.header
  const section=gear?kppDir:home||path.startsWith(dir)?dir:''
  const header=section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
- const tail=layout.footer+((home||delivery)?layout.deliverySetup+layout.callback+layout.delivery:layout.callback)+layout.request+(search?(gear?gearScripts:searchScripts):'')+layout.scripts
- save(home||path.endsWith('/')?path+'index.html':path,(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product))
+ const tail=layout.footer+(search?(gear?gearScripts:searchScripts):'')+(home||delivery?deliveryScripts:commonScripts)
+ if(search)body=fill(body,'searchHint',gear?'Марка, модель, код КПП или ДВС':'Марка, модель, код ДВС или КПП')
+ if(home||path===dir||path===kppDir)body='<main>'+body+'</main>'
+ const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product)
+ if(/{{\w+}}/.test(result))throw Error('Incomplete template '+path)
+ save(home||path.endsWith('/')?path+'index.html':path,require('./presentation.cjs')(result,path,product?.item?.id))
 }
-page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',read('scripts/delivery-template.html'))
+page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',fill(read('scripts/delivery-template.html'),'calculator',calculator))
 const links=(a,brand)=>a.map(([file,c])=>{
  const href=brand?gearStore.brandHref(brand,file):file
- return `<a class="${link}" href="${href}">${esc(c)}</a>`
+ return `<a href="${href}">${esc(c)}</a>`
 }).join(' ')
 function catalog(home,current='',gear=false){
  const makes=gear?gears.brands:directory
@@ -94,10 +114,10 @@ function catalog(home,current='',gear=false){
   `<label class="block text-sm font-semibold">${label}<select id="${id}" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>`).join(''):''
  const prefix=home?dir:''
  const fields=['Поиск','Марка','Модель и поколение',gear?'Маркировка КПП':'Маркировка ДВС или КПП'].map((t,i)=>{
- const id=['filterSearch','filterBrand','filterModel','filterCode'][i],attr=`id="${id}" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"`
- return `<label class="block text-sm font-semibold">${t}${i===0||i===3?'<input type="search" '+attr+' placeholder="'+(i?(gear?'JF011E':'MR20DE'):'Nissan X-Trail')+'">':'<select '+attr+'></select>'}</label>`
+ const id=['filterSearch','filterBrand','filterModel','filterCode'][i],attr=`id="${id}" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"`
+ return `<label class="block text-sm font-semibold">${t}${i===0||i===3?'<input type="search" maxlength="160" '+attr+' placeholder="'+(i?(gear?'JF011E':'MR20DE'):'Nissan X-Trail')+'">':'<select '+attr+'></select>'}</label>`
  }).join('')
- return `<section id="catalog" class="${box} scroll-mt-24">
+ return `<section id="catalog" class="${box}">
 ${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?(gear?'КПП ':'Двигатели ')+esc(current):heading)+'</h1><div class="mt-6 p-2 rounded-2xl border bg-white">'+layout.searchForm+'</div>'}
 <nav id="catalogTrail" aria-label="Путь по каталогу"></nav>
 ${makeNav(prefix,current,gear?[...makes.keys()].sort():names)}
@@ -107,9 +127,9 @@ ${gear?'':`<a id="openGearCatalog" class="${link} sm:ml-4" href="${gearPrefix}in
 <div class="min-w-0"><div class="result-tools"><div id="activeSelection"></div><label>Сортировка <select id="sortDvs"><option value="">По умолчанию</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="available">Сначала в наличии</option><option value="mileage">По возрастанию пробега</option></select></label></div><div class="motor-carousel" role="region" aria-label="Карточки ${gear?'КПП':'двигателей'}" aria-roledescription="карусель">
 <div id="dvsGrid" aria-label="Результаты подбора" data-prefix="${prefix}" data-kpp-prefix="${gearPrefix}" data-make="${esc(current)}" class="grid"></div>
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
-<div id="missAction" hidden><button class="${btn}" onclick="openCallbackModal(\x27Подбор ${gear?'КПП':'двигателя'} по VIN\x27)">Запросить подбор по VIN</button></div>${gear?'':templates(prefix)}${gears.templates(gearPrefix)}
+<p id="privateSearch" hidden>VIN и телефон не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button class="${btn}" onclick="openCallbackModal(\x27Подбор ${gear?'КПП':'двигателя'} по VIN\x27)">Запросить подбор по VIN</button></div>${gear?'':templates(prefix)}${gears.templates(gearPrefix)}
 <div id="dvsPage" aria-live="polite" class="text-center my-6 font-semibold"></div></div></div>
-${current?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и коды двигателей →</a>':'<h2 class="text-2xl font-bold my-6 scroll-mt-28" id="brands">'+(gear?'КПП':'Двигатели')+' по маркам</h2>'+[...makes].map(([b,a])=>`<details class="py-3 border-b"><summary class="font-bold cursor-pointer">${b} (${a.length})</summary><div class="flex flex-wrap gap-4 py-4">${links(a,gear?b:'')}</div></details>`).join('')}
+${current?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и коды двигателей →</a>':'{{catalogCTA}}<h2 class="text-2xl font-bold my-6" id="brands">'+(gear?'КПП':'Двигатели')+' по маркам</h2>'+[...makes].map(([b,a])=>`<details class="py-3 border-b"><summary class="font-bold cursor-pointer">${b} (${a.length})</summary><div class="guide-index flex flex-wrap gap-4 py-4">${links(a,gear?b:'')}</div></details>`).join('')}
 </section>`
 }
 page('','','Контрактные двигатели и КПП Agregatka. Поиск по марке, модели и коду агрегата, проверка по VIN и доставка по России.',layout.intro+catalog(true)+layout.content,{search:true})
@@ -119,7 +139,7 @@ page(kppDir,'Каталог КПП — вариаторы, АКПП, МКПП и
 gearStore.renderBrands(page,(home,make)=>catalog(home,make,true))
 view.renderProducts({products:gears.products,fitments:[],page,box,btn,link,dir:kppDir,brandFile,esc})
 view.renderProducts({products,fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse})
-require('./pages.cjs')({db,rows,fitments,page,box,link,esc,save})
+require('./pages.cjs')({db,rows,fitments,gearRows:gears.rows,page,box,link,esc,save})
 renderBrands(page,catalog)
 const urls=['',dir,'dostavka.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]
 urls.push(kppDir,...[...gears.brands.keys()].map(b=>kppDir+brandFile(b)),...gears.products.map(p=>kppDir+p.url))
@@ -131,7 +151,7 @@ console.log(rows.length,groups.size)
 // Retired listing without a confirmed replacement. Keep old bookmarks useful.
 const retired='audi-cjek.html'
 if(!byUrl.has(retired)&&!redirects.has(retired))redirects.set(retired,brandFile('Audi'))
-const rules=[]
+const rules=['/','/dvigateli/','/kpp/'].map(path=>path+'index.html '+path+' 301')
 for(const [old,to] of redirects){
  const catalogLink=to.startsWith('marka-')
  const label=catalogLink?'Каталог двигателей':'Карточка двигателя'

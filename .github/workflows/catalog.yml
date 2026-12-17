@@ -1,0 +1,33 @@
+name: Catalog checks
+on: [pull_request, push]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Compare with previous sitemap and verify public package
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          RELEASE_DIR: ${{ runner.temp }}/release
+        run: |
+          if [[ -n "$BASE" && ! "$BASE" =~ ^0+$ ]]; then
+            git show "$BASE:sitemap.xml" > "$RUNNER_TEMP/previous.xml"
+            export PREVIOUS_SITEMAP="$RUNNER_TEMP/previous.xml"
+          fi
+          node scripts/release.cjs --site-only
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/release/public
+            ${{ runner.temp }}/release/manifest.json
+          if-no-files-found: error

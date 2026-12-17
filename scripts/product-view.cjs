@@ -49,7 +49,7 @@ function fitPanel(item, listed, subject, esc) {
     listed.map(([brand, model]) => ({ brand, model, spec: item.volume }))
   const gear = item.type === 'transmission'
   const details = r => gear
-    ? `<a class="text-[#1D4ED8] font-semibold hover:underline" href="../dvigateli/${r.engineUrl}">${esc(r.engine)}</a> · ${r.drive === '4WD' ? 'Полный привод' : 'Передний привод'} (${r.drive})`
+    ? `<a class="text-[#1D4ED8] font-semibold hover:underline" href="../dvigateli/${r.engineUrl}">${esc(r.engine)}</a> · ${r.drive === '4WD' ? 'Полный привод' : r.axis === 'FWD' ? 'Передний привод' : r.axis === 'RWD' ? 'Задний привод' : 'Одна ведущая ось'} (${r.drive}) <button type="button" class="text-[#1D4ED8] font-semibold hover:underline" data-fitment="${esc([item.code,r.brand,r.model,r.engine,r.drive].join(' · '))}" onclick="openCallbackModal('Подбор КПП по VIN',{selection:this.dataset.fitment})">Уточнить это исполнение</button>`
     : esc(engineSpec(r.spec || item.volume))
   const table = rows.length ? `<table class="fit-table" aria-labelledby="fit-title">
     <thead><tr><th scope="col">Модель и поколение</th><th scope="col">${gear ? 'Двигатель и привод' : 'Характеристики ДВС'}</th></tr></thead>
@@ -104,7 +104,14 @@ function relatedIndex(products) {
 function pageInfo(item, listed, dir, brandFile) {
   const brands = new Set([...item.fitments.map(r => r.brand), ...listed.map(r => r[0])])
   const name = item.displayName || 'Двигатель ' + item.brand + ' ' + item.code
-  const title = name.length <= 48 ? name + ' — цена и подбор по VIN' : name
+  const heading = name.startsWith('Двигатель ') && name.endsWith(' ' + item.code)
+    ? 'Двигатель ' + item.code + ' ' + item.brand
+    : name
+  const suffix = item.price > 0 ? ' — цена и подбор по VIN' : ' — подбор по VIN'
+  const budget = 70 - ' | Agregatka'.length
+  const base = heading.length > budget && heading.includes(' / ') ? heading.split(' / ')[0] : heading
+  const title = base.length + suffix.length <= budget ? base + suffix
+    : item.price > 0 && base.length + 7 <= budget ? base + ' — цена' : base
   const crumbs = [['Главная', ''], [item.type === 'transmission' ? 'Каталог КПП' : 'Каталог двигателей', dir]]
   if (brands.size === 1) {
     const [make] = brands
@@ -139,6 +146,7 @@ exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brand
     }).join('')
     const alternatives = related(item).map(p =>
       `<a class="${link}" href="${p.url}">${esc(p.code)}</a>`).join('')
+    const versions = item.versions?.map(v=>`<a class="${link}" href="${v.url}">${esc(v.brand)} · ${esc(v.id)}</a>`).join(' ')
     const fit = fitPanel(item, listed, subject, esc)
     const body = `<main class="product-page ${box}">
       <nav class="product-trail" aria-label="Путь по каталогу"><ol>${trail}</ol></nav>
@@ -146,6 +154,7 @@ exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brand
       <div class="product-info"><div class="price-line"><strong>${price}</strong><span class="product-sku">Арт. ${esc(item.id)}</span>${status(item, esc)}</div>
         <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':'ДВС'} '+this.dataset.item)">${item.price > 0 ? (gear ? 'Запросить КПП' : 'Запросить двигатель') : 'Запросить цену'}</button>
       </div>
+      ${versions ? `<section class="product-related"><h2>Другие исполнения ${esc(item.code)}</h2><div>${versions}</div></section>` : ''}
       ${layout(item, fit, esc)}
       ${pairs ? `<section class="product-related"><h2>Коробки передач для ${esc(item.code)}</h2><p class="fit-note">Выберите модель и проверьте привод и исполнение КПП в таблице применяемости.</p><div>${pairs}</div></section>` : ''}
       ${alternatives ? `<section class="product-related"><h2>Другие ${gear ? 'КПП' : 'двигатели'} для этих моделей</h2>${gear ? '<p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p>' : ''}<div>${alternatives}</div></section>` : ''}

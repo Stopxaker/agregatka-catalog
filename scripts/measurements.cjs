@@ -1,0 +1,70 @@
+// Offline only. One export per period, with no form text, names or contact data.
+const { readFileSync } = require('node:fs')
+const enumValue = (x, allowed) => allowed.includes(x) ? x : 'unknown'
+const device = x => enumValue(x,['mobile','desktop'])
+const engine = x => enumValue(x,['google','yandex'])
+const count = (groups,key) => groups.set(key,(groups.get(key)||0)+1)
+function canonical(url){
+ try {
+  const u=new URL(url,'https://agregatka77.ru/')
+  return u.hostname==='agregatka77.ru' ? u : null
+ } catch { return null }
+}
+function inspect({pages=[],vitals=[],requests=[],outcomes=[]}){
+ const index=new Map(), samples=new Map(), leads=new Map()
+ for(const {url,selected,system} of pages){
+  const u=canonical(url)
+  if(!u)continue
+  const type=['make','model','gen','q','code','scope','drive','engine','type','page'].some(k=>u.searchParams.has(k))
+   ? 'filtered' : u.search?'other_params':'plain'
+  const choice=selected&&canonical(selected)
+  const expected=u.pathname.replace(/^\/((?:dvigateli\/|kpp\/)?)index\.html$/,'/$1')
+  const result=!selected?'unreported':choice?.protocol==='https:'&&choice.pathname===expected&&!choice.search?'canonical':'different'
+  count(index,[engine(system),type,result].join('/'))
+ }
+ for(const {name,score,template,device:d,origin,navigation} of vitals){
+  if(!['LCP','INP','CLS'].includes(name)||!Number.isFinite(score)||score<0)continue
+  const id=[enumValue(template,['home','catalog','product_photo','product_reference','guide','delivery']),
+   device(d),enumValue(origin,['search','internal','other']),
+   enumValue(navigation,['navigate','reload','back-forward','back-forward-cache','prerender','restore']),name].join('/')
+  if(!samples.has(id))samples.set(id,[])
+  samples.get(id).push(name==='CLS'?score/1000:score)
+ }
+ const results=new Map(),used=new Set()
+ const key=r=>{
+  const channel=enumValue(r.channel||r.form_type,['vin','callback','chat','phone'])
+  const external=['phone','chat'].includes(channel)
+  const id=external?r.provider_id:r.request_id
+  return channel!=='unknown'&&typeof id==='string'&&id ? (external?channel:'form')+'/'+id : null
+ }
+ for(const row of outcomes){
+  const id=key(row)
+  if(!id)continue
+  const status=enumValue(row.status,['open','won','lost'])
+  results.set(id, results.has(id)&&results.get(id)!==status?'conflict':status)
+ }
+ let skipped=0
+ for(const row of requests){
+  const f=row.fields||row,a=f.attribution||{}
+  const id=key({...f,request_id:row.request_id})
+  if(!id||used.has(id)){skipped++;continue}
+  used.add(id)
+  const source=enumValue(a.source,['google','yandex','other','direct'])
+  const route=a.search===true?'internal_search':a.search===false?(a.first_sku?'product_entry':'other_entry'):'unknown'
+  const channel=enumValue(f.channel||f.form_type,['vin','callback','chat','phone'])
+  count(leads,[source,device(a.device),route,channel,results.get(id)||'unmatched'].join('/'))
+ }
+ return {
+  canonical:Object.fromEntries(index),sales:Object.fromEntries(leads),skipped,
+  performance:Object.fromEntries(Array.from(samples,([key,values])=>{
+   const n=values.length
+   values.sort((a,b)=>a-b)
+   return [key,{n,p75:values[Math.ceil(.75*n)-1],smallSample:n<30}]
+  }))
+ }
+}
+if(require.main===module){
+ const input=JSON.parse(readFileSync(process.argv[2],'utf8').replace(/^\uFEFF/,''))
+ console.log(JSON.stringify(inspect(input),null,2))
+}
+module.exports=inspect

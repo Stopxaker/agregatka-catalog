@@ -88,7 +88,7 @@ for(const html of [cat,read('index.html')]){
  const logo=html.match(/<header\b[^>]*>[\s\S]*?<a href="([^"]+)"/)[1]
  for(const href of [logo,homeLink]){
   const url=new URL(href,link)
-  assert.equal(url.pathname,'/index.html')
+  assert.equal(url.pathname,'/')
   assert.equal(url.search,'')
  }
  els.resetDvs.onclick()

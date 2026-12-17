@@ -37,7 +37,7 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   const images = srcs.map(([,src]) => site + src)
   assert.deepEqual(entries.get(site+page), images, page)
   if (!p.thumbnail && !p.photos.length) {
-    assert(!gallery && !html.includes('property="og:image"'), page)
+    assert(!gallery && html.includes('assets/images/share-'), page)
     continue
   }
   const cover = p.thumbnail || p.photos[0]

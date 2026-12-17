@@ -15,7 +15,7 @@ const mock={console:{error(){}},setTimeout(){return 1},clearTimeout(){},Event,Ab
 vm.runInNewContext(read('assets/js/lead-forms.js'),mock)
 async function run(){
  for(const id of ['vinRequestForm','callbackRequestForm']){
- button.disabled=input.disabled=false;const form={id,fields:{'Телефон':'0000000000','VIN или Frame номер':'TEST','Имя':'Тест'},getAttribute(){return this.busy},setAttribute(k,v){this.busy=v},removeAttribute(){this.busy=null},querySelector:()=>button,querySelectorAll:()=>[input],dispatchEvent:e=>{if(e.type==='agregatka:lead-error')cnt.errors++;else{assert.equal(e.type,'agregatka:lead-success');cnt.success++}}}
+ button.disabled=input.disabled=false;const form={id,reset(){this.didReset=true},fields:{'Телефон':'0000000000','VIN или Frame номер':'TEST','Имя':'Тест'},getAttribute(){return this.busy},setAttribute(k,v){this.busy=v},removeAttribute(){this.busy=null},querySelector:s=>s==='[data-form-error]'?{hidden:true}:button,querySelectorAll:()=>[input],dispatchEvent:e=>{if(e.type==='agregatka:lead-error')cnt.errors++;else{assert.equal(e.type,'agregatka:lead-success');cnt.success++}}}
  const send=t=>mock.sendLeadForm(form,'MR20DE MP-1152',t)
  const prev=cnt.post
  assert.equal(await send('test'),false)
@@ -23,7 +23,7 @@ async function run(){
  assert.equal(await send(''),false);assert.equal(cnt.post,prev)
  mock.ok=false;assert.equal(await send('test'),false);assert(!button.disabled&&!input.disabled)
  const uuid=mock.payload.request_id
- mock.ok=true;const [first,second]=await Promise.all([send('test'),send('test')]);assert(first&&!second);assert.equal(cnt.post,prev+2)
+ mock.ok=true;const [first,second]=await Promise.all([send('test'),send('test')]);assert(first&&!second&&form.didReset);assert.equal(cnt.post,prev+2)
  assert.equal(mock.payload.request_id,uuid)
  assert.equal(mock.payload.form_type,id==='vinRequestForm'?'vin':'callback')
  }

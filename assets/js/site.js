@@ -1,0 +1,85 @@
+(() => {
+    const header = document.querySelector('header.sticky');
+    function measure() {
+        const height = header && getComputedStyle(header).position === 'sticky'
+            ? Math.ceil(header.getBoundingClientRect().height) : 0;
+        document.documentElement.style.setProperty('--header-offset', (height + 12) + 'px');
+    }
+    function anchor() {
+        const hash = location.hash.slice(1);
+        if (!hash || hash.includes('=') || document.querySelector('[aria-modal=true]:not(.hidden)')) return;
+        measure();
+        const target = document.getElementById(hash);
+        if (!target) return;
+        for (let node = target; node; node = node.parentElement) {
+            if (node.tagName === 'DETAILS') node.open = true;
+        }
+        target.scrollIntoView({block:'start', behavior:'instant'});
+    }
+    if (header && window.ResizeObserver) new ResizeObserver(measure).observe(header);
+    else window.addEventListener('load', measure, {once:true});
+    window.addEventListener('resize', measure);
+    window.addEventListener('hashchange', anchor);
+    const initialHash = location.hash;
+    window.addEventListener('load', async () => {
+        await document.fonts?.ready;
+        // Let native fragment navigation and <details> finish before final alignment.
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (initialHash === location.hash) anchor();
+            if (matchMedia('(prefers-reduced-motion:no-preference)').matches) {
+                document.documentElement.style.scrollBehavior = 'smooth';
+            }
+        }));
+    }, {once:true});
+    if (location.protocol === 'file:') {
+        for (const a of document.querySelectorAll('a[href]')) {
+            const url = new URL(a.href);
+            if (url.protocol === 'file:' && url.pathname.endsWith('/')) {
+                url.pathname += 'index.html';
+                a.href = url.href;
+            }
+        }
+        return;
+    }
+
+    const {page, sku = ''} = document.body.dataset;
+    const template = page === 'product'
+        ? (document.querySelector('.product-gallery img') ? 'product_photo' : 'product_reference') : page;
+    const device = () => matchMedia('(max-width:767px)').matches ? 'mobile' : 'desktop';
+    const key = 'agregatka:visit:1';
+    const path = document.querySelector('link[rel=canonical]')?.href;
+    const entry = path ? new URL(path).pathname : '/';
+    let ref = '';
+    try { ref = new URL(document.referrer).hostname; } catch {}
+    const source = !ref ? 'direct' : /(^|\.)(yandex\.(ru|com|by|kz|uz)|ya\.ru)$/.test(ref) ? 'yandex'
+        : /(^|\.)google\.(com|ru|by|kz|co\.uk|de)$/.test(ref) ? 'google' : 'other';
+    let visit = {entry,source,device:device(),first_sku:sku,search:false};
+    const save = () => {
+        try { sessionStorage.setItem(key, JSON.stringify({...visit, at:Date.now()})); } catch {}
+    };
+    try {
+        const saved = JSON.parse(sessionStorage.getItem(key));
+        if (saved && Date.now()-saved.at < 1800000 && (!ref || ref === location.hostname)) {
+            const {entry,source,device,first_sku,search} = saved;
+            visit = {entry,source,device,first_sku,search};
+        }
+    } catch {}
+    save();
+    window.markCatalogSearch = () => { visit.search = true; save(); };
+    window.leadAttribution = form => ({attribution:{...visit,sku:form?.dataset?.sku || sku}});
+    window.contactStats = () => ({template,device:device(),internal_search:visit.search===true,sku:sku||undefined});
+    // Keep only numeric measurements and finite classifications. No entries, URLs or element selectors.
+    document.addEventListener('DOMContentLoaded', () => {
+        const vitals = window.webVitals;
+        if (!vitals || !window.PerformanceObserver || !window.performance?.getEntriesByType) return;
+        function record({name,value,navigationType}) {
+            if (!Number.isFinite(value)) return;
+            const score = Math.round(value * (name==='CLS' ? 1000 : 1));
+            const origin = source==='google'||source==='yandex' ? 'search' : ref===location.hostname ? 'internal' : 'other';
+            try { window.ym?.(114954399,'reachGoal','web_vital',{
+                name,score,template,device:device(),origin,navigation:navigationType
+            }); } catch {}
+        }
+        for (const monitor of [vitals.onLCP, vitals.onINP, vitals.onCLS]) monitor(record);
+    }, {once:true});
+})();

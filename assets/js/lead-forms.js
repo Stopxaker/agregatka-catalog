@@ -1,41 +1,45 @@
 const SMTP_LEAD_REQUESTS = new WeakMap();
-const SUCCESS_MESSAGE_DURATION_MS = 3000;
-let toastHideTimeoutId = null;
-
-function showToast(msg, type = 'success', durationMs = 4500) {
-    const toast = document.getElementById('toast');
-    const isError = type === 'error';
-    clearTimeout(toastHideTimeoutId);
-    toast.querySelector('span').textContent = isError ? '!' : '✓';
-    toast.querySelector('.font-bold').textContent = isError ? 'Не удалось отправить заявку' : 'Заявка принята!';
-    toast.classList.toggle('bg-emerald-600', !isError);
-    toast.classList.toggle('bg-rose-600', isError);
-    toast.classList.toggle('text-[#142338]', !isError);
-    toast.classList.toggle('text-white', isError);
-    const toastMessage = document.getElementById('toastMessage');
-    toastMessage.classList.remove('hidden');
-    toastMessage.classList.toggle('text-emerald-100', !isError);
-    toastMessage.classList.toggle('text-rose-100', isError);
-    toastMessage.textContent = msg;
-    toast.classList.remove('hidden');
-    toastHideTimeoutId = setTimeout(() => {
-        toast.classList.add('hidden');
-    }, durationMs);
+function reportLeadError(form, stage) {
+    const event = new Event('agregatka:lead-error', {bubbles:true});
+    event.stage = stage;
+    form.dispatchEvent(event);
 }
 
-function hideSubmittedForm(form) {
-    if (form.id === 'vinRequestForm') {
-        form.classList.remove('hidden');
-        return;
-    }
-    if (form.closest('#callbackModal')) closeCallbackModal(true);
+function showRequestNumber(form, id) {
+    const copy = form.querySelector('[data-copy-request]');
+    if (!copy) return;
+    copy.hidden = !id;
+    copy.textContent = 'Скопировать номер заявки';
+    copy.onclick = async () => {
+        try {
+            await navigator.clipboard.writeText(id);
+            copy.textContent = 'Номер скопирован';
+        } catch {
+            copy.textContent = 'Выделите номер в сообщении и скопируйте его';
+        }
+    };
+}
+
+// The mail subject in the payload includes the site suffix.
+function shortTopic(subject) {
+    if (subject.length <= 160) return {topic:subject};
+    const detail = subject.replace(/ — agregatka77\.ru$/, '');
+    return {topic:detail.slice(0, 138).trimEnd() + '… — agregatka77.ru', selection:detail.slice(0,500)};
 }
 
 async function sendLeadForm(form, subject, captchaToken) {
     if(form.getAttribute('aria-busy')==='true')return false;
     const submitButton = form.querySelector('button[type="submit"]');
     const originalButtonContent = submitButton.innerHTML;
-    let successHideTimeoutId = null;
+    const confirmation = form.querySelector('[data-form-success]');
+    if (confirmation) confirmation.hidden = true;
+    showRequestNumber(form);
+    const feedback = form.querySelector('[data-form-error]');
+    if (feedback) {
+        feedback.hidden = true;
+        feedback.textContent = '';
+    }
+    let requestId;
     let controller = null;
     const lockedInputs = [];
 
@@ -71,7 +75,9 @@ async function sendLeadForm(form, subject, captchaToken) {
         }
         const data = {
             form_type: form.id === 'vinRequestForm' ? 'vin' : 'callback',
-            topic: subject,
+            ...form.leadDetails,
+            ...window.leadAttribution?.(form),
+            ...shortTopic(subject),
             name: fields['Имя'] || '',
             phone: fields['Телефон']?.trim() || '',
             vin_or_frame: fields['VIN или Frame номер'] || '',
@@ -80,12 +86,13 @@ async function sendLeadForm(form, subject, captchaToken) {
             consent_version: fields['Редакция согласия'],
             botcheck: fields.botcheck || ''
         };
-        const fingerprint = JSON.stringify(data);
+        const fingerprint = JSON.stringify(data, (key, value) => key === 'attribution' ? undefined : value);
         let request = SMTP_LEAD_REQUESTS.get(form);
         if (!request || request.fingerprint !== fingerprint) {
             request = { fingerprint, id: crypto.randomUUID() };
             SMTP_LEAD_REQUESTS.set(form, request);
         }
+        requestId = request.id;
         const payload = { ...data, request_id: request.id, captcha_token: captchaResponse };
         controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), 25000);
@@ -111,29 +118,32 @@ async function sendLeadForm(form, subject, captchaToken) {
         }
 
         SMTP_LEAD_REQUESTS.delete(form);
-        showToast('Заявка отправлена. Менеджер свяжется с вами в ближайшее время.', 'success', SUCCESS_MESSAGE_DURATION_MS);
-        successHideTimeoutId = setTimeout(() => {
-            hideSubmittedForm(form);
-            form.reset();
-            releaseForm();
-        }, SUCCESS_MESSAGE_DURATION_MS);
+        form.reset();
+        if (confirmation) {
+            confirmation.hidden = false;
+            confirmation.textContent = 'Заявка принята. Номер заявки ' + requestId + '. Менеджер свяжется с вами.';
+            showRequestNumber(form, requestId);
+            confirmation.scrollIntoView?.({block:'nearest'});
+        }
 
         // Announce a confirmed lead without passing any submitted form data.
         form.dispatchEvent(new Event('agregatka:lead-success', { bubbles: true }));
 
         return true;
     } catch (error) {
-        form.dispatchEvent(new Event('agregatka:lead-error', { bubbles: true }));
-        console.error('Ошибка отправки заявки:', error);
+        reportLeadError(form, requestId ? 'transport' : 'form_validation');
         const message = error.name === 'AbortError'
             ? 'Сервер не ответил за 25 секунд. Попробуйте ещё раз без изменения полей. При повторной отправке будет использован тот же номер заявки.'
             : error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.';
-        showToast(message, 'error', 5000);
+        if (feedback) {
+            showRequestNumber(form, requestId);
+            feedback.hidden = false;
+            feedback.textContent = message + (requestId && !message.includes(requestId) ? ' Номер заявки: ' + requestId : '');
+            feedback.scrollIntoView?.({block:'nearest'});
+        }
         return false;
     } finally {
-        if (!successHideTimeoutId) {
-            if (controller) controller.abort();
-            releaseForm();
-        }
+        if (controller) controller.abort();
+        releaseForm();
     }
 }

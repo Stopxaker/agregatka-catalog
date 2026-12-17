@@ -42,7 +42,11 @@
      "code": "MR20DE",
      "spec": "2,0 л, J10E",
      "url": "nissan-mr20de.html",
-     "index": 2347
+     "index": 2347,
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "market": "Россия",
+     "sourcePeriod": "2006–2013",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -50,7 +54,11 @@
      "code": "MR20DE",
      "spec": "2,0 л, J10E",
      "url": "nissan-mr20de.html",
-     "index": 2351
+     "index": 2351,
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "market": "Россия",
+     "sourcePeriod": "2006–2013",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -58,7 +66,11 @@
      "code": "MR20DE",
      "spec": "2,0 л, в Японии T31 / NT31",
      "url": "nissan-mr20de.html",
-     "index": 2372
+     "index": 2372,
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2007–2014",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -66,7 +78,11 @@
      "code": "MR20DE",
      "spec": "2,0 л, в Японии T31 / NT31",
      "url": "nissan-mr20de.html",
-     "index": 2375
+     "index": 2375,
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2007–2014",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -74,7 +90,11 @@
      "code": "MR20DE",
      "spec": "2,0 л, Япония. C25 / CC25 — 137 л. с., NC25 / CNC25 — 129 л. с.",
      "url": "mp-1152.html",
-     "index": 4327
+     "index": 4327,
+     "source": "https://www.jdmcat.com/?catalog=JP&modseries=C25",
+     "market": "Япония",
+     "sourcePeriod": "2005–2010",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -202,7 +222,11 @@
      "model": "Qashqai J10",
      "engine": "MR20DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "axis": "FWD",
+     "market": "Россия",
+     "sourcePeriod": "2006–2013",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -210,14 +234,21 @@
      "engine": "MR20DE",
      "drive": "4WD",
      "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
-     "offer": true
+     "offer": true,
+     "market": "Россия",
+     "sourcePeriod": "2006–2013",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J10-FL",
      "engine": "MR20DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "axis": "FWD",
+     "market": "Россия",
+     "sourcePeriod": "2006–2013",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -225,7 +256,10 @@
      "engine": "MR20DE",
      "drive": "4WD",
      "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
-     "offer": true
+     "offer": true,
+     "market": "Россия",
+     "sourcePeriod": "2006–2013",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -233,14 +267,20 @@
      "engine": "MR20DE",
      "drive": "4WD",
      "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
-     "offer": true
+     "offer": true,
+     "market": "Россия",
+     "sourcePeriod": "2007–2014",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T31",
      "engine": "QR25DE",
      "drive": "4WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2007–2014",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -248,14 +288,20 @@
      "engine": "MR20DE",
      "drive": "4WD",
      "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
-     "offer": true
+     "offer": true,
+     "market": "Россия",
+     "sourcePeriod": "2007–2014",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T31-FL",
      "engine": "QR25DE",
      "drive": "4WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-2.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2007–2014",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -263,7 +309,11 @@
      "engine": "MR20DE",
      "drive": "4WD",
      "source": "https://at-manuals.com/transmission/serena/",
-     "offer": true
+     "offer": true,
+     "crossCheck": "https://choise.ravenol.com/1-cars/396-nissan/7399-serena-c25/72262-serena-20-/",
+     "market": "Япония",
+     "sourcePeriod": "2005–2010",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -277,7 +327,8 @@
      "model": "QM5",
      "engine": "QR25DE",
      "drive": "2WD",
-     "source": "https://www.transakpp.ru/232/opredelenie-akpp.html?manufacturer=samsung"
+     "source": "https://www.transakpp.ru/232/opredelenie-akpp.html?manufacturer=samsung",
+     "axis": "FWD"
     }
    ],
    "fitment": "MR20DE, 2.0 л (141 л.с.)",
@@ -2094,7 +2145,11 @@
      "code": "QR25DE",
      "spec": "2.5L",
      "url": "nissan-qr25de.html",
-     "index": 2373
+     "index": 2373,
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2007–2014",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -2110,7 +2165,11 @@
      "code": "QR25DE",
      "spec": "2.5L",
      "url": "nissan-qr25de.html",
-     "index": 4284
+     "index": 4284,
+     "source": "https://otoba.ru/auto/nissan/x-trail-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2007–2014",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -2118,7 +2177,11 @@
      "code": "QR25DE",
      "spec": "2.5L",
      "url": "nissan-qr25de.html",
-     "index": 4285
+     "index": 4285,
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -2126,7 +2189,11 @@
      "code": "QR25DE",
      "spec": "2.5L",
      "url": "nissan-qr25de.html",
-     "index": 4286
+     "index": 4286,
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -25789,7 +25856,10 @@
      "url": "ford-m2da.html",
      "index": 1218
     }
-   ]
+   ],
+   "description": "Литровый Ford M2DA мощностью 100 л. с. ставили на Focus III в 2012–2018 годах. У моторов 1.0 EcoBoost несколько вариантов мощности. Для подбора нужны VIN и код с блока, для заказа в сборе уточните наличие турбины.",
+   "descriptionSource": "https://otoba.ru/dvigatel/ford/m2da.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-FORD-M8DA",
@@ -28001,7 +28071,10 @@
      "url": "ford-jqda.html",
      "index": 1217
     }
-   ]
+   ],
+   "description": "На Ford Focus III 2010–2014 годов JQDA обозначает 1.6 EcoBoost мощностью 150 л. с. В той же линейке встречается JQDB. Перед заказом сверьте по VIN полный индекс и уточните, какие элементы топливной системы входят в комплект.",
+   "descriptionSource": "https://otoba.ru/dvigatel/ford/jqda.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-FORD-R9DA",
@@ -28011,7 +28084,7 @@
    "brand": "Ford",
    "code": "R9DA",
    "models": "Focus DYB",
-   "volume": "2.0L Ti-VCT",
+   "volume": "2.0L EcoBoost ST",
    "price": null,
    "status": "Уточнить наличие",
    "thumbnail": "",
@@ -28029,11 +28102,14 @@
      "brand": "Ford",
      "model": "Focus DYB",
      "code": "R9DA",
-     "spec": "2.0L Ti-VCT",
+     "spec": "2.0L EcoBoost ST",
      "url": "ford-r9da.html",
      "index": 1220
     }
-   ]
+   ],
+   "description": "R9DA — двухлитровый турбомотор EcoBoost для Ford Focus ST третьего поколения. Версия 2012–2015 годов развивает 250 л. с. На более поздних ST встречается R9DC. При замене сверяют код и дату выпуска автомобиля, турбину и коллектор согласуют отдельно.",
+   "descriptionSource": "https://otoba.ru/dvigatel/ford/r9da.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-FORD-R9DC",
@@ -28193,7 +28269,10 @@
      "url": "ford-yvda.html",
      "index": 1225
     }
-   ]
+   ],
+   "description": "Для Ford Focus RS третьего поколения 2016–2018 годов выпускали YVDA объёмом 2,3 л и мощностью 350 л. с. Уточните по VIN исполнение RS. Для расчёта стоимости укажите, нужен ли двигатель с турбокомпрессором и впуском.",
+   "descriptionSource": "https://otoba.ru/dvigatel/ford/yvda.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-FORD-G8DA-44KW",
@@ -35477,7 +35556,10 @@
      "url": "hyundai-g4fd.html",
      "index": 1644
     }
-   ]
+   ],
+   "description": "На Hyundai i30 и Veloster устанавливали бензиновый G4FD объёмом 1,6 л с непосредственным впрыском GDI. Для версий мощностью 130–140 л. с. проверьте по VIN систему впрыска. Уточните, нужны ли рампа, форсунки и насос высокого давления.",
+   "descriptionSource": "https://otoba.ru/dvigatel/hyundai/g4fd.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-HYUNDAI-G4FG",
@@ -35541,7 +35623,10 @@
      "url": "hyundai-g4nb.html",
      "index": 1535
     }
-   ]
+   ],
+   "description": "Hyundai G4NB семейства Nu — бензиновый двигатель объёмом 1,8 л с 16 клапанами. Его выпускали в 2010–2020 годах. Для подбора версии мощностью 150 л. с. укажите VIN автомобиля и уточните, нужен ли впускной коллектор.",
+   "descriptionSource": "https://otoba.ru/dvigatel/hyundai/g4nb.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-HYUNDAI-G4KH",
@@ -35589,7 +35674,10 @@
      "url": "hyundai-g4kh.html",
      "index": 1578
     }
-   ]
+   ],
+   "description": "G4KH — двухлитровый турбомотор Hyundai с непосредственным впрыском. Мощность версий 2.0 T-GDI составляет 240–280 л. с. При заказе важны рынок и год выпуска автомобиля. Комплектацию с турбиной сверяют по её номеру.",
+   "descriptionSource": "https://otoba.ru/dvigatel/hyundai/g4kh.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-HYUNDAI-G4LD",
@@ -35837,7 +35925,10 @@
      "url": "hyundai-d4fd.html",
      "index": 1638
     }
-   ]
+   ],
+   "description": "Дизель Hyundai D4FD объёмом 1,7 л выпускали в 2010–2019 годах и ставили, в частности, на i40. У версий CRDi мощностью 116–141 л. с. перед подбором проверяют модификацию по VIN. Для комплекта с ТНВД укажите номер насоса.",
+   "descriptionSource": "https://otoba.ru/dvigatel/hyundai/d4fd.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-HYUNDAI-G4NA",
@@ -36214,7 +36305,10 @@
      "url": "hyundai-d4ha.html",
      "index": 1639
     }
-   ]
+   ],
+   "description": "Двухлитровый дизель D4HA встречается на Hyundai ix35 2010–2015 годов и Kia Sportage поколений SL и QL. В 2015 году периоды выпуска поколений пересекаются. Сверьте кузов и привод, уточните, нужны ли турбина и форсунки.",
+   "descriptionSource": "https://otoba.ru/dvigatel/hyundai/d4ha.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-HYUNDAI-D6EA",
@@ -49070,7 +49164,10 @@
      "index": 4100,
      "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
-   ]
+   ],
+   "description": "Бензиновый V6 VQ35HR объёмом 3,5 л встречается на Nissan 350Z и моделях Infiniti. У семейства есть исполнения для гибридных автомобилей. Укажите модель, год и тип силовой установки, чтобы проверить по VIN блок и навесное оборудование.",
+   "descriptionSource": "https://otoba.ru/dvigatel/nissan/vq35hr.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-VQ37VHR",
@@ -49219,7 +49316,10 @@
      "index": 4113,
      "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
-   ]
+   ],
+   "description": "Nissan 370Z и Infiniti G37 выпускали с VQ37VHR объёмом 3,7 л. У этого V6 мощность зависит от версии автомобиля. Для подбора укажите кузов и привод, для сверки комплекта приложите фото впуска и разъёмов.",
+   "descriptionSource": "https://otoba.ru/dvigatel/nissan/vq37vhr.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-QG15DE",
@@ -49721,7 +49821,10 @@
      "index": 4078,
      "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
-   ]
+   ],
+   "description": "Турбомотор 1.6 DIG-T с индексом MR16DDT встречается у Nissan Juke F15 2010–2019 годов и X-Trail T32 2014–2019 годов. При подборе важны модель и мощность. Для заказа двигателя в сборе согласуйте турбину и топливную аппаратуру.",
+   "descriptionSource": "https://otoba.ru/dvigatel/nissan/mr16ddt.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-HR10DDT",
@@ -49946,7 +50049,10 @@
      "index": 4079,
      "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
-   ]
+   ],
+   "description": "Дизель K9K объёмом 1,5 л выпускается с 2001 года. За это время у 1.5 dCi сменилось несколько поколений топливной аппаратуры. Для подбора сообщите дополнительные цифры после K9K и мощность, при заказе с форсунками приложите фото их номеров.",
+   "descriptionSource": "https://otoba.ru/dvigatel/renault/k9k.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-HR12DDR",
@@ -50272,7 +50378,10 @@
      "index": 4085,
      "source": "https://www.drom.ru/catalog/infiniti/engine/"
     }
-   ]
+   ],
+   "description": "Трёхлитровый дизель V6 V9X устанавливали на Nissan Pathfinder и Navara. Для вариантов 3.0 dCi 2008–2015 годов важны модель и мощность. Сверьте исполнение по VIN, укажите, нужны ли поддон и опоры от донора.",
+   "descriptionSource": "https://otoba.ru/dvigatel/renault/v9x.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-VQ40DE",
@@ -50614,7 +50723,10 @@
      "url": "nissan-hra2ddt.html",
      "index": 2353
     }
-   ]
+   ],
+   "description": "У Nissan Qashqai J11 2013–2018 годов мотор 1.2 DIG-T мощностью 115 л. с. обозначают HRA2DDT. В каталогах встречается и запись HR12DDT. Для сверки укажите VIN и дату выпуска, а также нужен ли комплект с турбиной.",
+   "descriptionSource": "https://otoba.ru/dvigatel/nissan/hra2ddt.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-M9R",
@@ -50678,7 +50790,10 @@
      "url": "nissan-m9r.html",
      "index": 2376
     }
-   ]
+   ],
+   "description": "Двухлитровый дизель M9R семейства dCi выпускается с 2005 года. Его применяли в том числе на Renault Laguna и Nissan X-Trail. Для сравнения с версией от коммерческой модели нужны полный индекс двигателя и год выпуска. ТНВД и форсунки оговариваются отдельно.",
+   "descriptionSource": "https://otoba.ru/dvigatel/renault/m9r.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-R9M",
@@ -50742,7 +50857,10 @@
      "url": "nissan-r9m.html",
      "index": 2381
     }
-   ]
+   ],
+   "description": "Дизель 1.6 dCi R9M встречается на Renault Megane и Nissan Qashqai. У этого семейства есть варианты с одной и двумя турбинами. Укажите мощность и полный индекс мотора, чтобы согласовать систему наддува и выпуск в комплекте поставки.",
+   "descriptionSource": "https://otoba.ru/dvigatel/renault/r9m.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-HR13DDT",
@@ -50782,7 +50900,10 @@
      "url": "nissan-hr13ddt.html",
      "index": 2362
     }
-   ]
+   ],
+   "description": "Двигатель Nissan 1.3 DIG-T встречается у Qashqai J11 с 2018 года и J12 с 2021 года. Диапазон мощности HR13DDT составляет 140–160 л. с. Для машин переходного года проверьте поколение по VIN и согласуйте состав навесного оборудования.",
+   "descriptionSource": "https://otoba.ru/dvigatel/nissan/hr13ddt.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-R9N",
@@ -50822,7 +50943,10 @@
      "url": "nissan-r9n.html",
      "index": 2382
     }
-   ]
+   ],
+   "description": "На Nissan Qashqai J11 и X-Trail T32 2019–2020 годов встречается дизель 1.7 dCi R9N. В этих поколениях есть и дизельные версии другого объёма. Для подбора сверьте по VIN модификацию, при заказе топливной аппаратуры укажите номера форсунок.",
+   "descriptionSource": "https://otoba.ru/dvigatel/renault/r9n.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-KR15DDT",
@@ -50862,7 +50986,10 @@
      "url": "nissan-kr15ddt.html",
      "index": 2383
     }
-   ]
+   ],
+   "description": "Для Nissan X-Trail T33 с 2021 года применяют трёхцилиндровый KR15DDT объёмом 1,5 л с изменяемой степенью сжатия. При подборе укажите рынок поставки и тип силовой установки. Комплектность агрегата и электроники сверяется для конкретного автомобиля.",
+   "descriptionSource": "https://otoba.ru/dvigatel/nissan/kr15ddt.html",
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-NISSAN-5AQ-60",
@@ -50968,7 +51095,11 @@
      "code": "MR20DD",
      "spec": "2,0 л, Россия, 144 л. с.",
      "url": "nissan-mr20dd.html",
-     "index": 2356
+     "index": 2356,
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -50976,7 +51107,11 @@
      "code": "MR20DD",
      "spec": "2,0 л, рестайлинг, Россия, 144 л. с.",
      "url": "nissan-mr20dd.html",
-     "index": 4339
+     "index": 4339,
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -50992,7 +51127,11 @@
      "code": "MR20DD",
      "spec": "2,0 л, Россия, 144 л. с. В Японии — T32 и NT32",
      "url": "nissan-mr20dd.html",
-     "index": 2378
+     "index": 2378,
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -51000,7 +51139,11 @@
      "code": "MR20DD",
      "spec": "2,0 л, рестайлинг, Россия, 144 л. с. В Японии — T32 и NT32",
      "url": "nissan-mr20dd.html",
-     "index": 2380
+     "index": 2380,
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -51016,7 +51159,11 @@
      "code": "MR20DD",
      "spec": "2,0 л, Япония. C26 / FC26 — 147 л. с., NC26 / FNC26 — 144 л. с. Также FPC26 / FNPC26 и S-Hybrid HC26 / HFC26",
      "url": "nissan-mr20dd.html",
-     "index": 4342
+     "index": 4342,
+     "source": "https://history.nissan.co.jp/SERENA/C26/1011/PDF/serena_specification.pdf",
+     "market": "Япония",
+     "sourcePeriod": "C26, каталог 2010",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
@@ -86662,28 +86809,32 @@
      "model": "Qashqai J10-FL",
      "engine": "HR16DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Juke F15",
      "engine": "HR16DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+     "source": "https://otoba.ru/auto/nissan/juke-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Juke F15-FL",
      "engine": "HR16DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+     "source": "https://otoba.ru/auto/nissan/juke-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J11",
      "engine": "HRA2DDT",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -86716,70 +86867,104 @@
      "model": "Qashqai J11",
      "engine": "MR20DD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "axis": "FWD",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J11",
      "engine": "MR20DD",
      "drive": "4WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J11-FL",
      "engine": "MR20DD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "axis": "FWD",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J11-FL",
      "engine": "MR20DD",
      "drive": "4WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T32",
      "engine": "MR20DD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "axis": "FWD",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T32",
      "engine": "MR20DD",
      "drive": "4WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T32",
      "engine": "QR25DE",
      "drive": "4WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T32-FL",
      "engine": "MR20DD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "axis": "FWD",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T32-FL",
      "engine": "MR20DD",
      "drive": "4WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T32-FL",
      "engine": "QR25DE",
      "drive": "4WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "market": "Россия",
+     "sourcePeriod": "2013–2022",
+     "checkedOn": "2026-12-17"
     }
    ]
   },
@@ -86803,14 +86988,16 @@
      "model": "Qashqai J11",
      "engine": "R9M",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J11-FL",
      "engine": "R9M",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -86891,63 +87078,72 @@
      "model": "Qashqai J10",
      "engine": "MR20DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J10-FL",
      "engine": "MR20DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Juke F15",
      "engine": "MR16DDT",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+     "source": "https://otoba.ru/auto/nissan/juke-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Juke F15-FL",
      "engine": "MR16DDT",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+     "source": "https://otoba.ru/auto/nissan/juke-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J11",
      "engine": "MR20DD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J11-FL",
      "engine": "MR20DD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J11",
      "engine": "HRA2DDT",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-2.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T32",
      "engine": "MR20DD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "X-Trail T32-FL",
      "engine": "MR20DD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/x-trail-3.html"
+     "source": "https://otoba.ru/auto/nissan/x-trail-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87051,28 +87247,32 @@
      "model": "Qashqai J10",
      "engine": "HR16DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Qashqai J10-FL",
      "engine": "HR16DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/qashqai-1.html"
+     "source": "https://otoba.ru/auto/nissan/qashqai-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Juke F15",
      "engine": "HR16DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+     "source": "https://otoba.ru/auto/nissan/juke-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Nissan",
      "model": "Juke F15-FL",
      "engine": "HR16DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/juke-1.html"
+     "source": "https://otoba.ru/auto/nissan/juke-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87096,7 +87296,8 @@
      "model": "Note E11",
      "engine": "CR14DE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/nissan/note-1.html"
+     "source": "https://otoba.ru/auto/nissan/note-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87239,49 +87440,56 @@
      "model": "Lancer X",
      "engine": "4B10",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html"
+     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mitsubishi",
      "model": "Lancer X",
      "engine": "4B11",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html"
+     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mitsubishi",
      "model": "ASX",
      "engine": "4B10",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html"
+     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mitsubishi",
      "model": "Outlander XL",
      "engine": "4B11",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/outlander-2.html"
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mitsubishi",
      "model": "Outlander XL",
      "engine": "4B12",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/outlander-2.html"
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mitsubishi",
      "model": "Outlander III",
      "engine": "4B11",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mitsubishi",
      "model": "Outlander III",
      "engine": "4B12",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87375,21 +87583,24 @@
      "model": "ASX GA",
      "engine": "4B11",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html"
+     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mitsubishi",
      "model": "Outlander III",
      "engine": "4B11",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mitsubishi",
      "model": "Outlander III",
      "engine": "4B12",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html"
+     "source": "https://otoba.ru/auto/mitsubishi/outlander-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87484,14 +87695,16 @@
      "model": "Lancer X",
      "engine": "4B11",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html"
+     "source": "https://otoba.ru/auto/mitsubishi/lancer-10.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mitsubishi",
      "model": "ASX GA",
      "engine": "4B11",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html"
+     "source": "https://otoba.ru/auto/mitsubishi/asx-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87515,7 +87728,8 @@
      "model": "Camry XV40",
      "engine": "2AZ-FE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/toyota/camry-6.html"
+     "source": "https://otoba.ru/auto/toyota/camry-6.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87539,7 +87753,8 @@
      "model": "Avensis T250",
      "engine": "1ZZ-FE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/toyota/avensis-2.html"
+     "source": "https://otoba.ru/auto/toyota/avensis-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87563,14 +87778,16 @@
      "model": "Avensis T250",
      "engine": "1AZ-FSE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/toyota/avensis-2.html"
+     "source": "https://otoba.ru/auto/toyota/avensis-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Toyota",
      "model": "RAV4 III",
      "engine": "2AZ-FE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/toyota/rav4-3.html"
+     "source": "https://otoba.ru/auto/toyota/rav4-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87649,7 +87866,8 @@
      "model": "RAV4 III",
      "engine": "2AZ-FE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/toyota/rav4-3.html"
+     "source": "https://otoba.ru/auto/toyota/rav4-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87699,7 +87917,8 @@
      "model": "Corolla E150",
      "engine": "1ZR-FE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/toyota/corolla-10.html"
+     "source": "https://otoba.ru/auto/toyota/corolla-10.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87723,7 +87942,8 @@
      "model": "Corolla E150",
      "engine": "1ZR-FE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/toyota/corolla-10.html"
+     "source": "https://otoba.ru/auto/toyota/corolla-10.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87747,7 +87967,8 @@
      "model": "Corolla E150",
      "engine": "1ZR-FE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/toyota/corolla-10.html"
+     "source": "https://otoba.ru/auto/toyota/corolla-10.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87771,28 +87992,32 @@
      "model": "Solaris RB",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/hyundai/solaris-1.html"
+     "source": "https://otoba.ru/auto/hyundai/solaris-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
      "model": "Rio QB",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/rio-3.html"
+     "source": "https://otoba.ru/auto/kia/rio-3.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
      "model": "Ceed ED",
      "engine": "G4FA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+     "source": "https://otoba.ru/auto/kia/ceed-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
      "model": "Ceed ED",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+     "source": "https://otoba.ru/auto/kia/ceed-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87816,21 +88041,24 @@
      "model": "Solaris RB",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/hyundai/solaris-1.html"
+     "source": "https://otoba.ru/auto/hyundai/solaris-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
      "model": "Rio QB",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/rio-3.html"
+     "source": "https://otoba.ru/auto/kia/rio-3.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
      "model": "Ceed ED",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+     "source": "https://otoba.ru/auto/kia/ceed-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87854,14 +88082,16 @@
      "model": "Solaris RB",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/hyundai/solaris-1.html"
+     "source": "https://otoba.ru/auto/hyundai/solaris-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
      "model": "Rio QB",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/rio-3.html"
+     "source": "https://otoba.ru/auto/kia/rio-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87885,14 +88115,16 @@
      "model": "Solaris RB",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/hyundai/solaris-1.html"
+     "source": "https://otoba.ru/auto/hyundai/solaris-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
      "model": "Rio QB",
      "engine": "G4FC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/rio-3.html"
+     "source": "https://otoba.ru/auto/kia/rio-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87916,7 +88148,8 @@
      "model": "Ceed ED",
      "engine": "G4GC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+     "source": "https://otoba.ru/auto/kia/ceed-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87940,7 +88173,8 @@
      "model": "Ceed ED",
      "engine": "G4GC",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/ceed-1.html"
+     "source": "https://otoba.ru/auto/kia/ceed-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -87964,7 +88198,8 @@
      "model": "Sportage SL",
      "engine": "G4KD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+     "source": "https://otoba.ru/auto/kia/sportage-3.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
@@ -87995,7 +88230,8 @@
      "model": "Sportage SL",
      "engine": "G4KD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+     "source": "https://otoba.ru/auto/kia/sportage-3.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
@@ -88009,7 +88245,8 @@
      "model": "Sportage SL",
      "engine": "G4NA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+     "source": "https://otoba.ru/auto/kia/sportage-3.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
@@ -88023,7 +88260,8 @@
      "model": "Creta GS",
      "engine": "G4NA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/hyundai/creta-1.html"
+     "source": "https://otoba.ru/auto/hyundai/creta-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88102,7 +88340,8 @@
      "model": "Sportage SL",
      "engine": "G4NA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/kia/sportage-3.html"
+     "source": "https://otoba.ru/auto/kia/sportage-3.html",
+     "axis": "FWD"
     },
     {
      "brand": "Kia",
@@ -88202,14 +88441,16 @@
      "model": "Focus DA3",
      "engine": "HWDA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/ford/focus-2.html"
+     "source": "https://otoba.ru/auto/ford/focus-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Ford",
      "model": "Focus DYB",
      "engine": "PNDA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/ford/focus-3.html"
+     "source": "https://otoba.ru/auto/ford/focus-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88233,14 +88474,16 @@
      "model": "Focus DA3",
      "engine": "HWDA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/ford/focus-2.html"
+     "source": "https://otoba.ru/auto/ford/focus-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Ford",
      "model": "Focus DA3",
      "engine": "AODA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/ford/focus-2.html"
+     "source": "https://otoba.ru/auto/ford/focus-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88264,7 +88507,8 @@
      "model": "Focus DA3",
      "engine": "AODA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/ford/focus-2.html"
+     "source": "https://otoba.ru/auto/ford/focus-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88291,7 +88535,8 @@
      "model": "Focus DYB",
      "engine": "PNDA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/ford/focus-3.html"
+     "source": "https://otoba.ru/auto/ford/focus-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88315,7 +88560,8 @@
      "model": "Focus DYB",
      "engine": "M8DA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/ford/focus-3.html"
+     "source": "https://otoba.ru/auto/ford/focus-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88339,7 +88585,8 @@
      "model": "Focus DYB",
      "engine": "M8DA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/ford/focus-3.html"
+     "source": "https://otoba.ru/auto/ford/focus-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88363,56 +88610,64 @@
      "model": "Golf VI",
      "engine": "CBZA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/golf-6.html"
+     "source": "https://otoba.ru/auto/vw/golf-6.html",
+     "axis": "FWD"
     },
     {
      "brand": "VW",
      "model": "Golf VI",
      "engine": "CBZB",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/golf-6.html"
+     "source": "https://otoba.ru/auto/vw/golf-6.html",
+     "axis": "FWD"
     },
     {
      "brand": "Skoda",
      "model": "Octavia 1Z",
      "engine": "BSE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Skoda",
      "model": "Rapid NH",
      "engine": "CFNA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/skoda/rapid-1.html"
+     "source": "https://otoba.ru/auto/skoda/rapid-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Skoda",
      "model": "Yeti 5L",
      "engine": "CBZB",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/skoda/yeti-1.html"
+     "source": "https://otoba.ru/auto/skoda/yeti-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Audi",
      "model": "A3 8P",
      "engine": "BGU",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/audi/a3-2.html"
+     "source": "https://otoba.ru/auto/audi/a3-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "VW",
      "model": "Polo Sedan (612)",
      "engine": "CFNA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/polo-sedan-1.html"
+     "source": "https://otoba.ru/auto/vw/polo-sedan-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "VW",
      "model": "Polo Sedan (612)",
      "engine": "CFNB",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/polo-sedan-1.html"
+     "source": "https://otoba.ru/auto/vw/polo-sedan-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88436,14 +88691,16 @@
      "model": "Golf VI",
      "engine": "CAXA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/golf-6.html"
+     "source": "https://otoba.ru/auto/vw/golf-6.html",
+     "axis": "FWD"
     },
     {
      "brand": "Skoda",
      "model": "Octavia II",
      "engine": "CDAB",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88467,7 +88724,8 @@
      "model": "Golf VI",
      "engine": "CCZB",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/golf-6.html"
+     "source": "https://otoba.ru/auto/vw/golf-6.html",
+     "axis": "FWD"
     },
     {
      "brand": "Skoda",
@@ -88481,7 +88739,8 @@
      "model": "A3 8P",
      "engine": "BKD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/audi/a3-2.html"
+     "source": "https://otoba.ru/auto/audi/a3-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88508,28 +88767,32 @@
      "model": "Golf VI",
      "engine": "CBZB",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/golf-6.html"
+     "source": "https://otoba.ru/auto/vw/golf-6.html",
+     "axis": "FWD"
     },
     {
      "brand": "VW",
      "model": "Golf VI",
      "engine": "CAXA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/golf-6.html"
+     "source": "https://otoba.ru/auto/vw/golf-6.html",
+     "axis": "FWD"
     },
     {
      "brand": "Skoda",
      "model": "Octavia II",
      "engine": "CDAB",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Skoda",
      "model": "Yeti 5L",
      "engine": "CBZB",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/skoda/yeti-1.html"
+     "source": "https://otoba.ru/auto/skoda/yeti-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88556,21 +88819,24 @@
      "model": "Golf VI",
      "engine": "CCZB",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/golf-6.html"
+     "source": "https://otoba.ru/auto/vw/golf-6.html",
+     "axis": "FWD"
     },
     {
      "brand": "Skoda",
      "model": "Octavia 1Z-FL",
      "engine": "CCZA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Audi",
      "model": "A3 8P",
      "engine": "BKD",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/audi/a3-2.html"
+     "source": "https://otoba.ru/auto/audi/a3-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88596,14 +88862,16 @@
      "model": "Octavia 1Z",
      "engine": "BSE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/skoda/octavia-2.html"
+     "source": "https://otoba.ru/auto/skoda/octavia-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Audi",
      "model": "A3 8P",
      "engine": "BGU",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/audi/a3-2.html"
+     "source": "https://otoba.ru/auto/audi/a3-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88653,14 +88921,16 @@
      "model": "Rapid NH",
      "engine": "CFNA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/skoda/rapid-1.html"
+     "source": "https://otoba.ru/auto/skoda/rapid-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "VW",
      "model": "Polo Sedan (612)",
      "engine": "CFNA",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/vw/polo-sedan-1.html"
+     "source": "https://otoba.ru/auto/vw/polo-sedan-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88684,14 +88954,16 @@
      "model": "Megane II",
      "engine": "K4M",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/renault/megane-2.html"
+     "source": "https://otoba.ru/auto/renault/megane-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Renault",
      "model": "Megane III",
      "engine": "K4M",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/renault/megane-3.html"
+     "source": "https://otoba.ru/auto/renault/megane-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88715,14 +88987,16 @@
      "model": "Megane II",
      "engine": "K4M",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/renault/megane-2.html"
+     "source": "https://otoba.ru/auto/renault/megane-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Renault",
      "model": "Megane II",
      "engine": "F4R",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/renault/megane-2.html"
+     "source": "https://otoba.ru/auto/renault/megane-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88746,7 +89020,8 @@
      "model": "Megane II",
      "engine": "F4R",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/renault/megane-2.html"
+     "source": "https://otoba.ru/auto/renault/megane-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88770,7 +89045,8 @@
      "model": "Megane II",
      "engine": "K9K",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/renault/megane-2.html"
+     "source": "https://otoba.ru/auto/renault/megane-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88794,7 +89070,8 @@
      "model": "Megane III",
      "engine": "K4M",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/renault/megane-3.html"
+     "source": "https://otoba.ru/auto/renault/megane-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88818,7 +89095,8 @@
      "model": "Megane III",
      "engine": "M9R",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/renault/megane-3.html"
+     "source": "https://otoba.ru/auto/renault/megane-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88844,7 +89122,8 @@
      "model": "Megane III",
      "engine": "M9R",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/renault/megane-3.html"
+     "source": "https://otoba.ru/auto/renault/megane-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88868,7 +89147,8 @@
      "model": "SX4 I",
      "engine": "M16A",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/suzuki/sx4-1.html"
+     "source": "https://otoba.ru/auto/suzuki/sx4-1.html",
+     "axis": "FWD"
     },
     {
      "brand": "Suzuki",
@@ -88899,7 +89179,8 @@
      "model": "3 BL",
      "engine": "Z6",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mazda/3-2.html"
+     "source": "https://otoba.ru/auto/mazda/3-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88923,7 +89204,8 @@
      "model": "3 BL",
      "engine": "Z6",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mazda/3-2.html"
+     "source": "https://otoba.ru/auto/mazda/3-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88947,14 +89229,16 @@
      "model": "3 BL",
      "engine": "L5-VE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mazda/3-2.html"
+     "source": "https://otoba.ru/auto/mazda/3-2.html",
+     "axis": "FWD"
     },
     {
      "brand": "Mazda",
      "model": "CX-5 KE",
      "engine": "PE-VPS",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mazda/cx-5-1.html"
+     "source": "https://otoba.ru/auto/mazda/cx-5-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -88978,7 +89262,8 @@
      "model": "3 BL",
      "engine": "L5-VE",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mazda/3-2.html"
+     "source": "https://otoba.ru/auto/mazda/3-2.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89002,7 +89287,8 @@
      "model": "CX-5 KE",
      "engine": "PE-VPS",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/mazda/cx-5-1.html"
+     "source": "https://otoba.ru/auto/mazda/cx-5-1.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89081,7 +89367,8 @@
      "model": "CR-V RE",
      "engine": "K24A",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/honda/cr-v-3.html"
+     "source": "https://otoba.ru/auto/honda/cr-v-3.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89177,7 +89464,8 @@
      "model": "Accord CU",
      "engine": "R20A",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/honda/accord-8.html"
+     "source": "https://otoba.ru/auto/honda/accord-8.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89201,7 +89489,8 @@
      "model": "Accord CU",
      "engine": "R20A",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/honda/accord-8.html"
+     "source": "https://otoba.ru/auto/honda/accord-8.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89225,7 +89514,8 @@
      "model": "Accord CU",
      "engine": "R20A",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/honda/accord-8.html"
+     "source": "https://otoba.ru/auto/honda/accord-8.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89249,7 +89539,8 @@
      "model": "Accord CU",
      "engine": "K24A",
      "drive": "2WD",
-     "source": "https://otoba.ru/auto/honda/accord-8.html"
+     "source": "https://otoba.ru/auto/honda/accord-8.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89273,14 +89564,16 @@
      "model": "Astra H",
      "engine": "Z18XER",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/af17.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/af17.html",
+     "axis": "FWD"
     },
     {
      "brand": "Opel",
      "model": "Astra H",
      "engine": "A18XER",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/af17.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/af17.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89307,35 +89600,40 @@
      "model": "Astra H",
      "engine": "Z16XER",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html",
+     "axis": "FWD"
     },
     {
      "brand": "Opel",
      "model": "Astra H",
      "engine": "Z18XER",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html",
+     "axis": "FWD"
     },
     {
      "brand": "Opel",
      "model": "Astra H",
      "engine": "A18XER",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html",
+     "axis": "FWD"
     },
     {
      "brand": "Opel",
      "model": "Astra H",
      "engine": "Z14XEP",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html",
+     "axis": "FWD"
     },
     {
      "brand": "Opel",
      "model": "Astra J",
      "engine": "A16XER",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89362,14 +89660,16 @@
      "model": "Astra H",
      "engine": "Z16XER",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html",
+     "axis": "FWD"
     },
     {
      "brand": "Opel",
      "model": "Astra H",
      "engine": "A18XER",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/f17.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/f17.html",
+     "axis": "FWD"
     }
    ]
   },
@@ -89393,21 +89693,24 @@
      "model": "Astra H",
      "engine": "Z19DT",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/m32.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/m32.html",
+     "axis": "FWD"
     },
     {
      "brand": "Opel",
      "model": "Astra H",
      "engine": "Z19DTH",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/m32.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/m32.html",
+     "axis": "FWD"
     },
     {
      "brand": "Opel",
      "model": "Astra J",
      "engine": "A14NET",
      "drive": "2WD",
-     "source": "https://www.opel-infos.de/technik/getriebe/m32.html"
+     "source": "https://www.opel-infos.de/technik/getriebe/m32.html",
+     "axis": "FWD"
     }
    ]
   }

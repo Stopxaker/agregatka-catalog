@@ -8,7 +8,7 @@ const nav=s=>s.match(/<div id="makeLinks">(.+?)<\/div>/)[1]
 const links=s=>[...nav(s).matchAll(/href="([^"]+)"/g)].map(m=>m[1])
 const files=links(read('dvigateli/index.html'))
 assert.equal(files.length,makes.size+1)
-assert.deepEqual(links(read('index.html')),files.map(f=>'dvigateli/'+f))
+assert.deepEqual(links(read('index.html')),files.map(f=>'dvigateli/'+f.replace(/^\.\//,'')))
 const seen=new Set()
 for(const file of files.slice(1)){
  const html=read('dvigateli/'+file),make=html.match(/data-make="([^"]+)"/)[1]

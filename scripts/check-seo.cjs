@@ -11,6 +11,24 @@ require('../assets/js/kpp-data.js')
 for(const p of require('./catalog.json').products.filter(p=>p.type==='transmission'))catalog.set('kpp/'+p.url,p)
 const indexed=new Map([...window.dvsProducts.map(p=>['dvigateli/'+p.url,p]),...window.kppProducts.map(p=>['kpp/'+p.url,p])])
 const titles=new Set(),descriptions=new Set()
+function checkLayout(html,path){
+ for(const pattern of [/<main\b/g,/id="main-content"/g,/class="skip-main" href="#main-content"/g,/property="og:image"/g]){
+  assert.equal((html.match(pattern)||[]).length,1,path+' '+pattern)
+ }
+ let previous=0
+ for(const [,n] of html.replace(/<template\b[^>]*>[\s\S]*?<\/template>/gi,'').matchAll(/<h([1-6])\b/g)){
+  assert(+n<=previous+1,'Heading order '+path)
+  previous=+n
+ }
+ assert(!/[✓✕★←→]/.test(html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')),path)
+ assert(!/<a\b[^>]*href="(?:\.\.\/(?:dvigateli\/|kpp\/)?|dvigateli\/|kpp\/)index\.html\b/.test(html),path)
+ if(!path.startsWith('spravochnik/'))assert(!/<a\b[^>]*href="index\.html\b/.test(html),path)
+}
+for(const name of ['privacy-policy','personal-data-consent']){
+ const file=name+'.html',html=read(file)
+ assert(html.includes('rel="canonical" href="https://agregatka77.ru/'+file+'"'))
+ checkLayout(html,file)
+}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function checkProduct(path,url,html,product,trail){
  const item=catalog.get(path)
@@ -21,7 +39,8 @@ function checkProduct(path,url,html,product,trail){
  assert.equal(search.status,status,path)
  assert.equal(search.price,item.price,path)
  assert.equal(product.sku,item.id,path)
- assert.equal(product.mpn,item.code,path)
+ assert.equal(product.model,item.code,path)
+ assert.equal(product.mpn,item.mpnSource?item.mpn:undefined,path)
  assert.equal(product.url,url,path)
  assert.equal(product.name,trail.itemListElement.at(-1).name,path)
  assert(html.includes('<h1>'+esc(product.name)+'</h1>'),path)
@@ -30,6 +49,11 @@ function checkProduct(path,url,html,product,trail){
  const title=html.match(/<title>(.*?)<\/title>/)[1]
  const meta=html.match(/<meta name="description" content="([^"]+)"/)[1]
  assert(!titles.has(title)&&!descriptions.has(meta),path)
+ assert(item.price>0||!/цена/i.test(title),path)
+ assert(!!product.image?.length===!html.includes('assets/images/share-'),path)
+ if(item.descriptionSource){
+  assert(item.descriptionCheckedOn&&item.description&&html.includes(esc(item.description)),path)
+ }
  titles.add(title)
  descriptions.add(meta)
  assert.equal(esc(product.description),item.description?esc(item.description):meta,path)
@@ -40,7 +64,7 @@ function checkProduct(path,url,html,product,trail){
  if(product.offers){
   assert.equal(product.offers.price,item.price,path)
   assert.equal(product.offers.url,url,path)
-  assert.equal(product.offers.availability,'https://schema.org/'+(status==='В наличии'?'InStock':'PreOrder'),path)
+  assert.equal(product.offers.availability,status==='В наличии'?'https://schema.org/InStock':item.preorderConfirmed&&status==='Под заказ'?'https://schema.org/PreOrder':undefined,path)
  }
  const subject=esc(item.type==='transmission'?[item.code,item.offerEngine,item.offerDrive].filter(Boolean).join(' '):item.code+' ('+item.id+')')
  assert(html.includes('data-quote="'+subject+'"')&&html.split('data-item="'+subject+'"').length===3,path)
@@ -53,6 +77,7 @@ let products=0,blocks=0
 for(const url of urls){
  const p=new URL(url).pathname.slice(1)+(url.endsWith('/')?'index.html':'')
  const html=read(p)
+ checkLayout(html,p)
  assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),[url],p)
  for(const re of [/<title>[^<]+<\/title>/g,/<h1\b/g,/<meta name="description" content="[^"]+"/g])assert.equal((html.match(re)||[]).length,1,p)
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){
@@ -75,13 +100,17 @@ const redirects=new Map()
 for(const line of read('_redirects').trim().split('\n')){
  const [old,to,status]=line.split(' ')
  assert.equal(status,'301')
+ assert.notEqual(old,to)
+ assert(fs.existsSync(to.slice(1)+(to.endsWith('/')?'index.html':'')),to)
  if(old.startsWith('/assets/')){
   assert(!photoRedirects.has(old.slice(1)),old)
+  assert(fs.readFileSync(old.slice(1)).equals(fs.readFileSync(to.slice(1))),old)
   photoRedirects.set(old.slice(1),to.slice(1))
   continue
  }
  const url='https://agregatka77.ru'+to
  assert(urls.includes(url)&&!urls.includes('https://agregatka77.ru'+old),old)
+ if(old===to+'index.html')continue
  const stub=read(old.slice(1))
  assert(stub.includes('rel="canonical" href="'+url+'"')&&stub.includes('0;url='+to.split('/').pop()+'"'),old)
  redirects.set(old.split('/').pop(),to.split('/').pop())

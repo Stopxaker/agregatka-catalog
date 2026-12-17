@@ -18,36 +18,75 @@ for(const [name,value] of Object.entries(aliases))for(let i=2;i<name.length;i++)
  prefixes.get(part).add(value)
 }
 function terms(q){
- return q.toLowerCase().replace(/(евро|euro)\s+([3-6])(?=\s|$)/g,'$1$2').replace(/ё/g,'е').replace(/\b(?:engine)\b/g,' ').split(/\s+/).filter(t=>!['двс','двигатель','мотор','контрактный'].includes(t)).map(t=>{
+ return q.toLowerCase()
+ .replace(/(^|\s)(?:полный\s+привод|4\s*[xх×]\s*4)(?=\s|$)/gu,' 4wd')
+ .replace(/(^|\s)передний\s+привод(?=\s|$)/gu,' fwd')
+ .replace(/(^|\s)задний\s+привод(?=\s|$)/gu,' rwd')
+ .replace(/(евро|euro)\s+([3-6])(?=\s|$)/g,'$1$2').replace(/ё/g,'е').replace(/\b(?:engine)\b/g,' ').split(/\s+/).filter(t=>!['двс','двигатель','мотор','контрактный'].includes(t)).map(t=>{
  const k=key(t)
  return !k?[]:[k,...(!Object.hasOwn(aliases,t)&&prefixes.has(t)?prefixes.get(t):[])]
  }).filter(a=>a.length)
 }
 const gearTerms={'Вариатор':'CVT вариатор','АКПП':'АКПП автомат AT','МКПП':'МКПП механика MT','Робот':'РКПП робот AMT'}
-function createSearch(rows){
- const all=rows.map(r=>{
+function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
+ // Expand only complete multi-brand or multiple Euro titles.
+ // Free-text terms and filters must still match a single fitment.
+ const meta=new Map(),titles=new Map()
+ for(const p of [...(catalog.dvsProducts||[]),...(catalog.kppProducts||[])]){
+  meta.set(p.url,p)
+  const title=p.searchTitle||p.displayName
+  if(title&&(/ \/ |euro\s+\d\//i.test(title))){
+   const id=key(title)
+   if(!titles.has(id))titles.set(id,new Set())
+   titles.get(id).add(p.url)
+  }
+ }
+
+ // Index immutable catalog data incrementally. Never cache visitor input.
+ const dictionary=new Map()
+ const normalized=value=>{
+  if(!dictionary.has(value))dictionary.set(value,key(value))
+  return dictionary.get(value)
+ }
+ function compile(r){
   if(r[7]){
    const [brand,model,code,aliases,,engine,drive,kind]=r
-   const driveNames=drive==='4WD'?'4WD AWD 4x4 полный':'2WD FWD передний'
-   const names=[code,...aliases.split(' ')].filter(Boolean).map(key)
-   const text=[brand,model,engine,driveNames,'КПП коробка передач',gearTerms[kind],names.some(n=>/^jf\d/.test(n))?'Jatco':''].map(key).concat(names).join(' ')
+   const driveNames=drive==='4WD'?'4WD AWD 4x4 полный':r[9]==='FWD'?'2WD FWD передний':r[9]==='RWD'?'2WD RWD задний':'2WD'
+   const names=[code,...aliases.split(' ')].filter(Boolean).map(normalized)
+   const text=[brand,model,engine,driveNames,'КПП коробка передач',gearTerms[kind],names.some(n=>/^jf\d/.test(n))?'Jatco':''].map(normalized).concat(names).join(' ')
    return {r,code:names.join(' '),text,sku:'kpp'+key(code)}
   }
   // A shared page can have another make in its URL. Only match the URL as an article number.
   const slug=r[4]?.split('#')[0]
-  const sku=slug?.endsWith('.html')?'dvs'+key(slug.slice(0,-5).replace(/^dvs-/,'')):''
-  const text=[...r.slice(0,4),r[5]||''].map(key).join(' ')+(sku?' dvs'+key(r[0]+r[2]):'')
-  return {r,code:key(r[2]),text,sku}
- })
- const byBrand=new Map()
- for(const a of all){if(!byBrand.has(a.r[0]))byBrand.set(a.r[0],[]);byBrand.get(a.r[0]).push(a)}
+  const sku=slug?.endsWith('.html')?'dvs'+normalized(slug.slice(0,-5).replace(/^dvs-/,'')):''
+  const fuel=meta.get(slug)?.fuel
+  const text=[...r.slice(0,4),r[5]||'',fuel==='Дизель'?'дизель diesel':fuel==='Бензин'?'бензин petrol':''].map(normalized).join(' ')+(sku?' dvs'+normalized(r[0]+r[2]):'')
+  return {r,code:normalized(r[2]),text,sku}
+ }
+ const byBrand=new Map(),all=[]
+ function prepare(deadline){
+  while(all.length<rows.length){
+   const a=compile(rows[all.length])
+   all.push(a)
+   if(!byBrand.has(a.r[0]))byBrand.set(a.r[0],[])
+   byBrand.get(a.r[0]).push(a)
+   if(deadline && all.length%100===0 && deadline.timeRemaining()<6){
+    window.requestIdleCallback(prepare)
+    return
+   }
+  }
+ }
+ if(typeof window!=='undefined'&&window.requestIdleCallback)window.requestIdleCallback(prepare)
  let last,found
  return (q='',brand='',model='',code='')=>{
- const words=terms(q),c=key(code)
- const narrow=last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
+ if(!q&&!brand&&!model&&!code)return rows
+ if(all.length<rows.length)prepare()
+ const words=terms(q),c=key(code),exact=titles.get(key(q))
+ const narrow=!exact&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
  const pool=narrow?found:brand?byBrand.get(brand)||[]:all
- found=pool.filter(a=>(!model||a.r[1]===model)&&a.code.includes(c)&&words.every(group=>group.some(w=>a.text.includes(w)||a.sku.startsWith(w))))
- last={brand,model,c,words}
+ found=pool.filter(a=>(!model||a.r[1]===model)&&a.code.includes(c)&&
+   (exact?.has(a.r[4].split('#')[0])||words.every(group=>group.some(w=>a.text.includes(w)||a.sku.startsWith(w)))))
+ last=exact?null:{brand,model,c,words}
  return found.map(a=>a.r)
  }
 }
@@ -71,7 +110,8 @@ const makeNames=[...new Set(rows.concat(extra).map(r=>r[0]))].sort((a,b)=>a.loca
 const prefix=$('dvsGrid').dataset.prefix||''
 const makeHref=name=>prefix+'marka-'+name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
 const originalTitle=document.title
-const catalogHref=prefix+'index.html#catalog'
+const landing=folder=>(folder||'./')+(location.protocol==='file:'?'index.html':'')
+const catalogHref=landing(prefix)+'#catalog'
 const families=new Map()
 function familyName(variant){
  const duplicate=variant.match(/^(\S+) \1$/)
@@ -91,7 +131,8 @@ function matches(make,name,gen){
  const set=variants(make,name)
  return r=>gen?r[1]===gen:!name||(set?set.has(r[1]):r[1]===name)
 }
-window.lookupDvs=(text,make,name,c)=>{
+function rawMatches(text,make,name,c){
+ if(text?.trim()&&!terms(text).length&&!c?.trim())return []
  const match=matches(make,name,generation.value)
  const hits=lookup(text,make,'',c).filter(match)
  if(kind)return hits.filter(r=>(!kind.value||r[7]===kind.value)&&(!engine.value||r[5]===engine.value)&&(!drive.value||r[6]===drive.value))
@@ -100,6 +141,18 @@ window.lookupDvs=(text,make,name,c)=>{
  const gears=gearLookup(text,make,'',c).filter(match)
  if(!hits.length||/(^|\s)(?:вариатор|кпп|акпп|мкпп|ркпп|робот|cvt|dsg)(?:\s|$)/i.test(text))return gears
  return gears.filter(r=>[r[2],...r[3].split(' ')].some(v=>v&&(key(v)===key(c||'')||key(v)===key(text||'')))).concat(hits)
+}
+function passesOffer(p) {
+ const scope=$('scope').value,min=$('priceMin').value,max=$('priceMax').value
+ if(scope==='goods'&&!p.hasOffer||scope==='stock'&&p.status!=='В наличии'||scope==='request'&&p.price||scope==='priced'&&!(p.price>0))return false
+ return !min&&!max||(+min>=0&&+max>=0&&p.price>0&&p.price>=Number(min)&&(!max||p.price<=Number(max)))
+}
+// A reference must use the same price and availability as the displayed
+// card. Resolve duplicate stock rows and transmission variants first.
+window.lookupDvs=(...args)=>{
+ const rows=rawMatches(...args)
+ const urls=new Set(groupCards(rows).filter(passesOffer).map(p=>p.url||p[4]))
+ return rows.filter(r=>urls.has(r[4]))
 }
 function cardsPerPage(){
  return window.innerWidth<620?1:window.innerWidth<930?2:12
@@ -195,7 +248,7 @@ function renderPicker(){
  }
  if(!prefix||make||name){
   const label=kind?'Каталог КПП':'Каталог ДВС'
-  trail.append(link('Главная',prefix?'index.html':'../index.html'),' / ',make||name?link(label,catalogHref,()=>select('')):label)
+  trail.append(link('Главная',landing(prefix?'':'../')),' / ',make||name?link(label,catalogHref,()=>select('')):label)
   if(make)trail.append(' / ',name?link(labelMake(make),makeHref(make),()=>select(make)):labelMake(make))
   if(name)trail.append(' / ',gen||name)
  }
@@ -214,6 +267,11 @@ toggle.onclick=()=>{
  if(expanded)makeLinks.querySelector('a:nth-child(9)')?.focus({preventScroll:true})
  else nav.scrollIntoView({block:'nearest'})
 }
+function appendCard(grid,card,sku){
+ const tile=card.firstElementChild
+ if(tile)tile.dataset.sku=sku
+ grid.append(card)
+}
 function renderCards(grid,index){
  for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
  if(r.kind){
@@ -231,15 +289,33 @@ function renderCards(grid,index){
    find('.gear-drive').textContent=[...r.drives].join(', ')
    find('.gear-engine').textContent=[...r.engines].join(', ')
    find('.gear-alias').textContent=r.aliases.join(', ')||'По VIN'
-   find('button').dataset.item=r.code+' · '+[...r.engines].join(', ')+' · '+[...r.drives].join(', ')
+   find('button').dataset.item=[r.code,[...r.makes].join(', '),[...r.models].join(', '),[...r.engines].join(', '),[...r.drives].join(', ')].join(' · ')
    if(r.reference)find('.more').textContent='Применяемость'
   }
-  grid.append(card)
+  appendCard(grid,card,r.id)
   continue
  }
  const owner=products.get(owners.get(r[4]))
  const template=!owner&&$('item-'+r.id)
- const card=(template||$('dvsCard')).content.cloneNode(true)
+ let card=(template||$('dvsCard')).content.cloneNode(true)
+ const summary=template&&card.querySelector('[data-summary]')?.dataset
+ if(summary?.summary){
+  const tile=$('dvsCard').content.cloneNode(true)
+  const [id,make,models,...specs]=JSON.parse(summary.summary)
+  const href=card.querySelector('.motor-photo').getAttribute('href')
+  for(const key of ['.motor-state','.motor-photo','h3','.motor-location','strong']){
+   tile.querySelector(key).replaceWith(card.querySelector(key))
+  }
+  tile.querySelector('.more').href=href
+  tile.querySelector('.motor-id').textContent='Арт. '+id
+  tile.querySelector('.make').textContent=make||''
+  tile.querySelector('.motor-models').textContent=models||''
+  tile.querySelectorAll('.motor-specs dd').forEach((el,i)=>el.textContent=specs[i]||'По запросу')
+  const button=tile.querySelector('button')
+  button.dataset.item=summary.item
+  button.textContent=r.price>0?'Запросить двигатель':'Запросить цену'
+  card=tile
+ }
  if(!template){
  const href=grid.dataset.prefix+r[4],title=card.querySelector('h3 a')
  title.href=card.querySelector('.motor-photo').href=card.querySelector('.more').href=href
@@ -264,7 +340,7 @@ function renderCards(grid,index){
  card.querySelector('.volume').textContent=r.summarySpec||[...r.specs].join(' · ')||'По запросу'
  card.querySelector('button').onclick=()=>openCallbackModal((owner?'Проверка по VIN — ':'Запрос ДВС ')+[...r.makes].join(' / ')+' '+r[2]+' ('+sku+')')
  }
- grid.append(card)}
+ appendCard(grid,card,r.id)}
 }
 function draw(){
  clearSlide()
@@ -276,17 +352,22 @@ function updateControls(){
  const grid=deck
  $('catalogCount').textContent=list.length.toLocaleString('ru')
  $('missAction').hidden=!!list.length
- if(!list.length)grid.textContent=invalidRange?'Проверьте диапазон цен. Суммы должны быть положительными, нижняя граница не выше верхней.':'Совпадений нет. Измените запрос или сбросьте фильтры.'
+ if(!list.length)grid.textContent=q.value.trim()&&!terms(q.value).length&&!code.value?'Введите марку, модель или код агрегата.':invalidRange?'Проверьте диапазон цен. Суммы должны быть положительными, нижняя граница не выше верхней.':'Совпадений нет. Измените запрос или сбросьте фильтры.'
  $('prevDvs').disabled=!page;$('nextDvs').disabled=(page+1)*pageSize>=list.length
  $('dvsPage').textContent=list.length?(page+1)+' / '+Math.ceil(list.length/pageSize):''
 }
+function requestsTransmission(requested){
+ return /(^|\s)(?:кпп|акпп|мкпп|ркпп|вариатор|робот|cvt|dsg|jf-?\d+[a-z]*)(?=\s|$)/i.test(requested)
+}
 function updateHeading(items){
- const hasGears=!!kind||items.some(p=>p.kind)
+ const requested=[q.value,code.value].join(' ').trim()
+ const gearIntent=requestsTransmission(requested)
+ const hasGears=!!kind||items.some(p=>p.kind)||(!items.length&&gearIntent)
  const onlyGears=hasGears&&items.every(p=>p.kind)
  const title=[labelMake(brand.value),generation.value||model.value].filter(Boolean).join(' ')
  const heading=document.querySelector('#catalog h1, #catalog h2')
  const category=onlyGears?'КПП':hasGears?'Двигатели и КПП':'Двигатели'
- heading.textContent=title?category+' '+title:onlyGears?'Каталог КПП':hasGears?category:'Каталог двигателей'
+ heading.textContent=!items.length&&!hasGears&&requested?'Результаты поиска':title?category+' '+title:onlyGears?'Каталог КПП':hasGears?category:'Каталог двигателей'
  if(!prefix)document.title=title?heading.textContent+' | Agregatka':originalTitle
  const cross=$('openGearCatalog')
  if(cross){
@@ -297,16 +378,14 @@ function updateHeading(items){
   if(sameModel.length&&model.value)params.set('model',model.value)
   if(sameModel.length&&generation.value)params.set('gen',generation.value)
   const query=[!sameMake.length&&brand.value,!sameModel.length&&(generation.value||model.value),q.value,code.value].filter(Boolean).join(' ').trim()
-  if(query)params.set('q',query)
-  cross.href=deck.dataset.kppPrefix+'index.html'+(params.toString()?'?'+params:'')+'#catalog'
+  if(query&&!window.privateTerm?.(query))params.set('q',query)
+  cross.href=landing(deck.dataset.kppPrefix)+(params.toString()?'?'+params:'')+'#catalog'
  }
 }
-function search(historyMode='replace',start=0){
- page=0
- const args=[q.value,brand.value,model.value,code.value]
+function groupCards(rows){
  const results=new Map()
  const direct=new Set()
- for(const r of window.lookupDvs(...args)){
+ for(const r of rows){
  if(r[7]){
   const p=gearProducts.get(r[4])
   if(!results.has(p.url))results.set(p.url,{...p,hasOffer:false,models:new Set(),makes:new Set(),engines:new Set(),drives:new Set()})
@@ -320,9 +399,6 @@ function search(historyMode='replace',start=0){
  results.get(r[4]).makes.add(r[0]);results.get(r[4]).models.push([r[0],r[1]]);if(r[3])results.get(r[4]).specs.add(r[3])
  }
 
- const scope=$('scope').value
- const min=$('priceMin').value,max=$('priceMax').value,range=!!(min||max)
- invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
  for(const [file,row] of results){
   if(row.kind&&!row.hasOffer&&gearProducts.get(file).hasOffer){
    Object.assign(row,{reference:true,status:'Уточнить наличие',price:null,mileage:''})
@@ -334,13 +410,14 @@ function search(historyMode='replace',start=0){
    row.status='Уточнить наличие'
   }
  }
- list=stock.filter(e=>direct.has(e.url)).concat([...results.values()])
+ return stock.filter(e=>direct.has(e.url)).concat([...results.values()])
+}
+function search(historyMode='replace',start=0){
+ page=0
+ const min=$('priceMin').value,max=$('priceMax').value,range=!!(min||max)
+ invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
+ list=groupCards(rawMatches(q.value,brand.value,model.value,code.value)).filter(passesOffer)
  updateHeading(list)
- if(scope==='goods')list=list.filter(e=>e.hasOffer)
- if(scope==='stock')list=list.filter(e=>e.status==='В наличии')
- if(scope==='request')list=list.filter(e=>!e.price)
- if(scope==='priced')list=list.filter(e=>e.price>0)
- if(range)list=list.filter(e=>!invalidRange&&e.price>0&&e.price>=Number(min)&&(!max||e.price<=Number(max)))
  const mode=sort.value
  if(mode==='available')list.sort((a,b)=>Number(b.status==='В наличии')-Number(a.status==='В наличии'))
  else if(mode){
@@ -354,6 +431,18 @@ function search(historyMode='replace',start=0){
  page=Math.min(start,Math.max(0,Math.ceil(list.length/pageSize)-1))
  draw()
  if(historyMode!=='restore')saveState(historyMode)
+ const gears=list.some(p=>p.kind),motors=list.some(p=>!p.kind)
+ const sensitive=!!(window.privateTerm?.(q.value)||window.privateTerm?.(code.value))
+ const notice=$('privateSearch')
+ if(notice)notice.hidden=!sensitive
+ const explicitGear=requestsTransmission([q.value,code.value].join(' '))
+ const pageName=kind?'kpp':prefix?'home':'dvs'
+ window.lastCatalogResult={
+  page:pageName,catalog:gears?(motors?'mixed':'kpp'):motors?'dvs':'none',
+  intent:kind||explicitGear?'kpp':pageName==='dvs'||/(?:двигател|двс)/i.test(q.value)?'dvs':'all',
+  results:list.length,sensitive,restored:historyMode==='restore'
+ }
+ window.onCatalogResult?.(window.lastCatalogResult)
 }
 const fields={make:brand,model,gen:generation,q,code,min:$('priceMin'),max:$('priceMax'),scope:$('scope'),sort}
 if(kind){
@@ -365,7 +454,7 @@ if(kind){
 function saveState(mode){
  const url=new URL(location.href)
  for(const [k,el] of Object.entries(fields)){
-  if(el.value&&!(k==='make'&&currentMake))url.searchParams.set(k,el.value)
+  if(el.value&&!window.privateTerm?.(el.value)&&!(k==='make'&&currentMake))url.searchParams.set(k,el.value)
   else url.searchParams.delete(k)
  }
  if(page){

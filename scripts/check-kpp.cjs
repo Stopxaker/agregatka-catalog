@@ -9,7 +9,7 @@ const items = require('./catalog.json').products.filter(p=>p.type==='transmissio
 const rows = data.kppRows
 const search = require('../assets/js/dvs-search.js')(rows)
 const home = read('index.html'), catalog = read('kpp/index.html')
-assert(home.includes('href="kpp/index.html#catalog"'))
+assert(home.includes('href="kpp/#catalog"'))
 assert(!catalog.includes('/dvs-data.js'))
 assert.equal(items.length,data.kppProducts.length)
 assert.equal(rows.length,items.flatMap(p=>p.fitments).length)
@@ -73,7 +73,7 @@ for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/mar
   assert.equal(els.dvsGrid.cards[0].id,'item-JF011E',q+' '+path)
   if(els.openGearCatalog){
    const url=new URL(els.openGearCatalog.href, 'https://example.org/'+path)
-   assert.equal(url.pathname,'/kpp/index.html')
+   assert.equal(url.pathname,'/kpp/')
    assert.equal(url.searchParams.get('q'),q)
   }
  }
@@ -105,3 +105,25 @@ const fresh=visit('kpp/index.html',query+'&utm_source=demo','reload')
 assert.equal(fresh.ctx.location.search,'?utm_source=demo')
 assert.equal(+fresh.els.catalogCount.textContent,items.length)
 console.log('KPP OK',items.length,'products,',brands.size,'brands,',rows.length,'fitments')
+
+// Suggestions and the final result must agree, including reference-only trims.
+{
+ const {els,window}=visit('kpp/index.html')
+ const hits=q=>window.lookupDvs(q,'','','').filter(row=>row[2]==='JF011E')
+ assert(hits('JF011E полный привод').length)
+ assert(hits('JF011E передний привод').length)
+ assert(!hits('двигатель').length)
+ els.scope.value='stock'
+ assert(!hits('JF011E 2WD').length)
+ assert(hits('JF011E 4WD').length)
+ els.scope.value=''
+ els.priceMax.value='89999'
+ assert(!hits('JF011E').length)
+ els.priceMax.value='90000'
+ assert(hits('JF011E').length)
+ assert(!hits('JF011E 2WD').length)
+}
+{
+ const {window}=visit('dvigateli/index.html')
+ assert(window.lookupDvs('дизель','','','').length)
+}

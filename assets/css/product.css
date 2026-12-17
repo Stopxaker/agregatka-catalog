@@ -23,7 +23,7 @@
 .product-gallery img{display:block;width:100%;height:auto;border-radius:12px;aspect-ratio:4/3;object-fit:contain;background:#fff}
 .fit-panel,.product-spec,.product-related{min-width:0;background:#fff;border:1px solid #d8e0ea;border-radius:22px;padding:clamp(16px,2vw,26px)}
 .product-layout h2,.product-related h2{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.025em;line-height:1.28;font-weight:800;text-wrap:balance}
-#fit-title{scroll-margin-top:124px}
+
 .fit-note,.fit-foot p{color:#475569;font-size:14px;line-height:1.55}
 .fit-note{margin-top:10px}
 .fit-table{margin-top:10px;width:100%;table-layout:fixed;text-align:left;font-size:14px;line-height:1.5}
@@ -49,8 +49,8 @@
  .product-layout{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
  .product-gallery figure:first-child{grid-column:1/-1}
 }
-@media(max-width:1250px){#fit-title{scroll-margin-top:200px}}
-@media(max-height:480px){#fit-title{scroll-margin-top:16px}}
+
+
 @media(max-width:919px){
  .product-gallery{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 6px 9px;margin:-6px;scroll-padding-inline:6px}
  .product-gallery figure{flex:0 0 min(84%,380px);scroll-snap-align:start}

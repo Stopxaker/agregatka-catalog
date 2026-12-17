@@ -29,24 +29,35 @@ module.exports=({brands,groups,fitments,byUrl,site,esc,dir,gear=false})=>{
  const image=images[0],cover=item.gallery[0]
  html=html.replace('</head>','<meta property="og:image" content="'+esc(image)+'"><meta property="og:image:alt" content="'+esc(cover.alt)+'"><meta property="og:image:width" content="'+cover.width+'"><meta property="og:image:height" content="'+cover.height+'"></head>')
  }
- if(path===dir)html=html.replace('<h2 class="text-2xl font-bold my-6 scroll-mt-28" id="brands">',cta+'<h2 class="text-2xl font-bold my-6 scroll-mt-28" id="brands">')
+ if(path===dir)html=html.replace('{{catalogCTA}}',()=>cta)
 
  if(item){
    const {name, crumbs, description} = productPage
    schema.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
-   const product={'@type':'Product',name,sku:item.id,mpn:item.code,description:item.description||description,url:site+path}
+   const product={'@type':'Product',name,sku:item.id,model:item.code,description:item.description||description,url:site+path}
    if(gear){
      product.category='Коробки передач'
      product.additionalProperty=[['Тип КПП',item.summarySpec],['Привод',item.offerDrive||item.drives],['Двигатель',item.offerEngine||item.enginesLabel]].map(([name,value])=>({'@type':'PropertyValue',name,value}))
    }
+   if(item.manufacturerSource&&item.manufacturer)product.manufacturer={'@type':'Organization',name:item.manufacturer}
+   if(item.mpnSource&&item.mpn)product.mpn=item.mpn
    if(images.length)product.image=images
-   if(item.price>0)product.offers={'@type':'Offer',price:item.price,priceCurrency:'RUB',url:site+path,itemCondition:'https://schema.org/UsedCondition',availability:'https://schema.org/'+(item.status==='В наличии'?'InStock':'PreOrder')}
+   if(item.price>0)product.offers={'@type':'Offer',price:item.price,priceCurrency:'RUB',url:site+path,itemCondition:'https://schema.org/UsedCondition'}
+   if(product.offers&&item.status==='В наличии')product.offers.availability='https://schema.org/InStock'
+   if(product.offers&&item.status==='Под заказ'&&item.preorderConfirmed===true)product.offers.availability='https://schema.org/PreOrder'
    schema.push(product)
  }
- if(home)html=html.replace('class="relative overflow-hidden pt-12','class="shop-hero relative overflow-hidden pt-12').replace('Каждый мотор проходит обязательную эндоскопию цилиндров и замер компрессии перед продажей. Полный пакет таможенных документов для постановки на учет в ГИБДД.','Проверяем цилиндры эндоскопом и замеряем компрессию. Подберём агрегат по VIN и уточним стоимость доставки.').replace('ДВС в наличии на складах в Москве, Владивостоке и Минске','ДВС и КПП в наличии').replace('<!-- Footer -->',faq+'<!-- Footer -->')
+ html=html.replace('{{faq}}','')
+ if(home)html=html.replace('</main>',faq+'</main>')
+ if(path==='dostavka.html')schema.push({'@type':'BreadcrumbList',itemListElement:[['Главная',''],[title,path]].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
+ if(!html.includes('property="og:image"')){
+  const section=gear?'kpp':path.startsWith(dir)?'dvs':'home'
+  const alt={home:'Agregatka — двигатели и КПП',dvs:'Agregatka — каталог двигателей',kpp:'Agregatka — каталог КПП'}[section]
+  html=html.replace('</head>',`<meta property="og:image" content="${site}assets/images/share-${section}.jpg"><meta property="og:image:alt" content="${alt}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"></head>`)
+ }
 
  if(schema.length)html=html.replace('</head>','<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':schema}).replaceAll('<','\\u003c')+'</script></head>')
- return html.replace("document.getElementById('callbackNote').value = subject || '';","document.getElementById('callbackNote').value = '';").replace('Например: нужен 2AZ-FE в сборе','Введите VIN или комментарий').replace('Код двигателя или автомобиль, например Ford Transit Custom',gear?'Марка, модель, код КПП или ДВС':'Марка, модель, код ДВС или КПП').replaceAll('type="search"','type="search" maxlength="90"').replace(/(<form id="(?:vinRequestForm|callbackRequestForm)"[^>]*class=")/g,'$1ym-hide-content ').replace(/(<input type="search"[^>]*class=")/g,'$1ym-disable-keys ')
+ return html
  }
  function brandHref(make,file){
   const reference=gear && byUrl.get(file).hasOffer && !groups.get(file).some(r=>r[0]===make&&r[8])

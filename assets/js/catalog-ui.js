@@ -1,48 +1,51 @@
 (()=>{
  const $=id=>document.getElementById(id)
  const metric=(name,params={})=>{try{window.ym?.(114954399,'reachGoal',name,params)}catch{}}
+ const context=f=>({form:formKind(f),...window.contactStats?.(),source:f.dataset.openedFrom||'inline'})
+ document.addEventListener('agregatka:request-open',e=>metric('request_open',context(e.target)))
+ const invalid=new WeakSet()
+ document.addEventListener('invalid',e=>{
+  const form=e.target.form
+  if(!form?.matches('[data-lead-form]')||invalid.has(form))return
+  invalid.add(form)
+  metric('lead_error',{...context(form),stage:'form_validation'})
+  setTimeout(()=>invalid.delete(form),0)
+ },true)
  const started=new WeakSet()
  const formKind=f=>f.id==='vinRequestForm'?'vin':'callback'
  document.addEventListener('input',e=>{
  const f=e.target.form
  if(!f?.matches('form[data-lead-form]')||started.has(f))return
- started.add(f);metric('lead_start',{form:formKind(f)})
+ started.add(f);metric('lead_start',context(f))
  })
- document.addEventListener('agregatka:lead-error',e=>metric('lead_error',{form:formKind(e.target)}))
+ document.addEventListener('agregatka:lead-error',e=>metric('lead_error',{...context(e.target),stage:e.stage||'transport'}))
  document.addEventListener('agregatka:lead-success',e=>started.delete(e.target))
- const modal=$('callbackModal')
- let returnFocus
  document.addEventListener('click',e=>{
  const a=e.target.closest('a,button')
  if(!a)return
  if(a.matches('[data-quote]'))metric('quote_click')
  if(a.matches('a[href$="dostavka.html"]'))metric('delivery_click')
  if(a.matches('#dvsGrid a,.product-gallery a'))metric('catalog_open',{kind:a.closest('.product-gallery')?'photo':a.hash==='#fit-title'?'fitment':'detail'})
- if(a.matches('a[href^="tel:"]'))metric('contact_phone')
- if(a.matches('a[href^="https://wa.me"],a[href^="https://t.me"],a[href^="https://max.ru"]'))metric('contact_chat',{channel:a.hostname})
+ if(a.matches('a[href^="tel:"]'))metric('contact_phone',window.contactStats?.())
+ if(a.matches('a[href^="https://wa.me"],a[href^="https://t.me"],a[href^="https://max.ru"]'))metric('contact_chat',{channel:a.hostname,...window.contactStats?.()})
  if(a.closest('#dvsGrid')&&a.matches('button'))metric('catalog_order')
  },true)
- if(modal){
- const observer=new MutationObserver(()=>{
- if(modal.classList.contains('hidden')){returnFocus?.focus({preventScroll:true});return}
- returnFocus=document.activeElement
- metric('request_open',{source:(/\/(dvigateli|kpp)\//.test(location.pathname))?'catalog':'home'})
- modal.querySelector('input[name="Имя"]')?.focus({preventScroll:true})
- })
- observer.observe(modal,{attributeFilter:['class']})
- document.addEventListener('keydown',e=>{
- if(modal.classList.contains('hidden'))return
- if(e.key==='Escape')closeCallbackModal()
- if(e.key!=='Tab')return
- const items=[...modal.querySelectorAll('button:enabled,input:enabled,a[href]')].filter(n=>n.tabIndex>=0&&n.getClientRects().length)
- if(items.length&&document.activeElement===(e.shiftKey?items[0]:items.at(-1))){e.preventDefault();(e.shiftKey?items.at(-1):items[0]).focus()}
- })
- }
  if(!$('dvsGrid'))return
- const rows=[...(window.dvsFitments||[]),...(window.dvsRows||[]),...(window.kppRows||[])]
- const known=new Map()
- for(const [make,model,code,id,,engine,drive,kind] of rows)for(const label of [make,model,code,...(kind?[engine,drive,kind,...id.split(' ')]:[]),...model.split(' '),...make.split(' '),...(/^(MP|DV)-/.test(id)?[id]:[])])if(label)known.set(key(label),label)
- const safeQuery=v=>v.trim().split(/\s+/).map(key).map(w=>known.get(w)).filter(Boolean).slice(0,5).join(' ')||'other'
+ let known
+ function safeQuery(value){
+  if(!value.trim())return 'other'
+  if(!known){
+   const labels=new Set()
+   const rows=[...(window.dvsFitments||[]),...(window.dvsRows||[]),...(window.kppRows||[])]
+   for(const [make,model,code,id,,engine,drive,kind] of rows){
+    for(const label of [make,model,code,...model.split(' '),...make.split(' ')])if(label)labels.add(label)
+    if(kind)for(const label of [engine,drive,kind,...id.split(' ')]){if(label)labels.add(label)}
+    if(/^(MP|DV)-/.test(id))labels.add(id)
+   }
+   known=new Map(Array.from(labels,label=>[key(label),label]))
+  }
+  return value.trim().split(/\s+/).map(key).map(w=>known.get(w)).filter(Boolean).slice(0,5).join(' ')||'other'
+ }
  let timer,previous,source='url'
  document.addEventListener('input',e=>{
  if(e.target=== $('heroSearchInput'))source='hero'
@@ -50,11 +53,13 @@
  },true)
  document.addEventListener('change',e=>{if(e.target.closest('#catalog select'))source='filters'},true)
 
- function log(){
+ function log({page,catalog,intent,results,sensitive,restored}){
+ const active=['filterSearch','filterCode','filterBrand','generation','filterModel','gearType','gearEngine','gearDrive','scope','priceMin','priceMax'].some(id=>$(id)?.value)
+ if(active&&!restored)window.markCatalogSearch?.()
  clearTimeout(timer)
  timer=setTimeout(()=>{
  const q=$('filterSearch').value+' '+$('filterCode').value
- const params={source,catalog:$('gearType')?'kpp':'dvs',type:$('gearType')?.value,engine:$('gearEngine')?.value,drive:$('gearDrive')?.value,price_filter:!!($('priceMin').value||$('priceMax').value),query:safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,scope:$('scope').value,results:Number($('catalogCount').textContent.replace(/\D/g,''))}
+ const params={source:restored?'url':source,page,catalog,intent,type:$('gearType')?.value,engine:$('gearEngine')?.value,drive:$('gearDrive')?.value,price_filter:!!($('priceMin').value||$('priceMax').value),query:sensitive?'private':safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,scope:$('scope').value,results}
  const sig=JSON.stringify(params)
  if(!q.trim()&&!params.make&&!params.model&&!params.scope&&!params.price_filter&&!params.type&&!params.engine&&!params.drive){previous='';return}
  if(previous===sig)return
@@ -63,7 +68,8 @@
  if(!params.results)metric('catalog_no_results',params)
  },600)
  }
- new MutationObserver(log).observe($('catalogCount'),{childList:true})
+ window.onCatalogResult=log
+ if(window.lastCatalogResult)log(window.lastCatalogResult)
  for(const field of [$('heroSearchInput'),$('filterSearch'),$('filterCode')]){
  const box=document.createElement('div')
  box.className='search-suggest';box.hidden=true;box.id=field.id+'-hints'
@@ -94,9 +100,12 @@
  if(val.length<2)return
  const isCode=field.id==='filterCode'
  const pool=window.lookupDvs(isCode?$('filterSearch').value:field.value,$('filterBrand').value,$('filterModel').value,$('filterCode').value)
- const options=new Set()
+ const options=new Set(),checked=new Set()
  for(const [b,m,c] of pool){
  const label=isCode?c:b+' '+m+' '+c
+ if(checked.has(label))continue
+ checked.add(label)
+ if(!window.lookupDvs(isCode?$('filterSearch').value:label,$('filterBrand').value,$('filterModel').value,isCode?label:$('filterCode').value).length)continue
  options.add(label)
  if(options.size===6)break
  }

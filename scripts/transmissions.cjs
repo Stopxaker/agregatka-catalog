@@ -36,7 +36,7 @@ module.exports = function transmissions(source, engineRows, esc) {
       if (!brands.has(brand)) brands.set(brand, [])
       const entries = brands.get(brand)
       if (!entries.some(([url]) => url === p.url)) entries.push([p.url, p.code])
-      rows.push([brand, model, p.code, p.aliases.join(' '), p.url, engine, drive, p.kind, !!r.offer])
+      rows.push([brand, model, p.code, p.aliases.join(' '), p.url, engine, drive, p.kind, !!r.offer, r.axis || null])
       return {...r, engineUrl, url:p.url}
     })
     if (!fitments.length || !p.description || hasOffer(p) && !fitments.some(r=>r.offer))

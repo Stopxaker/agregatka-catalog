@@ -9,7 +9,18 @@ const name=r.match(/inter-[\w-]+\.woff2/)[0]
 fs.copyFileSync(src+'files/'+name,dir+name)
 return r.replace('./files/','../fonts/').replace('Inter Variable','Inter')
 }).join('\n')
-const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')&&!/^(?:yandex_|google)[a-f0-9]+[.]html$/i.test(p)).concat(...['dvigateli','kpp','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
+// The current sitemap and explicit aliases are authoritative. Stale pages
+// from a previous release cannot affect the generated CSS.
+const files=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(([,url])=>{
+ const path=new URL(url).pathname.slice(1)
+ return !path||path.endsWith('/')?path+'index.html':path
+})
+files.push('privacy-policy.html','personal-data-consent.html')
+for(const line of read('_redirects').split('\n')){
+ const from=line.split(' ')[0]
+ if(from.endsWith('.html')&&!from.endsWith('/index.html'))files.push(from.slice(1))
+}
+files.sort()
 const styles=new Set(),classes=new Set()
 for(const p of files){
  const s=read(p)
@@ -31,7 +42,7 @@ async function run(){
  const s=read(file).replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',head+'</head>')
  if(/cdn\.tailwindcss|fonts\.googleapis/.test(s))throw Error(file)
  // Removing inline styles and font links can leave indented blank lines.
- write(file,s.replaceAll('\r\n','\n').replace(/^[ \t]+$/gm,''))
+ write(file,s.replaceAll('\r\n','\n').replace(/[ \t]+$/gm,''))
  }
  console.log('CSS',min.styles.length,files.length,'pages',min.warnings.slice(0,2))
 }

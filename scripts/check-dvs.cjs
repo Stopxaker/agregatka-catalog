@@ -83,11 +83,10 @@ for(const html of [cat,read('index.html')]){
  for(const filters of ['make=Nissan&model=Frontier','make=Nissan&model=Frontier&gen=Frontier+D40&q=qr&code=QR25DE&min=1&max=90000&scope=stock&sort=cheap&page=2&size=1','page=3&size=12']){
   ctx.location.search='?utm_source=demo&'+filters+'&yclid=42'
   loadSearch('reload')
-  assert.equal(ctx.location.search,'?utm_source=demo&yclid=42')
+  assert.equal(ctx.location.search,'?utm_source=demo&'+filters+'&yclid=42')
   assert.equal(ctx.location.hash,'#catalog')
-  for(const id of ['filterBrand','filterModel','generation','heroSearchInput','filterSearch','filterCode','priceMin','priceMax','scope','sortDvs'])assert.equal(els[id].value,'',id)
-  count(allCount)
-  assert(els.dvsPage.textContent.startsWith('1 /'))
+  for(const [field,k] of Object.entries({filterBrand:'make',filterModel:'model',generation:'gen',filterSearch:'q',filterCode:'code',priceMin:'min',priceMax:'max',scope:'scope',sortDvs:'sort'}))
+   assert.equal(els[field].value,ctx.location.searchParams.get(k)||'',field)
  }
  ctx.location.href=link
  loadSearch('navigate')

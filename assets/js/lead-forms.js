@@ -28,7 +28,7 @@ function shortTopic(subject) {
 }
 
 async function sendLeadForm(form, subject, captchaToken) {
-    if(form.getAttribute('aria-busy')==='true')return false;
+    if(form.reviewRequired || form.getAttribute('aria-busy')==='true')return false;
     const submitButton = form.querySelector('button[type="submit"]');
     const originalButtonContent = submitButton.innerHTML;
     const confirmation = form.querySelector('[data-form-success]');
@@ -39,6 +39,8 @@ async function sendLeadForm(form, subject, captchaToken) {
         feedback.hidden = true;
         feedback.textContent = '';
     }
+    const review = form.querySelector('[data-review-request]');
+    let stage = 'form_validation';
     let requestId;
     let controller = null;
     const lockedInputs = [];
@@ -50,7 +52,7 @@ async function sendLeadForm(form, subject, captchaToken) {
     function releaseForm() {
         for (const input of lockedInputs) input.disabled = false;
         form.removeAttribute('aria-busy');
-        submitButton.disabled = false;
+        submitButton.disabled = !!form.reviewRequired;
         submitButton.innerHTML = originalButtonContent;
     }
 
@@ -99,6 +101,7 @@ async function sendLeadForm(form, subject, captchaToken) {
         let response;
         let result;
         try {
+            stage = 'transport';
             response = await fetch(endpoint, {
                 method: 'POST',
                 headers: {
@@ -114,6 +117,28 @@ async function sendLeadForm(form, subject, captchaToken) {
         }
 
         if (!response.ok || result.success !== true) {
+            // Never copy arbitrary server responses or identifiers into analytics.
+            const known = ['pending','status_unknown','delivery_unknown','persistence_unknown',
+                'captcha_rejected','captcha_unavailable','validation','request_conflict'];
+            stage = known.includes(result.code) ? result.code :
+                response.status === 429 ? 'rate_limit' : response.status >= 500 ? 'service_error' : 'request_rejected';
+            if (result.retryable === false || ['pending','status_unknown','delivery_unknown'].includes(stage)) {
+                form.reviewRequired = true;
+                if (review) {
+                    review.hidden = false;
+                    const restart = review.querySelector('[data-new-request]');
+                    restart.onclick = () => {
+                        SMTP_LEAD_REQUESTS.delete(form);
+                        form.reviewRequired = false;
+                        review.hidden = true;
+                        showRequestNumber(form);
+                        if (feedback) feedback.hidden = true;
+                        form.reset();
+                        submitButton.disabled = false;
+                        form.querySelector('input:not([type="hidden"]):not([name="botcheck"])')?.focus();
+                    };
+                }
+            }
             throw new Error((result.message || 'Сервер не подтвердил отправку.') + (result.request_id ? ' Номер: ' + result.request_id : ''));
         }
 
@@ -131,7 +156,7 @@ async function sendLeadForm(form, subject, captchaToken) {
 
         return true;
     } catch (error) {
-        reportLeadError(form, requestId ? 'transport' : 'form_validation');
+        reportLeadError(form, error.name === 'AbortError' ? 'timeout' : stage);
         const message = error.name === 'AbortError'
             ? 'Сервер не ответил за 25 секунд. Попробуйте ещё раз без изменения полей. При повторной отправке будет использован тот же номер заявки.'
             : error.message || 'Проверьте интернет-соединение и попробуйте ещё раз.';

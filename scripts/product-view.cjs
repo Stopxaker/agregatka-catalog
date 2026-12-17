@@ -73,7 +73,7 @@ function fitPanel(item, listed, subject, esc) {
       : 'Модели из описания товара. Точную модификацию уточним при подборе.'}</p>
     ${warning}${table}
     <div class="fit-foot"><p>Сверим совместимость по VIN или номеру кузова.</p>
-    <button type="button" data-item="${esc(subject)}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item)">Проверить по VIN</button></div>
+    <button type="button" data-item="${esc(subject)}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item, productSelection())">Проверить по VIN</button></div>
   </section>`
 }
 
@@ -118,7 +118,8 @@ function pageInfo(item, listed, dir, brandFile) {
     : name
   const suffix = item.price > 0 ? ' — цена и подбор по VIN' : ' — подбор по VIN'
   const budget = 70 - ' | Agregatka'.length
-  const base = heading.length > budget && heading.includes(' / ') ? heading.split(' / ')[0] : heading
+  const short = heading.length > budget ? heading.replace(/^Электродвигатель /,'Электромотор ') : heading
+  const base = short.length > budget && short.includes(' / ') ? short.split(' / ')[0] : short
   const title = base.length + suffix.length <= budget ? base + suffix
     : item.price > 0 && base.length + 7 <= budget ? base + ' — цена' : base
   const crumbs = [['Главная', ''], [item.type === 'transmission' ? 'Каталог КПП' : 'Каталог двигателей', dir]]
@@ -137,7 +138,7 @@ function pageInfo(item, listed, dir, brandFile) {
   return { item, name, title, price, crumbs, description: item.metaDescription || meta.filter(Boolean).join(' · ') }
 }
 
-exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brandFile, esc, transmissions }) => {
+exports.renderProducts = ({ products, options, fitments, page, box, btn, link, dir, brandFile, esc, transmissions }) => {
   const direct = Map.groupBy(fitments, r => r[4])
   const related = relatedIndex(products)
   const byId = new Map(products.map(p => [p.id, p]))
@@ -164,12 +165,19 @@ exports.renderProducts = ({ products, fitments, page, box, btn, link, dir, brand
     const alternatives = related(item).filter(p => p !== other).map(p =>
       `<a class="${link}" href="${p.url}">${esc(p.code)}</a>`).join('')
     const versions = item.versions?.map(v=>`<a class="${link}" href="${v.url}">${esc(v.brand)} · ${esc(v.sku)}</a>`).join(' ')
+    const choices = new Map()
+    for (const [make, model, code,,,engine,drive] of options.get(item.url) || []) {
+      const label = (make === 'VW' ? 'Volkswagen' : make) + ' ' + model
+      if (!choices.has(label)) choices.set(label, [label,model,[]])
+      const variant = gear ? [code,engine,drive].join(' · ') : code
+      if (!choices.get(label)[2].includes(variant)) choices.get(label)[2].push(variant)
+    }
     const fit = fitPanel(item, listed, subject, esc)
     const body = `<main class="product-page ${box}">
       <nav class="product-trail" aria-label="Путь по каталогу"><ol>${trail}</ol></nav>
       <h1>${esc(name)}</h1>
-      <div class="product-info"><div class="price-line"><strong>${price}</strong><span class="product-sku">Арт. ${esc(item.sku||item.id)}</span>${status(item, esc)}</div>
-        <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':item.fuelCell?'блока топливных элементов':item.fuel==='Электричество'?'электродвигателя':'ДВС'} '+this.dataset.item)">${item.price > 0 ? (gear ? 'Запросить КПП' : 'Запросить двигатель') : 'Запросить цену'}</button>
+      <div class="product-info" data-options="${esc(JSON.stringify([...choices.values()]))}"><div class="price-line"><strong>${price}</strong><span class="product-sku">Арт. ${esc(item.sku||item.id)}</span>${status(item, esc)}</div>
+        <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':item.fuelCell?'блока топливных элементов':item.fuel==='Электричество'?'электродвигателя':'ДВС'} '+this.dataset.item, productSelection())">${item.price > 0 ? (gear ? 'Запросить КПП' : 'Запросить двигатель') : 'Запросить цену'}</button>
       </div>
       ${versions ? `<section class="product-related"><h2>Другие исполнения ${esc(item.code)}</h2><div>${versions}</div></section>` : ''}
       ${layout(item, fit, esc, comparison)}

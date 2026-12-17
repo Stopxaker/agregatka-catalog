@@ -10,6 +10,6 @@
   "scripts": {
     "release": "node scripts/release.cjs",
     "build": "node scripts/build-catalog.cjs",
-    "test": "node scripts/check-dvs.cjs && node scripts/check-kpp.cjs && node scripts/test-sales.cjs && node scripts/verify.cjs && node scripts/check-seo.cjs && node scripts/check-photos.cjs && node scripts/check-brands.cjs && node scripts/check-regressions.cjs"
+    "test": "node scripts/lead-contract.cjs && node scripts/check-dvs.cjs && node scripts/check-kpp.cjs && node scripts/test-sales.cjs && node scripts/verify.cjs && node scripts/check-seo.cjs && node scripts/check-photos.cjs && node scripts/check-brands.cjs && node scripts/check-regressions.cjs"
   }
 }

@@ -84,12 +84,16 @@
     document.addEventListener('DOMContentLoaded', () => {
         const vitals = window.webVitals;
         if (!vitals || !window.PerformanceObserver || !window.performance?.getEntriesByType) return;
+        const assetVersion = selector => document.querySelector(selector)?.getAttribute('href')?.match(/[?&]v=([a-f0-9]{10})\b/)?.[1];
+        const styles = assetVersion('link[href*="site.min.css?v="]');
+        const script = document.querySelector('script[src*="/site.js?v="]')?.getAttribute('src')?.match(/[?&]v=([a-f0-9]{10})\b/)?.[1];
+        const build = styles && script ? styles+'-'+script : 'unversioned';
         function record({name,value,navigationType}) {
             if (!Number.isFinite(value)) return;
             const score = Math.round(value * (name==='CLS' ? 1000 : 1));
             const origin = source==='google'||source==='yandex' ? 'search' : ref===location.hostname ? 'internal' : 'other';
             try { window.ym?.(114954399,'reachGoal','web_vital',{
-                name,score,template,device:device(),origin,navigation:navigationType
+                name,score,template,device:device(),origin,navigation:navigationType,build
             }); } catch {}
         }
         for (const monitor of [vitals.onLCP, vitals.onINP, vitals.onCLS]) monitor(record);

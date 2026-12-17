@@ -6,11 +6,17 @@
     <link rel="icon" type="image/svg+xml" href="../assets/images/engine.svg">
 <title>Двигатель 3ZZ-FE Toyota — подбор по VIN | Agregatka</title><meta name="description" content="Двигатель Toyota 3ZZ-FE · 1,6 л · Corolla E120, Corolla E110, Avensis T220 · Цена по запросу · Подбор по VIN"><link rel="canonical" href="https://agregatka77.ru/dvigateli/dv-3zz-fe.html"><meta property="og:type" content="product"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="Двигатель 3ZZ-FE Toyota — подбор по VIN | Agregatka"><meta property="og:description" content="Двигатель Toyota 3ZZ-FE · 1,6 л · Corolla E120, Corolla E110, Avensis T220 · Цена по запросу · Подбор по VIN"><meta property="og:url" content="https://agregatka77.ru/dvigateli/dv-3zz-fe.html">    <script>
         // Remove personal search terms before analytics or navigation requests.
+        const publicNumbers = new Set(["DVS-MERCEDES-BENZ-M274-920","DVS-ALFA-ROMEO-55268597","DVS-ALFA-ROMEO-55273835","DVS-ALFA-ROMEO-670052695","DVS-ALFA-ROMEO-670053796","DVS-46346020","DVS-ALFA-ROMEO-46346020","DVS-ALFA-ROMEO-46347696","DVS-FIAT-55253268-ABARTH","DVS-FIAT-55260384","DVS-FIAT-55263088","DVS-FIAT-55266963"]);
+        const sensitive = function sensitive(value) {
+    const q = String(value).normalize('NFKC').toUpperCase();
+    if (/(?:^|[^A-Z0-9])[A-Z0-9]{0,8}[A-Z][A-Z0-9]{0,8}\d{6,9}(?:$|[^A-Z0-9])/.test(q)) return true;
+    if (/@|%40|(?:^|[^A-Z0-9])[A-Z0-9]{2,9}[\s\u2010-\u2015-]+\d{6,9}(?!\d)/.test(q)) return true;
+    const flat = q.toUpperCase().replace(/[\s()+.\u2010-\u2015-]/g, '');
+    return /[A-HJ-NPR-Z0-9]{13}\d{4}/.test(flat) || /[A-HJ-NPR-Z0-9]{17}/.test(String(value).toUpperCase()) || /\d{10,}/.test(flat);
+};
         window.privateTerm = function(value) {
-            const q = String(value).normalize('NFKC').toUpperCase();
-            if (/@|%40|(?:^|[^A-Z0-9])[A-Z0-9]{2,9}[\s\u2010-\u2015-]+\d{6,9}(?!\d)/.test(q)) return true;
-            const flat = q.toUpperCase().replace(/[\s()+.\u2010-\u2015-]/g, '');
-            return /[A-HJ-NPR-Z0-9]{13}\d{4}/.test(flat) || /[A-HJ-NPR-Z0-9]{17}/.test(String(value).toUpperCase()) || /\d{10,}/.test(flat);
+            const number = String(value).trim().toUpperCase().replace(/^АРТ(?:ИКУЛ)?[.\s:№]+/, '');
+            return !publicNumbers.has(number) && sensitive(value);
         };
         (function() {
             const url = new URL(location.href);
@@ -28,7 +34,7 @@
             for (var j=0; j<document.scripts.length; j++) { if (document.scripts[j].src===r) return; }
             k=e.createElement(t); a=e.getElementsByTagName(t)[0]; k.async=1; k.src=r; a.parentNode.insertBefore(k,a);
         })(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=114954399','ym');
-        ym(114954399,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer.split(/[?#]/)[0],url:location.origin+location.pathname,accurateTrackBounce:true,trackLinks:true});
+        ym(114954399,'init',{ssr:true,webvisor:true,clickmap:true,ecommerce:'dataLayer',referrer:document.referrer.split(/[?#]/)[0],url:location.origin+location.pathname.replace(/\/spravochnik\/$/,'/spravochnik/index.html'),accurateTrackBounce:true,trackLinks:true});
         document.addEventListener('click', function (event) {
             const button = event.target.closest?.('button[data-vk-click-goal]');
             if (button && !button.disabled) {
@@ -42,7 +48,7 @@
     <!-- /Yandex.Metrika counter -->
 
 
-<meta property="og:image" content="https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-1-6.webp"><meta property="og:image:alt" content="Двигатель Toyota 3ZZ-FE 1,6 л со стороны приводных шкивов"><meta property="og:image:width" content="800"><meta property="og:image:height" content="577"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог двигателей","item":"https://agregatka77.ru/dvigateli/"},{"@type":"ListItem","position":3,"name":"Toyota","item":"https://agregatka77.ru/dvigateli/marka-toyota.html"},{"@type":"ListItem","position":4,"name":"Двигатель Toyota 3ZZ-FE","item":"https://agregatka77.ru/dvigateli/dv-3zz-fe.html"}]},{"@type":"Product","name":"Двигатель Toyota 3ZZ-FE","sku":"DVS-TOYOTA-3ZZ-FE","model":"3ZZ-FE","description":"Toyota 3ZZ-FE — бензиновый двигатель объёмом 1,6 л (1598 см³) с системой VVT-i. Для Corolla E120 встречается версия на 110 л. с. При заказе на Avensis T25 или Corolla пришлите VIN и снимок маркировки. Надпись 1.6 на автомобиле встречается и у следующего семейства ZR. В этом предложении двигатель идёт без навесного оборудования.","url":"https://agregatka77.ru/dvigateli/dv-3zz-fe.html","category":"Двигатели","additionalProperty":[{"@type":"PropertyValue","name":"Маркировка","value":"3ZZ-FE"},{"@type":"PropertyValue","name":"Тип питания","value":"Бензин"},{"@type":"PropertyValue","name":"Исполнение","value":"1.6 л"}],"image":["https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-1-6.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-kryshka-grm.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-shkiv-kolenvala.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-kanaly-gbts.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-trubka-ohlazhdeniya.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-blok.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-storona-kpp.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-flanets-kolenvala.webp"]}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=d476be559a"></head>
+<meta property="og:image" content="https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-1-6.webp"><meta property="og:image:alt" content="Двигатель Toyota 3ZZ-FE 1,6 л со стороны приводных шкивов"><meta property="og:image:width" content="800"><meta property="og:image:height" content="577"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог двигателей","item":"https://agregatka77.ru/dvigateli/"},{"@type":"ListItem","position":3,"name":"Toyota","item":"https://agregatka77.ru/dvigateli/marka-toyota.html"},{"@type":"ListItem","position":4,"name":"Двигатель Toyota 3ZZ-FE","item":"https://agregatka77.ru/dvigateli/dv-3zz-fe.html"}]},{"@type":"Product","name":"Двигатель Toyota 3ZZ-FE","sku":"DVS-TOYOTA-3ZZ-FE","model":"3ZZ-FE","description":"Toyota 3ZZ-FE — бензиновый двигатель объёмом 1,6 л (1598 см³) с системой VVT-i. Для Corolla E120 встречается версия на 110 л. с. При заказе на Avensis T25 или Corolla пришлите VIN и снимок маркировки. Надпись 1.6 на автомобиле встречается и у следующего семейства ZR. В этом предложении двигатель идёт без навесного оборудования.","url":"https://agregatka77.ru/dvigateli/dv-3zz-fe.html","category":"Двигатели","additionalProperty":[{"@type":"PropertyValue","name":"Маркировка","value":"3ZZ-FE"},{"@type":"PropertyValue","name":"Тип питания","value":"Бензин"},{"@type":"PropertyValue","name":"Исполнение","value":"1.6 л"}],"image":["https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-1-6.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-kryshka-grm.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-shkiv-kolenvala.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-kanaly-gbts.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-trubka-ohlazhdeniya.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-blok.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-storona-kpp.webp","https://agregatka77.ru/assets/3zzfe/toyota-3zzfe-flanets-kolenvala.webp"]}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=6bad291731"></head>
 <body data-page="product" data-sku="DVS-TOYOTA-3ZZ-FE" class="antialiased selection:bg-[#2563EB] selection:text-white"><a class="skip-main" href="#main-content">К содержимому</a>
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
 
@@ -93,8 +99,8 @@
 <main id="main-content" tabindex="-1" class="product-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]">
       <nav class="product-trail" aria-label="Путь по каталогу"><ol><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="../">Главная</a></li><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="./#catalog">Каталог двигателей</a></li><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="marka-toyota.html">Toyota</a></li><li aria-current="page">Двигатель Toyota 3ZZ-FE</li></ol></nav>
       <h1>Двигатель Toyota 3ZZ-FE</h1>
-      <div class="product-info"><div class="price-line"><strong>Цена по запросу</strong><span class="product-sku">Арт. DVS-TOYOTA-3ZZ-FE</span><span class="product-stock-ready">В наличии</span></div>
-        <button type="button" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl" data-item="3ZZ-FE (DVS-TOYOTA-3ZZ-FE)" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">Запросить цену</button>
+      <div class="product-info" data-options="[[&quot;Toyota Corolla E120&quot;,&quot;Corolla E120&quot;,[&quot;3ZZ-FE&quot;]],[&quot;Toyota Corolla E110&quot;,&quot;Corolla E110&quot;,[&quot;3ZZ-FE&quot;]],[&quot;Toyota Avensis T220&quot;,&quot;Avensis T220&quot;,[&quot;3ZZ-FE&quot;]],[&quot;Toyota Avensis T250&quot;,&quot;Avensis T250&quot;,[&quot;3ZZ-FE&quot;]],[&quot;Toyota Corolla Verso E120&quot;,&quot;Corolla Verso E120&quot;,[&quot;3ZZ-FE&quot;]],[&quot;Toyota Corolla Verso AR10&quot;,&quot;Corolla Verso AR10&quot;,[&quot;3ZZ-FE&quot;]],[&quot;Toyota Avensis T25&quot;,&quot;Avensis T25&quot;,[&quot;3ZZ-FE&quot;]]]"><div class="price-line"><strong>Цена по запросу</strong><span class="product-sku">Арт. DVS-TOYOTA-3ZZ-FE</span><span class="product-stock-ready">В наличии</span></div>
+        <button type="button" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl" data-item="3ZZ-FE (DVS-TOYOTA-3ZZ-FE)" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item, productSelection())">Запросить цену</button>
       </div>
 
       <div class="product-layout">
@@ -106,7 +112,7 @@
     <thead><tr><th scope="col">Модель и поколение</th><th scope="col">Характеристики ДВС</th></tr></thead>
     <tbody><tr><th scope="row">Toyota Corolla E120</th><td>1,6 л, VVT-i</td></tr><tr><th scope="row">Toyota Corolla E110</th><td>1,6 л, VVT-i</td></tr><tr><th scope="row">Toyota Avensis T220</th><td>1,6 л, VVT-i</td></tr><tr><th scope="row">Toyota Avensis T250</th><td>1,6 л, VVT-i</td></tr><tr><th scope="row">Toyota Corolla Verso E120</th><td>1,6 л, VVT-i</td></tr><tr><th scope="row">Toyota Corolla Verso AR10</th><td>1,6 л, VVT-i</td></tr></tbody></table>
     <div class="fit-foot"><p>Сверим совместимость по VIN или номеру кузова.</p>
-    <button type="button" data-item="3ZZ-FE (DVS-TOYOTA-3ZZ-FE)" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item)">Проверить по VIN</button></div>
+    <button type="button" data-item="3ZZ-FE (DVS-TOYOTA-3ZZ-FE)" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item, productSelection())">Проверить по VIN</button></div>
   </section><section class="product-spec"><h2>Характеристики и проверка</h2><dl><div><dt>Артикул</dt><dd>DVS-TOYOTA-3ZZ-FE</dd></div><div><dt>Маркировка</dt><dd>3ZZ-FE</dd></div><div><dt>Объём и тип</dt><dd>1,6 л</dd></div><div><dt>Топливо</dt><dd>Бензин</dd></div><div><dt>Модели в предложении</dt><dd>Toyota Corolla E120, Avensis T25</dd></div><div><dt>Пробег</dt><dd>67 200 км</dd></div><div><dt>Страна вывоза</dt><dd>Япония</dd></div><div><dt>Склад</dt><dd>Москва</dd></div><div><dt>Компрессия</dt><dd>13.4 / 13.4 / 13.3 / 13.4 бар</dd></div><div><dt>Эндоскопия</dt><dd>Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.</dd></div><div><dt>Комплектация</dt><dd>Двигатель без навесного оборудования. С навесным уточняйте у менеджера.</dd></div><div><dt>Документы и гарантия</dt><dd>ГТД, гарантия 30 дней</dd></div></dl></section></div>
   </div>
 
@@ -210,11 +216,15 @@
                 <p data-form-error id="callbackRequestError" role="alert" class="text-sm text-red-800 break-words" hidden></p>
                 <p data-form-success role="status" aria-atomic="true" class="lead-confirmation" hidden></p>
                 <button type="button" class="copy-request" data-copy-request hidden>Скопировать номер заявки</button>
+                <div data-review-request hidden>
+                    <p class="my-3 text-sm">Возможно, заявка уже принята. Для проверки назовите её номер по телефону <a class="underline" href="tel:+79850461219">+7 (985) 046-12-19</a>.</p>
+                    <button class="copy-request" type="button" data-new-request>Начать новую заявку</button>
+                </div>
                 <noscript><p class="lead-captcha__status">Для отправки заявки включите JavaScript в браузере или свяжитесь с нами по телефону.</p></noscript>
             </form>
         </div>
     </div>
 
-    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=79fa0ab1b1"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=65bb147a7b"></script><script src="../assets/js/lead-captcha.js?v=f3b7e588e5"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=8052df65f3"></script><script src="../assets/js/requests.js?v=7da797366f"></script>
+    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=b7a00608f5"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=f3b7e588e5"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=8052df65f3"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
 </body>
 </html>

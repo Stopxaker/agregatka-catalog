@@ -15,7 +15,7 @@ const files=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(([,url])
  const path=new URL(url).pathname.slice(1)
  return !path||path.endsWith('/')?path+'index.html':path
 })
-files.push('privacy-policy.html','personal-data-consent.html')
+files.push('404.html','privacy-policy.html','personal-data-consent.html')
 for(const line of read('_redirects').split('\n')){
  const from=line.split(' ')[0]
  if(from.endsWith('.html')&&!from.endsWith('/index.html'))files.push(from.slice(1))
@@ -37,7 +37,7 @@ async function run(){
  const hash=require('crypto').hash('sha256',min.styles).slice(0,10)
  write('assets/css/site.min.css',min.styles)
  for(const file of files){
- const root=file.includes('/')?'../':''
+ const root=file==='404.html'?'/':file.includes('/')?'../':''
  const head='<link rel="preload" as="font" href="'+root+dir+'inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="'+root+'assets/css/site.min.css?v='+hash+'">'
  const s=read(file).replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',head+'</head>')
  if(/cdn\.tailwindcss|fonts\.googleapis/.test(s))throw Error(file)

@@ -27,8 +27,14 @@ function checkLayout(html,path){
 for(const name of ['privacy-policy','personal-data-consent']){
  const file=name+'.html',html=read(file)
  assert(html.includes('rel="canonical" href="https://agregatka77.ru/'+file+'"'))
+ assert(html.includes('referrer:document.referrer.split(/[?#]/)[0],url:location.origin+location.pathname'))
+ assert(!/Top\.Mail\.Ru|vk-analytics|url:location.href/i.test(html),file)
  checkLayout(html,file)
 }
+const missing=read('404.html')
+assert(missing.includes('noindex,follow')&&!urls.some(u=>u.endsWith('/404.html')))
+for(const href of ['/','/dvigateli/index.html#catalog','/kpp/index.html#catalog','/spravochnik/index.html'])
+ assert(missing.includes('href="'+href+'"')&&fs.existsSync(href==='/'?'index.html':href.slice(1).split('#')[0]),href)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 function checkProduct(path,url,html,product,trail){
  const item=catalog.get(path)

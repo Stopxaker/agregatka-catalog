@@ -130,6 +130,13 @@ function mitsubishiGeneration(words){
 function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  // Expand only complete multi-brand or multiple Euro titles.
  // Free-text terms and filters must still match a single fitment.
+ const gearIds=new Map((catalog.kppProducts||[]).map(p=>[p.id.toUpperCase(),p.url]))
+ const badge=/^арт(?:икул)?[.\s:№]+/i
+ function articleFor(value){
+  const text=value.trim().toUpperCase(),number=text.replace(badge,'')
+  // An unlabelled gearbox code can still match multiple cross-references.
+  return articles.get(number)||(text!==number||number.startsWith('KPP-')?gearIds.get(number):undefined)
+ }
  const meta=new Map(),titles=new Map(),articles=new Map(),exclusions=new Set()
  for(const p of [...(catalog.dvsProducts||[]),...(catalog.kppProducts||[])]){
   meta.set(p.url,p)
@@ -191,16 +198,18 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  return (q='',brand='',model='',code='')=>{
  if(!q&&!brand&&!model&&!code)return rows
  if(all.length<rows.length)prepare()
- const words=terms(q),c=key(code),query=key(q),article=articles.get(q.trim().toUpperCase())
+ const article=articleFor(q),byCode=articleFor(code)
+ if((badge.test(q.trim())&&!article)||(badge.test(code.trim())&&!byCode))return []
+ const words=terms(q),c=byCode?'':key(code),query=key(q)
  // Full SKUs identify a single listing even when another SKU starts with the same characters.
  const exact=article?new Set([article]):titles.get(query)
  const generation=!exact && (!brand||brand==='Mitsubishi') && mitsubishiGeneration(words)
  const ford=!exact && (!brand||brand==='Ford') && fordGeneration(words)
  const audi=!exact&&(!brand||brand==='Audi')&&words.some(group=>audiSeries.test(group[0]))
  const bmw=!exact&&(!brand||brand==='BMW')&&words.some(([t])=>bmwSeries.test(t))
- const narrow=!bmw&&!audi&&!exact&&!generation&&!ford&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
+ const narrow=!byCode&&!bmw&&!audi&&!exact&&!generation&&!ford&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
  const pool=narrow?found:brand?byBrand.get(brand)||[]:all
- found=pool.filter(a=>(!model||a.r[1]===model)&&a.code.includes(c)&&
+ found=pool.filter(a=>(!byCode||a.r[4].split('#')[0]===byCode)&&(!model||a.r[1]===model)&&a.code.includes(c)&&
    (!a.excluded || (!a.excluded.includes(c) && !words.some(group=>a.excluded.includes(group[0])))) &&
    (exact ? exact.has(a.r[4].split('#')[0]) : words.every((group,i)=>{
     if(bmw&&a.bmw&&bmwSeries.test(group[0]))return a.bmw===group[0]
@@ -218,7 +227,7 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
     return group.some(w=>a.text.includes(w)||a.sku.startsWith(w))
    })))
  // Adding a letter can turn an excluded code into a valid one (YD22DDT → YD22DDTi).
- last=exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.'))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
+ last=byCode||exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.'))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
  // Keep the cache independent of the category word, which terms() strips.
  return (/(^|\s)двс(\s|$)/i.test(q)?found.filter(a=>!a.nonIce):found).map(a=>a.r)
  }
@@ -419,6 +428,13 @@ function bindRequest(card,r,subject){
  const context=r.context||{}
  button.onclick=()=>openCallbackModal(subject,context,'catalog')
  if(!context.selection)return
+ // Carry only a catalog selection, never the visitor's raw query.
+ if(context.generation)for(const link of card.querySelectorAll?.('a[href]')||[]){
+  const url=new URL(link.href,location.href)
+  url.searchParams.set('fit',context.selection)
+  if(r.kind&&context.variant)url.searchParams.set('version',context.variant)
+  link.href=url.href
+ }
  const label=card.querySelector('.motor-models')
  label.textContent='Подбор для '+context.selection+' · '+(r.reference||owners.has(r[4])?'сверим по VIN':'проверить по VIN')
 }
@@ -859,14 +875,7 @@ if(currentMake){
  brand.closest('label').hidden=true
  hero.placeholder='Модель, код КПП или ДВС '+labelMake(currentMake)
 }
-// Reload starts a fresh search. Direct links and Back/Forward keep their filters.
-if(window.performance?.getEntriesByType?.('navigation')?.[0]?.type==='reload'){
- const url=new URL(location.href)
- for(const key of [...Object.keys(fields),'page','size']){
-  if(url.searchParams.has(key))url.searchParams.delete(key)
- }
- if(url.href!==location.href)history.replaceState(history.state,'',url)
-}
+// Restore shareable filters on refresh as well as on direct visits.
 restore()
 window.addEventListener('popstate',restore)
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()})

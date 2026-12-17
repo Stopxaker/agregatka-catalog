@@ -16,10 +16,10 @@ function copy(file,from,to){
  fs.copyFileSync(path.join(from,file),dest)
 }
 const htmlDirs=['dvigateli','spravochnik','kpp']
-const fixed=['privacy-policy.html','personal-data-consent.html','CNAME','googlee6f86209e86f448a.html','yandex_58adc76bc0b98f29.html']
+const fixed=['404.html','privacy-policy.html','personal-data-consent.html','CNAME','googlee6f86209e86f448a.html','yandex_58adc76bc0b98f29.html']
 const normalized=file=>file.split(path.sep).join('/')
 const files=dir=>fs.readdirSync(dir,{recursive:true}).map(normalized).filter(f=>fs.statSync(path.join(dir,f)).isFile())
-const asset=/^assets\/(?:[a-z0-9-]+\/[a-zA-Z0-9_.-]+\.(?:webp|avif)|(?:icons|images)\/[a-z0-9-]+\.(?:svg|jpg)|fonts\/(?:inter-[a-z-]+\.woff2|Inter-LICENSE\.txt)|css\/site\.min\.css|vehicles\/(?:(?:\d+|index)\.json|LICENSE-DATA\.txt)|js\/(?:site|vitals|lead-forms|lead-config|lead-captcha|requests|calculator|catalog-ui|contact-dock|dvs-data|kpp-data|dvs-search|vk-analytics)\.js)$/
+const asset=/^assets\/(?:[a-z0-9-]+\/[a-zA-Z0-9_.-]+\.(?:webp|avif)|(?:icons|images)\/[a-z0-9-]+\.(?:svg|jpg)|fonts\/(?:inter-[a-z-]+\.woff2|Inter-LICENSE\.txt)|css\/site\.min\.css|vehicles\/(?:(?:\d+|index)\.json|LICENSE-DATA\.txt)|js\/(?:site|vitals|lead-forms|lead-config|lead-captcha|requests|calculator|catalog-ui|contact-dock|dvs-data|kpp-data|dvs-search)\.js)$/
 const generated=/^assets\/(?:vehicles\/(?:\d+|index)\.json|css\/site\.min\.css|js\/(?:vitals|(?:dvs|kpp)-data)\.js|fonts\/.*)$/
 for(const dir of htmlDirs.concat('assets/vehicles'))fs.mkdirSync(path.join(work,dir),{recursive:true})
 for(const f of fixed)copy(f,root,work)
@@ -41,13 +41,17 @@ const siteOnly=process.argv.includes('--site-only')
 const backend=path.resolve(process.env.BACKEND_DIR||path.join(root,'../agregatka-smtp-backend'))
 const consent=read(path.join(work,'index.html')).match(/name="Редакция согласия" value="([^"]+)"/)[1]
 const digest=f=>crypto.hash('sha256',fs.readFileSync(f))
-const identity={consent,old:old.size,urls:now.size,backend:null,revision:process.env.GITHUB_SHA||'local'}
+const contract=require('./lead-contract.json')
+if(contract.consent!==consent)throw Error('Consent version mismatch')
+const identity={expectedBackend:contract,consent,old:old.size,urls:now.size,backend:null,revision:process.env.GITHUB_SHA||'local'}
 if(!siteOnly){
  run(backend,['--test',...fs.readdirSync(path.join(backend,'tests')).filter(f=>f.endsWith('.test.js')).map(f=>'tests/'+f)],{SITE_DIR:work})
  // A full release cannot pass with a stale deployment package.
  execFileSync(process.env.PYTHON||'python',['pack.py','--verify'],{cwd:backend,stdio:'inherit'})
  copy('cloud-function.zip',backend,release)
  identity.backend={schema:3,archive:digest(path.join(release,'cloud-function.zip')),files:Object.fromEntries(['index.js','package.json','package-lock.json'].map(f=>[f,digest(path.join(backend,f))]))}
+ const {consent:revision,...expected}=contract
+ require('node:assert/strict').deepEqual(identity.backend,expected,'Recheck the backend and update its release pin')
 }
 const hashes={}
 const main=new Set([...fixed,'robots.txt','sitemap.xml','_redirects','index.html','dostavka.html'])

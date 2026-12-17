@@ -46,7 +46,7 @@ for(const file of files){
  const value=target.split(/[?#]/)[0]
  if(!value)continue
  if(/^(?:https?:|tel:|mailto:|data:|\/\/)/.test(value))continue
- const p=require('path').join(require('path').dirname(file),value)
+ const p=value.startsWith('/') ? value.slice(1)||'index.html' : require('path').join(require('path').dirname(file),value)
  assert(!Object.hasOwn(legacyPhotos,p.replaceAll('\\','/')),file+' uses old image URL '+p)
  if(paths.has(p))continue
  paths.add(p)

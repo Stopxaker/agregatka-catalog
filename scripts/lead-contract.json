@@ -1,0 +1,10 @@
+{
+ "schema": 3,
+ "consent": "10.12.2026 (редакция 3)",
+ "archive": "c6d39ff5c0439f5dcc4907234cf2395f4b36b275636bd9d0eeba5fea1e651553",
+ "files": {
+  "index.js": "0ec6a1cfeed2e64c4a3e439ec799bbeb7b99d904abaf388cbb6ed45f0ffe2f88",
+  "package.json": "dd28f6820e9c7059c3948e679dab07f77da63e7243dab546b13c5c21859e92e8",
+  "package-lock.json": "0eb9b01fed052b71db1ff079bbd30389b8d36e7bb9d941d37404213a0cf28ecc"
+ }
+}

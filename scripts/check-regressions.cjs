@@ -20,6 +20,8 @@ for(const [folder,items,rows] of [['dvigateli',window.dvsProducts,window.dvsRows
     assert.deepEqual([...new Set(urls)],[p.url],number)
    }
   }
+  const badge='Арт. '+(p.sku||p.id)
+  assert.deepEqual([...new Set(find(badge).map(r=>r[4].split('#')[0]))],[p.url],badge)
   for(const term of [p.sku||p.id,p.code,title,...p.aliases||[]]){
    assert(find(term).some(r=>r[4].split('#')[0]===p.url),term+' → '+p.url)
    n++
@@ -378,6 +380,11 @@ assert.throws(()=>urls(before,sample,new Map([['/kpp/jf011e.html','/missing.html
 const previousFields=['source','market','sourcePeriod','checkedOn']
 for(const p of db.products)for(const r of p.fitments){
  if(r.source)assert(/^https?:\/\//.test(r.source),p.id+' '+r.model)
+ for(const date of [r.sourceCheckedOn,r.checkedOn])if(date!=null){
+  assert.match(date,/^\d{4}-\d{2}-\d{2}$/,p.id)
+  assert.equal(new Date(date).toISOString().slice(0,10),date,p.id)
+ }
+ if(r.sourceCheckedOn&&r.checkedOn)assert.equal(r.sourceCheckedOn,r.checkedOn,p.id)
  if(r.checkedOn){
   assert(previousFields.every(k=>r[k]&&r[k].trim()),p.id+' '+r.model)
   assert.equal(new Date(r.checkedOn).toISOString().slice(0,10),r.checkedOn)
@@ -388,7 +395,12 @@ for(const p of db.products)for(const r of p.fitments){
 // The privacy guard must run before analytics, even for an incoming URL.
 const home=read('index.html')
 const scrub=home.match(/<script>\s*(\/\/ Remove personal search terms[\s\S]*?)<\/script>/)[1]
-for(const [q,kept] of [['+7 (999) 555-12-34',false],['ABC123456789DEF12',false],['ABC12-1234567',false],['test@example.invalid',false],['JF011E',true],['Nissan Qashqai J11 MR20DD',true]]){
+const guard={window:{},URL,location:new URL('https://example.org/')}
+vm.runInNewContext(scrub,guard)
+for(const p of window.dvsProducts.concat(window.kppProducts)){
+ for(const sku of [p.id,p.sku].filter(Boolean))for(const label of [sku,'Арт. '+sku])assert(!guard.window.privateTerm(label),label)
+}
+for(const [q,kept] of [['ABC121234567',false],['BK5P1234567',false],['+7 (999) 555-12-34',false],['ABC123456789DEF12',false],['ABC12-1234567',false],['test@example.invalid',false],['JF011E',true],['Nissan Qashqai J11 MR20DD',true]]){
  const url=new URL('https://example.test/?utm_source=test#catalog')
  url.searchParams.set('q',q)
  let actual=url
@@ -408,6 +420,11 @@ const report=inspect({
 })
 assert.equal(report.performance['catalog/mobile/search/navigate/CLS'].p75,0.09)
 assert.equal(report.canonical['google/filtered/canonical'],1)
+assert.equal(report.fieldVitals.unversioned['catalog/mobile/CLS'].status,'small_sample')
+assert.equal(inspect({}).fieldVitals.unversioned['home/mobile/INP'].status,'no_data')
+assert.equal(inspect({pages:[{url:'/spravochnik/',selected:'/spravochnik/index.html',system:'google'}]}).canonical['google/plain/canonical'],1)
+const slow=inspect({vitals:Array(30).fill({template:'home',device:'mobile',score:2501,name:'LCP',build:'1234567890-1234567890'})})
+assert.equal(slow.fieldVitals['1234567890-1234567890']['home/mobile/LCP'].status,'over_limit')
 assert.equal(report.sales['google/mobile/product_entry/vin/won'],1)
 assert.equal(report.sales['unknown/unknown/unknown/chat/lost'],1)
 assert(!/private|JF011E|local/.test(JSON.stringify(report)))
@@ -467,4 +484,26 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
   assert.equal(report.canonical['google/filtered/unreported'],1,key)
  }
  console.log('Audit checks:',paths,'queries,',redirects.size,'single-hop redirects')
+}
+
+// Resolve the vehicle from the destination product, never from untrusted URL text.
+{
+ const data=read('dvigateli/mp-1140.html').match(/data-options="([^"]+)"/)[1].replaceAll('&quot;','"').replaceAll('&amp;','&')
+ const location=new URL('https://example.org/dvigateli/mp-1140.html')
+ const window={addEventListener(){}}
+ const document={getElementById(){},addEventListener(){},querySelector(){return {dataset:{options:data}}}}
+ vm.runInNewContext(read('assets/js/requests.js'),{window,document,URLSearchParams,location})
+ assert.equal(window.productSelection(),undefined)
+ location.search='?fit=Ford+Focus+CC&version=other'
+ const {selection,generation,variant}=window.productSelection()
+ assert.deepEqual([selection,generation,variant],['Ford Focus CC','Focus CC','AODA'])
+ location.search='?fit=bad'
+ assert.equal(window.productSelection(),undefined)
+}
+{
+ const expected=require('./lead-contract.json')
+ const reply={schema:expected.schema,consent:expected.consent,handler:expected.files['index.js']}
+ const {verify}=require('./lead-contract.cjs')
+ verify(reply)
+ for(const key of Object.keys(reply))assert.throws(()=>verify({...reply,[key]:'outdated'}))
 }

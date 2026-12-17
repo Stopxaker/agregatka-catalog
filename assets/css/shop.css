@@ -86,6 +86,9 @@
 #catalogTrail,#activeSelection,.result-tools,.result-tools label{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 #catalogTrail:empty,#activeSelection:empty{display:none}
 #catalogTrail{margin-top:16px;font-size:14px;color:#475569}
+#catalogTrail a, nav[aria-label="Хлебные крошки"] a, .store-phone a {
+ display:inline-flex; align-items:center; min-height:28px; max-width:100%;
+}
 #catalogTrail a{color:#1d4ed8}
 #catalogTrail a:hover{text-decoration:underline}
 .result-tools{justify-content:space-between;margin-bottom:16px;gap:12px}
@@ -131,7 +134,7 @@ body :is(.motor-id,.motor-state,.motor-location,.motor-actions>*,.motor-specs dt
 }
 @media(max-height:600px){header.sticky{position:static}header .store-head+div{display:none}html{scroll-padding-top:12px}}
 
-.guide-index a{color:#1d4ed8;font-weight:600}.guide-index a:hover{text-decoration:underline}
+.guide-index a{min-width:28px;justify-content:center;color:#1d4ed8;font-weight:600}.guide-index a:hover{text-decoration:underline}
 
 /* Keep the accessible rating together, even with text zoom. */
 #reviews .review-heading{flex-wrap:wrap;gap:.45rem}
@@ -188,3 +191,14 @@ main .grid>*,footer .grid>*{min-width:0}
 @media(min-width:1024px){
  #delivery .grid.lg\:grid-cols-12,.shop-hero .grid.lg\:grid-cols-12{column-gap:min(2.5vw,2.5rem)}
 }
+
+/* Error page can be served at any depth. */
+.not-found{margin:0;background:#edf2f7;color:#142338;line-height:1.6}
+.not-found main{max-width:37rem;margin:10vh auto;padding:clamp(1.3rem,5vw,3rem);background:#fff;border-radius:1.5rem}
+.not-found h1{font-weight:800;margin:1.25rem 0;line-height:1.15;font-size:clamp(1.7rem,5vw,2.4rem)}
+.not-found strong,.not-found a{color:#1d4ed8}
+.not-found nav{display:flex;flex-wrap:wrap;gap:.75rem;margin:2rem 0 1rem}
+.not-found a{display:inline-block;padding:.75rem 0;font-weight:650}
+.not-found nav a{padding:.75rem 1rem;background:#edf2f7;border-radius:.9rem;text-decoration:none}
+.not-found nav a:first-child{background:#1d4ed8;color:#fff}
+.not-found a:focus-visible{outline:3px solid #142338;outline-offset:3px}

@@ -71,3 +71,9 @@
  .fit-table tbody th:first-child,.fit-table td{width:100%;padding:0}
  .fit-table tbody th{font-size:15px;margin-bottom:3px}
 }
+.product-trail a, .product-related a, .legal-footer a, header nav a {
+ display:inline-block; min-height:28px; padding-block:4px; max-width:100%;
+}
+.product-trail a:focus-visible, .product-related a:focus-visible, .legal-footer a:focus-visible, header nav a:focus-visible {
+ outline:2px solid #1d4ed8; outline-offset:2px;
+}

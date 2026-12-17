@@ -102,8 +102,10 @@ assert.equal(els.dvsGrid.cards[0]['.more'].href,'rs6f52a.html')
 els.resetDvs.onclick()
 assert.equal(+els.catalogCount.textContent,items.length)
 const fresh=visit('kpp/index.html',query+'&utm_source=demo','reload')
-assert.equal(fresh.ctx.location.search,'?utm_source=demo')
-assert.equal(+fresh.els.catalogCount.textContent,items.length)
+assert.equal(fresh.ctx.location.search,new URL('https://example.org/'+query+'&utm_source=demo').search)
+assert.equal(fresh.els.gearEngine.value,'MR20DE')
+assert.equal(fresh.els.gearDrive.value,'4WD')
+assert.equal(fresh.els.generation.value,'Qashqai J10')
 console.log('KPP OK',items.length,'products,',brands.size,'brands,',rows.length,'fitments')
 
 // Suggestions and the final result must agree, including reference-only trims.

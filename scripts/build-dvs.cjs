@@ -53,6 +53,14 @@ const fitments=require('./fitments.cjs')(rows,stock)
 const kppDir='kpp/'
 fs.mkdirSync(kppDir,{recursive:true})
 const gears=require('./transmissions.cjs')(db.products.filter(p=>p.type==='transmission'),searchRows.concat(fitments),esc)
+// Generate exceptions only for real public numbers rejected by this exact guard.
+const privacy=require('./private-term.cjs')
+layout.header=fill(layout.header,'sensitive',privacy.toString().replaceAll('\r\n','\n'))
+const numbers=[...new Set([...products,...gears.products].flatMap(p=>[p.id,p.sku]).filter(Boolean).map(n=>n.toUpperCase()))]
+layout.header=fill(layout.header,'publicNumbers',JSON.stringify(numbers.filter(n=>privacy(n)||privacy('Арт. '+n))).replaceAll('<','\\u003c'))
+const engineRows=searchRows.concat(fitments)
+const fileOf=r=>r[4].split('#')[0]
+function scope(rows,make){return make?new Set(rows.filter(r=>r[0]===make).map(fileOf)):null}
 save('assets/js/kpp-data.js','window.kppProducts='+JSON.stringify(gears.index)+';window.kppRows='+JSON.stringify(gears.rows)+';')
 const searchData={
  dvsRows:searchRows,
@@ -140,7 +148,7 @@ ${gear?'':`<a id="openGearCatalog" class="${link} sm:ml-4" href="${gearPrefix}in
 <div class="min-w-0"><div class="result-tools"><div id="activeSelection"></div><label>Сортировка <select id="sortDvs"><option value="">По умолчанию</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="available">Сначала в наличии</option><option value="mileage">По возрастанию пробега</option></select></label></div><div class="motor-carousel" role="region" aria-label="Карточки ${gear?'КПП':'двигателей'}" aria-roledescription="карусель">
 <div id="dvsGrid" aria-label="Результаты подбора" data-prefix="${prefix}" data-kpp-prefix="${gearPrefix}" data-make="${esc(current)}" class="grid"></div>
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
-<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button class="${btn}" onclick="openCallbackModal(\x27Подбор ${gear?'КПП':'двигателя'} по VIN\x27)">Запросить подбор по VIN</button></div>${gear?'':templates(prefix)}${gears.templates(gearPrefix)}
+<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button class="${btn}" onclick="openCallbackModal(\x27Подбор ${gear?'КПП':'двигателя'} по VIN\x27)">Запросить подбор по VIN</button></div>${gear?'':templates(prefix,scope(engineRows,current))}${gears.templates(gearPrefix,scope(gears.rows,current))}
 <div id="dvsPage" aria-live="polite" class="text-center my-6 font-semibold"></div></div></div>
 ${current?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и коды двигателей →</a>':'{{catalogCTA}}<h2 class="text-2xl font-bold my-6" id="brands">'+(gear?'КПП':'Двигатели')+' по маркам</h2>'+[...makes].map(([b,a])=>`<details class="py-3 border-b"><summary class="font-bold cursor-pointer">${b} (${a.length})</summary><div class="guide-index flex flex-wrap gap-4 py-4">${links(a,b,gear)}</div></details>`).join('')}
 </section>`
@@ -150,8 +158,8 @@ page(dir,'Каталог двигателей по марке, модели и �
 
 page(kppDir,'Каталог КПП — вариаторы, АКПП, МКПП и роботы','Подбор коробки передач по марке, модели, поколению, приводу и коду двигателя. Маркировки КПП, фотографии и цены. Проверка по VIN.',catalog(false,'',true),{search:true})
 gearStore.renderBrands(page,(home,make)=>catalog(home,make,true))
-view.renderProducts({products:gears.products,fitments:[],page,box,btn,link,dir:kppDir,brandFile,esc})
-view.renderProducts({products,fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse})
+view.renderProducts({products:gears.products,options:Map.groupBy(gears.rows,fileOf),fitments:[],page,box,btn,link,dir:kppDir,brandFile,esc})
+view.renderProducts({products,options:Map.groupBy(engineRows,fileOf),fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse})
 require('./pages.cjs')({db,rows:searchRows,fitments,byUrl,gearRows:gears.rows,page,box,link,esc,save})
 renderBrands(page,catalog)
 const urls=['',dir,'dostavka.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]

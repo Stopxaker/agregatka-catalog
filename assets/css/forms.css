@@ -9,17 +9,18 @@
 .lead-consent__choice { display: flex; align-items: flex-start; gap: 8px; }
 .lead-consent__choice input {
     flex: none;
-    width: 16px;
-    height: 16px;
-    margin-top: 2px;
+    width: 24px;
+    height: 24px;
+    margin-top: 0;
     accent-color: var(--site-blue-bright);
 }
-.lead-consent__choice label { cursor: pointer; }
+.lead-consent__choice label { cursor: pointer; min-height: 24px; }
+.lead-consent__links a { min-height: 24px; padding-block: 4px; }
 .lead-consent__links {
     display: flex;
     flex-wrap: wrap;
     gap: 4px 12px;
-    margin: 5px 0 0 24px;
+    margin: 5px 0 0 32px;
 }
 .lead-captcha[hidden] { display: none; }
 .lead-captcha__status {

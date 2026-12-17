@@ -62,7 +62,7 @@ function build(esc,items){
  </div></article>`
  }
 
- const templates=p=>`<template id="${gear?'kppCard':'dvsCard'}">`+card(null,p)+'</template>'+products.filter(e=>!e.tile&&(e.hasOffer||e.gallery.length||e.status!=='Уточнить наличие'||e.mileage||e.origin||e.warehouse||e.compression?.length)).map(e=>'<template id="item-'+e.id+'">'+card(e,p)+'</template>').join('')
+ const templates=(p,scope)=>`<template id="${gear?'kppCard':'dvsCard'}">`+card(null,p)+'</template>'+products.filter(e=>(!scope||scope.has(e.url))&&!e.tile&&(e.hasOffer||e.gallery.length||e.status!=='Уточнить наличие'||e.mileage||e.origin||e.warehouse||e.compression?.length)).map(e=>'<template id="item-'+e.id+'">'+card(e,p)+'</template>').join('')
  console.log(stock.length,'items',stock.filter(e=>e.files.length).length,'matched',stock.filter(e=>e.thumbnail).length,'images')
  return {stock,products,byUrl,templates}
 }

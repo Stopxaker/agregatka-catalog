@@ -4,6 +4,17 @@
     const modal = get('callbackModal');
     const form = get('callbackRequestForm');
     const details = get('requestDetails');
+    window.productSelection = function() {
+        const panel = document.querySelector?.('.product-info[data-options]');
+        if (!panel) return;
+        const params = new URLSearchParams(location.search);
+        const choice = JSON.parse(panel.dataset.options).find(([name]) => name === params.get('fit'));
+        if (!choice) return;
+        const [selection,model,versions] = choice;
+        const requested = params.get('version')?.split(' / ');
+        const variant = requested?.every(v => versions.includes(v)) ? requested : versions;
+        return {selection, generation:model.slice(0,64), variant:variant.join(' / ').slice(0,240)};
+    };
     let trigger;
     const background = new Set();
 
@@ -23,9 +34,11 @@
         details.textContent = [context.selection,context.variant,context.delivery].filter(Boolean).join(' · ');
         details.hidden = !details.textContent;
         const error = form.querySelector('[data-form-error]');
-        error.hidden = true;
-        error.textContent = '';
-        for (const el of form.querySelectorAll('[data-form-success],[data-copy-request]')) el.hidden = true;
+        if (!form.reviewRequired) {
+            error.hidden = true;
+            error.textContent = '';
+            for (const el of form.querySelectorAll('[data-form-success],[data-copy-request]')) el.hidden = true;
+        }
         modal.classList.remove('hidden');
         modal.classList.add('flex');
         for (const n of document.body.children) {
@@ -33,7 +46,7 @@
             n.inert = true;
             background.add(n);
         }
-        form.querySelector('input[name="Имя"]').focus();
+        form.querySelector(form.reviewRequired ? '[data-copy-request]' : 'input[name="Имя"]').focus();
         form.dispatchEvent(new Event('agregatka:request-open', {bubbles:true}));
     };
     window.closeCallbackModal = (force = false) => {

@@ -28,6 +28,36 @@ async function run(){
  assert.equal(mock.payload.form_type,id==='vinRequestForm'?'vin':'callback')
  }
  assert.equal(cnt.success,2);assert.equal(cnt.errors,6)
+ // Only an explicit new request may allocate a second ID after uncertain delivery.
+ for(const code of ['status_unknown','pending','delivery_unknown','request_conflict','persistence_unknown','captcha_rejected','captcha_unavailable','validation']){
+  const restart={},review={hidden:true,querySelector:()=>restart},feedback={},copy={},requests=[],events=[]
+  const form={id:'callbackRequestForm',fields:{'Телефон':'0000000000','Согласие на обработку персональных данных':'Да'},
+   getAttribute(){return this.busy},setAttribute(k,v){this.busy=v},removeAttribute(){this.busy=null},
+   querySelector:k=>({'[data-review-request]':review,'[data-form-error]':feedback,'[data-copy-request]':copy,'button[type="submit"]':button}[k]),
+   querySelectorAll:()=>[],dispatchEvent:e=>events.push(e.stage),reset(){}}
+  const blocked=['status_unknown','pending','delivery_unknown','request_conflict'].includes(code)
+  mock.fetch=async(_,options)=>{
+   requests.push(JSON.parse(options.body).request_id)
+   return {ok:false,status:409,json:async()=>({success:false,code,retryable:!blocked})}
+  }
+  const submit=()=>mock.sendLeadForm(form,'AODA','token')
+  assert.equal(await submit(),false)
+  assert.equal(button.disabled,blocked)
+  assert.equal(events[0],code)
+  assert.equal(review.hidden,!blocked)
+  assert(!copy.hidden&&feedback.textContent.includes(requests[0]))
+  if(blocked){
+   form.fields['Комментарий или VIN']='test'
+   await submit()
+   assert.equal(requests.length,1)
+   restart.onclick()
+   assert(!button.disabled&&copy.hidden&&review.hidden)
+  }
+  await submit()
+  assert.equal(requests.length,2)
+  assert.equal(requests[0]!==requests[1],blocked)
+  if(blocked)restart.onclick()
+ }
  for(const p of fs.readdirSync('dvigateli').filter(p=>p.endsWith('.html'))){
  const html=read('dvigateli/'+p)
  if(html.includes('<meta http-equiv="refresh"')){assert(!html.includes('application/ld+json'));continue}

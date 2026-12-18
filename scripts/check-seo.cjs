@@ -39,6 +39,15 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 function checkProduct(path,url,html,product,trail){
  const item=catalog.get(path)
  assert(item && trail,path)
+ assert(!html.includes('<dt>Модели в предложении</dt>'),path)
+ if(item.type==='engine'){
+  const specs=html.match(/<h2>Характеристики и проверка<\/h2><dl>([\s\S]*?)<\/dl>/)?.[1]
+  assert(specs,path)
+  const values=[...specs.matchAll(/<dt>Комплектация<\/dt><dd>([^<]*)<\/dd>/g)].map(m=>m[1])
+  assert.deepEqual(values,[esc(item.completeness?.trim() || (item.fuel === 'Электричество' || item.fuelCell
+      ? 'С навесным оборудованием / Без навесного оборудования'
+      : 'ДВС с навесным оборудованием / ДВС без навесного оборудования'))],path)
+ }
  const search=indexed.get(path)
  const status=item.status
  assert.equal(search.id,item.id,path)

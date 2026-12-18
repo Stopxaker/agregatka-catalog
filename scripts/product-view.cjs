@@ -36,11 +36,14 @@ function specs(e, esc) {
     'Другие обозначения': e.engineAliases?.join(', '),
     [e.fuelCell ? 'Узел' : electric ? 'Тип двигателя' : 'Объём и тип']: engineSpec(e.volume),
     [e.fuel === 'Электричество' ? 'Питание' : 'Топливо']: e.fuel,
-    'Модели в предложении': e.offerModels && e.fitments.length ? [e.offerModels, ...(e.offerApplications || [])].join(', ') : '',
     'Пробег': e.mileage,
     'Страна вывоза': e.origin, 'Склад': e.warehouse || (e.hasOffer ? 'Уточните склад перед заказом' : ''),
     'Компрессия': electric ? '' : e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
-    'Эндоскопия': electric ? '' : e.endoscopy, 'Комплектация': e.completeness, 'Документы и гарантия': e.docs || (e.hasOffer ? 'Уточните документы и срок гарантии до заказа' : '')
+    'Эндоскопия': electric ? '' : e.endoscopy,
+    'Комплектация': e.completeness?.trim() || (electric
+      ? 'С навесным оборудованием / Без навесного оборудования'
+      : 'ДВС с навесным оборудованием / ДВС без навесного оборудования'),
+    'Документы и гарантия': e.docs || (e.hasOffer ? 'Уточните документы и срок гарантии до заказа' : '')
   }
   const details = Object.entries(specs).filter(([,v]) => v)
     .map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')

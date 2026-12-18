@@ -98930,7 +98930,8 @@
   {
    "id": "DVS-TOYOTA-1UZ-FE",
    "type": "engine",
-   "stockItem": false,
+   "stockItem": true,
+   "showOfferForFitments": true,
    "url": "toyota-1uz-fe.html",
    "brand": "Toyota / Lexus",
    "code": "1UZ-FE",
@@ -98938,8 +98939,8 @@
    "metaDescription": "Контрактный двигатель Toyota 1UZ-FE 4,0 л V8 для Toyota Aristo, Celsior, Crown, Crown Majesta, Soarer и Lexus LS 400, GS 400, SC 400. Фото и проверка по VIN или кузову.",
    "models": "Toyota Aristo, Celsior, Crown, Crown Majesta, Soarer, Lexus LS 400, GS 400, SC 400",
    "volume": "4,0 л V8 (3968 см³)",
-   "price": null,
-   "status": "Уточнить наличие",
+   "price": 278000,
+   "status": "В наличии",
    "thumbnail": "assets/1uzfe/toyota-1uzfe-4-0.webp",
    "photos": [
     "assets/1uzfe/toyota-1uzfe-privod.webp",
@@ -98955,12 +98956,12 @@
    ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "Уточняется",
-   "mileage": "Уточняется",
+   "warehouse": "Владивосток",
+   "mileage": "89 000 км",
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "Уточняются",
+   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Toyota",

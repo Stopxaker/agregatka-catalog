@@ -40,9 +40,7 @@ function specs(e, esc) {
     'Страна вывоза': e.origin, 'Склад': e.warehouse || (e.hasOffer ? 'Уточните склад перед заказом' : ''),
     'Компрессия': electric ? '' : e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
     'Эндоскопия': electric ? '' : e.endoscopy,
-    'Комплектация': e.completeness?.trim() || (electric
-      ? 'С навесным оборудованием / Без навесного оборудования'
-      : 'ДВС с навесным оборудованием / ДВС без навесного оборудования'),
+    'Комплектация': electric ? '' : e.completeness?.trim() || 'ДВС с навесным оборудованием / ДВС без навесного оборудования',
     'Документы и гарантия': e.docs || (e.hasOffer ? 'Уточните документы и срок гарантии до заказа' : '')
   }
   const details = Object.entries(specs).filter(([,v]) => v)

@@ -49975,48 +49975,6 @@
    "descriptionBasis": "catalog-specs"
   },
   {
-   "id": "DVS-HYUNDAI-HYUNDAI-FCEV",
-   "type": "engine",
-   "stockItem": false,
-   "url": "hyundai-hyundai-fcev.html",
-   "brand": "Hyundai",
-   "code": "Hyundai-FCEV",
-   "models": "Nexo FE",
-   "volume": "Блок топливных элементов",
-   "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "Водород",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
-   "docs": "",
-   "fitments": [
-    {
-     "brand": "Hyundai",
-     "model": "Nexo FE",
-     "code": "Hyundai-FCEV",
-     "spec": "Блок топливных элементов",
-     "url": "hyundai-hyundai-fcev.html",
-     "index": 1590,
-     "source": "https://github.com/teeaich/used-car-reliability-data/blob/71be3309dd2ca6004f465037bf3ec17797010390/engines.csv#L827",
-     "sourceCheckedOn": "2026-12-17",
-     "sourceScope": "code-model"
-    }
-   ],
-   "description": "Блок топливных элементов Hyundai Nexo FE. Для подбора укажите VIN, год выпуска и номер узла. Перед заказом сверим маркировку, крепления и разъёмы.",
-   "descriptionBasis": "catalog-specs",
-   "fuelCell": true,
-   "displayName": "Блок топливных элементов Hyundai Nexo FE",
-   "searchAliases": [
-    "Brennstoffzellen-Stack"
-   ]
-  },
-  {
    "id": "DVS-HYUNDAI-G6EA",
    "type": "engine",
    "stockItem": false,

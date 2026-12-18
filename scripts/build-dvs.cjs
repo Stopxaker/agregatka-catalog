@@ -193,9 +193,10 @@ save('sitemap.xml', require('./sitemap.cjs')({site,urls,pagesByPath,esc}))
 save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
 console.log(rows.length,groups.size)
 
-// Retired listing without a confirmed replacement. Keep old bookmarks useful.
-const retired='audi-cjek.html'
-if(!byUrl.has(retired)&&!redirects.has(retired))redirects.set(retired,brandFile('Audi'))
+// Keep old bookmarks useful when a retired listing has no direct replacement.
+for(const [retired,make] of [['audi-cjek.html','Audi'],['hyundai-hyundai-fcev.html','Hyundai']]){
+ if(!byUrl.has(retired)&&!redirects.has(retired))redirects.set(retired,brandFile(make))
+}
 const rules=['/','/dvigateli/','/kpp/'].map(path=>path+'index.html '+path+' 301')
 for(const [old,to] of redirects){
  const catalogLink=to.startsWith('marka-')

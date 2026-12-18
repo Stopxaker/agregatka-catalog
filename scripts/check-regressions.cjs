@@ -89,6 +89,15 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
   assert(section?.includes('../dvigateli/'+url),model)
  }
 }
+// Typing the last W must restore wagon results after matching the sedan.
+{
+ const find=create(window.dvsRows.concat(window.dvsFitments))
+ const frames=q=>[...new Set(find(q,'Toyota').filter(r=>r[2]==='1JZ-GE').map(r=>r[1]))]
+ for(const [code,model] of [['JZX115','Mark II'],['JZX115W','Mark II Wagon Blit'],['JZS173','Crown'],['JZS173W','Crown Estate']])
+  assert.deepEqual(frames(code),[model+' '+code],code)
+ for(const q of ['Progres JCG10 4WD','Progres JCG15 RWD','Progres 1JZ-FSE','1JZ-GTE','Supra 1JZ-GE'])
+  assert.deepEqual(frames(q),[],q)
+}
 // P300e is a vehicle designation. The combustion engine depends on the model.
 {
  const find=create(window.dvsRows.concat(window.dvsFitments))

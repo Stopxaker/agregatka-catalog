@@ -66,6 +66,8 @@ function fitPanel(item, listed, subject, esc) {
     <p class="fit-note">${gear
       ? (item.hasOffer ? `Цена и наличие указаны для ${esc(item.offerEngine)} ${esc(item.offerDrive)}. ` : '') + 'В таблице приведены варианты семейства. Сверьте исполнение по VIN и маркировке КПП.'
       : item.fuelCell ? 'Сверьте маркировку блока и исполнение автомобиля по VIN.'
+      : item.hasOffer && item.showOfferForFitments && item.offerModels
+      ? 'В таблице перечислены модели, на которые устанавливали ' + esc(item.code) + '. Цена и наличие относятся к двигателю в этой карточке. Совместимость зависит от года выпуска и типа привода.'
       : item.hasOffer && item.offerMake
       ? 'Наличие и пробег указаны для двигателя ' + esc([item.offerMake,...item.additionalOfferMakes||[]].join(' / ')) + '. Для других марок с этой же маркировкой проверим исполнение отдельно.'
       : item.fitments.length

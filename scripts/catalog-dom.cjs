@@ -1,4 +1,5 @@
 // Minimal controls for the catalog's VM checks. Browser checks cover layout and history.
+const assert=require('node:assert/strict')
 module.exports=(els,window)=>{
  const node=()=>({dataset:{},classList:{add(){}},replaceChildren(){},append(){},setAttribute(){}})
  const document={importNode:(source,deep)=>source.cloneNode(deep),getElementById:id=>els[id],createElement:node,querySelector:node}
@@ -10,4 +11,20 @@ module.exports=(els,window)=>{
  }
  window.addEventListener=()=>{}
  return {document,window,URL,URLSearchParams,location:new URL('https://example.org/'),history:{replaceState(){},pushState(){}},Option:function(text,value){this.value=value}}
+}
+
+// Walk the unfiltered catalog, including cards without a photograph or a stock offer.
+module.exports.checkModelLabels=(els,expected)=>{
+ let seen=0
+ while(true){
+  assert(els.dvsGrid.cards.length)
+  for(const card of els.dvsGrid.cards){
+   const models=card['.motor-models'].textContent
+   assert(models&&!/подбор|\bVIN\b|уточняются|---/i.test(models),models)
+   assert(++seen<=expected)
+  }
+  if(els.nextDvs.disabled)break
+  els.nextDvs.onclick()
+ }
+ assert.equal(seen,expected)
 }

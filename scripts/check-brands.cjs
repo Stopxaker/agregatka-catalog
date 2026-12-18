@@ -24,7 +24,7 @@ for(const file of files.slice(1)){
  assert(nav(html).includes('href="'+file+'" aria-current="page"'))
  assert.deepEqual(new Set(links(html)),new Set(files))
  const els={}
- for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:'',make},replaceChildren(){this.value=''},add(){},append(){},scrollIntoView(){},content:{querySelector:()=>null,cloneNode:()=>({querySelector:()=>({dataset:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}}})})}}
+ for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:'',make},replaceChildren(){this.value=''},add(){},append(){},scrollIntoView(){},content:{querySelector:()=>null,cloneNode:()=>({querySelector:()=>({dataset:{},style:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}}})})}}
  els.filterBrand.closest=()=>({})
  vm.runInNewContext(read('assets/js/dvs-search.js'),require('./catalog-dom.cjs')(els,window))
  const count=els.catalogCount.textContent
@@ -42,6 +42,9 @@ function guideEngines(file,model){
  const section=html.split('>'+model+'</summary>')[1]
  assert(section,'Missing guide model '+model)
  return section.split('<details')[0]
+}
+for(const [file,models] of [[13,['A3']],[136,['Altea','Altea XL','Leon','Toledo']],[138,['SKODA Superb','SKODA Superb Combi / Scout']]]){
+ for(const model of models)assert(guideEngines(file,model).includes('../dvigateli/seat-caxc.html'),model)
 }
 for(const model of ['Qashqai','Qashqai+2','X-Trail','Bluebird Sylphy','Dualis','Serena','Lafesta','Sylphy','Sentra','Teana','NV200']){
  assert(guideEngines(105,model).includes('../dvigateli/mp-1152.html'),model)

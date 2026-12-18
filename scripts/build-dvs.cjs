@@ -20,7 +20,8 @@ layout.content=fill(layout.content,'calculator',calculator)
 const view=require('./product-view.cjs')
 const db=require('./catalog.json')
 const {products:items,redirects}=require('./consolidate.cjs')(db.products.filter(p=>p.type==='engine'))
-const rows=items.flatMap(e=>e.fitments).sort((a,b)=>a.index-b.index).map(r=>[r.brand,r.model,r.code,r.spec,r.url])
+const applications=items.flatMap(e=>e.fitments).sort((a,b)=>a.index-b.index)
+const rows=applications.map(r=>[r.brand,r.model,r.code,r.spec,r.url])
 if(new Set(db.products.map(e=>e.id.toLowerCase())).size!==db.products.length)throw Error('Duplicate product')
 
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
@@ -64,8 +65,10 @@ function scope(rows,make){return make?new Set(rows.filter(r=>r[0]===make).map(fi
 save('assets/js/kpp-data.js','window.kppProducts='+JSON.stringify(gears.index)+';window.kppRows='+JSON.stringify(gears.rows)+';')
 const searchData={
  dvsRows:searchRows,
- dvsProducts:products.map(({id,sku,url,price,status,mileage,hasOffer,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,code,files,brand,fuel,fuelCell,tile,offerMake})=>
-   ({id,sku,url,price,status,mileage,tile,offerMake,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,fuelCell,fuel:fuel||undefined,searchTitle:brand.includes(" / ") ? (displayName||"Двигатель "+brand+" "+code) : undefined,...(hasOffer?{hasOffer,code,files}:{})})),
+ // Unverified applications remain searchable, but are omitted from tile subtitles.
+ dvsReviewRows:applications.flatMap((r,i)=>r.sourceScope==='review'?[i]:[]),
+ dvsProducts:products.map(({id,sku,url,price,status,mileage,hasOffer,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,code,files,brand,fuel,fuelCell,tile,offerMake,showOfferForFitments})=>
+   ({id,sku,url,price,status,mileage,tile,offerMake,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,fuelCell,fuel:fuel||undefined,searchTitle:brand.includes(" / ") ? (displayName||"Двигатель "+brand+" "+code) : undefined,...(hasOffer?{hasOffer,code,files,showOfferForFitments}:{})})),
  dvsFitments:fitments
 }
 save('assets/js/dvs-data.js',Object.entries(searchData).map(([name,value])=>'window.'+name+'='+JSON.stringify(value)+';').join('')+

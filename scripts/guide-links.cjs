@@ -43,6 +43,8 @@ function inModel(make,label,model,spec='') {
    if(model==='Golf GTI / GTD / GTE' && label==='Golf VIII')return /\b(?:GTI|GTD|GTE)\b/i.test(spec)
  }
  if(make==='Seat' && model==='Leon Cupra R' && label==='Leon 1M')return /\bCupra R\b/i.test(spec)
+ // Only link the grouped wagon page when the engine data explicitly identifies the Combi body.
+ if(make==='Skoda' && withoutMake(make,model)==='Superb Combi / Scout' && label==='Superb 3T')return /\bCombi 3T5\b/i.test(spec)
  if(make==='Skoda' && withoutMake(make,model)==='Octavia RS' && label==='Octavia NX')return /\bRS\b/i.test(spec)
  if(make==='Audi'){
    if(model==='A6 Avant' && label==='A6 C7' && /седан 4G25CA/i.test(spec))return false

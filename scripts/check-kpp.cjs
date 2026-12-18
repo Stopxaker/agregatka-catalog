@@ -53,7 +53,7 @@ function visit(path, query='', navigation='navigate'){
  const html=read(path),els={}
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g)){
   els[id]={value:'',dataset:{},replaceChildren(){this.cards=[]},add(){},append(node){this.cards.push(node)},scrollIntoView(){},
-   content:{querySelector(){return null},cloneNode(){return {id,querySelector(selector){return this[selector]??={dataset:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}}}}}}}}
+   content:{querySelector(){return null},cloneNode(){return {id,querySelector(selector){return this[selector]??={dataset:{},style:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}}}}}}}}
  }
  els.dvsGrid.dataset={prefix:path==='index.html'?'dvigateli/':'',kppPrefix:html.match(/data-kpp-prefix="([^"]*)"/)[1],make:html.match(/data-make="([^"]*)"/)[1]}
  els.filterBrand.closest=()=>({})
@@ -65,12 +65,14 @@ function visit(path, query='', navigation='navigate'){
  vm.runInNewContext(read('assets/js/dvs-search.js'),ctx)
  return {els,window,ctx}
 }
+const jfModels='Nissan Qashqai, X-Trail, Serena, Juke · Renault Samsung QM5'
 for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/marka-nissan.html']){
  const {els,window}=visit(path)
  for(const q of ['jf011e','вариатор JF-011E','RE0F10A','Ниссан Кашкай J10 JF011E','JF011E MR20DE 4WD']){
   els.heroSearchInput.value=q
   window.jumpToCatalogSearch()
   assert.equal(els.dvsGrid.cards[0].id,'item-JF011E',q+' '+path)
+  assert.equal(els.dvsGrid.cards[0]['.motor-models'].textContent,jfModels,q+' '+path)
   if(els.openGearCatalog){
    const url=new URL(els.openGearCatalog.href, 'https://example.org/'+path)
    assert.equal(url.pathname,'/kpp/')
@@ -80,6 +82,7 @@ for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/mar
  els.heroSearchInput.value='Nissan JF011E QR25DE'
  window.jumpToCatalogSearch()
  assert.equal(els.dvsGrid.cards[0]['.more'].href,els.dvsGrid.dataset.kppPrefix+'jf011e.html#fit-title')
+ assert.equal(els.dvsGrid.cards[0]['.motor-models'].textContent,jfModels,path)
  els.scope.value='stock'
  els.scope.onchange()
  assert.equal(els.catalogCount.textContent,'0')
@@ -101,6 +104,7 @@ els.gearDrive.onchange()
 assert.equal(els.dvsGrid.cards[0]['.more'].href,'rs6f52a.html')
 els.resetDvs.onclick()
 assert.equal(+els.catalogCount.textContent,items.length)
+require('./catalog-dom.cjs').checkModelLabels(els,items.length)
 const fresh=visit('kpp/index.html',query+'&utm_source=demo','reload')
 assert.equal(fresh.ctx.location.search,new URL('https://example.org/'+query+'&utm_source=demo').search)
 assert.equal(fresh.els.gearEngine.value,'MR20DE')

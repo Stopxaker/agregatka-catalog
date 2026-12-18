@@ -18,6 +18,7 @@ Object.assign(aliases,{infinity:'infiniti',инфинити:'infiniti',
 Object.assign(aliases,{
  '1krfe2':'1krfe','dvstoyota1krfe2':'dvstoyota1krfe',
  дайхатсу:'daihatsu',дайхацу:'daihatsu',даихатсу:'daihatsu',сайон:'scion',понтиак:'pontiac',лотус:'lotus',
+ прогрес:'progres',прогресс:'progres',чайзер:'chaser',чайсер:'chaser',чейзер:'chaser',креста:'cresta',марк:'mark',марк2:'markii',mark2:'markii',блит:'blit',эстейт:'estate',
  айго:'aygo',аиго:'aygo',ярис:'yaris',витц:'vitz',виц:'vitz',белта:'belta',пассо:'passo',руми:'roomy',танк:'tank',бун:'boon',тор:'thor',джасти:'justy',сирион:'sirion',
  аква:'aqua',приус:'prius',приусс:'prius',филдер:'fielder',фильдер:'fielder',аксио:'axio',румион:'rumion',аллион:'allion',премио:'premio',ист:'ist',калдина:'caldina',виш:'wish',
  хайлендер:'highlander',хайландер:'highlander',харриер:'harrier',харьер:'harrier',клюгер:'kluger',крузер:'cruiser',круизер:'cruiser',крузэр:'cruiser',лендкрузер:'landcruiser',ландкрузер:'landcruiser',ланд:'land',хайлюкс:'hilux',хайлакс:'hilux',фортунер:'fortuner',секвойя:'sequoia',тундра:'tundra',такома:'tacoma',
@@ -38,6 +39,10 @@ Object.assign(aliases,{
  смакс:'cmax',симакс:'cmax',эсмакс:'smax',бимакс:'bmax',бмакс:'bmax',коннект:'connect',турнео:'tourneo',пума:'puma',эверест:'everest',
  ка:'ka',капри:'capri',раптор:'raptor',панда:'panda',альхамбра:'alhambra',шаран:'sharan',экобуст:'ecoboost',экоблю:'ecoblue'
 })
+Object.assign(aliases,{
+ альтеа:'altea',алтеа:'altea',леон:'leon',толедо:'toledo',комби:'combi',
+ спортбэк:'sportback',спортбек:'sportback',кабриолет:'cabriolet'
+})
 const letters={а:'a',б:'b',в:'b',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'h',о:'o',п:'p',р:'r',с:'c',т:'t',у:'y',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'}
 function key(s){
  const raw=s.toLowerCase().replace(/^(?:ka|ка)\+(?=\s|$)/,'kaplus').replace(/ё/g,'е').normalize('NFD').replace(/и\u0306/g,'й').replace(/\p{M}/gu,'').replace(/[^a-zа-я0-9]/g,'')
@@ -53,6 +58,8 @@ for(const [name,value] of Object.entries(aliases))for(let i=2;i<name.length;i++)
 const audiSeries=/^(?:a[1-8]|s[1345678]|rs[34567]|r8|(?:s|rs)?q[2345678]|tt(?:s|rs)?)$/
 // BMW X3, X3 M, iX3 and M3 are separate model families.
 const bmwSeries=/^(?:[1-8]er|1erm|m[2-68]|x[1-7]|x[3456]m|xm|z[348]|z[34]m|i[3457]|ix[123]?)$/
+// A sedan frame (JZX115) and its wagon counterpart (JZX115W) are distinct.
+const toyotaSedan=/^j(?:zx|zs)\d{3}$/
 function terms(q){
  return q.toLowerCase()
  // A legacy BMW listing encoded MINI twice. Keep old bookmarks searchable.
@@ -213,6 +220,7 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
    (!a.excluded || (!a.excluded.includes(c) && !words.some(group=>a.excluded.includes(group[0])))) &&
    (exact ? exact.has(a.r[4].split('#')[0]) : words.every((group,i)=>{
     if(bmw&&a.bmw&&bmwSeries.test(group[0]))return a.bmw===group[0]
+    if(a.r[0]==='Toyota'&&toyotaSedan.test(group[0])&&/ J(?:ZX|ZS)\d{3}[GW]$/.test(a.r[1]))return false
     if(audi&&a.series&&audiSeries.test(group[0]))return a.series===group[0]
     if(ford&&ford.index===i&&a.r[0]==='Ford'&&!a.r[7]){
      const label=a.r[1].toLowerCase()
@@ -227,7 +235,7 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
     return group.some(w=>a.text.includes(w)||a.sku.startsWith(w))
    })))
  // Adding a letter can turn an excluded code into a valid one (YD22DDT → YD22DDTi).
- last=byCode||exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.'))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
+ last=byCode||exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.')||toyotaSedan.test(t))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
  // Keep the cache independent of the category word, which terms() strips.
  return (/(^|\s)двс(\s|$)/i.test(q)?found.filter(a=>!a.nonIce):found).map(a=>a.r)
  }
@@ -243,12 +251,13 @@ const gearProducts=new Map((window.kppProducts||[]).map(p=>[p.url,p]))
 const owners=new Map(stock.map(e=>[e.url+'#fit-title',e.url]))
 const extra=kind?[]:window.dvsFitments,productRows=new Set(extra)
 const currentMake=$('dvsGrid').dataset.make||''
-const filterRows=rows.concat(extra).filter(r=>!currentMake||r[0]===currentMake)
+const allRows=rows.concat(extra)
+const filterRows=allRows.filter(r=>!currentMake||r[0]===currentMake)
 const lookup=createSearch(filterRows)
 const gearLookup=kind?lookup:createSearch(gearRows.filter(r=>!currentMake||r[0]===currentMake))
 const generation=$('generation'),sort=$('sortDvs'),toggle=$('makeToggle'),makeLinks=$('makeLinks')
 const labelMake=name=>name==='VW'?'Volkswagen':name
-const makeNames=[...new Set(rows.concat(extra).map(r=>r[0]))].sort((a,b)=>a.localeCompare(b,'ru'))
+const makeNames=[...new Set(allRows.map(r=>r[0]))].sort((a,b)=>a.localeCompare(b,'ru'))
 const prefix=$('dvsGrid').dataset.prefix||''
 const makeHref=name=>prefix+'marka-'+name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
 const originalTitle=document.title
@@ -259,8 +268,29 @@ function familyName(variant){
  const duplicate=variant.match(/^(\S+) \1$/)
  if(duplicate)return duplicate[1]
  if(/ (?:CC|GT|XT|TSI|XL)$/.test(variant))return variant
- return variant.replace(/ (?:[A-Z0-9]{1,6}(?:-FL\d?)?|Mk\d|W463a|E36\/7|B5-GP|VII-IX|NS-II|V-EV|G-Modell|---|[IVX]+ \([^)]+\))$/,'')
+ return variant.replace(/ (?:[A-Z0-9]{1,6}(?:-FL\d?)?|J(?:ZX|ZS)\d{3}[GW]|Mk\d|W463a|E36\/7|B5-GP|VII-IX|NS-II|V-EV|G-Modell|---|[IVX]+ \([^)]+\))$/,'')
 }
+// Drop body/trim notes and chassis codes without changing the generation picker.
+function cardModel(variant){
+ const name=variant.replace(/ \([^)]+\)$/,'')
+ if(/ (?:EX|VS)$/.test(name)||name==='Aero 8')return name
+ if(name==='Golf VI R')return 'Golf R'
+ return familyName(name).replace(/ (?:E36\/8|E140\/E150|[XY]EAM\d{2}X|2\.5)$/,'')
+}
+// A tile describes the entire product. Only the request and its links use the selected fitment.
+function indexModels(entries,review=new Set()){
+ const index=new Map()
+ for(const [i,[make,variant,,,file]] of entries.entries()){
+  const url=file.split('#')[0]
+  if(!index.has(url))index.set(url,new Map())
+  const makes=index.get(url)
+  if(!makes.has(make))makes.set(make,new Set())
+  if(!review.has(i))makes.get(make).add(cardModel(variant))
+ }
+ return index
+}
+const engineModels=kind?null:indexModels(allRows,new Set(window.dvsReviewRows))
+const gearModels=indexModels(gearRows)
 for(const [make,variant] of filterRows){
  if(!families.has(make))families.set(make,new Map())
  const models=families.get(make)
@@ -297,7 +327,7 @@ function passesOffer(p) {
 // card. Resolve duplicate stock rows and transmission variants first.
 window.lookupDvs=(...args)=>{
  const rows=rawMatches(...args)
- const urls=new Set(groupCards(rows).filter(passesOffer).map(p=>p.url||p[4]))
+ const urls=new Set(groupCards(rows).filter(passesOffer).map(p=>p.fitmentUrl||p.url||p[4]))
  return rows.filter(r=>urls.has(r[4]))
 }
 function cardsPerPage(){
@@ -413,9 +443,16 @@ toggle.onclick=()=>{
  if(expanded)makeLinks.querySelector('a:nth-child(9)')?.focus({preventScroll:true})
  else nav.scrollIntoView({block:'nearest'})
 }
-function appendCard(grid,card,sku){
+function appendCard(grid,card,r){
  const tile=card.firstElementChild
- if(tile)tile.dataset.sku=sku
+ if(tile)tile.dataset.sku=r.sku||r.id
+ const url=r.url||owners.get(r[4])||r[4]
+ const makes=(r.kind?gearModels:engineModels).get(url)||new Map()
+ const label=card.querySelector('.motor-models')
+ label.textContent=[...makes].filter(([,models])=>models.size).map(([make,models])=>
+  (makes.size>1?labelMake(make)+' ':'')+[...models].join(', ')
+ ).join(' · ')||'Модели уточняются'
+ label.style.display='block'
  grid.append(card)
 }
 // Instantiate templates in the live document so controls belong to the page
@@ -435,8 +472,6 @@ function bindRequest(card,r,subject){
   if(r.kind&&context.variant)url.searchParams.set('version',context.variant)
   link.href=url.href
  }
- const label=card.querySelector('.motor-models')
- label.textContent='Подбор для '+context.selection+' · '+(r.reference||owners.has(r[4])?'сверим по VIN':'проверить по VIN')
 }
 function renderCards(grid,index){
  for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
@@ -450,7 +485,6 @@ function renderCards(grid,index){
    find('h3 a').textContent=r.kind+' '+r.code
    find('.motor-id').textContent='Арт. '+r.id
    find('.make').textContent=[...r.makes].map(labelMake).join(' / ')
-   find('.motor-models').textContent=[...r.models].join(', ')
    find('.gear-type').textContent=r.summarySpec
    find('.gear-drive').textContent=[...r.drives].join(', ')
    find('.gear-engine').textContent=[...r.engines].join(', ')
@@ -459,7 +493,7 @@ function renderCards(grid,index){
    if(r.reference)find('.more').textContent='Применяемость'
   }
   bindRequest(card,r,'Подбор КПП '+r.code+' ('+r.id+')')
-  appendCard(grid,card,r.id)
+  appendCard(grid,card,r)
   continue
  }
  const owner=products.get(owners.get(r[4]))
@@ -469,7 +503,7 @@ function renderCards(grid,index){
  const summary=template&&card.querySelector('[data-summary]')?.dataset
  if(summary?.summary){
   const tile=cardContent($('dvsCard'))
-  const [id,make,models,...specs]=JSON.parse(summary.summary)
+  const [id,make,,...specs]=JSON.parse(summary.summary)
   const href=card.querySelector('.motor-photo').getAttribute('href')
   for(const key of ['.motor-state','.motor-photo','h3','.motor-location','strong']){
    tile.querySelector(key).replaceWith(card.querySelector(key))
@@ -477,7 +511,6 @@ function renderCards(grid,index){
   tile.querySelector('.more').href=href
   tile.querySelector('.motor-id').textContent='Арт. '+id
   tile.querySelector('.make').textContent=make||''
-  tile.querySelector('.motor-models').textContent=models||''
   tile.querySelectorAll('.motor-specs dd').forEach((el,i)=>el.textContent=specs[i]||'По запросу')
   const button=tile.querySelector('button')
   button.dataset.item=summary.item
@@ -493,9 +526,8 @@ function renderCards(grid,index){
   pick('.motor-id').textContent='Арт. '+sku
   pick('.motor-state').textContent=r.status
   if(r.status==='В наличии')pick('.motor-state').classList.add('ready')
-  const [make,models,volume,origin,compression,warehouse]=compact
+  const [make,,volume,origin,compression,warehouse]=compact
   pick('.make').textContent=make
-  pick('.motor-models').textContent=models
   pick('.motor-location').textContent=warehouse||'Склад уточняется'
   pick('strong').textContent=r.price>0?r.price.toLocaleString('ru')+' ₽':'Цена по запросу'
   for(const [name,value] of Object.entries({volume,mileage:r.mileage,origin,compression}))pick('.'+name).textContent=value||'По запросу'
@@ -520,7 +552,6 @@ function renderCards(grid,index){
   card.querySelector('button').textContent='Проверить'
  }
  card.querySelector('.make').textContent=[...r.makes].map(labelMake).join(' / ')
- card.querySelector('p').textContent=r.models.map(([b,m])=>r.makes.size>1?labelMake(b)+' '+m:m).filter(Boolean).join(', ')||'Подбор по VIN'
  card.querySelector('.volume').textContent=r.summarySpec||[...r.specs].join(' · ')||'По запросу'
  if(owner){
   const sourceName=owner.offerMake||owner.tile?.[0]||owner.displayName
@@ -540,7 +571,7 @@ function renderCards(grid,index){
  }
  const family=owner?'Проверка по VIN':r.fuelCell?'Запрос блока топливных элементов':r.fuel==='Электричество'?'Запрос электродвигателя':'Запрос ДВС'
  bindRequest(card,r,family+' '+(r.code||r[2])+' ('+sku+')')
- appendCard(grid,card,sku)}
+ appendCard(grid,card,r)}
 }
 function draw(){
  clearSlide()
@@ -601,8 +632,8 @@ function groupCards(rows){
   continue
  }
  if(productRows.has(r)){direct.add(r[4]);continue}
- if(!results.has(r[4])) results.set(r[4],Object.assign([...r],products.get(r[4]),{makes:new Set(),models:[],specs:new Set()}))
- results.get(r[4]).makes.add(r[0]);results.get(r[4]).models.push([r[0],r[1]]);if(r[3])results.get(r[4]).specs.add(r[3])
+ if(!results.has(r[4])) results.set(r[4],Object.assign([...r],products.get(r[4]),{makes:new Set(),specs:new Set()}))
+ results.get(r[4]).makes.add(r[0]);if(r[3])results.get(r[4]).specs.add(r[3])
  }
 
  for(const [file,row] of results){
@@ -613,6 +644,11 @@ function groupCards(rows){
   else if(!row.id){
    // A reference is the same product, not a second SKU or a verified offer.
    const owner=products.get(owners.get(file))
+   // Keep the offer's tile and filter values, but retain the customer's vehicle for VIN checks.
+   if(owner.showOfferForFitments){
+    results.set(file,{...owner,fitmentUrl:file})
+    continue
+   }
    row.id=owner.id
    row.sku=owner.sku
    row.status='Уточнить наличие'
@@ -635,7 +671,7 @@ function groupCards(rows){
    const one=labels.length===1
    const target=one?labels[0]:model.value?[labelMake(make||''),model.value].filter(Boolean).join(' '):''
    context.selection=target || (labels.length<=4?labels.join(' / '):'')
-   if(!one&&context.selection)context.selection+=' (уточнить исполнение)'
+   if(!one&&context.selection&&!item.fitmentUrl)context.selection+=' (уточнить исполнение)'
    if(one)context.generation=specific[0][1].slice(0,64)
    const versions=[...new Set(specific.map(r=>r[7]?[r[2],r[5],r[6]].join(' · '):r[2]))]
    context.variant=(versions.length<=3?versions.join(' / '):item.code||'').slice(0,240)

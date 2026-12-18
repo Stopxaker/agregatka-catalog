@@ -581,5 +581,14 @@
   "assets/1jzge/toyota-1jzge-maslyanyy-filtr.webp": "Масляный фильтр под впускным коллектором",
   "assets/1jzge/toyota-1jzge-vypusknye-kanaly.webp": "Выпускные каналы головки блока и шпильки",
   "assets/1jzge/toyota-1jzge-gorlovina.webp": "Маслозаливная горловина со снятой крышкой",
-  "assets/1jzge/toyota-1jzge-ebu.webp": "Электронный блок управления двигателем и разъёмы проводки"
+  "assets/1jzge/toyota-1jzge-ebu.webp": "Электронный блок управления двигателем и разъёмы проводки",
+  "assets/4f27e/ford-4f27e-akpp.webp": {"full":"assets/4f27e/ford-4f27e-korpus.webp"},
+  "assets/4f27e/ford-4f27e-korpus.webp": {"caption":"Общий вид АКПП со стороны гидротрансформатора","alt":"АКПП Ford 4F27E со стороны гидротрансформатора"},
+  "assets/4f27e/ford-4f27e-gidrotransformator.webp": "Гидротрансформатор и крепления корпуса крупным планом",
+  "assets/4f27e/ford-4f27e-selektor.webp": "Механизм выбора передач и электрические разъёмы",
+  "assets/4f27e/ford-4f27e-sverhu.webp": "Вид сверху на корпус и трос",
+  "assets/4f27e/ford-4f27e-kryshka.webp": "Торцевая крышка коробки и выход привода",
+  "assets/4f27e/ford-4f27e-kronshteyn.webp": "Кронштейн и шпильки крепления",
+  "assets/4f27e/ford-4f27e-korpus-sboku.webp": "Боковая часть корпуса и разъём датчика",
+  "assets/4f27e/ford-4f27e-tablichka.webp": "Заводская наклейка и рёбра корпуса"
 }

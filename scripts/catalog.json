@@ -1,4 +1,5 @@
 {
+ "transmissionWarranty": "30 дней",
  "products": [
   {
    "id": "MP-1152",
@@ -279,7 +280,6 @@
    "compression": [],
    "endoscopy": "",
    "completeness": "",
-   "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "Nissan",
@@ -414,7 +414,7 @@
    "code": "AODA",
    "models": "Ford Focus II, Focus C-Max",
    "volume": "2.0 л Duratec HE (145 л.с.)",
-   "price": null,
+   "price": 74000,
    "status": "В наличии",
    "thumbnail": "assets/aoda/ford-aoda-2-0.webp",
    "photos": [
@@ -119398,10 +119398,19 @@
    "id": "KPP-4F27E",
    "type": "transmission",
    "url": "4f27e.html",
-   "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "price": 44000,
+   "status": "В наличии",
+   "thumbnail": "assets/4f27e/ford-4f27e-akpp.webp",
+   "photos": [
+    "assets/4f27e/ford-4f27e-korpus.webp",
+    "assets/4f27e/ford-4f27e-gidrotransformator.webp",
+    "assets/4f27e/ford-4f27e-selektor.webp",
+    "assets/4f27e/ford-4f27e-sverhu.webp",
+    "assets/4f27e/ford-4f27e-kryshka.webp",
+    "assets/4f27e/ford-4f27e-kronshteyn.webp",
+    "assets/4f27e/ford-4f27e-korpus-sboku.webp",
+    "assets/4f27e/ford-4f27e-tablichka.webp"
+   ],
    "code": "4F27E",
    "brand": "Ford",
    "kind": "АКПП",
@@ -119415,7 +119424,8 @@
      "engine": "HWDA",
      "drive": "2WD",
      "source": "https://otoba.ru/auto/ford/focus-2.html",
-     "axis": "FWD"
+     "axis": "FWD",
+     "offer": true
     },
     {
      "brand": "Ford",
@@ -119423,9 +119433,18 @@
      "engine": "AODA",
      "drive": "2WD",
      "source": "https://otoba.ru/auto/ford/focus-2.html",
-     "axis": "FWD"
+     "axis": "FWD",
+     "offer": true
     }
-   ]
+   ],
+   "stockItem": true,
+   "mileage": "68 370 км",
+   "warehouse": "Москва",
+   "offerEngine": [
+    "HWDA",
+    "AODA"
+   ],
+   "offerDrive": "2WD"
   },
   {
    "id": "KPP-MTX75",

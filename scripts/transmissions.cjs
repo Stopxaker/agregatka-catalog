@@ -1,5 +1,6 @@
 // Join to the canonical engine page only after engine consolidation and stock matching.
 const { hasOffer } = require('./consolidate.cjs')
+const { transmissionTitle } = require('../assets/js/dvs-search.js')
 const key = (brand, model, engine) => [brand, model, engine.toUpperCase()].join('|')
 const unique = values => [...new Set(values)].join(', ')
 
@@ -16,6 +17,7 @@ module.exports = function transmissions(source, engineRows, esc) {
   const items = source.map(p => {
     if (!['Вариатор','АКПП','МКПП','Робот'].includes(p.kind) || !Array.isArray(p.aliases))
       throw Error('Invalid transmission type or aliases ' + p.id)
+    const offerEngines = new Set([].concat(p.offerEngine || []))
     const seen = new Set()
     const fitments = p.fitments.map(r => {
       const {brand, model, engine, drive, source} = r
@@ -24,7 +26,7 @@ module.exports = function transmissions(source, engineRows, esc) {
       if (targets?.size !== 1 || seen.has(id+drive) || !['2WD','4WD'].includes(drive) || !source?.startsWith('https://'))
         throw Error('Check transmission fitment ' + [p.code, id, drive].join(' '))
       seen.add(id+drive)
-      if (r.offer && (!hasOffer(p) || p.offerDrive !== drive || p.offerEngine !== engine))
+      if (r.offer && (!hasOffer(p) || p.offerDrive !== drive || !offerEngines.has(engine)))
         throw Error('Invalid transmission offer ' + p.id)
       const [[enginePage,engineUrl]] = targets
       if (!reverse.has(enginePage)) reverse.set(enginePage, new Map())
@@ -39,18 +41,20 @@ module.exports = function transmissions(source, engineRows, esc) {
       rows.push([brand, model, p.code, p.aliases.join(' '), p.url, engine, drive, p.kind, !!r.offer, r.axis || null])
       return {...r, engineUrl, url:p.url}
     })
-    if (!fitments.length || !p.description || hasOffer(p) && !fitments.some(r=>r.offer))
+    const confirmed = new Set(fitments.filter(r => r.offer).map(r => r.engine))
+    if (!fitments.length || !p.description || hasOffer(p) && (!confirmed.size || confirmed.size !== offerEngines.size))
       throw Error('Incomplete transmission ' + p.id)
     const enginesLabel = unique(fitments.map(r => r.engine))
     const drives = unique(fitments.map(r => r.drive))
     const summarySpec = p.gears ? p.kind + ' · ' + p.gears + (p.gears === '4' ? ' передачи' : ' передач') : 'Вариатор (CVT)'
-    const displayName = [p.kind, p.brand, p.code, p.offerDrive].filter(Boolean).join(' ')
+    const displayName = transmissionTitle(p, p.brand, p.offerDrive || (drives.includes(',') ? '' : drives))
     const models = p.models || unique(fitments.map(r => r.model))
-    return {...p, fitments, enginesLabel, drives, summarySpec, displayName, models}
+    return {...p, sku:p.sku || p.code, offerEngine:unique(offerEngines), fitments, enginesLabel, drives, summarySpec, displayName, models}
   })
   const cards = require('./cards.cjs')(esc, items)
   if (cards.byUrl.size !== items.length) throw Error('Duplicate transmission URL')
-  const index = cards.products.map(({id,url,price,status,mileage,hasOffer,displayName,summarySpec,code,kind,aliases}) =>
-    ({id,url,price,status,mileage,hasOffer,displayName,summarySpec,code,kind,aliases}))
+  if (new Set(items.map(p => p.sku.toUpperCase())).size !== items.length) throw Error('Duplicate transmission SKU')
+  const index = cards.products.map(({id,sku,url,price,status,mileage,hasOffer,displayName,summarySpec,code,kind,aliases}) =>
+    ({id,sku,url,price,status,mileage,hasOffer,displayName,summarySpec,code,kind,aliases}))
   return {...cards, rows, index, reverse, brands, groups: Map.groupBy(rows, r=>r[4])}
 }

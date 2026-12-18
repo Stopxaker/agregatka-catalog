@@ -82,4 +82,15 @@
  :is(#dvsGrid,.motor-slide){gap:12px}
  :is(#dvsGrid,.motor-slide) .motor-tile{padding:12px}
 }
-@container(max-width:210px){.motor-actions{display:grid;grid-template-columns:1fr}.motor-specs{grid-template-columns:1fr}.motor-id{font-size:10px}}
+/* Keep gearbox actions below the price, even when search returns a single wide tile. */
+.gear-tile .motor-actions{display:grid;width:100%;grid-template-columns:minmax(0,.88fr) minmax(0,1fr);align-items:stretch}
+.gear-tile .motor-actions>*{display:flex;align-items:center;justify-content:center;padding-inline:6px;min-height:40px}
+@container(max-width:270px){
+ .gear-tile .motor-top{min-height:0;gap:4px}
+ .gear-tile .motor-id,.gear-tile .motor-state{padding-inline:5px;font-size:12px}
+ .gear-tile .motor-actions>*{padding-inline:3px}
+}
+@container(max-width:230px){
+ .gear-tile .motor-actions>*{font-size:12px}
+}
+@container(max-width:210px){.motor-actions,.gear-tile .motor-actions{display:grid;grid-template-columns:1fr}.motor-specs{grid-template-columns:1fr}.motor-id{font-size:10px}}

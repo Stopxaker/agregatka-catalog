@@ -53,7 +53,8 @@ const searchRows=rows.map(r=>{
 const fitments=require('./fitments.cjs')(rows,stock)
 const kppDir='kpp/'
 fs.mkdirSync(kppDir,{recursive:true})
-const gears=require('./transmissions.cjs')(db.products.filter(p=>p.type==='transmission'),searchRows.concat(fitments),esc)
+const gearItems=db.products.filter(p=>p.type==='transmission').map(p=>({...p,warranty:db.transmissionWarranty}))
+const gears=require('./transmissions.cjs')(gearItems,searchRows.concat(fitments),esc)
 // Generate exceptions only for real public numbers rejected by this exact guard.
 const privacy=require('./private-term.cjs')
 layout.header=fill(layout.header,'sensitive',privacy.toString().replaceAll('\r\n','\n'))

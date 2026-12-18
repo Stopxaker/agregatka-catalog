@@ -39,16 +39,16 @@ function build(esc,items){
  const spec=(name,value,cls)=>`<div><dt>${name}</dt><dd class="${cls}">${esc(value||'По запросу')}</dd></div>`
  const specs=gear?[
   spec('Тип КПП',e?.summarySpec,'gear-type'),
-  spec('Привод',e?.offerDrive,'gear-drive'),
-  spec('Двигатель',e?.offerEngine,'gear-engine'),
-  e?.mileage?spec('Пробег',e.mileage,'mileage'):spec('Обозначения',e?.aliases?.join(', '),'gear-alias')
+  spec('Привод',e?.offerDrive||e?.drives,'gear-drive'),
+  spec('Двигатель',e?.offerEngine||e?.enginesLabel,'gear-engine'),
+  spec('Пробег',e?.mileage,e?.mileage?'mileage':'gear-mileage')
  ]:[
   spec('Объём / тип',e?.volume,'volume'),
   spec('Пробег',e?.mileage,'mileage'),
   spec('Страна вывоза',e?.origin,'origin'),
   spec('Компрессия',e?.compression?.length?e.compression.join(' / ')+' бар':'','compression')
  ]
- return `<article class="glass-card motor-tile">
+ return `<article class="glass-card motor-tile${gear?' gear-tile':''}">
  <div class="motor-top"><span class="motor-id">${e?'Арт. '+esc(e.sku||e.id):''}</span><span class="motor-state ${available?'ready':''}">${esc(status)}</span></div>
  <a class="motor-photo" href="${href}">${photo}</a>
  <div class="make">${esc(e?.brand||'')}</div>
@@ -59,7 +59,7 @@ function build(esc,items){
  </dl>
  <div class="motor-footer">
  <div><div class="motor-location">${esc(e?.warehouse||'Склад уточняется')}</div><strong>${price}</strong></div>
- <div class="motor-actions"><a class="more" href="${href}">Подробнее</a><button type="button" data-item="${data}" onclick="openCallbackModal('Запрос ${gear?'КПП':'ДВС'} '+this.dataset.item)">${e?.price>0?(gear?'Запросить КПП':'Запросить двигатель'):'Запросить цену'}</button></div>
+ <div class="motor-actions"><a class="more" href="${href}">Подробнее</a><button type="button" data-item="${data}" onclick="openCallbackModal('Запрос ${gear?'КПП':'ДВС'} '+this.dataset.item)">${gear?'Запросить КПП':e?.price>0?'Запросить двигатель':'Запросить цену'}</button></div>
  </div></article>`
  }
 

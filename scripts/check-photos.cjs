@@ -6,6 +6,7 @@ const captions = require('./photo-captions.json')
 const legacy = require('./legacy-photos.json')
 const media = require('./media.json')
 const db = require('./catalog.json')
+const { hasOffer } = require('./consolidate.cjs')
 const { products } = require('./consolidate.cjs')(db.products.filter(p => p.type === 'engine'))
 process.chdir(__dirname + '/..')
 const read = file => fs.readFileSync(file, 'utf8')
@@ -52,8 +53,14 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   descriptions.add(p.description)
   assert(html.includes('</figure></div><section class="product-spec product-description">'), page)
   assert(html.includes('<p>'+esc(p.description)+'</p>'), page)
-  for (const [label, value] of [['Склад',p.warehouse],['Документы и гарантия',p.docs],['Пробег',p.mileage]]) {
-    assert(value && html.includes('<dt>'+label+'</dt><dd>'+esc(value)+'</dd>'),page+' '+label)
+  const warranty = gear ? ['Гарантия',db.transmissionWarranty] : ['Документы и гарантия',p.docs]
+  for (const [label, value] of [['Склад',p.warehouse],warranty,['Пробег',p.mileage]]) {
+    // A reference gearbox with a gallery may lack stock details. Never invent them.
+    if (gear && !hasOffer(p) && !value) {
+      assert(!html.includes('<dt>'+label+'</dt>'), page+' '+label)
+    } else {
+      assert(value && html.includes('<dt>'+label+'</dt><dd>'+esc(value)+'</dd>'),page+' '+label)
+    }
   }
 
   const links = Array.from(gallery.matchAll(/<a href="\.\.\/([^"]+)">/g), m => m[1])

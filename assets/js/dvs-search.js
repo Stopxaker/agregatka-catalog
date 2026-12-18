@@ -137,7 +137,11 @@ function mitsubishiGeneration(words){
 function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  // Expand only complete multi-brand or multiple Euro titles.
  // Free-text terms and filters must still match a single fitment.
- const gearIds=new Map((catalog.kppProducts||[]).map(p=>[p.id.toUpperCase(),p.url]))
+ const gearIds=new Map()
+ for(const p of catalog.kppProducts||[]){
+  gearIds.set(p.id.toUpperCase(),p.url)
+  if(p.sku)gearIds.set(p.sku.toUpperCase(),p.url)
+ }
  const badge=/^арт(?:икул)?[.\s:№]+/i
  function articleFor(value){
   const text=value.trim().toUpperCase(),number=text.replace(badge,'')
@@ -241,6 +245,9 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  }
 }
 const labelMake=name=>name==='VW'?'Volkswagen':name
+function transmissionTitle({kind,code},make,drive){
+ return [kind,make,code,drive].filter(Boolean).join(' ')
+}
 function familyName(variant){
  const duplicate=variant.match(/^(\S+) \1$/)
  if(duplicate)return duplicate[1]
@@ -257,6 +264,7 @@ function cardModel(variant){
 // The model list describes the entire product. Only the request and its links use the selected fitment.
 function indexModels(entries,review=new Set()){
  const index=new Map()
+ const gear=!!entries[0]?.[7]
  for(const [i,[make,variant,,,file]] of entries.entries()){
   const url=file.split('#')[0]
   if(!index.has(url))index.set(url,new Map())
@@ -267,7 +275,7 @@ function indexModels(entries,review=new Set()){
  const labels=new Map()
  for(const [url,makes] of index){
   const names=[...makes].filter(([,models])=>models.size).map(([make,models])=>
-   (makes.size>1?labelMake(make)+' ':'')+[...models].join(', ')
+   (gear||makes.size>1?labelMake(make)+' ':'')+[...models].join(', ')
   )
   if(names.length)labels.set(url,names.join(' · '))
  }
@@ -275,7 +283,7 @@ function indexModels(entries,review=new Set()){
 }
 // Only format visible names. Search, request and structured data retain their source values.
 const productTitle=name=>name.replace(/(\d) л(?=$|[\s,.)/])/g,'$1\u00a0л')
-if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle})
+if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle})
 else {
 const $=id=>document.getElementById(id),hero=$('heroSearchInput'),q=$('filterSearch'),brand=$('filterBrand'),model=$('filterModel'),code=$('filterCode')
 const kind=$('gearType'),engine=$('gearEngine'),drive=$('gearDrive')
@@ -481,23 +489,23 @@ function bindRequest(card,r,subject){
 function renderCards(grid,index){
  for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
  if(r.kind){
-  const template=r.hasOffer&&$('item-'+r.id)
+  // A gearbox may have photos before stock is confirmed. Never reuse another variant's offer.
+  const template=!r.reference&&$('item-'+r.id)
   const card=cardContent(template||$('kppCard'))
-  if(!template){
+  if(!template||!r.hasOffer){
    const href=deck.dataset.kppPrefix+r.url+(r.reference?'#fit-title':'')
    const find=selector=>card.querySelector(selector)
    find('h3 a').href=find('.motor-photo').href=find('.more').href=href
-   find('h3 a').textContent=r.kind+' '+r.code
-   find('.motor-id').textContent='Арт. '+r.id
-   find('.make').textContent=[...r.makes].map(labelMake).join(' / ')
+   const make=[...r.makes].map(labelMake).join(' / ')
+   find('h3 a').textContent=transmissionTitle(r,make,r.drives.size===1?[...r.drives][0]:'')
+   find('.motor-id').textContent='Арт. '+r.sku
+   find('.make').textContent=make
    find('.gear-type').textContent=r.summarySpec
    find('.gear-drive').textContent=[...r.drives].join(', ')
    find('.gear-engine').textContent=[...r.engines].join(', ')
-   find('.gear-alias').textContent=r.aliases.join(', ')||'По VIN'
    find('button').dataset.item=[r.code,[...r.makes].join(', '),[...r.models].join(', '),[...r.engines].join(', '),[...r.drives].join(', ')].join(' · ')
-   if(r.reference)find('.more').textContent='Применяемость'
   }
-  bindRequest(card,r,'Подбор КПП '+r.code+' ('+r.id+')')
+  bindRequest(card,r,'Запрос КПП '+r.code+(r.sku!==r.code?' ('+r.sku+')':''))
   appendCard(grid,card,r)
   continue
  }

@@ -30,7 +30,7 @@ for(const {name,file,data} of refs){
   [...new Set(boxes.map(r=>anchor('../kpp/'+r[4]+'#fit-title',[r[2],r[1],r[5],r[6]].join(' · '))))].join(' ')+'</div>'
  for(const [gen,variants] of Map.groupBy(list,r=>r[1])){
  body+=`<details id="${generationId(file,model,gen)}" class="p-3"><summary>${esc(gen||'Модификации')}</summary>`
- for(const v of new Set(variants.map(r=>r[2]).filter(Boolean)))body+='<p>'+esc(v)+' · '+anchor('../index.html#engine-request='+linkParams(make,model,gen,v,generationId(file,model,gen)),'Подобрать по VIN')+'</p>'
+ for(const v of new Set(variants.map(r=>r[2]).filter(Boolean)))body+='<p>'+esc(v)+' · '+anchor('../index.html#'+linkParams(make,model,gen,v,generationId(file,model,gen)),'Подобрать по VIN')+'</p>'
  body+='</details>'
  }
  body+='</details>'

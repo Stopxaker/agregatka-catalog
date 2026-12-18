@@ -125,7 +125,7 @@ for(const engine of ['HWDA','AODA']){
 const jfModels='Nissan Qashqai, X-Trail, Serena, Juke · Renault Samsung QM5'
 for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/marka-nissan.html']){
  const {els,window}=visit(path)
- for(const q of ['jf011e','вариатор JF-011E','RE0F10A','Ниссан Кашкай J10 JF011E','JF011E MR20DE 4WD']){
+ for(const q of ['jf011e','вариатор JF-011E','купить КПП JF011E','RE0F10A','Ниссан Кашкай J10 JF011E','JF011E MR20DE 4WD']){
   els.heroSearchInput.value=q
   window.jumpToCatalogSearch()
   assert.equal(els.dvsGrid.cards[0].id,'item-JF011E',q+' '+path)

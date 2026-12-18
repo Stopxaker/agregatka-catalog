@@ -64,6 +64,11 @@ const audiSeries=/^(?:a[1-8]|s[1345678]|rs[34567]|r8|(?:s|rs)?q[2345678]|tt(?:s|
 const bmwSeries=/^(?:[1-8]er|1erm|m[2-68]|x[1-7]|x[3456]m|xm|z[348]|z[34]m|i[3457]|ix[123]?)$/
 // A sedan frame (JZX115) and its wagon counterpart (JZX115W) are distinct.
 const toyotaSedan=/^j(?:zx|zs)\d{3}$/
+// Ignore the standalone verb in search phrases, but never turn "купить" alone
+// into the empty query that displays the whole catalog.
+function withoutBuy(q=''){
+ return q.replace(/(^|\s)купить(?=\s|$)/gi,'').trim()||q
+}
 function terms(q){
  return q.toLowerCase()
  // A legacy BMW listing encoded MINI twice. Keep old bookmarks searchable.
@@ -212,6 +217,7 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  let last,found
  return (q='',brand='',model='',code='')=>{
  if(!q&&!brand&&!model&&!code)return rows
+ q=withoutBuy(q)
  if(all.length<rows.length)prepare()
  const article=articleFor(q),byCode=articleFor(code)
  if((badge.test(q.trim())&&!article)||(badge.test(code.trim())&&!byCode))return []
@@ -325,6 +331,7 @@ function matches(make,name,gen){
  return r=>gen?r[1]===gen:!name||(set?set.has(r[1]):r[1]===name)
 }
 function rawMatches(text,make,name,c){
+ text=withoutBuy(text)
  const combustionOnly=!kind&&/(^|\s)двс(\s|$)/i.test(text)
  if(text?.trim()&&!terms(text).length&&!c?.trim()){
   if(kind||!/(^|\s)(двс|двигатели|двигатель|моторы?|engine)(\s|$)/i.test(text))return []
@@ -671,7 +678,7 @@ function groupCards(rows){
    row.status='Уточнить наличие'
   }
  }
- const raw=q.value.trim().toLowerCase()
+ const raw=withoutBuy(q.value).trim().toLowerCase()
  const generic=!terms(raw).length || /^(бензин|бензиновый|дизель|дизельный|электро|электричество|электрический|petrol|diesel|electric)$/.test(raw)
  return stock.filter(e=>direct.has(e.url)).map(e=>({...e})).concat([...results.values()]).map(item=>{
   const variants=selected.get(item.url||owners.get(item[4])||item[4])||[]
@@ -928,8 +935,10 @@ if(currentMake){
  brand.closest('label').hidden=true
  hero.placeholder='Модель, код КПП или ДВС '+labelMake(currentMake)
 }
-// Restore shareable filters on refresh as well as on direct visits.
+// The visitor can expand the brand list while the index is still downloading.
+const expandedBeforeLoad=toggle.getAttribute?.('aria-expanded')==='true'
 restore()
+if(expandedBeforeLoad&&!brand.value&&!toggle.hidden)toggle.onclick()
 window.addEventListener('popstate',restore)
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()})
 if(q.value&&!location.hash)$('dvsGrid').scrollIntoView({block:'start'})

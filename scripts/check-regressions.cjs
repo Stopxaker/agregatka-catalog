@@ -40,7 +40,7 @@ for(const [id,sku] of [
  ['DV-4B11','DVS-MITSUBISHI-4B11'],['DVS-BMW-BMW-I3-EDRIVE','DVS-BMW-I3-EDRIVE'],
  ['DVS-AUDI-CGGA','DVS-VW-CGGA-GOLF-PLUS'],['DVS-FORD-G8DA-HATCHBACK','DVS-FORD-G8DA-HATCHBACK']
 ])assert.equal(skuById.get(id),sku)
-const {inModel}=require('./guide-links.cjs')
+const {inModel,makeOf}=require('./guide-links.cjs')
 for(const [make,label,model,expected] of [
  ['Mazda','2 DE','2 / Demio',true],['Mazda','Demio DY','2 / Demio',true],
  ['Mazda','Axela BL','3 / Axela',true],['Mazda','3 BK','3 / Axela',true],
@@ -347,8 +347,13 @@ let links=0
 for(const v of db.vehicles){
  const page=read('spravochnik/'+v.file.replace('.json','.html'))
  const ids=new Set([...page.matchAll(/id="(g-[^"]+)"/g)].map(m=>m[1]))
- for(const [,hash] of page.matchAll(/#(engine-request=[^"]+)"/g)){
+ const requests=[...page.matchAll(/#([^"]+)">Подобрать по VIN<\/a>/g)]
+ assert.equal(requests.length,page.split('>Подобрать по VIN</a>').length-1,v.file)
+ for(const [,hash] of requests){
   const a=new URLSearchParams(hash.replaceAll('&amp;','&'))
+  assert.deepEqual([...a.keys()].sort(),['engine-request','generation','variant'],hash)
+  // The decoded subject goes straight into the callback dialog title.
+  assert(a.get('engine-request').startsWith(makeOf(v.name)+' '),hash)
   assert(ids.has(a.get('generation')),hash)
   assert(a.get('variant')?.length<=240&&a.get('variant').trim(),hash)
   assert(a.get('engine-request').length+' — agregatka77.ru'.length<=160,hash)

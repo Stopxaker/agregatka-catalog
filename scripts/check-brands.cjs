@@ -9,6 +9,30 @@ const links=s=>[...nav(s).matchAll(/href="([^"]+)"/g)].map(m=>m[1])
 const files=links(read('dvigateli/index.html'))
 assert.equal(files.length,makes.size+1)
 assert.deepEqual(links(read('index.html')),files.map(f=>'dvigateli/'+f.replace(/^\.\//,'')))
+// The initial mobile navigation must fit before the catalog data script arrives.
+const gears={}
+vm.runInNewContext(read('assets/js/kpp-data.js'),{window:gears})
+for(const [dir,label,products] of [['dvigateli','ДВС',window.dvsProducts],['kpp','КПП',gears.kppProducts]]){
+ const html=read(dir+'/index.html').split('<script src="../assets/js/')[0]
+ assert(html.includes('<a href="../">Главная</a> / Каталог '+label+'</nav>'),dir)
+ assert(html.includes('<span id="catalogCount">'+products.length.toLocaleString('ru')+'</span>'),dir)
+ const setup=html.match(/<\/nav><script>([\s\S]*?)<\/script>/)?.[1]
+ assert(setup,dir)
+ const classes=new Set(),button={hidden:true,setAttribute(key,value){this[key]=value}}
+ const entries=links(html)
+ const picker={
+  classList:{add:name=>classes.add(name),remove:name=>classes.delete(name)},
+  querySelector(selector){
+   if(selector==='button')return button
+   assert.equal(selector,'[aria-current="page"]')
+   return {remove:()=>assert.equal(entries.shift(),'./#catalog')}
+  }
+ }
+ vm.runInNewContext(setup,{document:{currentScript:{previousElementSibling:picker}}})
+ assert(classes.has('compact-makes')&&!button.hidden&&entries.length>8,dir)
+ button.onclick()
+ assert(!classes.has('compact-makes')&&button['aria-expanded']==='true',dir)
+}
 const seen=new Set()
 for(const file of files.slice(1)){
  const html=read('dvigateli/'+file),make=html.match(/data-make="([^"]+)"/)[1]

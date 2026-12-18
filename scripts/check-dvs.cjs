@@ -353,6 +353,25 @@ for(const html of [cat,read('index.html')]){
  els.scope.value='priced';els.scope.onchange();count(Number(mr20dd.price>0))
  els.resetDvs.onclick()
  els.heroSearchInput.value='Chevrolet Astra';window.jumpToCatalogSearch();count(0)
+ for(const [query,file] of [
+  ['купить двигатель AUK','audi-auk.html'],
+  ['КУПИТЬ  двигатель MR20DE','mp-1152.html'],
+  ['МР20ДЕ купить','mp-1152.html'],
+  ['купить Арт. DVS-AUDI-AUK','audi-auk.html'],
+  ['купить X-Trail T32 MR20DE',null],
+  ['купить',null],
+  ['купитьAUK',null]
+ ]){
+  for(const field of [els.heroSearchInput,els.filterSearch]){
+   field.value=query;field.oninput();count(file?1:0)
+   assert.equal(els.heroSearchInput.value,query)
+   assert.equal(els.filterSearch.value,query)
+   if(file){
+    const card=els.dvsGrid.cards[0]
+    assert.equal(card.templateHref||card['h3 a']?.href,els.dvsGrid.dataset.prefix+file,query)
+   }
+  }
+ }
  els.heroSearchInput.value='nissan xtrail mr-20dd';window.jumpToCatalogSearch();count(1)
  assert.equal((els.dvsGrid.cards[0].templateHref||els.dvsGrid.cards[0]['h3 a']?.href),els.dvsGrid.dataset.prefix+'nissan-mr20dd.html')
  els.resetDvs.onclick();els.filterBrand.value='Nissan';els.filterBrand.onchange();els.filterCode.value='mr20de';els.filterCode.oninput();count(1);assert(!els.dvsGrid.cards[0]['h3 a'])

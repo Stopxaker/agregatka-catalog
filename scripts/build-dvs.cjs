@@ -134,6 +134,25 @@ const links=(a,brand,gear)=>a.map(([file,c])=>{
 }).join(' ')
 function catalog(home,current='',gear=false){
  const makes=gear?gears.brands:directory
+ const root=!home&&!current
+ // Match the first render of the unfiltered catalog before the search index loads.
+ const trail=root?'<a href="../index.html">Главная</a> / '+(gear?'Каталог КПП':'Каталог ДВС'):''
+ const count=root?(gear?gears.products:products).length.toLocaleString('ru'):''
+ // With scripting disabled, keep the full set of working brand links.
+ const compact=root&&makes.size>8?`<script>
+{
+ const picker=document.currentScript.previousElementSibling
+ picker.querySelector('[aria-current="page"]').remove()
+ picker.classList.add('compact-makes')
+ const more=picker.querySelector('button')
+ more.hidden=false
+ more.onclick=()=>{
+  picker.classList.remove('compact-makes')
+  more.setAttribute('aria-expanded','true')
+  more.hidden=true
+ }
+}
+</script>`:''
  const gearPrefix=gear?'':home?kppDir:'../'+kppDir
  const heading=gear?'Каталог КПП':'Каталог двигателей'
  const gearFields=gear?[['gearType','Тип КПП'],['gearEngine','Двигатель'],['gearDrive','Привод']].map(([id,label])=>
@@ -145,10 +164,10 @@ function catalog(home,current='',gear=false){
  }).join('')
  return `<section id="catalog" class="${box}">
 ${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?(gear?'КПП ':'Двигатели ')+esc(current):heading)+'</h1><div class="mt-6 p-2 rounded-2xl border bg-white">'+layout.searchForm+'</div>'}
-<nav id="catalogTrail" aria-label="Путь по каталогу"></nav>
-${makeNav(prefix,current,gear?[...makes.keys()].sort():names)}
+<nav id="catalogTrail" aria-label="Путь по каталогу">${trail}</nav>
+${makeNav(prefix,current,gear?[...makes.keys()].sort():names)}${compact}
 <a href="${home?'':'../'}spravochnik/index.html" class="${link}">Справочник автомобилей →</a>
-${gear?'':`<a id="openGearCatalog" class="${link} sm:ml-4" href="${gearPrefix}index.html#catalog">Подобрать КПП →</a>`}<div class="my-6 flex justify-between flex-wrap gap-3"><p>Совместимость и наличие уточняйте по VIN.</p><b aria-live="polite">Найдено товаров <span id="catalogCount"></span></b></div>
+${gear?'':`<a id="openGearCatalog" class="${link} sm:ml-4" href="${gearPrefix}index.html#catalog">Подобрать КПП →</a>`}<div class="my-6 flex justify-between flex-wrap gap-3"><p>Совместимость и наличие уточняйте по VIN.</p><b aria-live="polite">Найдено товаров <span id="catalogCount">${count}</span></b></div>
 <div class="catalog-layout grid gap-6 items-start"><aside class="${card} space-y-5">${fields}<label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>${gearFields}<div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><label class="block text-sm font-semibold">Показать<select class="w-full mt-2 p-3 border rounded-xl bg-white" id="scope"><option value="">Все товары</option><option value="goods">Складские позиции</option><option value="stock">В наличии</option><option value="request">Цена по запросу</option><option value="priced">С указанной ценой</option></select></label><button id="resetDvs" class="${link}">Сбросить фильтры</button></aside>
 <div class="min-w-0"><div class="result-tools"><div id="activeSelection"></div><label>Сортировка <select id="sortDvs"><option value="">По умолчанию</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="available">Сначала в наличии</option><option value="mileage">По возрастанию пробега</option></select></label></div><div class="motor-carousel" role="region" aria-label="Карточки ${gear?'КПП':'двигателей'}" aria-roledescription="карусель">
 <div id="dvsGrid" aria-label="Результаты подбора" data-prefix="${prefix}" data-kpp-prefix="${gearPrefix}" data-make="${esc(current)}" class="grid"></div>

@@ -141,7 +141,7 @@
                         <span class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#EFF6FF] border border-[#BFDBFE] shadow-sm text-sm font-semibold tracking-wide text-[#142338]"><span class="text-[#1D4ED8] font-black">✓</span> Оптом и в розницу</span>
                     </div>
                     <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-[-0.04em] text-[#142338] leading-[1.08] max-w-3xl">
-                        Контрактные двигатели и КПП <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#2563EB]">без пробега по РФ и СНГ</span>
+                        Контрактные двигатели и КПП <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#2563EB]">без пробега по РФ и СНГ</span>
                     </h1>
                     <p class="text-lg sm:text-xl text-slate-700 max-w-2xl leading-8 mt-1">
                         Подберём агрегат по VIN или номеру кузова. Уточним комплектацию, результаты проверки и стоимость доставки.
@@ -160,7 +160,7 @@
                         </div>
                         <div>
                             <div class="text-2xl sm:text-3xl font-extrabold text-[#1D4ED8]">Гарантия</div>
-                            <div class="text-xs leading-relaxed text-slate-700 mt-2">Срок и условия указаны в предложении или уточняются до заказа</div>
+                            <div class="text-xs leading-relaxed text-slate-700 mt-2">до 180 дней</div>
                         </div>
                         <div>
                             <div class="text-2xl sm:text-3xl font-extrabold text-[#142338]">Отчёт</div>
@@ -175,7 +175,7 @@
                         <div class="absolute -top-3 -right-3 bg-[#2563EB] text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-lg">
                             Ответ за 10 минут
                         </div>
-                        <h2 class="text-xl font-bold text-[#142338] mb-2">Быстрый подбор по VIN или номеру кузова</h2>
+                        <h2 class="text-xl font-bold text-[#142338] mb-2">Быстрый подбор по VIN или номеру кузова</h2>
                         <p class="text-sm text-slate-600 mb-6">Подберем двигатель по VIN или номеру кузова и пришлем фото в WhatsApp, Telegram или MAX.</p>
                         
                         <form id="vinRequestForm" aria-describedby="vinRequestError" data-lead-form data-lead-subject="Подбор двигателя по VIN" method="post" action="https://functions.yandexcloud.net/d4eqj7e15cr3li9t5r7r" class="ym-disable-keys ym-hide-content space-y-4">

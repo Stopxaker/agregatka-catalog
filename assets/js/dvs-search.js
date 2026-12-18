@@ -43,6 +43,10 @@ Object.assign(aliases,{
  альтеа:'altea',алтеа:'altea',леон:'leon',толедо:'toledo',комби:'combi',
  спортбэк:'sportback',спортбек:'sportback',кабриолет:'cabriolet'
 })
+Object.assign(aliases,{
+ аристо:'aristo',цельсиор:'celsior',сельсиор:'celsior',маджеста:'majesta',мажеста:'majesta',соарер:'soarer',
+ лс400:'ls400',гс400:'gs400',сц400:'sc400',ск400:'sc400','1уз':'1uz','1узфе':'1uzfe'
+})
 const letters={а:'a',б:'b',в:'b',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'h',о:'o',п:'p',р:'r',с:'c',т:'t',у:'y',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'}
 function key(s){
  const raw=s.toLowerCase().replace(/^(?:ka|ка)\+(?=\s|$)/,'kaplus').replace(/ё/g,'е').normalize('NFD').replace(/и\u0306/g,'й').replace(/\p{M}/gu,'').replace(/[^a-zа-я0-9]/g,'')

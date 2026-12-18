@@ -1453,11 +1453,22 @@
    "brand": "BMW",
    "code": "N20B20A",
    "models": "BMW 3er F30, 5er F10, X3 F25",
-   "volume": "2.0 л Turbo (184–245 л.с.)",
+   "volume": "2,0 л, турбо (184–245 л. с.)",
    "price": 235000,
    "status": "В наличии",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/n20b20a/bmw-n20b20a-2-0.webp",
+   "photos": [
+    "assets/n20b20a/bmw-n20b20a-privod.webp",
+    "assets/n20b20a/bmw-n20b20a-vpusk.webp",
+    "assets/n20b20a/bmw-n20b20a-sverhu.webp",
+    "assets/n20b20a/bmw-n20b20a-vypusk.webp",
+    "assets/n20b20a/bmw-n20b20a-kozhuh.webp",
+    "assets/n20b20a/bmw-n20b20a-markirovka.webp",
+    "assets/n20b20a/bmw-n20b20a-flanets.webp",
+    "assets/n20b20a/bmw-n20b20a-kryshka.webp",
+    "assets/n20b20a/bmw-n20b20a-tsep.webp",
+    "assets/n20b20a/bmw-n20b20a-dme.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Япония (левый руль)",
    "warehouse": "Москва",
@@ -1476,19 +1487,27 @@
      "brand": "BMW",
      "model": "3er F30",
      "code": "N20B20A",
-     "spec": "2,0 л, турбо · 320i / 328i",
+     "spec": "2,0 л, турбо · 320i / 328i / 320i xDrive / 328i xDrive",
      "url": "mp-1089.html",
      "index": 5890,
-     "source": "https://otoba.ru/dvigatel/bmw/n20.html"
+     "source": "https://www.npr-europe.com/wp-content/uploads/2025/02/P7.1-Newsletter.pdf#page=10",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://otoba.ru/dvigatel/bmw/n20.html"
+     ]
     },
     {
      "brand": "BMW",
      "model": "5er F10",
      "code": "N20B20A",
-     "spec": "2,0 л, турбо · 520i",
+     "spec": "2,0 л, турбо · 520i / 528i / 528i xDrive",
      "url": "mp-1089.html",
      "index": 5891,
-     "source": "https://otoba.ru/dvigatel/bmw/n20.html"
+     "source": "https://www.npr-europe.com/wp-content/uploads/2025/02/P7.1-Newsletter.pdf#page=10",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://otoba.ru/dvigatel/bmw/n20.html"
+     ]
     },
     {
      "brand": "BMW",
@@ -1497,12 +1516,162 @@
      "spec": "2,0 л, турбо · xDrive20i / xDrive28i",
      "url": "mp-1089.html",
      "index": 5892,
-     "source": "https://otoba.ru/dvigatel/bmw/n20.html"
+     "source": "https://www.npr-europe.com/wp-content/uploads/2025/02/P7.1-Newsletter.pdf#page=10",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://otoba.ru/dvigatel/bmw/n20.html"
+     ]
+    },
+    {
+     "brand": "BMW",
+     "model": "1er F20",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · 125i",
+     "url": "mp-1089.html",
+     "index": 6343,
+     "source": "https://www.npr-europe.com/wp-content/uploads/2025/02/P7.1-Newsletter.pdf#page=10",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "1er F21",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · 125i",
+     "url": "mp-1089.html",
+     "index": 6344,
+     "source": "https://www.npr-europe.com/wp-content/uploads/2025/02/P7.1-Newsletter.pdf#page=10",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "2er F22",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · 220i / 228i",
+     "url": "mp-1089.html",
+     "index": 6345,
+     "source": "https://otoba.ru/dvigatel/bmw/n20.html",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "2er F23",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · 220i / 228i",
+     "url": "mp-1089.html",
+     "index": 6346,
+     "source": "https://tridon.com.au/databank/documents/121-186-Timing-tool-FA.pdf#page=20",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "3er F31",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · Touring · 328i",
+     "url": "mp-1089.html",
+     "index": 6347,
+     "source": "https://www.npr-europe.com/wp-content/uploads/2025/02/P7.1-Newsletter.pdf#page=10",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "3er F34",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · Gran Turismo GT · 320i / 328i",
+     "url": "mp-1089.html",
+     "index": 6348,
+     "source": "https://glaser.es/img_cpm/004/files/Kataloge/2014/PKW/GLASER-CAR-2015-16.pdf#page=122",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "4er F32",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · 420i / 428i",
+     "url": "mp-1089.html",
+     "index": 6349,
+     "source": "https://otoba.ru/dvigatel/bmw/n20.html",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "4er F36",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · Gran Coupé · 428i",
+     "url": "mp-1089.html",
+     "index": 6350,
+     "source": "https://www.drom.ru/catalog/bmw/4-series/409877/",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "5er F11",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · Touring · 520i / 528i / 528i xDrive",
+     "url": "mp-1089.html",
+     "index": 6351,
+     "source": "https://www.npr-europe.com/wp-content/uploads/2025/02/P7.1-Newsletter.pdf#page=10",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "5er F07",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · Gran Turismo GT · 528i",
+     "url": "mp-1089.html",
+     "index": 6352,
+     "source": "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/automotiveaftermarket/catalogs/download_5/fevrier_2018/Nouveauts_INA_VL_Commande_des_soupapes_02-2018.pdf#page=2",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "X1 E84",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · sDrive20i / xDrive20i / sDrive28i / xDrive28i",
+     "url": "mp-1089.html",
+     "index": 6353,
+     "source": "https://www.npr-europe.com/wp-content/uploads/2025/02/P7.1-Newsletter.pdf#page=10",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "X4 F26",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · xDrive20i / xDrive28i",
+     "url": "mp-1089.html",
+     "index": 6354,
+     "source": "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/automotiveaftermarket/catalogs/download_5/fevrier_2018/Nouveauts_INA_VL_Commande_des_soupapes_02-2018.pdf#page=2",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "X5 F15",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · xDrive40e · бензиновый двигатель гибридной установки",
+     "url": "mp-1089.html",
+     "index": 6355,
+     "source": "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/automotiveaftermarket/catalogs/download_5/fevrier_2018/Nouveauts_INA_VL_Commande_des_soupapes_02-2018.pdf#page=2",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "BMW",
+     "model": "Z4 E89",
+     "code": "N20B20A",
+     "spec": "2,0 л, турбо · sDrive20i / sDrive28i",
+     "url": "mp-1089.html",
+     "index": 6356,
+     "source": "https://www.npr-europe.com/wp-content/uploads/2025/02/P7.1-Newsletter.pdf#page=10",
+     "sourceCheckedOn": "2026-12-18"
     }
    ],
-   "description": "BMW N20B20A — бензиновый турбомотор объёмом 2,0 л. Для 320i и 328i F30, 520i F10 и X3 F25 проверьте мощность, тип привода и номер поддона. Буква A в конце маркировки важна для подбора.",
+   "description": "BMW N20B20A — рядный четырёхцилиндровый бензиновый двигатель объёмом 1 997 см³ с турбонаддувом и непосредственным впрыском. Для версий 20i и 28i сверим по VIN мощность, тип привода и исполнение масляного поддона. Состав навесного оборудования и поставку коробки передач согласуем отдельно.",
    "descriptionSource": "https://otoba.ru/dvigatel/bmw/n20.html",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-18",
+   "displayName": "Двигатель BMW N20B20A 2,0 л Turbo",
+   "metaDescription": "Контрактный двигатель BMW N20B20A 2,0 л для 3 серии F30, 5 серии F10 и X3 F25. Фото маркировки, пробег, компрессия и проверка совместимости по VIN.",
+   "showOfferForFitments": true,
+   "searchAliases": [
+    "Turbo"
+   ]
   },
   {
    "id": "MP-1111",
@@ -98757,6 +98926,193 @@
    "description": "1HD-FTE — рядный шестицилиндровый турбодизель с электронным управлением подачей топлива. На Land Cruiser 100 и автобусах Coaster встречаются разные исполнения. Для проверки уточните полный код шасси и номер ТНВД.",
    "descriptionCheckedOn": "2026-12-17",
    "descriptionSource": "https://otoba.ru/dvigatel/toyota/1hd-fte.html"
+  },
+  {
+   "id": "DVS-TOYOTA-1UZ-FE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "toyota-1uz-fe.html",
+   "brand": "Toyota / Lexus",
+   "code": "1UZ-FE",
+   "displayName": "Двигатель Toyota 1UZ-FE 4,0 л V8",
+   "metaDescription": "Контрактный двигатель Toyota 1UZ-FE 4,0 л V8 для Toyota Aristo, Celsior, Crown, Crown Majesta, Soarer и Lexus LS 400, GS 400, SC 400. Фото и проверка по VIN или кузову.",
+   "models": "Toyota Aristo, Celsior, Crown, Crown Majesta, Soarer, Lexus LS 400, GS 400, SC 400",
+   "volume": "4,0 л V8 (3968 см³)",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/1uzfe/toyota-1uzfe-4-0.webp",
+   "photos": [
+    "assets/1uzfe/toyota-1uzfe-privod.webp",
+    "assets/1uzfe/toyota-1uzfe-kollektor.webp",
+    "assets/1uzfe/toyota-1uzfe-privodnoy-disk.webp",
+    "assets/1uzfe/toyota-1uzfe-generator.webp",
+    "assets/1uzfe/toyota-1uzfe-sverhu.webp",
+    "assets/1uzfe/toyota-1uzfe-gorlovina.webp",
+    "assets/1uzfe/toyota-1uzfe-drossel.webp",
+    "assets/1uzfe/toyota-1uzfe-tros.webp",
+    "assets/1uzfe/toyota-1uzfe-ebu.webp",
+    "assets/1uzfe/toyota-1uzfe-shchup.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "Уточняется",
+   "mileage": "Уточняется",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "Уточняются",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Aristo S140",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · Zi-Four, UZS143, 4WD",
+     "url": "toyota-1uz-fe.html",
+     "index": 6331,
+     "source": "https://www.drom.ru/catalog/toyota/aristo/127606/",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://www.drom.ru/catalog/toyota/engine/1uz-fe/"
+     ]
+    },
+    {
+     "brand": "Toyota",
+     "model": "Celsior XF10",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · UCF10 / UCF11",
+     "url": "toyota-1uz-fe.html",
+     "index": 6332,
+     "source": "https://www.drom.ru/catalog/toyota/celsior/",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://www.drom.ru/catalog/toyota/engine/1uz-fe/"
+     ]
+    },
+    {
+     "brand": "Toyota",
+     "model": "Celsior XF20",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · UCF20 / UCF21",
+     "url": "toyota-1uz-fe.html",
+     "index": 6333,
+     "source": "https://www.drom.ru/catalog/toyota/celsior/",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://www.drom.ru/catalog/toyota/engine/1uz-fe/"
+     ]
+    },
+    {
+     "brand": "Toyota",
+     "model": "Crown S130",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · Royal Saloon G, UZS131",
+     "url": "toyota-1uz-fe.html",
+     "index": 6334,
+     "source": "https://www.drom.ru/catalog/toyota/crown/129715/",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://www.drom.ru/catalog/toyota/engine/1uz-fe/"
+     ]
+    },
+    {
+     "brand": "Toyota",
+     "model": "Crown Majesta S140",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · UZS141 / UZS143 / UZS145 / UZS147",
+     "url": "toyota-1uz-fe.html",
+     "index": 6335,
+     "source": "https://www.drom.ru/catalog/toyota/crown_majesta/g_1993_4894/",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://www.drom.ru/catalog/toyota/engine/1uz-fe/"
+     ]
+    },
+    {
+     "brand": "Toyota",
+     "model": "Crown Majesta S150",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · UZS151 / UZS155 / UZS157",
+     "url": "toyota-1uz-fe.html",
+     "index": 6336,
+     "source": "https://www.drom.ru/catalog/toyota/crown_majesta/g_1995_695/",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://www.drom.ru/catalog/toyota/engine/1uz-fe/"
+     ]
+    },
+    {
+     "brand": "Toyota",
+     "model": "Crown Majesta S170",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · UZS171 / UZS173 / UZS175",
+     "url": "toyota-1uz-fe.html",
+     "index": 6337,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60005742/index.html",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://www.drom.ru/catalog/toyota/engine/1uz-fe/"
+     ]
+    },
+    {
+     "brand": "Toyota",
+     "model": "Soarer Z30",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · UZZ30 / UZZ31 / UZZ32",
+     "url": "toyota-1uz-fe.html",
+     "index": 6338,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60010598/index.html",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://www.drom.ru/catalog/toyota/engine/1uz-fe/"
+     ]
+    },
+    {
+     "brand": "Lexus",
+     "model": "LS XF10",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · LS 400",
+     "url": "toyota-1uz-fe.html",
+     "index": 6339,
+     "source": "https://www.drom.ru/catalog/lexus/engine/1uz-fe/",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "Lexus",
+     "model": "LS XF20",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · LS 400",
+     "url": "toyota-1uz-fe.html",
+     "index": 6340,
+     "source": "https://www.drom.ru/catalog/lexus/engine/1uz-fe/",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "Lexus",
+     "model": "GS S160",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · GS 400",
+     "url": "toyota-1uz-fe.html",
+     "index": 6341,
+     "source": "https://www.drom.ru/catalog/lexus/engine/1uz-fe/",
+     "sourceCheckedOn": "2026-12-18"
+    },
+    {
+     "brand": "Lexus",
+     "model": "SC Z30",
+     "code": "1UZ-FE",
+     "spec": "4,0 л V8 · SC 400, UZZ30",
+     "url": "toyota-1uz-fe.html",
+     "index": 6342,
+     "source": "https://www.drom.ru/catalog/lexus/sc400/2000/",
+     "sourceCheckedOn": "2026-12-18",
+     "additionalSources": [
+      "https://www.drom.ru/catalog/lexus/engine/1uz-fe/"
+     ]
+    }
+   ],
+   "description": "Toyota 1UZ-FE — атмосферный бензиновый V8 объёмом 3 968 см³ с четырьмя распредвалами и 32 клапанами. У ранних версий фазы газораспределения фиксированные, у поздних есть система VVT-i. Для подбора по VIN или номеру кузова сверим год выпуска, тип привода, поддон и разъёмы блока управления.",
+   "descriptionSource": "https://otoba.ru/dvigatel/toyota/1uz-fe.html",
+   "descriptionCheckedOn": "2026-12-18"
   },
   {
    "id": "DVS-TOYOTA-2UZ-FE",
@@ -326627,6 +326983,62 @@
      "1JZ-GE · S130, 2,5 л, RWD",
      "",
      "Rear Wheel Drive"
+    ],
+    [
+     "Aristo",
+     "Aristo S140",
+     "1UZ-FE · 4,0 л V8 · Zi-Four, UZS143, 4WD",
+     "",
+     "All Wheel Drive"
+    ],
+    [
+     "Celsior",
+     "Celsior XF10",
+     "1UZ-FE · 4,0 л V8 · UCF10 / UCF11",
+     "",
+     ""
+    ],
+    [
+     "Celsior",
+     "Celsior XF20",
+     "1UZ-FE · 4,0 л V8 · UCF20 / UCF21",
+     "",
+     ""
+    ],
+    [
+     "Crown",
+     "Crown S130",
+     "1UZ-FE · 4,0 л V8 · Royal Saloon G, UZS131",
+     "",
+     ""
+    ],
+    [
+     "Crown Majesta",
+     "Crown Majesta S140",
+     "1UZ-FE · 4,0 л V8 · UZS141 / UZS143 / UZS145 / UZS147",
+     "",
+     ""
+    ],
+    [
+     "Crown Majesta",
+     "Crown Majesta S150",
+     "1UZ-FE · 4,0 л V8 · UZS151 / UZS155 / UZS157",
+     "",
+     ""
+    ],
+    [
+     "Crown Majesta",
+     "Crown Majesta S170",
+     "1UZ-FE · 4,0 л V8 · UZS171 / UZS173 / UZS175",
+     "",
+     ""
+    ],
+    [
+     "Soarer",
+     "Soarer Z30",
+     "1UZ-FE · 4,0 л V8 · UZZ30 / UZZ31 / UZZ32",
+     "",
+     ""
     ]
    ]
   },

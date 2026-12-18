@@ -1,5 +1,5 @@
 // Offline validation is part of every build. The read-only remote check runs
-// immediately before the manual Pages deployment, never in pull requests.
+// immediately before each Pages deployment, never in pull requests.
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict')
 const contract=require('./lead-contract.json')
 const read=file=>fs.readFileSync(path.resolve(__dirname,'..',file),'utf8')

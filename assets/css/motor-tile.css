@@ -15,11 +15,11 @@
 .motor-tile .make{font-weight:700;font-size:12px;line-height:16px;letter-spacing:.05em;color:#1d4ed8;text-transform:uppercase}
 .motor-tile h3{font-size:24px;line-height:32px;font-weight:900}
 .motor-tile h3 a:hover{color:#1d4ed8}
-.motor-models{font-size:14px;line-height:20px;color:#334155;margin:4px 0 20px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.motor-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:auto 0 20px;border-radius:16px;border:1px solid #e2e8f0;padding:14px;font-size:12px;line-height:16px}
+.motor-models{font-size:14px;line-height:20px;color:#334155;margin:4px 0 16px}
+.motor-specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px;border-radius:16px;border:1px solid #e2e8f0;padding:14px;font-size:12px;line-height:16px}
 .motor-specs dt{color:#475569}.motor-specs dd{color:#334155;font-weight:600}
 .motor-specs .mileage{color:#047857;font-weight:700}.motor-specs .compression{color:#1d4ed8;font-weight:700}
-.motor-footer{padding-top:16px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
+.motor-footer{margin-top:auto;padding-top:16px;border-top:1px solid #e2e8f0;flex-wrap:wrap}
 .motor-location{font-size:11px;color:#475569}
 .motor-footer strong{font-size:20px;line-height:28px;font-weight:900}
 .motor-actions{gap:8px}
@@ -32,7 +32,7 @@
 #catalog{max-width:1660px}
 .catalog-layout{grid-template-columns:minmax(0,1fr)}
 .motor-slide{position:absolute;inset:0;pointer-events:none}
-.motor-carousel{display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;overflow:clip;touch-action:pan-y pinch-zoom;--rail:44px;--gutter:8px}
+.motor-carousel{container:catalog-grid / inline-size;display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;overflow:clip;touch-action:pan-y pinch-zoom;--rail:44px;--gutter:8px}
 :is(#dvsGrid,.motor-slide),.motor-nav{grid-area:1/1}
 :is(#dvsGrid,.motor-slide){gap:16px;grid-template-columns:minmax(0,1fr);user-select:none;min-width:0}
 .motor-carousel:has(.motor-nav button:enabled) :is(#dvsGrid,.motor-slide){margin-inline:calc(var(--rail) + var(--gutter))}
@@ -64,7 +64,9 @@
 @media(min-width:620px){:is(#dvsGrid,.motor-slide){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
 @media(min-width:1200px){.catalog-layout{grid-template-columns:clamp(216px,17vw,274px) minmax(0,1fr)}#catalog aside{padding:14px}}
-@media(min-width:930px){:is(#dvsGrid,.motor-slide){grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* Keep the 12-item page divisible by the column count, including with filters open. */
+@media(min-width:930px){:is(#dvsGrid,.motor-slide){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@container catalog-grid (min-width:1160px){:is(#dvsGrid,.motor-slide){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container(max-width:255px){.motor-actions>*{font-size:11px;padding-inline:3px}.motor-specs{padding:8px;gap:7px}.motor-photo{height:166px}.motor-top{min-height:54px;align-content:flex-start}}
 
 @media(min-width:930px) and (max-width:1199px){

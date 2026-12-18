@@ -240,7 +240,42 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  return (/(^|\s)двс(\s|$)/i.test(q)?found.filter(a=>!a.nonIce):found).map(a=>a.r)
  }
 }
-if(typeof module!=='undefined')module.exports=createSearch
+const labelMake=name=>name==='VW'?'Volkswagen':name
+function familyName(variant){
+ const duplicate=variant.match(/^(\S+) \1$/)
+ if(duplicate)return duplicate[1]
+ if(/ (?:CC|GT|XT|TSI|XL)$/.test(variant))return variant
+ return variant.replace(/ (?:[A-Z0-9]{1,6}(?:-FL\d?)?|J(?:ZX|ZS)\d{3}[GW]|Mk\d|W463a|E36\/7|B5-GP|VII-IX|NS-II|V-EV|G-Modell|---|[IVX]+ \([^)]+\))$/,'')
+}
+// Drop body/trim notes and chassis codes without changing the generation picker.
+function cardModel(variant){
+ const name=variant.replace(/ \([^)]+\)$/,'')
+ if(/ (?:EX|VS)$/.test(name)||name==='Aero 8')return name
+ if(name==='Golf VI R')return 'Golf R'
+ return familyName(name).replace(/ (?:E36\/8|E140\/E150|[XY]EAM\d{2}X|2\.5)$/,'')
+}
+// The model list describes the entire product. Only the request and its links use the selected fitment.
+function indexModels(entries,review=new Set()){
+ const index=new Map()
+ for(const [i,[make,variant,,,file]] of entries.entries()){
+  const url=file.split('#')[0]
+  if(!index.has(url))index.set(url,new Map())
+  const makes=index.get(url)
+  if(!makes.has(make))makes.set(make,new Set())
+  if(!review.has(i))makes.get(make).add(cardModel(variant))
+ }
+ const labels=new Map()
+ for(const [url,makes] of index){
+  const names=[...makes].filter(([,models])=>models.size).map(([make,models])=>
+   (makes.size>1?labelMake(make)+' ':'')+[...models].join(', ')
+  )
+  if(names.length)labels.set(url,names.join(' · '))
+ }
+ return labels
+}
+// Only format visible names. Search, request and structured data retain their source values.
+const productTitle=name=>name.replace(/(\d) л(?=$|[\s,.)/])/g,'$1\u00a0л')
+if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle})
 else {
 const $=id=>document.getElementById(id),hero=$('heroSearchInput'),q=$('filterSearch'),brand=$('filterBrand'),model=$('filterModel'),code=$('filterCode')
 const kind=$('gearType'),engine=$('gearEngine'),drive=$('gearDrive')
@@ -256,7 +291,6 @@ const filterRows=allRows.filter(r=>!currentMake||r[0]===currentMake)
 const lookup=createSearch(filterRows)
 const gearLookup=kind?lookup:createSearch(gearRows.filter(r=>!currentMake||r[0]===currentMake))
 const generation=$('generation'),sort=$('sortDvs'),toggle=$('makeToggle'),makeLinks=$('makeLinks')
-const labelMake=name=>name==='VW'?'Volkswagen':name
 const makeNames=[...new Set(allRows.map(r=>r[0]))].sort((a,b)=>a.localeCompare(b,'ru'))
 const prefix=$('dvsGrid').dataset.prefix||''
 const makeHref=name=>prefix+'marka-'+name.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
@@ -264,31 +298,6 @@ const originalTitle=document.title
 const landing=folder=>(folder||'./')+(location.protocol==='file:'?'index.html':'')
 const catalogHref=landing(prefix)+'#catalog'
 const families=new Map()
-function familyName(variant){
- const duplicate=variant.match(/^(\S+) \1$/)
- if(duplicate)return duplicate[1]
- if(/ (?:CC|GT|XT|TSI|XL)$/.test(variant))return variant
- return variant.replace(/ (?:[A-Z0-9]{1,6}(?:-FL\d?)?|J(?:ZX|ZS)\d{3}[GW]|Mk\d|W463a|E36\/7|B5-GP|VII-IX|NS-II|V-EV|G-Modell|---|[IVX]+ \([^)]+\))$/,'')
-}
-// Drop body/trim notes and chassis codes without changing the generation picker.
-function cardModel(variant){
- const name=variant.replace(/ \([^)]+\)$/,'')
- if(/ (?:EX|VS)$/.test(name)||name==='Aero 8')return name
- if(name==='Golf VI R')return 'Golf R'
- return familyName(name).replace(/ (?:E36\/8|E140\/E150|[XY]EAM\d{2}X|2\.5)$/,'')
-}
-// A tile describes the entire product. Only the request and its links use the selected fitment.
-function indexModels(entries,review=new Set()){
- const index=new Map()
- for(const [i,[make,variant,,,file]] of entries.entries()){
-  const url=file.split('#')[0]
-  if(!index.has(url))index.set(url,new Map())
-  const makes=index.get(url)
-  if(!makes.has(make))makes.set(make,new Set())
-  if(!review.has(i))makes.get(make).add(cardModel(variant))
- }
- return index
-}
 const engineModels=kind?null:indexModels(allRows,new Set(window.dvsReviewRows))
 const gearModels=indexModels(gearRows)
 for(const [make,variant] of filterRows){
@@ -447,12 +456,8 @@ function appendCard(grid,card,r){
  const tile=card.firstElementChild
  if(tile)tile.dataset.sku=r.sku||r.id
  const url=r.url||owners.get(r[4])||r[4]
- const makes=(r.kind?gearModels:engineModels).get(url)||new Map()
- const label=card.querySelector('.motor-models')
- label.textContent=[...makes].filter(([,models])=>models.size).map(([make,models])=>
-  (makes.size>1?labelMake(make)+' ':'')+[...models].join(', ')
- ).join(' · ')||'Модели уточняются'
- label.style.display='block'
+ const models=(r.kind?gearModels:engineModels).get(url.split('#')[0])
+ card.querySelector('.motor-models').textContent=models||'Модели уточняются'
  grid.append(card)
 }
 // Instantiate templates in the live document so controls belong to the page
@@ -522,7 +527,7 @@ function renderCards(grid,index){
   const href=grid.dataset.prefix+r.url
   const pick=selector=>card.querySelector(selector)
   pick('h3 a').href=pick('.motor-photo').href=pick('.more').href=href
-  pick('h3 a').textContent=r.displayName||'ДВС '+r.code
+  pick('h3 a').textContent=productTitle(r.displayName||'ДВС '+r.code)
   pick('.motor-id').textContent='Арт. '+sku
   pick('.motor-state').textContent=r.status
   if(r.status==='В наличии')pick('.motor-state').classList.add('ready')
@@ -546,7 +551,7 @@ function renderCards(grid,index){
  }
  card.querySelector('.motor-state').textContent=r.status
  card.querySelector('.motor-id').textContent='Арт. '+sku
- title.textContent=owner?.displayName||r.displayName||'ДВС '+r[2]
+ title.textContent=productTitle(owner?.displayName||r.displayName||'ДВС '+r[2])
  if(owner){
   card.querySelector('.more').textContent='Применяемость'
   card.querySelector('button').textContent='Проверить'

@@ -140,7 +140,8 @@ function pageInfo(item, listed, dir, brandFile) {
   return { item, name, title, price, crumbs, description: item.metaDescription || meta.filter(Boolean).join(' · ') }
 }
 
-exports.renderProducts = ({ products, options, fitments, page, box, btn, link, dir, brandFile, esc, transmissions }) => {
+const { productTitle } = require('../assets/js/dvs-search.js')
+exports.renderProducts = ({ products, models, options, fitments, page, box, btn, link, dir, brandFile, esc, transmissions }) => {
   const direct = Map.groupBy(fitments, r => r[4])
   const related = relatedIndex(products)
   const byId = new Map(products.map(p => [p.id, p]))
@@ -177,7 +178,8 @@ exports.renderProducts = ({ products, options, fitments, page, box, btn, link, d
     const fit = fitPanel(item, listed, subject, esc)
     const body = `<main class="product-page ${box}">
       <nav class="product-trail" aria-label="Путь по каталогу"><ol>${trail}</ol></nav>
-      <h1>${esc(name)}</h1>
+      <h1>${esc(productTitle(name))}</h1>
+      <p class="product-models">${esc(models.get(item.url) || 'Модели уточняются')} <a href="#fit-title">Применяемость</a></p>
       <div class="product-info" data-options="${esc(JSON.stringify([...choices.values()]))}"><div class="price-line"><strong>${price}</strong><span class="product-sku">Арт. ${esc(item.sku||item.id)}</span>${status(item, esc)}</div>
         <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':item.fuelCell?'блока топливных элементов':item.fuel==='Электричество'?'электродвигателя':'ДВС'} '+this.dataset.item, productSelection())">${item.price > 0 ? (gear ? 'Запросить КПП' : 'Запросить двигатель') : 'Запросить цену'}</button>
       </div>

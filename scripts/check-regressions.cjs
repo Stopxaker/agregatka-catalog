@@ -9,10 +9,15 @@ const create=require('../assets/js/dvs-search.js')
 let n=0
 for(const [folder,items,rows] of [['dvigateli',window.dvsProducts,window.dvsRows.concat(window.dvsFitments)],['kpp',window.kppProducts,window.kppRows]]){
  const find=create(rows)
+ const models=create.indexModels(rows,new Set(folder==='dvigateli'?window.dvsReviewRows:[]))
  const published=new Set(items.map(p=>p.sku))
  for(const p of items){
   const html=read(folder+'/'+p.url)
   const title=html.match(/<h1[^>]*>(.*?)<\/h1>/)[1].replaceAll('&amp;','&').replaceAll('&#39;',"'")
+  assert(!/\d л(?=$|[\s,.)/])/.test(title),p.url)
+  const label=html.match(/<\/h1>\s*<p class="product-models">([^<]+) <a href="#fit-title">Применяемость<\/a><\/p>/)
+  assert(label && html.includes('id="fit-title"'),p.url)
+  assert.equal(label[1].replaceAll('&amp;','&').replaceAll('&#39;',"'"),models.get(p.url)||'Модели уточняются',p.url)
   if(folder==='dvigateli'){
    assert.match(p.sku,/^DVS-[A-Z0-9]+(?:-[A-Z0-9]+)+$/)
    for(const number of published.has(p.id)?[p.sku]:[p.id,p.sku]){

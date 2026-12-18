@@ -60,6 +60,7 @@ layout.header=fill(layout.header,'sensitive',privacy.toString().replaceAll('\r\n
 const numbers=[...new Set([...products,...gears.products].flatMap(p=>[p.id,p.sku]).filter(Boolean).map(n=>n.toUpperCase()))]
 layout.header=fill(layout.header,'publicNumbers',JSON.stringify(numbers.filter(n=>privacy(n)||privacy('Арт. '+n))).replaceAll('<','\\u003c'))
 const engineRows=searchRows.concat(fitments)
+const {indexModels}=require('../assets/js/dvs-search.js')
 const fileOf=r=>r[4].split('#')[0]
 function scope(rows,make){return make?new Set(rows.filter(r=>r[0]===make).map(fileOf)):null}
 save('assets/js/kpp-data.js','window.kppProducts='+JSON.stringify(gears.index)+';window.kppRows='+JSON.stringify(gears.rows)+';')
@@ -161,8 +162,8 @@ page(dir,'Каталог двигателей по марке, модели и �
 
 page(kppDir,'Каталог КПП — вариаторы, АКПП, МКПП и роботы','Подбор коробки передач по марке, модели, поколению, приводу и коду двигателя. Маркировки КПП, фотографии и цены. Проверка по VIN.',catalog(false,'',true),{search:true})
 gearStore.renderBrands(page,(home,make)=>catalog(home,make,true))
-view.renderProducts({products:gears.products,options:Map.groupBy(gears.rows,fileOf),fitments:[],page,box,btn,link,dir:kppDir,brandFile,esc})
-view.renderProducts({products,options:Map.groupBy(engineRows,fileOf),fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse})
+view.renderProducts({products:gears.products,models:indexModels(gears.rows),options:Map.groupBy(gears.rows,fileOf),fitments:[],page,box,btn,link,dir:kppDir,brandFile,esc})
+view.renderProducts({products,models:indexModels(engineRows,new Set(searchData.dvsReviewRows)),options:Map.groupBy(engineRows,fileOf),fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse})
 require('./pages.cjs')({db,rows:searchRows,fitments,byUrl,gearRows:gears.rows,page,box,link,esc,save})
 renderBrands(page,catalog)
 const urls=['',dir,'dostavka.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]

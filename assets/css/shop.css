@@ -75,11 +75,11 @@
 
 }
 @media(max-width:650px){
- .store-links a:last-of-type{min-width:0}
  .store-links .catalog-label,.store-links a:nth-child(4) span:first-child{display:none}
  .store-links .short-shipping{display:inline}
- .store-links{gap:4px;grid-template-columns:.68fr .68fr 1.42fr 1.12fr 1fr}
- .store-links a{font-size:clamp(12px,3.35vw,13px);padding:3px 2px;border-radius:8px}
+ .store-links{display:flex;flex-wrap:wrap;align-items:stretch;gap:4px}
+ .store-links a:nth-child(3){flex:1.5 0 min-content}
+ .store-links a{flex:1 0 auto;overflow-wrap:normal;font-size:clamp(12px,3.35vw,13px);padding:3px 1px;border-radius:8px}
 }
 @media(max-width:359px){.store-head button[data-vk-click-goal]{font-size:12px;padding:10px 8px}}
 
@@ -150,7 +150,6 @@ body :is(.motor-id,.motor-state,.motor-location,.motor-actions>*,.motor-specs dt
  header .store-head+div a{min-height:36px}
  header.sticky{top:var(--collapse-top,0px)}
  header.sticky:has(.store-head>a:focus-visible,.store-head>div :focus-visible){top:0}
- .store-links a{overflow-wrap:anywhere}
 }
 @media(max-height:600px){header.sticky{position:static}header .store-head+div{display:grid}}
 

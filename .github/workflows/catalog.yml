@@ -5,6 +5,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Serialize releases from the same branch, including manual retries.
+concurrency:
+  group: catalog-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -37,16 +41,16 @@ jobs:
           if-no-files-found: error
 
       - name: Verify the deployed lead handler before publishing
-        if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         run: node scripts/lead-contract.cjs --published
       - name: Stage the verified public directory
-        if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+        if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
         uses: actions/upload-pages-artifact@v4
         with:
           path: ${{ runner.temp }}/release/public
   publish:
     needs: verify
-    if: github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch
+    if: github.event_name != 'pull_request' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
     runs-on: ubuntu-latest
     concurrency: pages
     environment: github-pages

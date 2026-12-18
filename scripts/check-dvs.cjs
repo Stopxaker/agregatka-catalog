@@ -258,7 +258,8 @@ for(const html of [cat,read('index.html')]){
  els.filterCode.value='MR20DD';els.filterCode.oninput();count(1)
  const sentra=els.dvsGrid.cards[0]
  assert.equal(sentra['.motor-models'].textContent,mrModels)
- assert.equal(sentra['.motor-models'].style.display,'block')
+ assert(!/\.motor-models\s*\{[^}]*line-clamp/.test(read('assets/css/site.min.css')))
+ assert(read('dvigateli/nissan-mr20dd.html').includes('<p class="product-models">'+mrModels+' <a href="#fit-title">'))
  assert.equal(new URL(sentra.link.href).searchParams.get('fit'),'Nissan Sentra B18')
  sentra.button.onclick()
  assert.equal(lead.details.selection,'Nissan Sentra B18')

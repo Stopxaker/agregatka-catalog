@@ -1,5 +1,6 @@
 const { photosFor } = require('./photos.cjs')
 const { hasOffer } = require('./consolidate.cjs')
+const { productTitle } = require('../assets/js/dvs-search.js')
 function build(esc,items){
  const gear=items[0]?.type==='transmission'
  const products=items.map(e=>{
@@ -32,7 +33,7 @@ function build(esc,items){
   return `<div data-summary="${esc(JSON.stringify(summary))}" data-item="${data}">
 <span class="motor-state ${available?'ready':''}">${esc(status)}</span>
 <a class="motor-photo" href="${href}">${photo}</a>
-<h3><a href="${href}">${esc(e.displayName||'ДВС '+e.code)}</a></h3>
+<h3><a href="${href}">${esc(productTitle(e.displayName||'ДВС '+e.code))}</a></h3>
 <div class="motor-location">${esc(e.warehouse||'Склад уточняется')}</div><strong>${price}</strong></div>`
  }
  const spec=(name,value,cls)=>`<div><dt>${name}</dt><dd class="${cls}">${esc(value||'По запросу')}</dd></div>`
@@ -51,7 +52,7 @@ function build(esc,items){
  <div class="motor-top"><span class="motor-id">${e?'Арт. '+esc(e.sku||e.id):''}</span><span class="motor-state ${available?'ready':''}">${esc(status)}</span></div>
  <a class="motor-photo" href="${href}">${photo}</a>
  <div class="make">${esc(e?.brand||'')}</div>
- <h3><a href="${href}">${e?esc(e.displayName||'ДВС '+e.code):''}</a></h3>
+ <h3><a href="${href}">${e?esc(productTitle(e.displayName||'ДВС '+e.code)):''}</a></h3>
  <p class="motor-models">${esc(e?.models||'')}</p>
  <dl class="motor-specs">
  ${specs.join('\n ')}

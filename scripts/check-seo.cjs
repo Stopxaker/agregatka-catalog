@@ -51,7 +51,7 @@ function checkProduct(path,url,html,product,trail){
  assert.equal(product.mpn,item.mpnSource?item.mpn:undefined,path)
  assert.equal(product.url,url,path)
  assert.equal(product.name,trail.itemListElement.at(-1).name,path)
- assert(html.includes('<h1>'+esc(product.name)+'</h1>'),path)
+ assert(html.match(/<h1>(.*?)<\/h1>/)?.[1].replaceAll('\u00a0',' ')===esc(product.name),path)
  const nav=html.match(/<nav class="product-trail"[^>]*>(.*?)<\/nav>/)?.[1]
  assert(nav && trail.itemListElement.every(c=>nav.includes(esc(c.name))),path)
  const title=html.match(/<title>(.*?)<\/title>/)[1]

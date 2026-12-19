@@ -123,6 +123,29 @@ for(const engine of ['HWDA','AODA']){
  }
 }
 const jfModels='Nissan Qashqai, X-Trail, Serena, Juke · Renault Samsung QM5'
+for(const path of ['index.html','dvigateli/index.html','spravochnik/index.html']){
+ const {els,window,ctx}=visit(path)
+ const check=(gear,count)=>{
+  assert.equal(els.productGear.checked,gear)
+  assert.equal(els.productEngine.checked,!gear)
+  assert.equal(els.catalogCount.textContent,count.toLocaleString('ru'))
+  assert(window.lookupDvs().every(row=>!!row[7]===gear))
+ }
+ check(false,data.dvsProducts.length)
+ els.productEngine.checked=false
+ els.productGear.checked=true
+ els.productGear.onchange()
+ check(true,items.length)
+ assert.equal(ctx.location.searchParams.get('product'),'gear')
+ els.resetDvs.onclick()
+ check(false,data.dvsProducts.length)
+ for(const [text,gear] of [['Passat B6',false],['JF011E',true],['MR20DE',false]]){
+  els.filterSearch.value=text
+  els.filterSearch.oninput()
+  assert.equal(els.productGear.checked,gear,text)
+  assert(els.dvsGrid.cards.length,text)
+ }
+}
 for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/marka-nissan.html']){
  const {els,window}=visit(path)
  for(const q of ['jf011e','вариатор JF-011E','купить КПП JF011E','RE0F10A','Ниссан Кашкай J10 JF011E','JF011E MR20DE 4WD']){

@@ -51,7 +51,7 @@
  if(e.target=== $('heroSearchInput'))source='hero'
  else if(e.target.closest('#catalog'))source='filters'
  },true)
- document.addEventListener('change',e=>{if(e.target.closest('#catalog select'))source='filters'},true)
+ document.addEventListener('change',e=>{if(e.target.closest('#catalog select,#productKind'))source='filters'},true)
 
  function log({page,catalog,intent,results,sensitive,restored}){
  const active=['filterSearch','filterCode','filterBrand','generation','filterModel','gearType','gearEngine','gearDrive','scope','priceMin','priceMax'].some(id=>$(id)?.value)

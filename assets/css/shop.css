@@ -48,21 +48,40 @@
 #callbackTitle{padding-right:2rem}
 #catalog aside>label:has(#filterCode){grid-column:1/-1}
 @media(max-width:540px){.shop-hero .grid-cols-3{gap:8px}.shop-hero .grid-cols-3 .text-2xl{font-size:17px}#delivery .bg-white\/90{padding:14px}#delivery h2{font-size:25px}#delivery select{padding:10px 5px;font-size:13px}#delivery button{white-space:normal}#delivery .flex.justify-between{flex-wrap:wrap}.shop-hero .-right-3{right:0}.shop-hero input{min-width:0}}
-.make-picker{margin:22px 0 16px;padding-bottom:20px;border-bottom:1px solid #d6dee8}
-#makeLinks{display:flex;flex-wrap:wrap;gap:8px}
-#makeLinks a,.make-picker button{display:inline-flex;align-items:center;justify-content:center;min-height:42px;font-size:14px;font-weight:500;line-height:1.3;border-radius:10px;padding:9px 15px}
-#makeLinks a{background:#fff;border:1px solid #dce3ed;color:#334155;transition:background .15s,border-color .15s}
-#makeLinks a:hover{background:#eff6ff;border-color:#93b9ff;color:#1d4ed8}
-#makeLinks a[aria-current]{color:#fff;background:#2563eb;border-color:#2563eb;font-weight:700}
-.make-picker :focus-visible{outline:3px solid #2563eb;outline-offset:2px}
-.make-picker button,.make-picker button[hidden],#catalog aside label[hidden]{display:none}
-@media(max-width:899px){
- .make-picker button:not([hidden]){display:inline-flex;color:#1d4ed8;gap:10px;margin-top:6px;font-weight:600}
- .make-picker button:after{content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg) translateY(-2px)}
- .make-picker button[aria-expanded=true]:after{transform:rotate(225deg)}
- .compact-makes #makeLinks a:nth-child(n+9){display:none}
- #makeLinks a{padding:9px 12px;min-height:44px}
- .make-picker{padding-bottom:6px}
+#catalog aside label[hidden],#resetDvs[hidden],#openGearCatalog[hidden]{display:none}
+.make-picker{grid-column:1/-1;min-width:0;border-top:1px solid #e3eaf3;padding-top:13px;margin-top:3px}
+.make-tools{display:flex;align-items:center;gap:12px;min-height:30px;margin-bottom:9px;color:#253752;font-size:14px;font-weight:650}
+#resetDvs{margin-left:auto;color:#1d4ed8;font-size:13px;font-weight:600;min-height:30px}
+#resetDvs:hover{text-decoration:underline}
+#makeLinks{position:relative;display:flex;flex-wrap:wrap;gap:7px}
+#makeLinks a{display:inline-flex;align-items:center;justify-content:center;min-height:38px;line-height:1.25;font-size:14px;font-weight:550;padding:8px 14px;border:1px solid #dce4ee;border-radius:10px;background:#f8fafc;color:#334155;transition:background .15s,border-color .15s}
+#makeLinks a:hover{background:#edf4ff;border-color:#94baff;color:#1d4ed8}
+@media(min-width:1024px){
+ #makeLinks a{flex:1 0 auto;max-width:164px;padding-inline:12px}
+}
+#makeLinks a[aria-current]{background:#e8f0ff;color:#174ac2;border-color:#85aefb;box-shadow:inset 0 0 0 1px #85aefb}
+#makeLinks a:focus-visible{outline:2px solid #1d4ed8;outline-offset:1px}
+.make-arrows{display:none}
+@media(min-width:1024px) and (max-width:1279px){
+ #makeLinks{gap:6px}
+ #makeLinks a{padding:7px 10px}
+}
+@media(max-width:1023px){
+ .make-picker{padding-top:9px}
+ .make-tools{gap:6px;margin-bottom:4px}
+ .make-arrows{display:flex;align-items:center;gap:5px;margin-left:auto}
+ #resetDvs:not([hidden])+.make-arrows{margin-left:4px}
+ .make-arrows button{display:grid;place-items:center;width:40px;height:40px;background:#f0f5ff;border:1px solid #d8e5fd;color:#1450cb;border-radius:11px}
+ .make-arrows button:after{content:"";width:9px;height:9px;transform:rotate(45deg);border:solid currentColor;border-width:2px 2px 0 0;margin-right:3px}
+ #prevMakes:after{transform:rotate(225deg);margin:0 0 0 3px}
+ .make-arrows button:disabled{background:#f8fafc;color:#94a3b8;border-color:#e5eaf2}
+ #makeLinks{display:grid;grid-template-rows:repeat(2,1fr);grid-auto-flow:column;grid-auto-columns:max-content;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#b4c5dc transparent;padding:4px}
+ #makeLinks a{min-width:91px;min-height:44px;padding:8px 12px;scroll-snap-align:start;scroll-margin-left:4px}
+ #resetDvs{min-height:40px}
+}
+@media(max-width:470px){
+ #resetDvs span,.make-tools:has(#resetDvs:not([hidden]))>span span{display:none}
+ .make-tools>span{font-size:13px}
 }
 .store-links .short-shipping{display:none}
 .store-links a:focus-visible{outline:3px solid #2563eb;outline-offset:2px}
@@ -204,13 +223,25 @@ main .grid>*,footer .grid>*{min-width:0}
 
 /* Search, model, make and product share the same results and URL. */
 .vehicle-picker,.car-fields{display:grid;align-items:end;gap:14px;min-width:0}
-.vehicle-picker{grid-template-columns:1.55fr 1fr 1fr 1fr;background:#fff;border:1px solid #dbe3ee;border-radius:20px;margin-top:22px;padding:18px}
-.vehicle-picker label,.car-fields label{min-width:0;font-size:14px;font-weight:650;color:#253752}
-.vehicle-picker :is(select,input),.car-fields select{display:block;width:100%;height:48px;min-width:0;background:#f8fafc;border:1px solid #cbd6e5;border-radius:12px;padding:0 12px;color:#142338;overflow:hidden;text-overflow:ellipsis;font-weight:450;margin-top:7px}
+.vehicle-picker{grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr)) minmax(208px,1fr);background:#fff;border:1px solid #dbe3ee;border-radius:20px;margin:20px 0 18px;padding:20px;box-shadow:0 3px 12px #16355c05}
+.vehicle-picker label,#productKind legend,.car-fields label{min-width:0;font-size:14px;font-weight:650;color:#253752}
+.vehicle-picker :is(select,input[type=search]),.car-fields select{display:block;width:100%;height:48px;min-width:0;background:#f8fafc;border:1px solid #cbd6e5;border-radius:12px;padding:0 12px;color:#142338;overflow:hidden;text-overflow:ellipsis;font-weight:450;margin-top:7px}
 .vehicle-picker select:disabled{opacity:1;color:#475569}
 #catalog :is(select,button,summary):focus-visible{outline:2px solid #2563eb;outline-offset:3px}
-#brandShortcuts>summary,.vehicle-filters>summary,.car-detail summary{cursor:pointer;color:#1d4ed8;font-size:14px;font-weight:650;min-height:44px;padding:12px 0}
-#brandShortcuts .make-picker{margin:0 0 12px;padding:0 0 14px}
+.vehicle-filters>summary,.car-detail summary{cursor:pointer;color:#1d4ed8;font-size:14px;font-weight:650;min-height:44px;padding:12px 0}
+.catalog-search span{display:block;position:relative}
+.catalog-search svg{position:absolute;top:50%;left:14px;transform:translateY(-50%);color:#64748b;pointer-events:none}
+#catalog #filterSearch{padding-left:42px}
+#catalog #filterSearch::placeholder{color:#65758c}
+#productKind{min-width:0}
+.product-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;height:48px;margin-top:7px;background:#f1f5fa;border:1px solid #d1dce9;padding:3px;border-radius:12px}
+.product-switch label{position:relative;display:flex;cursor:pointer}
+.product-switch span{width:100%;display:flex;align-items:center;justify-content:center;gap:8px;color:#455875;font-size:15px;font-weight:650;border-radius:9px}
+.product-switch input[type=radio]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.product-switch label:hover span{background:#e1ebfe;color:#1949be}
+.product-switch input:checked+span{background:#2563eb;color:#fff;box-shadow:0 2px 5px #1e40af29}
+.product-switch input:focus-visible+span{outline:2px solid #102f7d;outline-offset:2px}
+@media(forced-colors:active){.product-switch input:checked+span,#makeLinks a[aria-current]{outline:2px solid Highlight}}
 .catalog-summary,.car-note,.car-choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
 .catalog-summary,.car-note{justify-content:space-between}
 .catalog-summary{margin:12px 0 18px;font-size:15px}
@@ -233,14 +264,16 @@ main .grid>*,footer .grid>*{min-width:0}
  .vehicle-filters>summary{display:list-item;padding:12px 16px;border:1px solid #dbe3ee;border-radius:12px;background:white}
  .vehicle-filters[open]>summary{margin-bottom:10px}
  .vehicle-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
- .vehicle-picker label:first-child{grid-column:1/-1}
+ .vehicle-picker .catalog-search{grid-column:1/-1}
  .car-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
  .car-vin{grid-column:1/-1}
  #catalog .catalog-layout{gap:14px}
 }
 @media(max-width:650px){
  .vehicle-picker{padding:13px;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
- .vehicle-picker label:last-child,.car-choices strong{grid-column:1/-1;width:100%}
+ #productKind,.car-choices strong{grid-column:1/-1;width:100%}
+ .product-switch{height:52px}
+ .vehicle-picker{margin-bottom:12px}
  .car-fields{grid-template-columns:minmax(0,1fr);gap:10px}
  .car-detail{padding:0 13px}
  .car-detail summary span{display:block;margin-left:0;margin-top:3px}

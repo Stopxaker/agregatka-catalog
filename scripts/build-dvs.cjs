@@ -104,8 +104,18 @@ for(const [b,,code,,file] of fitments){
 const names=[...directory.keys()].sort((a,b)=>a.localeCompare(b,'en'))
 function makeNav(prefix,current,names){
  const item=(b,label,href)=>'<a href="'+prefix+href+'"'+(current===b?' aria-current="page"':'')+'>'+esc(label)+'</a>'
- const ordered=current?[current,...names.filter(b=>b!==current)]:names
- return '<nav class="make-picker" aria-label="Каталог по маркам"><div id="makeLinks">'+item('','Все марки','index.html#catalog')+ordered.map(b=>item(b,b==='VW'?'Volkswagen':b,brandFile(b))).join('')+'</div><button hidden type="button" id="makeToggle" aria-controls="makeLinks" aria-expanded="false">Показать ещё</button></nav>'
+ const label=b=>b==='VW'?'Volkswagen':b
+ const ordered=[...names].sort((a,b)=>label(a).localeCompare(label(b),'en'))
+ return `<nav class="make-picker" aria-label="Марки автомобилей">
+ <div class="make-tools"><span>Марки<span> автомобилей</span></span>
+ <button type="button" id="resetDvs" aria-label="Сбросить фильтры" hidden>Сбросить<span> фильтры</span></button>
+ <div class="make-arrows"><button type="button" id="prevMakes" aria-controls="makeLinks" aria-label="Предыдущие марки" disabled></button><button type="button" id="nextMakes" aria-controls="makeLinks" aria-label="Следующие марки"></button></div></div>
+ <div id="makeLinks">${item('','Все марки','index.html#catalog')+ordered.map(b=>item(b,label(b),brandFile(b))).join('')}</div>
+ </nav>`
+}
+function productSwitch(gear){
+ const option=(id,value,label,path,checked)=>`<label><input id="${id}" type="radio" name="productKind" value="${value}"${checked?' checked':''} aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>${label}</span></label>`
+ return `<fieldset id="productKind"><legend>Товар</legend><div class="product-switch">${option('productEngine','engine','ДВС','<path d="M7 8h2l2-2h6v3h2v8h-3l-2 2H9l-3-3H4V8h3Zm5-5h5m-2.5 0v3M1 9v6m0-3h3m15 0h3m0-3v6"/>',!gear)}${option('productGear','gear','КПП','<path d="M5 7v10M12 7v10M19 7v5H5"/><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/>',gear)}</div></fieldset>`
 }
 const {decorate,renderBrands,brandFile,brandHref}=require('./storefront.cjs')({brands:directory,groups,searchRows,fitments,byUrl,site,esc,dir})
 const gearStore=require('./storefront.cjs')({brands:gears.brands,groups:gears.groups,fitments:[],byUrl:gears.byUrl,site,esc,dir:kppDir,gear:true})
@@ -138,50 +148,33 @@ function catalog(home,current='',gear=false,guide=false){
  const root=!home&&!current
  // Match the first render of the unfiltered catalog before the search index loads.
  const trail=root?'<a href="../index.html">Главная</a> / '+(gear?'Каталог КПП':'Каталог ДВС'):''
- const count=root?(gear?gears.products.length:gears.products.length+products.length).toLocaleString('ru'):''
- // With scripting disabled, keep the full set of working brand links.
- const compact=root&&makes.size>8?`<script>
-{
- const picker=document.currentScript.previousElementSibling
- picker.querySelector('[aria-current="page"]').remove()
- picker.classList.add('compact-makes')
- const more=picker.querySelector('button')
- more.hidden=false
- more.onclick=()=>{
-  picker.classList.remove('compact-makes')
-  more.setAttribute('aria-expanded','true')
-  more.hidden=true
- }
-}
-</script>`:''
+ const count=!current?(gear?gears.products.length:products.length).toLocaleString('ru'):''
  const gearPrefix=gear?'':home?kppDir:'../'+kppDir
- const heading=guide?'Поиск по автомобилю':gear?'Каталог КПП':'Двигатели и КПП'
+ const heading=guide?'Поиск по автомобилю':gear?'Каталог КПП':'Каталог двигателей'
  const gearFields=gear?[['gearType','Тип КПП'],['gearEngine','Двигатель'],['gearDrive','Привод']].map(([id,label])=>
   `<label class="block text-sm font-semibold">${label}<select id="${id}" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>`).join(''):''
  const prefix=guide?'../'+dir:home?dir:''
  const attr='class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"'
  const picker=(name,id,choices='')=>`<label class="block text-sm font-semibold">${name}<select id="${id}" ${attr}>${choices}</select></label>`
- const fields=picker('Модель','filterModel')+picker('Марка','filterBrand')+
-  picker('Товар','productKind','<option value="">Двигатели и КПП</option><option value="engine">Двигатели</option><option value="gear"'+(gear?' selected':'')+'>КПП</option>')
+ const fields=picker('Модель','filterModel')+picker('Марка','filterBrand')+productSwitch(gear)
  const extraFields=`<label class="block text-sm font-semibold">Маркировка<input type="search" maxlength="160" id="filterCode" ${attr} placeholder="${gear?'JF011E':'MR20DE или JF011E'}"></label>`
  return `<section id="catalog" class="${box}">
-${home?'<h2 class="text-3xl font-extrabold">Двигатели и КПП</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?(gear?'КПП ':'Двигатели ')+esc(current):heading)+'</h1>'}
+${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?(gear?'КПП ':'Двигатели ')+esc(current):heading)+'</h1>'}
 <nav id="catalogTrail" aria-label="Путь по каталогу">${trail}</nav>
 <div class="vehicle-picker">
-<label class="block text-sm font-semibold">Поиск<input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Модель, марка или код"></label>
+<label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Модель, марка или код"></span></label>
 ${fields}
+${makeNav(prefix,current,gear?[...makes.keys()]:names)}
 </div>
 <noscript><a href="${home?'':'../'}spravochnik/index.html" class="${link}">Все модели автомобилей</a></noscript>
-<details id="brandShortcuts"><summary>Быстрый выбор марки</summary>
-${makeNav(prefix,current,gear?[...makes.keys()].sort():names)}${compact}</details>
 <div id="vehicleResults" aria-label="Модели и поколения" role="region" hidden></div>
 <div class="catalog-summary"><b aria-live="polite">Найдено товаров <span id="catalogCount">${count}</span></b>
-${gear?'':`<a id="openGearCatalog" class="${link}" href="${gearPrefix}index.html#catalog">КПП по типу и приводу →</a>`}</div>
-<div class="catalog-layout grid gap-6 items-start"><details class="vehicle-filters" id="vehicleFilters" open><summary>Дополнительные фильтры</summary><aside class="${card} space-y-5">${extraFields}<label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>${gearFields}<div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><label class="block text-sm font-semibold">Показать<select class="w-full mt-2 p-3 border rounded-xl bg-white" id="scope"><option value="">Все товары</option><option value="goods">Складские позиции</option><option value="stock">В наличии</option><option value="request">Цена по запросу</option><option value="priced">С указанной ценой</option></select></label><button id="resetDvs" class="${link}">Сбросить фильтры</button></aside></details>
+${gear?'':`<a id="openGearCatalog" hidden class="${link}" href="${gearPrefix}index.html#catalog">Фильтры КПП по типу и приводу →</a>`}</div>
+<div class="catalog-layout grid gap-6 items-start"><details class="vehicle-filters" id="vehicleFilters" open><summary>Дополнительные фильтры</summary><aside class="${card} space-y-5">${extraFields}<label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>${gearFields}<div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><label class="block text-sm font-semibold">Показать<select class="w-full mt-2 p-3 border rounded-xl bg-white" id="scope"><option value="">Все товары</option><option value="goods">Складские позиции</option><option value="stock">В наличии</option><option value="request">Цена по запросу</option><option value="priced">С указанной ценой</option></select></label></aside></details>
 <div class="min-w-0"><div class="result-tools"><div id="activeSelection"></div><label>Сортировка <select id="sortDvs"><option value="">По умолчанию</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="available">Сначала в наличии</option><option value="mileage">По возрастанию пробега</option></select></label></div><div class="motor-carousel" role="region" aria-label="Карточки ${gear?'КПП':'двигателей'}" aria-roledescription="карусель">
 <div id="dvsGrid" aria-label="Товары каталога" data-prefix="${prefix}" data-kpp-prefix="${gearPrefix}" data-make="${esc(current)}" class="grid"></div>
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
-<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button class="${btn}" onclick="openCallbackModal(\x27Подбор ${gear?'КПП':'двигателя'} по VIN\x27)">Запросить подбор по VIN</button></div>${gear?'':templates(prefix,scope(engineRows,current))}${gears.templates(gearPrefix,scope(gears.rows,current))}
+<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button type="button" id="catalogRequest" class="${btn}">Запросить подбор по VIN</button></div>${gear?'':templates(prefix,scope(engineRows,current))}${gears.templates(gearPrefix,scope(gears.rows,current))}
 <div id="dvsPage" aria-live="polite" class="text-center my-6 font-semibold"></div></div></div>
 ${current||guide?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и коды двигателей →</a>':'{{catalogCTA}}<h2 class="text-2xl font-bold my-6" id="brands">'+(gear?'КПП':'Двигатели')+' по маркам</h2>'+[...makes].map(([b,a])=>`<details class="py-3 border-b"><summary class="font-bold cursor-pointer">${b} (${a.length})</summary><div class="guide-index flex flex-wrap gap-4 py-4">${links(a,b,gear)}</div></details>`).join('')}
 </section>`

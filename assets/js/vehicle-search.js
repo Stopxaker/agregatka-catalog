@@ -135,7 +135,7 @@ function bindVehicleResults({root,onChoose,base,gearOnly}){
    }
    generation.onchange=update
    update()
-   choose.onclick=()=>window.openCallbackModal(gearOnly||document.getElementById('productKind').value==='gear'?'Подбор КПП по VIN':'Подбор по VIN',{
+   choose.onclick=()=>window.openCallbackModal(gearOnly||document.getElementById('productGear').checked?'Подбор КПП по VIN':'Подбор по VIN',{
     selection:car.name,generation:generation.value,variant:[generation.selectedOptions[0].textContent,variant.value].filter(Boolean).join(' · ').slice(0,240)
    },'catalog')
   }

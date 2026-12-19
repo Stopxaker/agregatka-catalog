@@ -147,7 +147,7 @@ function pageInfo(item, listed, dir, brandFile) {
   return { item, name, h1, title, price, crumbs, description: item.metaDescription || meta.filter(Boolean).join(' · ') }
 }
 
-const { productTitle } = require('../assets/js/dvs-search.js')
+const { productTitle, mazdaFamily } = require('../assets/js/dvs-search.js')
 exports.renderProducts = ({ products, models, options, fitments, page, box, btn, link, dir, brandFile, esc, transmissions }) => {
   const direct = Map.groupBy(fitments, r => r[4])
   const related = relatedIndex(products)
@@ -176,11 +176,17 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
       `<a class="${link}" href="${p.url}">${esc(p.code)}</a>`).join('')
     const versions = item.versions?.map(v=>`<a class="${link}" href="${v.url}">${esc(v.brand)} · ${esc(v.sku)}</a>`).join(' ')
     const choices = new Map()
+    const addChoice = (label, model, variant) => {
+      if (!choices.has(label)) choices.set(label, [label,model,[]])
+      if (!choices.get(label)[2].includes(variant)) choices.get(label)[2].push(variant)
+    }
     for (const [make, model, code,,,engine,drive] of options.get(item.url) || []) {
       const label = (make === 'VW' ? 'Volkswagen' : make) + ' ' + model
-      if (!choices.has(label)) choices.set(label, [label,model,[]])
       const variant = gear ? [code,engine,drive].join(' · ') : code
-      if (!choices.get(label)[2].includes(variant)) choices.get(label)[2].push(variant)
+      addChoice(label,model,variant)
+      // The product form accepts only entries derived from this SKU's own rows.
+      const family = mazdaFamily(make,model)
+      if (family) addChoice(make+' '+family,'',variant)
     }
     const fit = fitPanel(item, listed, subject, esc)
     const body = `<main class="product-page ${box}">

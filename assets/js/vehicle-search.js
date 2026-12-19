@@ -1,6 +1,6 @@
 // The same fitment rows drive both product search and model selection. A guide
 // year is a description, never evidence that a specific part fits that year.
-function createVehicleSearch({index,engines,gears,families,currentMake,gearOnly,key,terms,withoutBuy,labelMake}){
+function createVehicleSearch({index,engines,gears,families,currentMake,gearOnly,key,terms,withoutBuy,labelMake,mazdaQuery}){
  const cars=[],byRow=new Map(),makesFor=new Map(),labels=new Map(),applications=new Map(),rawModels=new Map()
  const add=(map,value,item)=>{
   if(!map.has(value))map.set(value,new Set())
@@ -49,11 +49,13 @@ function createVehicleSearch({index,engines,gears,families,currentMake,gearOnly,
   const found=new Set()
   for(const row of rows)for(const car of byRow.get(row)||[])found.add(car)
   const words=terms(withoutBuy(text))
+  const mazda=mazdaQuery(words,make)
   const requireMatch=gen||restricted||text&&!words.length
   const exact=[],other=[]
   const selected=name&&[...(makesFor.get(name)||[])].some(b=>(!make||make===b)&&applications.has(b+'|'+name))
   for(const car of cars){
    if(make&&make!==car.make)continue
+   if(mazda&&(car.make!=='Mazda'||car.model!==mazda))continue
    const linked=found.has(car)
    if(name&&name!==car.model&&(selected||!linked))continue
    if(!linked){
@@ -145,15 +147,27 @@ function bindVehicleResults({root,onChoose,base,gearOnly}){
  let signature=''
  return (cars,state)=>{
   const {name,make,text,total}=state
-  const id=JSON.stringify([make,name,!total,text.match(/\b(?:19|20)\d{2}\b/)?.[0],cars.map(c=>[c.file,c.model])])
+  const single=cars.length===1?cars[0]:null
+  const mazda=single?.make==='Mazda'&&['3','Axela'].includes(single.model)
+  const variants=mazda?new Set(state.rows.map(r=>r[1])):null
+  const chassis=mazda?(state.gen||(variants.size===1?[...variants][0]:'')):''
+  const id=JSON.stringify([make,name,chassis,!total,text.match(/\b(?:19|20)\d{2}\b/)?.[0],cars.map(c=>[c.file,c.model])])
   if(signature===id)return
   signature=id
   root.replaceChildren()
   root.hidden=!cars.length
   if(!cars.length)return
   const year=text.match(/\b(?:19|20)\d{2}\b/)?.[0]
-  if(cars.length===1){
-   const car=cars[0],box=details(car,year)
+  if(single){
+   let car=single
+   // A selected chassis must not open the first, unrelated year in the
+   // guide. Only show variants that belong to this exact generation.
+   if(chassis){
+    const gens=car.gens.filter(([g])=>g===chassis)
+    if(!gens.length){root.hidden=true;return}
+    car={...car,gens}
+   }
+   const box=details(car,year)
    root.append(box)
    if(!total||year)box.open=true
    return

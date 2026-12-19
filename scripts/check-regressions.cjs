@@ -81,8 +81,9 @@ require('../assets/js/vehicle-data.js')
 const {inModel,makeOf}=require('./guide-links.cjs')
 for(const [make,label,model,expected] of [
  ['Mazda','2 DE','2 / Demio',true],['Mazda','Demio DY','2 / Demio',true],
- ['Mazda','Axela BL','3 / Axela',true],['Mazda','3 BK','3 / Axela',true],
- ['Mazda','Axela BL','2 / Demio',false],['Mazda','3 MPS BK','3 / Axela',false],
+ ['Mazda','Axela BL','Axela',true],['Mazda','3 BK','3',true],
+ ['Mazda','Axela BL','3',false],['Mazda','3 BK','Axela',false],
+ ['Mazda','Axela BL','2 / Demio',false],['Mazda','3 MPS BK','3',false],
  ['Nissan','Rogue Sport J11','Rogue',false],['Nissan','Almera Tino V10','Almera',false],
  ['Toyota','Corolla Cross XG10','Corolla',false],['Opel','Astra H','Astra',true],
  ['Nissan','Serena C26','Serena',true],['Nissan','Qashqai+2 JJ10','Qashqai',false]
@@ -196,10 +197,52 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
  ])assert.deepEqual(models(q),[model],q)
  for(const q of ['Axela DE5FS','Demio BL5FW','ZY-VE 1.3'])assert.deepEqual(models(q),[],q)
  const guide=read('spravochnik/94.html')
- for(const name of ['2 / Demio','3 / Axela','Verisa']){
+ for(const name of ['2 / Demio','Axela','Verisa']){
   const section=guide.split('>'+name+'</summary>')[1]?.split('<details')[0]
   assert(section?.includes('../dvigateli/'+page),name)
  }
+ assert(!guide.includes('3 / Axela'))
+ for(let i=3922;i<=3931;i++)assert(guide.includes('id="g-'+i+'"'))
+}
+{
+ const motors=window.dvsRows.concat(window.dvsFitments),gears=window.kppRows
+ const guide=window.vehicleIndex.find(([make])=>make==='Mazda')[2]
+ const expected={
+  '3 BK':['L3-VDT','L3C1','LF-DE','LF-VE','Y6','Z6'],
+  '3 BL':['L3-VDT','L5-VE','LF-DE','LF-VE','R2AA','Y6','Z6'],
+  '3 BM':['P5-VPS','PE-VPS','SH-VPTS'],
+  '3 BP':['HF-VPH','PE-VPS','PE-VPS-MH','S8-DPTS'],
+  'Axela BK':['LF-VE','ZY-VE'],'Axela BL':['LF-VE','ZY-VE']
+ }
+ const find=create(motors),boxes=create(gears)
+ const filenames=rows=>[...new Set(rows.map(r=>r[4].split('#')[0]))].sort()
+ const codes=rows=>[...new Set(rows.map(r=>r[2]))].sort()
+ assert.deepEqual(guide.filter(([n])=>['3','3 / Axela','Axela'].includes(n)).map(r=>r[0]),['3','Axela'])
+ for(const name of ['3','Axela']){
+  const [,,e,k]=guide.find(([n])=>n===name)
+  const target=motors.filter(r=>r[0]==='Mazda'&&r[1].startsWith(name+' '))
+  assert.deepEqual(e.map(i=>motors[i]),target)
+  assert.deepEqual([...new Set(target.map(r=>r[1]))].sort(),Object.keys(expected).filter(v=>v.startsWith(name+' ')))
+  for(const [gen,items] of Object.entries(expected).filter(([g])=>g.startsWith(name+' '))){
+   assert.deepEqual(codes(target.filter(r=>r[1]===gen)),items,gen)
+   assert.deepEqual(codes(find('Mazda '+gen)),items,gen)
+  }
+  const transmissions=k.map(i=>gears[i])
+  assert.deepEqual(codes(transmissions),name==='3'?['C66M-R','F35M-R','FN4A-EL','FS5A-EL']:[])
+  const queries=name==='3'?['Mazda 3','Мазда 3','Mazda3','Мазда3','купить двигатель мазда 3']:
+   ['Axela','Мазда Аксела','Аксэла','Mazda 3 / Axela','3/Axela','мазда 3 аксела']
+  for(const q of queries){
+   assert.deepEqual(filenames(find(q)),filenames(target),q)
+   assert.deepEqual(filenames(boxes(q)),filenames(transmissions),q)
+  }
+  assert.deepEqual(filenames(find(name,'Mazda')),filenames(target))
+ }
+ for(const text of ['Mazda 3 ZY-VE','Mazda Axela Z6','Axela BP','Мазда 3 CX-30'])assert.deepEqual(find(text),[],text)
+ for(const text of ['Mazda','Mazda 3','Mazda 32','Mazda 323','Mazda 3','Mazda 3 / Axela','Mazda 3.0','Mazda 3 MPS'])
+  assert.deepEqual(find(text),create(motors)(text),text)
+ assert.equal(find('Mazda 3 LF-VE').length,2)
+ assert(find('Mazda 3 LF-VE').every(r=>r[4].endsWith('#fit-title')))
+ assert(find('Mazda Axela LF-VE').every(r=>!r[4].includes('#')))
 }
 {
  const find=create(window.dvsRows.concat(window.dvsFitments))

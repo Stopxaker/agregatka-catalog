@@ -94,7 +94,7 @@ function inModel(make,label,model,spec='') {
    if(model==='Land Cruiser V8 and predecessors'&&/^Land Cruiser J(?:100|200)$/.test(label))return true
  }
  // Only expand the guide's explicit groups. Do not equate unrelated model suffixes.
- if((make==='Mazda' && ['2 / Demio','3 / Axela'].includes(model)) ||
+ if((make==='Mazda' && model==='2 / Demio') ||
     (make==='Nissan' && ['Almera / Pulsar','Navara / Frontier','Tiida / Versa'].includes(model))){
    return model.split(' / ').some(name=>inModel(make,label,name))
  }

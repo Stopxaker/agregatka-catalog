@@ -265,6 +265,30 @@ for(const html of [cat,read('index.html')]){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(0)
  }
+ for(const [filters,model,total] of [
+  ['','Axela',2],['&code=Z6','3',1],['&q=Mazda+3','3',14],['&q=3+BK','3',6],
+  ['&gen=3+BL&q=Mazda+3+%2F+Axela','3',7],['&gen=Axela+BK','Axela',2]
+ ]){
+  ctx.location.search='?make=Mazda&model=3+%2F+Axela&utm_source=demo'+filters
+  listeners.popstate()
+  count(total)
+  assert.equal(els.filterModel.value,model)
+  assert.equal(ctx.location.searchParams.get('model'),model)
+  assert.equal(ctx.location.searchParams.get('utm_source'),'demo')
+ }
+ for(const [query,name,total] of [['Мазда Аксела','Axela',2],['Mazda 3 LF-VE','3',1]]){
+  els.resetDvs.onclick()
+  els.filterSearch.value=query;els.filterSearch.oninput();count(total)
+  for(const card of els.dvsGrid.cards){
+   const url=new URL(card.link.href)
+   assert.equal(url.searchParams.get('fit'),'Mazda '+name)
+   assert.equal(url.hash,name==='3'?'#fit-title':'')
+   assert.equal(card['.motor-models'].textContent.includes('VIN'),name==='3')
+   card.button.onclick()
+   assert.equal(lead.details.selection,'Mazda '+name)
+   assert(!lead.details.generation)
+  }
+ }
  const mrModels='Nissan Qashqai, X-Trail, Serena, Rogue, Rogue Sport, Sentra, Kicks, Teana, Altima · Suzuki Landy'
  els.resetDvs.onclick()
  els.filterBrand.value='Nissan';els.filterBrand.onchange()

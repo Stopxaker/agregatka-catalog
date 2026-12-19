@@ -8,7 +8,7 @@ Object.assign(aliases,{infinity:'infiniti',инфинити:'infiniti',
  пульсар:'pulsar',пулсар:'pulsar',классик:'classic',фамилия:'familia',фамилиа:'familia',исузу:'isuzu',датсун:'datsun',датсан:'datsun',дайгнити:'dignity',праудиа:'proudia',
  цефиро:'cefiro',сефиро:'cefiro',элгранд:'elgrand',эльгранд:'elgrand',фуга:'fuga',седрик:'cedric',глория:'gloria',леопард:'leopard',
  самсунг:'samsung',см5:'sm5',см7:'sm7',мицуока:'mitsuoka',митсуока:'mitsuoka',галю:'galue',галуэ:'galue',
- аксела:'axela',демио:'demio',вериса:'verisa',
+ аксела:'axela',аксэла:'axela',акселла:'axela',аксэлла:'axela',демио:'demio',вериса:'verisa',
  серена:'serena',дуалис:'dualis',блюберд:'bluebird',блюбирд:'bluebird',блуберд:'bluebird',силфи:'sylphy',сильфи:'sylphy',лафеста:'lafesta',джой:'joy',ланди:'landy',лэнди:'landy',кашкай2:'qashqai2',нв200:'nv200',
  рог:'rogue',роуг:'rogue',кикс:'kicks',альтима:'altima',алтима:'altima',
  альфа:'alfa',ромео:'romeo',альфаромео:'alfaromeo',купра:'cupra',дачия:'dacia',фиат:'fiat',лянча:'lancia',ланча:'lancia',мини:'mini',порше:'porsche',сеат:'seat',смарт:'smart',инфинити:'infiniti',ягуар:'jaguar',хенде:'hyundai',хундай:'hyundai',киа:'kia',кия:'kia',шкода:'skoda',фолькс:'vw',фв:'vw',мерс:'mercedes',мицубиши:'mitsubishi',митсубиши:'mitsubishi',бенц:'benz',ленд:'land',ровер:'rover',
@@ -72,6 +72,9 @@ function withoutBuy(q=''){
 }
 function terms(q){
  return q.toLowerCase()
+ // The retired combined model is an alias for Axela, including old suggestions.
+ .replace(/(^|\s)(?:mazda|мазда)[\s-]*(?=3(?:\s|\/|$)|axela|акс[еэ]лл?а)/gu,'$1mazda ')
+ .replace(/(^|\s)3\s*\/?\s*(?:axela|акс[еэ]лл?а)(?=\s|$)/gu,'$1axela')
  // A legacy BMW listing encoded MINI twice. Keep old bookmarks searchable.
  .replace(/^bmw\s+mini\/mini\s+countryman\b/,'mini countryman')
  .replace(/(^|\s)бензинов(?:ый|ые|ого|ая|ое)(?=\s|$)/gu,'$1бензин')
@@ -97,6 +100,19 @@ function terms(q){
  const k=key(t)
  return !k?[]:[k,...(!Object.hasOwn(aliases,t)&&prefixes.has(t)?prefixes.get(t):[])]
  }).filter(a=>a.length)
+}
+// A numeric model must match the vehicle family, never a character in
+// a displacement, engine code or another model such as 323 or CX-30.
+function mazdaQuery(words,make){
+ if(make&&make!=='Mazda')return ''
+ if(words.some(([w])=>w==='axela'))return 'Axela'
+ const i=words.findIndex(([w],n)=>w==='3'&&(words[n-1]?.[0]==='mazda'||!n&&make==='Mazda'))
+ return i>=0&&words[i+1]?.[0]!=='mps'?'3':''
+}
+function mazdaFamily(make,variant){
+ if(make!=='Mazda')return ''
+ const name=familyName(variant)
+ return name==='3'||name==='Axela'?name:''
 }
 const gearTerms={'Вариатор':'CVT вариатор','АКПП':'АКПП автомат AT','МКПП':'МКПП механика MT','Робот':'РКПП робот AMT'}
 // A generation belongs to the preceding model, never to a partial engine code
@@ -225,13 +241,15 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  const words=terms(q),c=byCode?'':key(code),query=key(q)
  // Full SKUs identify a single listing even when another SKU starts with the same characters.
  const exact=article?new Set([article]):titles.get(query)
+ const mazda=!exact&&mazdaQuery(words,brand)
  const generation=!exact && (!brand||brand==='Mitsubishi') && mitsubishiGeneration(words)
  const ford=!exact && (!brand||brand==='Ford') && fordGeneration(words)
  const audi=!exact&&(!brand||brand==='Audi')&&words.some(group=>audiSeries.test(group[0]))
  const bmw=!exact&&(!brand||brand==='BMW')&&words.some(([t])=>bmwSeries.test(t))
- const narrow=!byCode&&!bmw&&!audi&&!exact&&!generation&&!ford&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
+ const narrow=!mazda&&!byCode&&!bmw&&!audi&&!exact&&!generation&&!ford&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
  const pool=narrow?found:brand?byBrand.get(brand)||[]:all
  found=pool.filter(a=>(!byCode||a.r[4].split('#')[0]===byCode)&&(!model||a.r[1]===model)&&a.code.includes(c)&&
+   (!mazda||mazdaFamily(a.r[0],a.r[1])===mazda)&&
    (!a.excluded || (!a.excluded.includes(c) && !words.some(group=>a.excluded.includes(group[0])))) &&
    (exact ? exact.has(a.r[4].split('#')[0]) : words.every((group,i)=>{
     if(bmw&&a.bmw&&bmwSeries.test(group[0]))return a.bmw===group[0]
@@ -250,7 +268,7 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
     return group.some(w=>a.text.includes(w)||a.sku.startsWith(w))
    })))
  // Adding a letter can turn an excluded code into a valid one (YD22DDT → YD22DDTi).
- last=byCode||exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.')||toyotaSedan.test(t))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
+ last=mazda||byCode||exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.')||toyotaSedan.test(t))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
  // Keep the cache independent of the category word, which terms() strips.
  return (/(^|\s)двс(\s|$)/i.test(q)?found.filter(a=>!a.nonIce):found).map(a=>a.r)
  }
@@ -298,7 +316,7 @@ function engineTitle(item,code=item.code){
  if(item.fuelCell||item.fuel==='Электричество')return productTitle(item.displayName||'Электродвигатель '+code)
  return 'ДВС '+code
 }
-if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName})
+if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName,mazdaFamily,mazdaQuery})
 else {
 const $=id=>document.getElementById(id),q=$('filterSearch'),hero=$('heroSearchInput')||q,brand=$('filterBrand'),model=$('filterModel')
 const kind=$('gearType'),engine=$('gearEngine'),drive=$('gearDrive')
@@ -341,7 +359,9 @@ const landing=folder=>(folder||'./')+(location.protocol==='file:'?'index.html':'
 const catalogHref=()=>landing(productKind.value==='gear'?$('dvsGrid').dataset.kppPrefix:prefix)+'#catalog'
 const guidePage=prefix.startsWith('../')
 const families=new Map()
-const engineModels=kind?null:indexModels(allRows,new Set(window.dvsReviewRows))
+const reviewIndexes=new Set(window.dvsReviewRows)
+const reviewRows=new Set([...reviewIndexes].map(i=>allRows[i]))
+const engineModels=kind?null:indexModels(allRows,reviewIndexes)
 const gearModels=indexModels(gearRows)
 for(const [make,variant] of filterRows.concat(kind?[]:gearRows.filter(r=>!currentMake||currentMake===r[0]))){
  if(!families.has(make))families.set(make,new Map())
@@ -352,7 +372,7 @@ for(const [make,variant] of filterRows.concat(kind?[]:gearRows.filter(r=>!curren
 }
 const vehicle=window.vehicleSearch?.createVehicleSearch({
  index:window.vehicleIndex, engines:allRows, gears:gearRows, families, currentMake,
- gearOnly:!!kind, key, terms, withoutBuy, labelMake
+ gearOnly:!!kind, key, terms, withoutBuy, labelMake, mazdaQuery
 })
 const displayVehicles=window.vehicleSearch?.bindVehicleResults({
  root:$('vehicleResults'),base:prefix&&!guidePage?'':'../',gearOnly:!!kind,
@@ -579,7 +599,9 @@ function appendCard(grid,card,r){
  if(tile)tile.dataset.sku=r.sku||r.id
  const url=r.url||r[4]
  const models=(r.kind?gearModels:engineModels).get(url.split('#')[0])
- card.querySelector('.motor-models').textContent=models||'Модели уточняются'
+ card.querySelector('.motor-models').textContent=r.reviewSelection
+  ?r.reviewSelection+' · Проверьте совместимость по VIN или номеру кузова'
+  :models||'Модели уточняются'
  grid.append(card)
 }
 // Instantiate templates in the live document so controls belong to the page
@@ -593,9 +615,10 @@ function bindRequest(card,r,subject){
  button.onclick=()=>openCallbackModal(subject,context,'catalog')
  if(!context.selection)return
  // Carry only a catalog selection, never the visitor's raw query.
- if(context.generation)for(const link of card.querySelectorAll?.('a[href]')||[]){
+ if(context.generation||r.familySelection)for(const link of card.querySelectorAll?.('a[href]')||[]){
   const url=new URL(link.href,location.href)
   url.searchParams.set('fit',context.selection)
+  if(r.reviewSelection)url.hash='fit-title'
   if(r.kind&&context.variant)url.searchParams.set('version',context.variant)
   link.href=url.href
  }
@@ -765,10 +788,15 @@ function groupCards(rows){
     [item.code,item.id,item.sku].some(code=>code?.toLowerCase()===raw))
   if(filterActive && !broad && labels.length){
    const one=labels.length===1
-   const target=one?labels[0]:model.value?[labelMake(make||''),model.value].filter(Boolean).join(' '):''
+   // A family link is safe only when every matched row belongs to that
+   // family. Never pass the customer's text or guess a generation.
+   const family=mazdaFamily(specific[0][0],specific[0][1])
+   if(!one&&family&&specific.every(r=>mazdaFamily(r[0],r[1])===family))item.familySelection='Mazda '+family
+   const target=one?labels[0]:item.familySelection||(model.value?[labelMake(make||''),model.value].filter(Boolean).join(' '):'')
    context.selection=target || (labels.length<=4?labels.join(' / '):'')
    if(!one&&context.selection&&!target)context.selection+=' (уточнить исполнение)'
    if(one)context.generation=specific[0][1].slice(0,64)
+   if(family&&specific.every(r=>reviewRows.has(r)))item.reviewSelection=context.selection
    const versions=[...new Set(specific.map(r=>r[7]?[r[2],r[5],r[6]].join(' · '):r[2]))]
    context.variant=(versions.length<=3?versions.join(' / '):item.code||'').slice(0,240)
   }
@@ -860,6 +888,22 @@ function restore(){
   params.delete('scope')
   if(combined&&!window.privateTerm?.(combined))params.set('q',combined)
   else params.delete('q')
+  history.replaceState(null,'',url)
+ }
+ // Preserve explicit chassis, transmission and engine filters on old
+ // mixed bookmarks. Ambiguous links without a more specific match use Axela.
+ const make=currentMake||params.get('make')
+ const mixed=/^3\s*\/?\s*axela$/i
+ if((!make||make==='Mazda')&&mixed.test((params.get('model')||'').trim())){
+  const gen=params.get('gen')||''
+  const text=(params.get('q')||'').replace(/^(?:(?:mazda|мазда)\s*)?3\s*\/?\s*(?:axela|акс[еэ]лл?а)(?:\s+|$)/i,'').trim()
+  if(text)params.set('q',text)
+  else params.delete('q')
+  const gear=kind||params.get('product')==='gear'||(!params.has('product')&&detectProduct(text)==='gear')
+  const candidates=!gen&&!gear&&text?new Set(lookup(withoutBuy(text),'Mazda').map(r=>mazdaFamily(r[0],r[1]))):null
+  const three=gen?/^3 /.test(gen):gear||candidates?.has('3')&&!candidates.has('Axela')
+  if(!currentMake)params.set('make','Mazda')
+  params.set('model',three?'3':'Axela')
   history.replaceState(null,'',url)
  }
  brandsFor('',currentMake)

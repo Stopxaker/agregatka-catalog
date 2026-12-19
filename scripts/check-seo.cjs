@@ -67,11 +67,17 @@ function checkProduct(path,url,html,product,trail){
  assert.equal(product.mpn,item.mpnSource?item.mpn:undefined,path)
  assert.equal(product.url,url,path)
  assert.equal(product.name,trail.itemListElement.at(-1).name,path)
- assert(html.match(/<h1>(.*?)<\/h1>/)?.[1].replaceAll('\u00a0',' ')===esc(product.name),path)
+ const combustion=item.type==='engine'&&item.fuel!=='Электричество'&&!item.fuelCell
+ if(combustion)assert.equal(product.name,item.displayName||'Двигатель '+item.brand+' '+item.code,path)
+ assert.equal(html.match(/<h1>(.*?)<\/h1>/)?.[1].replaceAll('\u00a0',' '),esc(combustion?'ДВС '+item.code:product.name),path)
  const nav=html.match(/<nav class="product-trail"[^>]*>(.*?)<\/nav>/)?.[1]
  assert(nav && trail.itemListElement.every(c=>nav.includes(esc(c.name))),path)
  const title=html.match(/<title>(.*?)<\/title>/)[1]
  const meta=html.match(/<meta name="description" content="([^"]+)"/)[1]
+ if(combustion){
+  assert(!/подбор/i.test(title),path)
+  if(!item.metaDescription)assert(meta.includes('Проверка по VIN'),path)
+ }
  assert(!titles.has(title)&&!descriptions.has(meta),path)
  assert(item.price>0||!/цена/i.test(title),path)
  assert(!!product.image?.length===!html.includes('assets/images/share-'),path)
@@ -147,7 +153,7 @@ for(const product of source.filter(p=>p.metaDescription)){
  const meta=product.metaDescription.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
  assert(html.includes('<meta name="description" content="'+meta+'">')&&html.includes('<meta property="og:description" content="'+meta+'">'),product.url)
 }
-const original=require('./cards.cjs')(null,source).stock
+const original=require('./cards.cjs')(null,source).stock.map(p=>({...p,url:redirects.get(p.url)||p.url}))
 const extra=require('./fitments.cjs')(source.flatMap(p=>p.fitments.map(r=>[r.brand,r.model,r.code,r.spec,r.url])),original)
 for(const row of extra)assert(window.dvsFitments.some(r=>JSON.stringify(r)===JSON.stringify(row)),row.join(' '))
 

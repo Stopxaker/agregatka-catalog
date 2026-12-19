@@ -70,7 +70,7 @@
  }
  window.onCatalogResult=log
  if(window.lastCatalogResult)log(window.lastCatalogResult)
- for(const field of [$('heroSearchInput'),$('filterSearch'),$('filterCode')]){
+ for(const field of [$('heroSearchInput'),$('filterSearch'),$('filterCode')].filter(Boolean)){
  const box=document.createElement('div')
  box.className='search-suggest';box.hidden=true;box.id=field.id+'-hints'
  box.setAttribute('role','listbox');box.setAttribute('aria-label','Варианты поиска')
@@ -100,7 +100,7 @@
  if(val.length<2)return
  const isCode=field.id==='filterCode'
  const pool=window.lookupDvs(isCode?$('filterSearch').value:field.value,$('filterBrand').value,$('filterModel').value,$('filterCode').value)
- const options=new Set(),checked=new Set()
+ const options=new Set(isCode||$('filterCode').value?[]:window.vehicleHints),checked=new Set()
  for(const [b,m,c] of pool){
  const label=isCode?c:b+' '+m+' '+c
  if(checked.has(label))continue

@@ -15,7 +15,7 @@ vm.runInNewContext(read('assets/js/kpp-data.js'),{window:gears})
 for(const [dir,label,products] of [['dvigateli','ДВС',window.dvsProducts],['kpp','КПП',gears.kppProducts]]){
  const html=read(dir+'/index.html').split('<script src="../assets/js/')[0]
  assert(html.includes('<a href="../">Главная</a> / Каталог '+label+'</nav>'),dir)
- assert(html.includes('<span id="catalogCount">'+products.length.toLocaleString('ru')+'</span>'),dir)
+ assert(html.includes('<span id="catalogCount">'+(products.length+(dir==='dvigateli'?gears.kppProducts.length:0)).toLocaleString('ru')+'</span>'),dir)
  const setup=html.match(/<\/nav><script>([\s\S]*?)<\/script>/)?.[1]
  assert(setup,dir)
  const classes=new Set(),button={hidden:true,setAttribute(key,value){this[key]=value}}
@@ -68,26 +68,26 @@ function guideEngines(file,model){
  return section.split('<details')[0]
 }
 for(const [file,models] of [[13,['A3']],[136,['Altea','Altea XL','Leon','Toledo']],[138,['SKODA Superb','SKODA Superb Combi / Scout']]]){
- for(const model of models)assert(guideEngines(file,model).includes('../dvigateli/seat-caxc.html'),model)
+ for(const model of models)assert(guideEngines(file,model).includes('../dvigateli/audi-caxc.html'),model)
 }
 for(const model of ['Qashqai','Qashqai+2','X-Trail','Bluebird Sylphy','Dualis','Serena','Lafesta','Sylphy','Sentra','Teana','NV200']){
- assert(guideEngines(105,model).includes('../dvigateli/mp-1152.html'),model)
+ assert(guideEngines(105,model).includes('../dvigateli/nissan-mr20de.html'),model)
 }
-assert(!guideEngines(105,'Bluebird').includes('../dvigateli/mp-1152.html'))
-assert(guideEngines(143,'Landy').includes('../dvigateli/mp-1152.html'))
+assert(!guideEngines(105,'Bluebird').includes('../dvigateli/nissan-mr20de.html'))
+assert(guideEngines(143,'Landy').includes('../dvigateli/nissan-mr20de.html'))
 for(const model of ['Qashqai','X-Trail','Serena','Sentra','Teana','Altima','Kicks','Rogue','Rogue Sport']){
  assert(guideEngines(105,model).includes('../dvigateli/nissan-mr20dd.html'),model)
 }
 assert(guideEngines(143,'Landy').includes('../dvigateli/nissan-mr20dd.html'))
-assert(!guideEngines(105,'Rogue Sport').includes('../dvigateli/dv-qr25de.html'))
+assert(!guideEngines(105,'Rogue Sport').includes('../dvigateli/nissan-qr25de.html'))
 
 for(const [file,model,expected] of [
- [81,'Freelander',['dv-204pt.html']],[81,'Range Rover Evoque',['dv-204pt.html','land-rover-pt204.html']],
- [81,'Range Rover Velar',['land-rover-pt204.html']],[71,'XJ',['dv-204pt.html']],
- [71,'XE',['dv-204pt.html','land-rover-pt204.html']],[71,'XF Sportbrake',['land-rover-pt204.html']]
+ [81,'Freelander',['land-rover-204pt.html']],[81,'Range Rover Evoque',['land-rover-204pt.html','land-rover-pt204.html']],
+ [81,'Range Rover Velar',['land-rover-pt204.html']],[71,'XJ',['land-rover-204pt.html']],
+ [71,'XE',['land-rover-204pt.html','land-rover-pt204.html']],[71,'XF Sportbrake',['land-rover-pt204.html']]
 ]){
  const section=guideEngines(file,model)
- for(const target of ['dv-204pt.html','land-rover-pt204.html']){
+ for(const target of ['land-rover-204pt.html','land-rover-pt204.html']){
   const count=section.replaceAll('#fit-title','').split('href="../dvigateli/'+target+'"').length-1
   assert.equal(count,Number(expected.includes(target)),model+' '+target)
  }

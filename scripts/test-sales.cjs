@@ -5,8 +5,8 @@ global.window={}
 require('../assets/js/dvs-data.js')
 const search=require('../assets/js/dvs-search.js')(window.dvsFitments)
 assert.equal(search('Mitsubishi 4007').length,0)
-assert.deepEqual([...new Set(search('Peugeot 4007 4B12').map(r=>r[4]))],['dv-4b12.html'])
-assert.deepEqual([...new Set(search('Ситроен C-Crosser 4B12').map(r=>r[4]))],['dv-4b12.html'])
+assert.deepEqual([...new Set(search('Peugeot 4007 4B12').map(r=>r[4]))],['mitsubishi-4b12.html'])
+assert.deepEqual([...new Set(search('Ситроен C-Crosser 4B12').map(r=>r[4]))],['mitsubishi-4b12.html'])
 assert.equal(search('Nissan X-Trail T32 MR20DE').length,0)
 assert.equal(search('Ниссан Кашкай МР20ДЕ').length,1)
 const cnt={errors:0,success:0,post:0}
@@ -84,4 +84,4 @@ assert.deepEqual(find('Ниссан Блюбирд Сильфи KG11'),find('Nis
 assert.deepEqual(find('Сузуки Ланди SC25'),find('Suzuki Landy SC25'))
 assert(!find('тойота камри XV30 XV40').length)
 assert(!find('ниссан икс трейл т30 т31 QR25DE').length)
-assert(find('QR25DE','Nissan','X-Trail T30').some(r=>r[4].startsWith('mp-')||r[4].startsWith('dv-')))
+assert(find('QR25DE','Nissan','X-Trail T30').some(r=>r[4]==='nissan-qr25de.html'))

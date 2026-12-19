@@ -40,6 +40,44 @@ for(const [id,sku] of [
  ['DV-4B11','DVS-MITSUBISHI-4B11'],['DVS-BMW-BMW-I3-EDRIVE','DVS-BMW-I3-EDRIVE'],
  ['DVS-AUDI-CGGA','DVS-VW-CGGA-GOLF-PLUS'],['DVS-FORD-G8DA-HATCHBACK','DVS-FORD-G8DA-HATCHBACK']
 ])assert.equal(skuById.get(id),sku)
+// The catalog selector and the legacy model links must resolve the same
+// applications, even when two versions share a chassis or have different labels.
+require('../assets/js/vehicle-data.js')
+{
+ const index=window.vehicleIndex,engines=window.dvsRows.concat(window.dvsFitments),gears=window.kppRows
+ const rows=engines.concat(gears),families=new Map()
+ for(const [make,variant] of rows){
+  if(!families.has(make))families.set(make,new Map())
+  families.get(make).set(create.familyName(variant),new Set())
+ }
+ const picker=require('../assets/js/vehicle-search.js')({index,engines,gears,families,...create})
+ const grouped=Map.groupBy(rows,r=>r[0])
+ let total=0
+ for(const [make,file,models] of index){
+  const html=read('spravochnik/'+file.replace('.json','.html'))
+  for(const [raw,gens,e,k] of models){
+   const model=picker.resolve(make,raw)
+   assert(html.includes('make='+encodeURIComponent(make)+'&amp;model='+encodeURIComponent(raw)+'#catalog'),raw)
+   assert(picker.makesFor.get(model).has(make),make+' '+model)
+   const linked=(grouped.get(make)||[]).filter(r=>picker.includes(r,model))
+   assert.deepEqual(linked,e.map(i=>engines[i]).concat(k.map(i=>gears[i])),make+' '+raw)
+   for(const [,id] of gens)assert(html.includes('id="'+id+'"'),file+'#'+id)
+   total++
+  }
+ }
+ for(const [make,name,code] of [['VW','Golf R','DNNF'],['Ford','Focus','G8DA'],['VW','Polo','MQ200'],['Audi','A4','ALT']]){
+  const links=rows.filter(r=>r[0]===make&&picker.includes(r,name))
+  assert(links.some(r=>r[2]===code),make+' '+name+' '+code)
+  assert.deepEqual(picker.find({make,name,text:'',rows:links}).map(c=>c.model),[name])
+ }
+ assert(!rows.some(r=>r[0]==='Audi'&&r[2]==='CPNB'&&picker.includes(r,'A6 Avant')))
+ assert(!rows.some(r=>r[0]==='VW'&&r[2]!=='DNNF'&&picker.includes(r,'Golf R')))
+ const z=engines.filter(r=>r[2]==='Z18XER')
+ assert.deepEqual(picker.find({text:'Z18XER',rows:z}),[])
+ assert.deepEqual([...new Set(z.map(r=>r[4].split('#')[0]))],['opel-z18xer.html'])
+ assert.deepEqual([...new Set(z.map(r=>r[0]))].sort(),['Chevrolet','Holden','Opel','Vauxhall'])
+ console.log('Verified selector and direct model links:',total)
+}
 const {inModel,makeOf}=require('./guide-links.cjs')
 for(const [make,label,model,expected] of [
  ['Mazda','2 DE','2 / Demio',true],['Mazda','Demio DY','2 / Demio',true],
@@ -61,6 +99,15 @@ for(const [make,label,model,other] of [
 const db=require('./catalog.json'),join=require('./consolidate.cjs')
 const engines=db.products.filter(p=>p.type==='engine')
 const base=join(engines)
+for(const p of base.products){
+ assert.equal(p.url,p.sku.slice(4).toLowerCase()+'.html',p.sku)
+ assert(p.fitments.every(f=>f.url===p.url),p.url)
+}
+for(const p of db.products.filter(p=>p.type==='transmission')){
+ assert.equal(p.url,(p.sku||p.code).toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html',p.id)
+}
+assert.equal(base.redirects.get('mp-1152.html'),'nissan-mr20de.html')
+assert.equal(base.redirects.get('dv-204pt.html'),'land-rover-204pt.html')
 for(const code of ['EP6','DCBE','198A4000','CNKA','CUPA','A25A-FXS']){
  const original=engines.filter(x=>x.code===code).map(x=>x.id)
  assert(original.length>=2&&original.every(id=>base.products.some(p=>p.id===id)),code)
@@ -70,7 +117,7 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
  assert(base.products.some(p=>p.code.toUpperCase()===code),code)
 // Toyota Aygo X shares the 1KR-FE listing. Keep old URLs out of the index.
 {
- const old='toyota-1kr-fe2.html',page='dvs-1kr-fe.html'
+ const old='toyota-1kr-fe2.html',page='toyota-1kr-fe.html'
  const find=create(window.dvsRows.concat(window.dvsFitments))
  const urls=q=>[...new Set(find(q).map(r=>r[4].split('#')[0]))]
  assert.equal(base.redirects.get(old),page)
@@ -91,14 +138,14 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
  ])assert.deepEqual([...new Set(find(q).map(r=>r[2]))],[code],q)
  assert.deepEqual(new Set(find('Toyota Supra 3.0').map(r=>r[2])),new Set(['B58B30','2JZ-GE']))
  for(const [query,target] of [
-  ['2JZGE','toyota-2jz-ge.html'],['3ZRFE','toyota-3zr-fe.html'],['4A91','dvs-4a91.html'],
+  ['2JZGE','toyota-2jz-ge.html'],['3ZRFE','toyota-3zr-fe.html'],['4A91','mitsubishi-4a91.html'],
   ['4G93','mitsubishi-4g93.html'],['4g93 ТНВД MD367149','mitsubishi-4g93.html'],['BME','vw-bme.html'],['D22DTR','ssangyong-d22dtr.html'],
   ['K24A','honda-k24a.html'],['ZFA 955A2.000','fiat-955a2-000.html'],['955A2000','fiat-955a2-000.html']
  ])assert.deepEqual(urls(query),[target],query)
  assert.equal(urls('K20A')[0],'honda-k20a.html')
  assert.deepEqual(urls('K20A2'),['honda-k20a2.html'])
  const guide=read('spravochnik/150.html')
- for(const [model,url] of [['Aygo X',page],['GR Supra','dvs-b48b20.html'],['GR 86','toyota-fa24.html'],['GT 86','toyota-4u-gse.html'],['Land Cruiser / Prado','toyota-1gd-ftv.html']]){
+ for(const [model,url] of [['Aygo X',page],['GR Supra','toyota-b48b20.html'],['GR 86','toyota-fa24.html'],['GT 86','toyota-4u-gse.html'],['Land Cruiser / Prado','toyota-1gd-ftv.html']]){
   const section=guide.split('>'+model+'</summary>')[1]?.split('<details')[0]
   assert(section?.includes('../dvigateli/'+url),model)
  }
@@ -110,10 +157,10 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
  for(const q of ['1узфе','Тойота Аристо UZS143','Краун Маджеста UZS143','Цельсиор UCF20','Тойота Соарер 1UZ-FE','Lexus SC400','Лексус ЛС400','Lexus GS 400 1UZ-FE'])
   assert.deepEqual(listings(q),['toyota-1uz-fe.html'],q)
  for(const q of ['BMW X4 F26 N20B20A','БМВ 528i F10 N20B20A','BMW 428i F36 N20B20A','BMW N20B20A Turbo'])
-  assert.deepEqual(listings(q),['mp-1089.html'],q)
+  assert.deepEqual(listings(q),['bmw-n20b20a.html'],q)
  for(const q of ['Toyota Aristo S160 1UZ-FE','Lexus GS S140 1UZ-FE','BMW X1 F48 N20B20A'])
   assert.deepEqual(listings(q),[],q)
- assert(find('BMW X4 F26 N20B20A').every(r=>r[4]==='mp-1089.html#fit-title'))
+ assert(find('BMW X4 F26 N20B20A').every(r=>r[4]==='bmw-n20b20a.html#fit-title'))
  const frames=q=>[...new Set(find(q,'Toyota').filter(r=>r[2]==='1JZ-GE').map(r=>r[1]))]
  for(const [code,model] of [['JZX115','Mark II'],['JZX115W','Mark II Wagon Blit'],['JZS173','Crown'],['JZS173W','Crown Estate']])
   assert.deepEqual(frames(code),[model+' '+code],code)
@@ -312,8 +359,8 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
  assert(!inModel('VW','Golf VIII','Golf R','GTD'))
  assert(inModel('Seat','Leon 1M','Leon Cupra R','Cupra R'))
  for(const [old,page] of [
-  ['audi-dkzf-150.html','dvs-dkza.html'],['audi-awx-176.html','audi-awx.html'],
-  ['audi-dnxb.html','vw-dxnb.html'],['audi-cxza.html','vw-cxxa.html'],
+  ['audi-dkzf-150.html','audi-dkza.html'],['audi-awx-176.html','audi-awx.html'],
+  ['audi-dnxb.html','audi-dxnb.html'],['audi-cxza.html','vw-cxxa.html'],
   ['audi-dhnf.html','vw-dnnf.html'],['audi-ctga-w12.html','audi-ctga.html']
  ])assert.equal(base.redirects.get(old),page,old)
  for(const [q,code,brand] of [
@@ -328,17 +375,20 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
   'S8 DHVA','A6 3.0 DTHA','RS4 DXNB','A3 8Y DKZA','A5 8T CVMD','S6 DTPA','RS Q8 DJPB','A5 DKWB'])
   assert.deepEqual(unique(q),[],q)
 }
+const publishedPath=(result,file)=>result.redirects.get(file)||file
 const offers=new Map(base.products.filter(join.hasOffer).map(p=>[p.url,p.id]))
-const pool=engines.filter(x=>!join.hasOffer(x)&&offers.has(base.redirects.get(x.url)))
+const pool=engines.filter(x=>!join.hasOffer(x)&&offers.has(publishedPath(base,x.url)))
 const identity=result=>result.products.map(p=>[p.url,p.id,p.sku,p.status])
 assert.deepEqual(identity(join(engines.map(p=>({...p,photos:[],thumbnail:''})))),identity(base))
 for(const item of pool){
- const url=base.redirects.get(item.url)
+ const url=publishedPath(base,item.url)
  const updated=engines.map(p=>p.id===item.id?{...p,price:123456}:p)
  const result=join(updated)
  assert(result.products.some(p=>p.url===url&&p.id===offers.get(url)),url)
- assert(result.products.some(p=>p.url===item.url&&p.price===123456),item.url)
- const main=result.products.find(p=>p.url===url),extra=result.products.find(p=>p.url===item.url)
+ const main=result.products.find(p=>p.url===url),extra=result.products.find(p=>p.id===item.id)
+ assert.equal(extra.price,123456)
+ assert.equal(extra.url,item.url===url?url.replace('.html','-v2.html'):item.url)
+ assert(main.versions.some(v=>v.url===extra.url)&&extra.versions.some(v=>v.url===main.url))
  assert.equal(main.sku,skuById.get(main.id))
  assert.notEqual(main.sku,extra.sku)
  const testRows=[main,extra].map(p=>[p.brand,p.fitments[0]?.model||p.models,p.code,'',p.url])
@@ -347,7 +397,7 @@ for(const item of pool){
  assert(!result.redirects.has(item.url))
  const undo=join(updated.map(p=>p.id===item.id?item:p))
  assert.deepEqual(identity(undo),identity(base))
- assert.equal(undo.redirects.get(item.url),url)
+ assert.equal(publishedPath(undo,item.url),url)
  const rows=result.products.flatMap(p=>p.fitments.map(f=>[f.brand,f.model,f.code,f.spec,f.url]))
  const {stock}=require('./cards.cjs')(String,result.products)
  require('./transmissions.cjs')(db.products.filter(p=>p.type==='transmission'),rows.concat(require('./fitments.cjs')(rows,stock)),String)
@@ -488,8 +538,8 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
  assert(urls(motor('Citroen электро')).has('citroen-em-100.html'))
  assert(!urls(motor('Citroen ДВС')).has('citroen-em-100.html'))
  assert(urls(motor('Citroen')).has('citroen-em-100.html'))
- for(const q of ['Ford Focus II седан QQDB','Ford Focus II универсал QQDB'])assert(motor(q).some(r=>r[4]==='mp-1104.html'),q)
- assert(!motor('Ford Focus II кабриолет QQDB').some(r=>r[4]==='mp-1104.html'))
+ for(const q of ['Ford Focus II седан QQDB','Ford Focus II универсал QQDB'])assert(motor(q).some(r=>r[4]==='ford-qqdb.html'),q)
+ assert(!motor('Ford Focus II кабриолет QQDB').some(r=>r[4]==='ford-qqdb.html'))
  for(const [make,model,code,sku] of window.dvsFitments){
   const item=window.dvsStock.find(x=>x.id===sku)
   assert(motor([make,model,code].join(' ')).some(r=>r[4]===item.url),sku+' '+model)
@@ -514,7 +564,9 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
  const map=read('sitemap.xml')
  for(const [from,to] of redirects){
   assert(!redirects.has(to)&&map.includes('agregatka77.ru'+to+'</loc>'),from)
-  assert(read(from.slice(1)).includes('content="0;url='+to.split('/').pop()+'"'),from)
+  const stub=read(from.slice(1)),target=to.split('/').pop()
+  assert(stub.includes('content="0;url='+target+'"'),from)
+  assert(stub.includes('location.replace('+JSON.stringify(target)+'+location.search+location.hash)'),from)
  }
  for(const key of ['min=1','max=2','size=12','sort=cheap']){
   const report=require('./measurements.cjs')({pages:[{url:'https://agregatka77.ru/dvigateli/?'+key,system:'google'}]})
@@ -525,8 +577,8 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
 
 // Resolve the vehicle from the destination product, never from untrusted URL text.
 {
- const data=read('dvigateli/mp-1140.html').match(/data-options="([^"]+)"/)[1].replaceAll('&quot;','"').replaceAll('&amp;','&')
- const location=new URL('https://example.org/dvigateli/mp-1140.html')
+ const data=read('dvigateli/ford-aoda.html').match(/data-options="([^"]+)"/)[1].replaceAll('&quot;','"').replaceAll('&amp;','&')
+ const location=new URL('https://example.org/dvigateli/ford-aoda.html')
  const window={addEventListener(){}}
  const document={getElementById(){},addEventListener(){},querySelector(){return {dataset:{options:data}}}}
  vm.runInNewContext(read('assets/js/requests.js'),{window,document,URLSearchParams,location})

@@ -117,11 +117,15 @@ function relatedIndex(products) {
 
 function pageInfo(item, listed, dir, brandFile) {
   const brands = new Set([...item.fitments.map(r => r.brand), ...listed.map(r => r[0])])
+  const combustion = item.type === 'engine' && item.fuel !== 'Электричество' && !item.fuelCell
+  // Keep the full name for breadcrumbs, structured data and distinguishing variants in search.
   const name = item.displayName || 'Двигатель ' + item.brand + ' ' + item.code
+  const h1 = combustion ? 'ДВС ' + item.code : productTitle(name)
   const heading = name.startsWith('Двигатель ') && name.endsWith(' ' + item.code)
     ? 'Двигатель ' + item.code + ' ' + item.brand
     : name
-  const suffix = item.price > 0 ? ' — цена и подбор по VIN' : ' — подбор по VIN'
+  const detail = combustion ? 'характеристики' : 'подбор по VIN'
+  const suffix = (item.price > 0 ? ' — цена и ' : ' — ') + detail
   const budget = 70 - ' | Agregatka'.length
   const short = heading.length > budget ? heading.replace(/^Электродвигатель /,'Электромотор ') : heading
   const base = short.length > budget && short.includes(' / ') ? short.split(' / ')[0] : short
@@ -138,9 +142,9 @@ function pageInfo(item, listed, dir, brandFile) {
   const summary = item.type === 'transmission'
     ? [item.aliases.join(', '), item.offerEngine || item.enginesLabel].filter(Boolean).join(' · ')
     : engineSpec(item.summarySpec || item.volume).replaceAll('\u00a0', ' ')
-  const meta = [name, summary, models.length ? models.slice(0, 3).join(', ') : item.models, price, 'Подбор по VIN']
+  const meta = [name, summary, models.length ? models.slice(0, 3).join(', ') : item.models, price, combustion ? 'Проверка по VIN' : 'Подбор по VIN']
   if (meta.join(' · ').length > 165) meta.splice(2, 1)
-  return { item, name, title, price, crumbs, description: item.metaDescription || meta.filter(Boolean).join(' · ') }
+  return { item, name, h1, title, price, crumbs, description: item.metaDescription || meta.filter(Boolean).join(' · ') }
 }
 
 const { productTitle } = require('../assets/js/dvs-search.js')
@@ -151,7 +155,7 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
   for (const item of products) {
     const listed = direct.get(item.url) || []
     const info = pageInfo(item, listed, dir, brandFile)
-    const { name, title, price, crumbs } = info
+    const { h1, title, price, crumbs } = info
     const gear = item.type === 'transmission'
     const subject = gear ? [item.code, item.offerEngine, item.offerDrive].filter(Boolean).join(' ') : item.code + ' (' + item.sku + ')'
     const pairs = [...(transmissions?.get(item.url) || [])].map(([url,p]) =>
@@ -181,7 +185,7 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
     const fit = fitPanel(item, listed, subject, esc)
     const body = `<main class="product-page ${box}">
       <nav class="product-trail" aria-label="Путь по каталогу"><ol>${trail}</ol></nav>
-      <h1>${esc(productTitle(name))}</h1>
+      <h1>${esc(h1)}</h1>
       <p class="product-models">${esc(models.get(item.url) || 'Модели уточняются')} <a href="#fit-title">Применяемость</a></p>
       <div class="product-info" data-options="${esc(JSON.stringify([...choices.values()]))}"><div class="price-line"><strong>${price}</strong><span class="product-sku">Арт. ${esc(item.sku||item.id)}</span>${status(item, esc)}</div>
         <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':item.fuelCell?'блока топливных элементов':item.fuel==='Электричество'?'электродвигателя':'ДВС'} '+this.dataset.item, productSelection())">${gear ? 'Запросить КПП' : item.price > 0 ? 'Запросить двигатель' : 'Запросить цену'}</button>

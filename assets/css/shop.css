@@ -201,3 +201,52 @@ main .grid>*,footer .grid>*{min-width:0}
 .not-found nav a{padding:.75rem 1rem;background:#edf2f7;border-radius:.9rem;text-decoration:none}
 .not-found nav a:first-child{background:#1d4ed8;color:#fff}
 .not-found a:focus-visible{outline:3px solid #142338;outline-offset:3px}
+
+/* Search, model, make and product share the same results and URL. */
+.vehicle-picker,.car-fields{display:grid;align-items:end;gap:14px;min-width:0}
+.vehicle-picker{grid-template-columns:1.55fr 1fr 1fr 1fr;background:#fff;border:1px solid #dbe3ee;border-radius:20px;margin-top:22px;padding:18px}
+.vehicle-picker label,.car-fields label{min-width:0;font-size:14px;font-weight:650;color:#253752}
+.vehicle-picker :is(select,input),.car-fields select{display:block;width:100%;height:48px;min-width:0;background:#f8fafc;border:1px solid #cbd6e5;border-radius:12px;padding:0 12px;color:#142338;overflow:hidden;text-overflow:ellipsis;font-weight:450;margin-top:7px}
+.vehicle-picker select:disabled{opacity:1;color:#475569}
+#catalog :is(select,button,summary):focus-visible{outline:2px solid #2563eb;outline-offset:3px}
+#brandShortcuts>summary,.vehicle-filters>summary,.car-detail summary{cursor:pointer;color:#1d4ed8;font-size:14px;font-weight:650;min-height:44px;padding:12px 0}
+#brandShortcuts .make-picker{margin:0 0 12px;padding:0 0 14px}
+.catalog-summary,.car-note,.car-choices{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+.catalog-summary,.car-note{justify-content:space-between}
+.catalog-summary{margin:12px 0 18px;font-size:15px}
+#vehicleResults{scroll-margin-top:125px;min-width:0;margin:6px 0 14px;overflow-wrap:anywhere}
+.car-detail{background:#fff;border:1px solid #ccdcf3;border-radius:16px;padding:0 18px}
+.car-detail summary{font-size:16px;color:#142338}
+.car-detail summary span{display:inline-block;margin-left:12px;font-size:14px;color:#1d4ed8;font-weight:550}
+.car-fields{grid-template-columns:1fr 1.4fr auto;margin:4px 0 8px}
+.car-choices{font-size:14px;gap:7px}
+.car-choices strong{margin-right:6px;color:#475569;font-weight:550}
+.car-choices button{padding:10px 13px;border:1px solid #cbdcf8;background:white;color:#1d4ed8;font-weight:550;border-radius:11px;min-height:44px;text-align:left}
+.car-choices button:hover,.car-choices .car-more{background:#eff6ff}
+.car-vin{padding:12px 18px;min-height:48px;border-radius:12px;background:#2563eb;color:#fff;font-weight:650}
+.car-vin:hover{background:#1d4ed8}
+.car-note{font-size:13px;color:#475569;padding:5px 0 14px}
+.car-note a{color:#1d4ed8;font-weight:550;padding:6px 0}
+.vehicle-filters{min-width:0}
+.vehicle-filters>summary{display:none}
+@media(max-width:1023px){
+ .vehicle-filters>summary{display:list-item;padding:12px 16px;border:1px solid #dbe3ee;border-radius:12px;background:white}
+ .vehicle-filters[open]>summary{margin-bottom:10px}
+ .vehicle-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .vehicle-picker label:first-child{grid-column:1/-1}
+ .car-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .car-vin{grid-column:1/-1}
+ #catalog .catalog-layout{gap:14px}
+}
+@media(max-width:650px){
+ .vehicle-picker{padding:13px;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
+ .vehicle-picker label:last-child,.car-choices strong{grid-column:1/-1;width:100%}
+ .car-fields{grid-template-columns:minmax(0,1fr);gap:10px}
+ .car-detail{padding:0 13px}
+ .car-detail summary span{display:block;margin-left:0;margin-top:3px}
+ .car-note{gap:4px}
+ .car-choices button{padding:8px 11px}
+ .catalog-summary{font-size:14px;margin:6px 0 10px}
+ #catalog h1{font-size:28px;line-height:1.15}
+ #catalog aside label{min-width:0}
+}

@@ -13,9 +13,10 @@ for(const price of [null,84000]){
  const {products,redirects}=consolidate(cfna.map(p=>p.thumbnail?{...p,price}:p))
  assert.equal(products.length,1)
  assert.equal(products[0].id,'DVS-CFNA')
- assert.equal(products[0].url,'dvs-cfna.html')
+ assert.equal(products[0].url,'vw-cfna.html')
  assert.equal(products[0].price,price)
- for(const p of cfna)assert.equal(redirects.get(p.url),'dvs-cfna.html')
+ assert.equal(redirects.get('dvs-cfna.html'),'vw-cfna.html')
+ for(const p of cfna)assert.equal(redirects.get(p.url)||p.url,'vw-cfna.html')
 }
 global.window={}
 require('../assets/js/dvs-data.js')
@@ -144,7 +145,7 @@ for(const html of [cat,read('index.html')]){
   if(id==='MP-1140'){
    assert.equal(lead.details.generation,'Focus CC')
    assert.equal(lead.details.variant,'AODA')
-   assert(card.templateHref.endsWith('mp-1140.html'))
+   assert(card.templateHref.endsWith('ford-aoda.html'))
    els.scope.value='stock';els.scope.onchange();count(1)
   }else if(id==='DVS-1KR-FE')assert(!lead.details.generation)
  }
@@ -200,19 +201,20 @@ for(const html of [cat,read('index.html')]){
  for(const query of ['204PT','Freelander L359 GTDi','Evoque 204PT','EcoBoost 1999']){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
-  assert.equal((els.dvsGrid.cards[0].templateHref||els.dvsGrid.cards[0]['h3 a']?.href),els.dvsGrid.dataset.prefix+'dv-204pt.html',query)
+  assert.equal((els.dvsGrid.cards[0].templateHref||els.dvsGrid.cards[0]['h3 a']?.href),els.dvsGrid.dataset.prefix+'land-rover-204pt.html',query)
   assert(els.dvsGrid.cards[0].preview.endsWith(previewFor('204PT')))
  }
  for(const [query,target] of [
   ['PT204','land-rover-pt204.html'],['Evoque L551 AJ200P','land-rover-pt204.html'],
   ['Jaguar XF Sportbrake AJ20P4','land-rover-pt204.html'],['Defender Ingenium 1997','land-rover-pt204.html'],
-  ['Jaguar XE 204PT','dv-204pt.html#fit-title'],['Discovery Sport GTDi','dv-204pt.html#fit-title'],
+  ['Jaguar XE 204PT','land-rover-204pt.html#fit-title'],['Discovery Sport GTDi','land-rover-204pt.html#fit-title'],
   ['BME','vw-bme.html'],['A18XER','opel-a18xer.html'],['Opel Astra J A18XER','opel-a18xer.html#fit-title']
  ]){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
-  assert.equal(els.dvsGrid.cards[0]['h3 a'].href,els.dvsGrid.dataset.prefix+target,query)
-  els.scope.value='stock';els.scope.onchange();count(target.endsWith('#fit-title')?0:1)
+  const foundCard=els.dvsGrid.cards[0]
+  assert.equal(foundCard.templateHref||foundCard['h3 a'].href,els.dvsGrid.dataset.prefix+target.split('#')[0],query)
+  els.scope.value='stock';els.scope.onchange();count(1)
  }
  for(const query of ['204PT Ingenium','PT204 GTDi','L551 204PT','Velar 204PT','XJ PT204','Freelander PT204']){
   els.resetDvs.onclick()
@@ -243,9 +245,9 @@ for(const html of [cat,read('index.html')]){
  for(const query of ['Примера P12 YD22DDTi','Nissan Primera YD22DDTi']){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
-  assert(els.dvsGrid.cards[0]['h3 a'].href.endsWith('nissan-yd22ddti.html#fit-title'))
-  assert.equal(els.dvsGrid.cards[0]['.motor-location'].textContent,'Предложение DVS-NISSAN-YD22DDTI · '+byId.get('DVS-NISSAN-YD22DDTI').displayName+' · В наличии · '+byId.get('DVS-NISSAN-YD22DDTI').warehouse)
-  els.scope.value='stock';els.scope.onchange();count(0)
+  assert(els.dvsGrid.cards[0].templateHref.endsWith('nissan-yd22ddti.html'))
+  assert(els.dvsGrid.cards[0].preview.endsWith(previewFor('YD22DDTi')))
+  els.scope.value='stock';els.scope.onchange();count(1)
  }
  for(const query of ['Nissan Qashqai J11 MR20DE','Serena C26 MR20DE','Bluebird U14 MR20DE','Bluebird Sylphy G10 MR20DE','X-Trail T32 MR20DE','Suzuki Landy C26 MR20DE']){
   els.resetDvs.onclick()
@@ -279,21 +281,22 @@ for(const html of [cat,read('index.html')]){
  for(const query of ['Ниссан Серена CNC25','Дуалис KNJ10','Блюберд Силфи KG11','Лафеста NB30','Сузуки Лэнди SNC25','Кашкай+2 JJ10','Сентра B17','Теана L33T','NV200 M20X']){
   els.resetDvs.onclick()
   els.filterSearch.value=query+' MR20DE';els.filterSearch.oninput();count(1)
-  assert(els.dvsGrid.cards[0]['h3 a'].href.endsWith('mp-1152.html#fit-title'),query)
-  assert.equal(els.dvsGrid.cards[0]['.motor-id'].textContent,'Арт. DVS-NISSAN-MR20DE')
-  assert.equal(els.dvsGrid.cards[0]['.more'].textContent,'Применяемость')
-  assert.equal(els.dvsGrid.cards[0].button.textContent,'Проверить')
-  els.scope.value='goods';els.scope.onchange();count(0)
-  els.scope.value='stock';els.scope.onchange();count(0)
+  const card=els.dvsGrid.cards[0]
+  assert(card.templateHref.endsWith('nissan-mr20de.html'),query)
+  assert(card.preview.endsWith(previewFor('MR20DE')))
+  card.button.onclick()
+  assert.equal(lead.details.sku,'DVS-NISSAN-MR20DE')
+  els.scope.value='goods';els.scope.onchange();count(1)
+  els.scope.value='stock';els.scope.onchange();count(1)
  }
  for(const [make,model,code] of [['Nissan','Serena C25','MR20DE'],['Suzuki','Landy C25','MR20DE'],['Infiniti','ESQ','HR16DE'],['Infiniti','FX35','VQ35DE']]){
   els.resetDvs.onclick()
   els.filterBrand.value=make;els.filterBrand.onchange()
   els.filterSearch.value=model+' '+code;els.filterSearch.oninput();count(1)
-  assert(els.dvsGrid.cards[0]['.motor-photo'].src.endsWith(previewFor(code)))
+  assert(els.dvsGrid.cards[0].preview.endsWith(previewFor(code)))
  }
  // These engines can have the same price, but each must keep its own photo and URL.
- const caxCards=new Map([['CAXA','dvs-caxa.html'],['CAXC','seat-caxc.html']])
+ const caxCards=new Map([['CAXA','audi-caxa.html'],['CAXC','audi-caxc.html']])
  for(const [query,codes] of [['cax',['CAXA','CAXC']],['CAXA',['CAXA']],['CAXC',['CAXC']],['DVS-AUDI-CAXC',['CAXC']],['DVS-SEAT-CAXA',['CAXA']],['Audi Toledo CAXA',[]],['VW Golf CAXA',['CAXA']],['Seat Toledo CAXA',['CAXA']]]){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(codes.length)
@@ -306,13 +309,26 @@ for(const html of [cat,read('index.html')]){
   els.resetDvs.onclick()
   els.filterSearch.value=query+' CAXC';els.filterSearch.oninput();count(1)
   const card=els.dvsGrid.cards[0]
-  assert.equal(card.templateHref,els.dvsGrid.dataset.prefix+'seat-caxc.html',query)
+  assert.equal(card.templateHref,els.dvsGrid.dataset.prefix+'audi-caxc.html',query)
   assert(card.preview.endsWith(previewFor('CAXC')),query)
   els.scope.value='priced';els.scope.onchange();count(1)
  }
  for(const query of ['A3 8V','Leon 5F','Toledo KG','Superb 3V','Octavia','VW Golf']){
   els.resetDvs.onclick()
   els.filterSearch.value=query+' CAXC';els.filterSearch.oninput();count(0)
+ }
+ for(const make of ['Opel','Chevrolet','Vauxhall','Holden']){
+  els.resetDvs.onclick()
+  els.filterBrand.value=make;els.filterBrand.onchange()
+  els.filterCode.value='Z18XER';els.filterCode.oninput();count(1)
+  const tile=els.dvsGrid.cards[0]
+  assert(tile.templateHref.endsWith('opel-z18xer.html'))
+  assert(tile.preview.endsWith(previewFor('Z18XER')))
+  tile.button.onclick()
+  assert.equal(lead.details.sku,'DVS-OPEL-Z18XER')
+  els.scope.value='stock';els.scope.onchange();count(1)
+  els.priceMax.value='97999';els.priceMax.oninput();count(0)
+  els.priceMax.value='98000';els.priceMax.oninput();count(1)
  }
  for(const id of ['DV-4B11','DV-4B12','DV-B4164T']){
  const product=window.dvsStock.find(e=>e.id===id)
@@ -324,7 +340,7 @@ for(const html of [cat,read('index.html')]){
  count(1)
  // The newly listed PSA 2.0 models share the code, but only Mitsubishi has this offer.
  if(id==='DV-4B11' && ['Peugeot','Citroën'].includes(r[0])){
-  assert(els.dvsGrid.cards[0]['h3 a'],'Expected reference hit for '+r.slice(0,3))
+  assert(els.dvsGrid.cards[0].templateHref.endsWith(product.url),'Expected the same SKU for '+r.slice(0,3))
   assert.match(els.dvsGrid.cards[0]['.motor-models'].textContent,/Peugeot 4007, 4008 · Citroën C4 Aircross/)
   assert(!window.dvsFitments.some(f=>f[0]===r[0] && f[4]===product.url))
  }else assert(!els.dvsGrid.cards[0]['h3 a'],'Expected photographed product for '+r.slice(0,3))
@@ -356,8 +372,8 @@ for(const html of [cat,read('index.html')]){
  els.heroSearchInput.value='Chevrolet Astra';window.jumpToCatalogSearch();count(0)
  for(const [query,file] of [
   ['купить двигатель AUK','audi-auk.html'],
-  ['КУПИТЬ  двигатель MR20DE','mp-1152.html'],
-  ['МР20ДЕ купить','mp-1152.html'],
+  ['КУПИТЬ  двигатель MR20DE','nissan-mr20de.html'],
+  ['МР20ДЕ купить','nissan-mr20de.html'],
   ['купить Арт. DVS-AUDI-AUK','audi-auk.html'],
   ['купить X-Trail T32 MR20DE',null],
   ['купить',null],

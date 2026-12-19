@@ -1,6 +1,7 @@
 // Minimal controls for the catalog's VM checks. Browser checks cover layout and history.
 const assert=require('node:assert/strict')
 module.exports=(els,window)=>{
+ els.heroSearchInput??=els.filterSearch
  const node=()=>({dataset:{},classList:{add(){}},replaceChildren(){},append(){},setAttribute(){}})
  const document={importNode:(source,deep)=>source.cloneNode(deep),getElementById:id=>els[id],createElement:node,querySelector:node}
  for(const id of ['makeToggle','makeLinks','activeSelection','catalogTrail'])Object.assign(els[id],node())

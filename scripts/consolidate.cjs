@@ -1,4 +1,4 @@
-// Explicit membership, frozen public address and primary record. New SKUs
+// Explicit membership, legacy address and primary record. New SKUs
 // stay independent until catalog staff review the actual application.
 const families = require('./engine-families.json')
 const byMember = new Map()
@@ -13,7 +13,7 @@ for (const family of families) {
 function hasOffer(p) {
   return !!p.stockItem || p.price > 0 || ['В наличии','В пути'].includes(p.status)
 }
-// Keep the internal id for photos, family membership and existing URLs.
+// Keep the internal id for photos, family membership and old links.
 // One public article belongs to the whole listing, regardless of the active filter.
 function engineSku(item,family) {
   const part=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toUpperCase()
@@ -31,21 +31,26 @@ function consolidate(items) {
   const ids=new Set(items.map(p=>p.id))
   for (const family of families)if(!ids.has(family.primary)&&family.members.some(id=>ids.has(id)))
     throw Error('Missing family primary '+family.url)
-  function register(item,rows,identity,family=rows) {
-    const {url,id}=identity
+  function register(item,rows,identity,family=rows,primary) {
+    const {id}=identity
     const fitments=rows.flatMap(p=>p.fitments)
-    const previous = rows.flatMap(p => p.legacyUrls || [])
-    for (const old of new Set([...rows,...fitments].map(p=>p.url).concat(previous))) {
-      if (old===url) continue
-      if (!valid(old) || redirects.has(old)&&redirects.get(old)!==url) throw Error('Ambiguous old URL '+old)
-      redirects.set(old,url)
-    }
-    const p={...item,url,id,fitments:fitments.map(f=>({...f,url}))}
+    const p={...item,id}
     if (rows.length>1) {
       p.brand=[...new Set([...item.brand.replace('VAG (','').replace(')','').split(' / '),...fitments.map(f=>f.brand)])].join(' / ')
       if (item.id!==id && !item.offerMake) p.models=fitments.map(f=>f.brand+' '+f.model).join(', ')
     }
     p.sku=engineSku(p,family)
+    // Reserve the primary article and its address when an extra offer splits out.
+    if (p.sku===primary?.sku) p.sku+='-V2'
+    p.url=p.sku.slice(4).toLowerCase()+'.html'
+    p.fitments=fitments.map(f=>({...f,url:p.url}))
+    // Resolve every former SKU, family and application link in one step.
+    const previous=rows.flatMap(row=>row.legacyUrls||[])
+    for (const old of new Set([identity,...rows,...fitments].map(row=>row.url).concat(previous))) {
+      if (old===p.url || (primary && old===primary.url)) continue
+      if (!valid(old) || redirects.has(old)&&redirects.get(old)!==p.url) throw Error('Ambiguous old URL '+old)
+      redirects.set(old,p.url)
+    }
     products.push(p)
     return p
   }
@@ -55,14 +60,11 @@ function consolidate(items) {
     if (!primary || rows.length!==family.members.length || rows.some(p=>p.code!==family.code))
       throw Error('Review changed family '+family.url)
     // Keep the published SKU on the primary record. A new offer gets its
-    // own source address instead of replacing that SKU or inheriting its price.
+    // own article address instead of replacing that SKU or inheriting its price.
     const extra=rows.filter(p=>p!==primary&&hasOffer(p))
     const main=register(primary,rows.filter(p=>!extra.includes(p)),family,rows)
     if (extra.length) {
-      const entries=[main,...extra.map(p=>register(p,[p],p))]
-      // A formerly merged row may have the same make and code as the primary.
-      // Its source id was never a separate public number. Reserve the original for main.
-      for (const entry of entries.slice(1)) if (entry.sku===main.sku) entry.sku+='-V2'
+      const entries=[main,...extra.map(p=>register(p,[p],p,[p],main))]
       for (const entry of entries) entry.versions=entries.filter(p=>p!==entry).map(({id,url,brand,sku})=>({id,url,brand,sku}))
     }
   }

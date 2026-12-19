@@ -30,6 +30,15 @@ for(const [dir,label,products,selected] of [['dvigateli','ДВС',window.dvsProd
  assert.deepEqual(options.filter(x=>x[2]).map(x=>x[1]),[selected])
  assert.equal(links(html).length,1+new Set((dir==='kpp'?gears.kppRows:rows).map(r=>r[0])).size)
 }
+// Exercise the interactive picker with the same model links as the browser.
+Object.assign(window,gears)
+vm.runInNewContext(read('assets/js/vehicle-data.js'),{window})
+window.vehicleSearch={
+ createVehicleSearch:require('../assets/js/vehicle-search.js'),
+ bindVehicleResults:()=> (cars,state)=>{
+  if(state.make)assert(cars.length<=1,'Duplicate model suggestions for '+state.make)
+ }
+}
 const seen=new Set()
 for(const file of files.slice(1)){
  const html=read('dvigateli/'+file),make=html.match(/data-make="([^"]+)"/)[1]
@@ -50,6 +59,19 @@ for(const file of files.slice(1)){
  vm.runInNewContext(read('assets/js/dvs-search.js'),require('./catalog-dom.cjs')(els,window))
  const count=els.catalogCount.textContent
  assert(+count>0,make)
+ const [all,...models]=els.makeLinks.children
+ assert.equal(all.dataset.model,'')
+ assert.equal(els.backToMakes.hidden,false)
+ assert(models.length>0&&models.every(a=>a.dataset.model&&!('make' in a.dataset)),make)
+ assert.equal(new Set(models.map(a=>a.dataset.model)).size,models.length,make)
+ for(const {dataset:{model}} of models)assert(window.lookupDvs('',make,model).length,make+' '+model)
+ const click=link=>link.onclick({preventDefault(){}})
+ click(models[0])
+ assert.equal(els.filterModel.value,models[0].dataset.model)
+ assert.equal(els.filterBrand.value,make)
+ click(all)
+ assert.equal(els.filterModel.value,'')
+ assert.equal(els.catalogCount.textContent,count)
  assert(window.lookupDvs().every(r=>r[0]===make))
  els.heroSearchInput.value='unknownzzz';window.jumpToCatalogSearch()
  assert.equal(els.catalogCount.textContent,'0')

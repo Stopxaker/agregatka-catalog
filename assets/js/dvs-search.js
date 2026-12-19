@@ -439,6 +439,9 @@ function engineOptions(){
 function link(text,href,action){
  const a=document.createElement('a')
  a.textContent=text
+ return bindLink(a,href,action)
+}
+function bindLink(a,href,action){
  a.href=href
  if(action)a.onclick=e=>{
   if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return
@@ -462,11 +465,9 @@ function select(make,name='',gen=''){
  renderPicker()
  search('push')
 }
-// Keep the make buttons mounted while filters change so keyboard focus
-// and horizontal scroll position survive a selection.
-const prevMakes=$('prevMakes'),nextMakes=$('nextMakes')
-let renderedKind,activeMake
-const makeButtons=new Map()
+const prevMakes=$('prevMakes'),nextMakes=$('nextMakes'),backToMakes=$('backToMakes')
+let renderedKind,pickerMake,activeChoice
+const choices=new Map()
 function updateArrows(){
  const end=makeLinks.scrollWidth-makeLinks.clientWidth
  prevMakes.disabled=makeLinks.scrollLeft<=1
@@ -479,37 +480,75 @@ prevMakes.onclick=()=>moveMakes(-1)
 nextMakes.onclick=()=>moveMakes(1)
 makeLinks.onscroll=updateArrows
 window.addEventListener('resize',updateArrows)
-function renderPicker(){
- const make=brand.value,name=model.value,gen=generation.value,gear=productKind.value==='gear'
- const catalog=catalogHref(),names=gear?gearMakes:makeNames
- if(renderedKind!==productKind.value){
+function quickModels(make,gear){
+ // Use the same fitments as the results, independent of price, query or
+ // generation. A make found only in the guide still offers its model list.
+ const rows=(gear?gearRows:filterRows).filter(row=>row[0]===make)
+ const names=Array.from(model.options,opt=>opt.value).filter(Boolean)
+ return rows.length?names.filter(name=>rows.some(matches(make,name,''))):names
+}
+function modelHref(make,name,gear){
+ const params=new URLSearchParams()
+ if(!currentMake)params.set('make',make)
+ if(name)params.set('model',name)
+ if(gear&&!kind)params.set('product','gear')
+ return location.pathname+(params.size?'?'+params:'')+'#catalog'
+}
+// Rebuild only when changing level, make or product. Selecting another
+// model keeps the same controls, keyboard focus and horizontal scroll.
+function renderChoices(make,name,gear,names,catalog){
+ const changed=pickerMake!==make||renderedKind!==productKind.value
+ const previous=pickerMake
+ const hadFocus=changed&&(document.activeElement===backToMakes||makeLinks.contains(document.activeElement))
+ if(changed){
+  pickerMake=make
   renderedKind=productKind.value
-  makeLinks.replaceChildren()
-  makeButtons.clear()
-  activeMake=null
-  for(const b of ['',...names]){
-   const href=b?makeHref(b):catalog
-   const a=link(b?labelMake(b):'Все марки',href,()=>select(b))
-   a.dataset.make=b
-   makeButtons.set(b,a)
-   makeLinks.append(a)
-  }
-  makeLinks.scrollLeft=0
- }
- const next=makeButtons.get(make)
- if(activeMake!==next){
-  activeMake?.removeAttribute('aria-current')
-  activeMake=next
-  if(next){
-   next.setAttribute('aria-current','true')
-   if(makeLinks.scrollWidth>makeLinks.clientWidth){
-    const x=next.offsetLeft
-    if(x<makeLinks.scrollLeft||x+next.offsetWidth>makeLinks.scrollLeft+makeLinks.clientWidth)
-     makeLinks.scrollLeft=x-(makeLinks.clientWidth-next.offsetWidth)/2
+  const heading=make?'Модели '+labelMake(make):'Марки автомобилей'
+  $('makeHeading').hidden=!!make
+  backToMakes.hidden=!make
+  bindLink(backToMakes,catalog,()=>select(''))
+  $('modelHeading').textContent=make?heading:''
+  $('modelHeading').className=make?'hidden sm:flex':'hidden'
+  document.querySelector('.make-picker').setAttribute('aria-label',heading)
+  prevMakes.setAttribute('aria-label',make?'Предыдущие модели':'Предыдущие марки')
+  nextMakes.setAttribute('aria-label',make?'Следующие модели':'Следующие марки')
+  const values=make?quickModels(make,gear):names
+  choices.clear()
+  for(const value of ['',...values]){
+   const a=make
+    ?link(value||'Все модели',modelHref(make,value,gear),()=>select(make,value))
+    :link(value?labelMake(value):'Все марки',value?makeHref(value):catalog,()=>select(value))
+   a.dataset[make?'model':'make']=value
+   if(make){
+    a.className='text-center break-words'
+    // Keep multi-name models within the mobile scroll area.
+    a.style.maxWidth='min(75vw, 15rem)'
    }
+   choices.set(value,a)
+  }
+  makeLinks.replaceChildren(...choices.values())
+  makeLinks.scrollLeft=0
+  activeChoice=null
+ }
+ const next=choices.get(make?name:'')
+ if(activeChoice!==next){
+  activeChoice?.removeAttribute('aria-current')
+  activeChoice=next
+  next?.setAttribute('aria-current','true')
+  const target=hadFocus&&!make?(choices.get(previous)||next):next
+  if(hadFocus)target?.focus({preventScroll:true})
+  if(target&&makeLinks.scrollWidth>makeLinks.clientWidth){
+   const x=target.offsetLeft
+   if(x<makeLinks.scrollLeft||x+target.offsetWidth>makeLinks.scrollLeft+makeLinks.clientWidth)
+    makeLinks.scrollLeft=x-(makeLinks.clientWidth-target.offsetWidth)/2
   }
  }
  updateArrows()
+}
+function renderPicker(){
+ const make=brand.value,name=model.value,gen=generation.value,gear=productKind.value==='gear'
+ const catalog=catalogHref(),names=gear?gearMakes:makeNames
+ renderChoices(make,name,gear,names,catalog)
  const chips=$('activeSelection'),trail=$('catalogTrail')
  chips.replaceChildren()
  trail.replaceChildren()
@@ -750,7 +789,9 @@ function search(historyMode='replace',start=0){
   const state={text:q.value.trim(),make:brand.value,name:model.value,gen:generation.value,
    total:list.length,restricted,rows:shown?matched.filter(r=>shown.has(r[4].split('#')[0])):matched}
   const cars=window.privateTerm?.(q.value)?[]:vehicle.find(state)
-  displayVehicles(cars,state)
+  // With a make selected the picker already offers the model shortcuts.
+  // Keep the generation panel for a single result and suggestions for free search.
+  displayVehicles(state.make&&cars.length>1?[]:cars,state)
   window.vehicleHints=cars.slice(0,2).map(c=>c.name)
  }
  updateHeading()

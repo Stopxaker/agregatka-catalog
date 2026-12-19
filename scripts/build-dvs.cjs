@@ -107,7 +107,9 @@ function makeNav(prefix,current,names){
  const label=b=>b==='VW'?'Volkswagen':b
  const ordered=[...names].sort((a,b)=>label(a).localeCompare(label(b),'en'))
  return `<nav class="make-picker" aria-label="Марки автомобилей">
- <div class="make-tools"><span>Марки<span> автомобилей</span></span>
+ <div class="make-tools"><span id="makeHeading">Марки<span> автомобилей</span></span>
+ <a id="backToMakes" href="${prefix}index.html#catalog" class="text-blue-700 font-semibold hover:underline py-2" hidden>← Все марки</a>
+ <span id="modelHeading" aria-live="polite" class="hidden"></span>
  <button type="button" id="resetDvs" aria-label="Сбросить фильтры" hidden>Сбросить<span> фильтры</span></button>
  <div class="make-arrows"><button type="button" id="prevMakes" aria-controls="makeLinks" aria-label="Предыдущие марки" disabled></button><button type="button" id="nextMakes" aria-controls="makeLinks" aria-label="Следующие марки"></button></div></div>
  <div id="makeLinks">${item('','Все марки','index.html#catalog')+ordered.map(b=>item(b,label(b),brandFile(b))).join('')}</div>

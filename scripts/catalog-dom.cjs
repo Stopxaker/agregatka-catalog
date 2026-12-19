@@ -2,9 +2,13 @@
 const assert=require('node:assert/strict')
 module.exports=(els,window)=>{
  els.heroSearchInput??=els.filterSearch
- const node=()=>({dataset:{},classList:{add(){}},replaceChildren(){},append(){},setAttribute(){},removeAttribute(){}})
+ const node=()=>({dataset:{},style:{},classList:{add(){}},replaceChildren(){},append(){},setAttribute(){},removeAttribute(){}})
  const document={importNode:(source,deep)=>source.cloneNode(deep),getElementById:id=>els[id],createElement:node,querySelector:node}
- for(const id of ['makeLinks','activeSelection','catalogTrail'])Object.assign(els[id],node())
+ for(const id of ['makeLinks','activeSelection','catalogTrail','prevMakes','nextMakes'])Object.assign(els[id],node())
+ Object.assign(els.makeLinks,{
+  contains(child){return this.children?.includes(child)||false},
+  replaceChildren(...children){this.children=children}
+ })
  els.dvsGrid.setAttribute=()=>{}
  els.filterModel.closest=()=>({firstChild:{}})
  for(const id of ['filterModel','filterBrand','generation']){

@@ -132,7 +132,7 @@ function page(path,title,desc,body,{search=false,product}={}){
  if(section && head.split('<a href="'+section+'index.html#catalog"').length!==2)throw Error('Missing or repeated navigation link '+path)
  const header=section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
  const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+(home||delivery?deliveryScripts:commonScripts)
- if(home)body=fill(body,'searchHint','Модель, марка, год или код агрегата')
+ if(home)body=fill(body,'searchHint','Марка, модель, год или код агрегата')
  if(home||path===dir||path===kppDir)body='<main>'+body+'</main>'
  const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product)
  if(/{{\w+}}/.test(result))throw Error('Incomplete template '+path)
@@ -156,13 +156,13 @@ function catalog(home,current='',gear=false,guide=false){
  const prefix=guide?'../'+dir:home?dir:''
  const attr='class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"'
  const picker=(name,id,choices='')=>`<label class="block text-sm font-semibold">${name}<select id="${id}" ${attr}>${choices}</select></label>`
- const fields=picker('Модель','filterModel')+picker('Марка','filterBrand')+productSwitch(gear)
+ const fields=picker('Марка','filterBrand')+picker('Модель','filterModel')+productSwitch(gear)
  const extraFields=`<label class="block text-sm font-semibold">Маркировка<input type="search" maxlength="160" id="filterCode" ${attr} placeholder="${gear?'JF011E':'MR20DE или JF011E'}"></label>`
  return `<section id="catalog" class="${box}">
 ${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?(gear?'КПП ':'Двигатели ')+esc(current):heading)+'</h1>'}
 <nav id="catalogTrail" aria-label="Путь по каталогу">${trail}</nav>
 <div class="vehicle-picker">
-<label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Модель, марка или код"></span></label>
+<label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Марка, модель или код"></span></label>
 ${fields}
 ${makeNav(prefix,current,gear?[...makes.keys()]:names)}
 </div>

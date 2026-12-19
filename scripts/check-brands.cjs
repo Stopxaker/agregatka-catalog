@@ -9,6 +9,11 @@ const links=s=>[...nav(s).matchAll(/href="([^"]+)"/g)].map(m=>m[1])
 const files=links(read('dvigateli/index.html'))
 assert.equal(files.length,makes.size+1)
 assert.deepEqual(links(read('index.html')),files.map(f=>'dvigateli/'+f.replace(/^\.\//,'')))
+// Keep visual and keyboard order consistent throughout the shared catalog.
+for(const path of ['index.html','dvigateli/index.html','kpp/index.html','spravochnik/index.html']){
+ const controls=[...read(path).matchAll(/id="(filterSearch|filterBrand|filterModel|productKind)"/g)]
+ assert.deepEqual(controls.map(m=>m[1]),['filterSearch','filterBrand','filterModel','productKind'],path)
+}
 // All make links must be available before the scripts run, including mobile.
 const gears={}
 vm.runInNewContext(read('assets/js/kpp-data.js'),{window:gears})

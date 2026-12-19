@@ -558,9 +558,9 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
  const pairs=[...facts.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([^<]+)<\/dd>/g)].map(([,label,value])=>[label.replace(/<[^>]*>/g,'').trim(),value])
  assert.deepEqual(pairs,[
   ['В наличии','480+ ДВС и КПП'],
-  ['Гарантия','до 180 дней'],
-  ['Отчёт по двигателю','Уточним, есть ли замеры компрессии и фото цилиндров.']
+  ['Гарантия','до 180 дней']
  ])
+ assert.equal((facts.match(/<div\b/g)||[]).length,2,'Only stock and warranty in the hero')
  assert(!home.includes('3827485'))
  for(const [file,budget] of [['index.html',180000],['dvigateli/index.html',260000],['dvigateli/marka-isuzu.html',135000]])
   assert(Buffer.byteLength(read(file))<budget,'Over template budget '+file)

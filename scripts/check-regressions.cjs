@@ -554,7 +554,13 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
  const css=read('assets/css/site.min.css')
  assert(css.includes('.review-heading')&&css.includes('.compact-contact')&&css.includes('overflow-wrap:anywhere'))
  assert.equal((home.match(/aria-label="5 из 5"/g)||[]).length,3)
- assert.match(home,/>Гарантия<\/div>\s*<div [^>]+>до 180 дней<\/div>/)
+ const facts=home.match(/<dl class="hero-facts">([\s\S]*?)<\/dl>/)?.[1]||''
+ const pairs=[...facts.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([^<]+)<\/dd>/g)].map(([,label,value])=>[label.replace(/<[^>]*>/g,'').trim(),value])
+ assert.deepEqual(pairs,[
+  ['В наличии','480+ ДВС и КПП'],
+  ['Гарантия','до 180 дней'],
+  ['Отчёт по двигателю','Уточним, есть ли замеры компрессии и фото цилиндров.']
+ ])
  assert(!home.includes('3827485'))
  for(const [file,budget] of [['index.html',180000],['dvigateli/index.html',260000],['dvigateli/marka-isuzu.html',135000]])
   assert(Buffer.byteLength(read(file))<budget,'Over template budget '+file)

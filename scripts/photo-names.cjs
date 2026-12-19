@@ -16,7 +16,8 @@ function photoIdentity(product) {
 
 function photoFiles(product) {
   const { folder, prefix } = photoIdentity(product)
-  const files = [product.thumbnail, ...product.photos]
+  // Keep old photo URLs available, even after a frame leaves the public gallery.
+  const files = [product.thumbnail, ...product.photos, ...(product.archivedPhotos || [])]
   const seen = new Set()
   for (const [i, file] of files.entries()) {
     if (!i && !file) continue

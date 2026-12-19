@@ -9,7 +9,7 @@ async function buildMedia() {
   const folders = new Set()
   for (const product of products) {
     const { id, thumbnail, photos } = product
-    if (!thumbnail && !photos.length) continue
+    if (!thumbnail && !photos.length && !product.archivedPhotos?.length) continue
     const { folder, files } = photoFiles(product)
     if (folders.has(folder)) throw Error('Duplicate photo folder for ' + id)
     folders.add(folder)

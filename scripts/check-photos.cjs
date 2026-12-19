@@ -37,6 +37,11 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   const srcs = [...gallery.matchAll(/<img [^>]*?src="\.\.\/([^"]+)"[^>]*>/g)]
   const images = srcs.map(([,src]) => site + src)
   assert.deepEqual(entries.get(site+page), images, page)
+  for (const archived of p.archivedPhotos || []) {
+    assert(current.has(archived), 'Missing archived file ' + archived)
+    assert(!html.includes(archived) && !map.includes(archived), 'Archived image still listed ' + archived)
+    assert(!p.photos.includes(archived) && archived !== p.thumbnail, 'Duplicate frame ' + archived)
+  }
   if (!p.thumbnail && !p.photos.length) {
     assert(!gallery && html.includes('assets/images/share-'), page)
     continue
@@ -104,7 +109,7 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   total += images.length
 }
 assert.equal((map.match(/<image:image>/g)||[]).length, total)
-const files = db.products.flatMap(p => [p.thumbnail,...p.photos]).filter(Boolean)
+const files = db.products.flatMap(p => [p.thumbnail,...p.photos,...(p.archivedPhotos || [])]).filter(Boolean)
 assert.deepEqual(new Set(Object.keys(captions)), new Set(files))
 for (const p of db.products.filter(p => p.type !== 'engine')) photosFor(p)
 

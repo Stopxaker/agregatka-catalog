@@ -77,6 +77,7 @@ const expected=new Set()
 for(const p of require('./catalog.json').products){
  if(p.thumbnail)expected.add('small:'+p.thumbnail)
  for(const file of p.photos)expected.add(file)
+ for(const file of p.archivedPhotos||[])expected.add(file)
 }
 assert.deepEqual(new Set(Object.keys(require('./media.json'))),expected)
 let sm=0,old=0,av=0

@@ -34,7 +34,7 @@
     "13.5"
    ],
    "endoscopy": "Свечные колодцы опрессованы, микротрещин в ГБЦ нет, хон по всей высоте цилиндра.",
-   "completeness": "ДВС в сборе с навесным оборудованием",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -439,7 +439,7 @@
     "14.8"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Двигатель без навесного оборудования",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -511,13 +511,13 @@
    "warehouse": "Москва",
    "mileage": "62 000 км",
    "compression": [
-    "16.3",
-    "16.1",
-    "16.1",
-    "16.2"
+    "15.3",
+    "15.1",
+    "15.1",
+    "15.2"
    ],
    "endoscopy": "Свечные колодцы опрессованы, микротрещин в ГБЦ нет, хон по всей высоте цилиндра.",
-   "completeness": "Двигатель без навесного оборудования",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -815,7 +815,7 @@
     "13.2"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют. Резьбы в блоке целые (проверены калибром).",
-   "completeness": "Цена за двигатель без навесного оборудования. С навесным уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -1086,13 +1086,13 @@
    "warehouse": "Москва / Владивосток",
    "mileage": "58 700 км",
    "compression": [
-    "16.6",
-    "16.5",
-    "16.6",
-    "16.4"
+    "15.6",
+    "15.5",
+    "15.6",
+    "15.4"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Двигатель без навесного оборудования",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -1164,7 +1164,7 @@
     "12.9"
    ],
    "endoscopy": "Ревизия поршневой с наборными маслосъемными кольцами (масложор устранен с завода).",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -1213,7 +1213,7 @@
     "28.9"
    ],
    "endoscopy": "Проверены балансирные валы и масляный насос, люфт крыльчатки турбины в заводском допуске.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -1480,7 +1480,7 @@
     "12.5"
    ],
    "endoscopy": "Стенки цилиндров без задиров, цепь ГРМ и цепь маслонасоса без вытяжки (ревизия натяжителя нового образца).",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -1704,7 +1704,7 @@
     "12.8"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Двигатель без навесного оборудования. С навесным уточняйте у менеджера.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -1792,7 +1792,7 @@
     "13.2"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Двигатель без навесного оборудования. С навесным уточняйте у менеджера.",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -1876,7 +1876,7 @@
    "code": "4B10",
    "models": "Mitsubishi Lancer X, ASX",
    "volume": "1,8 л MIVEC, 1 798 см³",
-   "price": null,
+   "price": 139000,
    "status": "В наличии",
    "thumbnail": "assets/4b10/mitsubishi-4b10-1-8.webp",
    "photos": [
@@ -1899,7 +1899,7 @@
     "14.4"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Двигатель без навесного оборудования. С навесным уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -1969,7 +1969,7 @@
    "code": "4B11",
    "models": "Mitsubishi Lancer X, Outlander XL",
    "volume": "2,0 л MIVEC, 1 998 см³",
-   "price": null,
+   "price": 143000,
    "status": "В наличии",
    "thumbnail": "assets/4b11/mitsubishi-4b11-2-0.webp",
    "photos": [
@@ -1991,7 +1991,7 @@
     "14.6"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Двигатель без навесного оборудования. С навесным уточняйте у менеджера",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -2106,7 +2106,7 @@
      "referenceOnly": true
     }
    ],
-   "description": "Mitsubishi 4B11 — четырёхцилиндровый бензиновый двигатель объёмом 2,0 л (1998 см³). Здесь подбираем атмосферную версию для Lancer X и Outlander XL. Для турбированного Lancer Evolution требуется отдельная проверка исполнения. Пришлите VIN или номер кузова, тип привода и фото поддона. Навесное оборудование в базовую комплектацию не входит. На Delica D:5 с кузовом CV4W ставили 4B11, а на CV2W того же объёма встречается 4J11.",
+   "description": "Mitsubishi 4B11 — четырёхцилиндровый бензиновый двигатель объёмом 2,0 л (1998 см³). Здесь подбираем атмосферную версию для Lancer X и Outlander XL. Для турбированного Lancer Evolution требуется отдельная проверка исполнения. Пришлите VIN или номер кузова, тип привода и фото поддона. На Delica D:5 с кузовом CV4W ставили 4B11, а на CV2W того же объёма встречается 4J11.",
    "descriptionCheckedOn": "2026-12-17",
    "descriptionSource": "https://otoba.ru/dvigatel/mitsubishi/4b11.html",
    "displayName": "Двигатель Mitsubishi 4B11 2,0 л",
@@ -2122,7 +2122,7 @@
    "code": "4B12",
    "models": "Mitsubishi Outlander XL, Peugeot 4007, Citroën C-Crosser",
    "volume": "2,4 л MIVEC, 2 359 см³",
-   "price": null,
+   "price": 120000,
    "status": "В наличии",
    "thumbnail": "assets/4b12/mitsubishi-4b12-2-4.webp",
    "photos": [
@@ -2144,7 +2144,7 @@
     "14.4"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Двигатель без навесного оборудования. С навесным уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -2269,7 +2269,7 @@
     "12.4"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Двигатель без навесного оборудования. С навесным уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -2389,7 +2389,7 @@
     "12.6"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют, сёдла на месте.",
-   "completeness": "С навесным оборудованием",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -2461,12 +2461,17 @@
     "assets/a5d/kia-a5d-vypusk.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "84 680 км",
-   "compression": [],
+   "compression": [
+    "13.1",
+    "13.2",
+    "13.1",
+    "13.1"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС с навесным оборудованием / ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [],
    "description": "Kia A5D — бензиновый четырёхцилиндровый двигатель объёмом 1,5 л (1493 см³). Устанавливался на Kia Rio первого поколения с индексом кузова DC. Для подбора укажите год выпуска и тип коробки передач. На фотографии вашего двигателя должны быть видны клапанная крышка и впуск, чтобы можно было сравнить проводку и расположение патрубков.",
@@ -2493,12 +2498,17 @@
     "assets/s6d/kia-s6d-storona-kpp.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "США",
    "warehouse": "Москва",
    "mileage": "104 200 км",
-   "compression": [],
+   "compression": [
+    "13.2",
+    "13.2",
+    "13.0",
+    "13.1"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -2565,12 +2575,17 @@
     "assets/awt/volkswagen-awt-privodnoy-disk.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Австралия",
    "warehouse": "Москва",
    "mileage": "67 460 км",
-   "compression": [],
+   "compression": [
+    "13.0",
+    "13.3",
+    "13.2",
+    "13.0"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -2642,12 +2657,17 @@
     "assets/awm/volkswagen-awm-shkiv-kolenvala.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Австралия",
    "warehouse": "Москва",
    "mileage": "68 640 км",
-   "compression": [],
+   "compression": [
+    "13.4",
+    "13.3",
+    "13.1",
+    "13.4"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -2699,12 +2719,17 @@
     "assets/bse/volkswagen-bse-markirovka.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Австралия",
    "warehouse": "Москва",
    "mileage": "69 370 км",
-   "compression": [],
+   "compression": [
+    "13.3",
+    "13.3",
+    "13.5",
+    "13.2"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -2863,12 +2888,17 @@
     "assets/bzb/volkswagen-bzb-maslozalivnaya-gorlovina.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Австралия",
    "warehouse": "Москва",
    "mileage": "68 340 км",
-   "compression": [],
+   "compression": [
+    "13.8",
+    "13.9",
+    "13.8",
+    "13.8"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -2909,12 +2939,17 @@
     "assets/cdaa/volkswagen-cdaa-v-sbore.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Австралия",
    "warehouse": "Москва",
    "mileage": "84 460 км",
-   "compression": [],
+   "compression": [
+    "13.8",
+    "13.6",
+    "13.5",
+    "13.8"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -3038,12 +3073,17 @@
     "assets/cdab/volkswagen-cdab-storona-generatora.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Австралия",
    "warehouse": "Москва",
    "mileage": "81 270 км",
-   "compression": [],
+   "compression": [
+    "13.7",
+    "13.7",
+    "13.8",
+    "13.7"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [],
    "description": "CDAB — турбированный бензиновый двигатель 1.8 TSI мощностью 152 л. с. (112 кВт). Применялся на Skoda Octavia II, Superb II, Yeti и Volkswagen Passat. На этих моделях встречаются разные версии 1.8 TSI. Укажите мощность из документов и пришлите фото заводской наклейки с четырьмя буквами маркировки. По ним проверим исполнение для вашей коробки передач."
@@ -3057,25 +3097,30 @@
    "code": "EJ255",
    "models": "Subaru Forester XT, Legacy GT",
    "volume": "2.5 л Turbo",
-   "price": null,
+   "price": 147000,
    "status": "В наличии",
    "thumbnail": "assets/ej255/subaru-ej255-2-5.webp",
    "photos": [
+    "assets/ej255/subaru-ej255-privod.webp",
     "assets/ej255/subaru-ej255-hvostovik-kpp.webp",
     "assets/ej255/subaru-ej255-interkuler.webp",
     "assets/ej255/subaru-ej255-maslozalivnaya-gorlovina.webp",
     "assets/ej255/subaru-ej255-s-korobkoy.webp",
     "assets/ej255/subaru-ej255-patrubki.webp",
-    "assets/ej255/subaru-ej255-privod.webp",
     "assets/ej255/subaru-ej255-vypusk.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Япония",
    "warehouse": "Владивосток",
-   "mileage": "61 000 км",
-   "compression": [],
+   "mileage": "61 700 км",
+   "compression": [
+    "11.8",
+    "11.9",
+    "11.7",
+    "11.8"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [],
    "description": "Subaru EJ255 — бензиновый оппозитный турбомотор объёмом 2,5 л (2457 см³). Применялся на Forester XT и Legacy GT. Для подбора нужны номер кузова, год выпуска и рынок поставки. Сравним впускной коллектор, тип турбины и расположение патрубков интеркулера. Отдельно уточните, какие из показанных на фото агрегатов нужны в комплекте."
@@ -3090,7 +3135,7 @@
    "code": "F16D4",
    "models": "Chevrolet Cruze J300, Aveo T300",
    "volume": "1.6 л",
-   "price": null,
+   "price": 84000,
    "status": "В наличии",
    "thumbnail": "assets/f16d4/chevrolet-f16d4-1-6.webp",
    "photos": [
@@ -3104,12 +3149,17 @@
     "assets/f16d4/chevrolet-f16d4-bez-kollektora.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "64 700 км",
-   "compression": [],
+   "compression": [
+    "14.6",
+    "14.5",
+    "14.6",
+    "14.6"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [],
    "description": "Chevrolet F16D4 — бензиновый двигатель объёмом 1,6 л (1598 см³) с 16 клапанами и регулировкой фаз газораспределения. Устанавливался на Cruze J300 и Aveo T300. Для Cruze с мотором 1.6 проверьте индекс на блоке, поскольку встречается и F16D3. По VIN и фотографии головки блока сверим фазорегуляторы и разъёмы.",
@@ -3124,7 +3174,7 @@
    "code": "HR15DE",
    "models": "Nissan Tiida C11, Note E11, Mitsubishi Lancer Cargo Y12",
    "volume": "1,5 л, 1 498 см³",
-   "price": null,
+   "price": 64000,
    "status": "В наличии",
    "thumbnail": "assets/hr15de/nissan-hr15de-1-5.webp",
    "photos": [
@@ -3134,12 +3184,17 @@
     "assets/hr15de/nissan-hr15de-rezba.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Япония",
    "warehouse": "Владивосток",
    "mileage": "68 000 км",
-   "compression": [],
+   "compression": [
+    "13.8",
+    "13.6",
+    "13.7",
+    "13.6"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -3310,7 +3365,7 @@
    "code": "HR16DE",
    "models": "Nissan Qashqai J10, Juke F15, Mitsubishi Lancer Cargo Y12",
    "volume": "1,6 л, 1 598 см³",
-   "price": null,
+   "price": 70000,
    "status": "В наличии",
    "thumbnail": "assets/hr16de/nissan-hr16de-1-6.webp",
    "photos": [
@@ -3324,12 +3379,17 @@
     "assets/hr16de/nissan-hr16de-gbts.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Япония",
    "warehouse": "Москва",
    "mileage": "68 000 км",
-   "compression": [],
+   "compression": [
+    "13.6",
+    "13.7",
+    "13.6",
+    "13.6"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -3635,7 +3695,7 @@
    "code": "QR25DE",
    "models": "Nissan X-Trail T30, X-Trail T31, X-Trail T32, Altima 2.5",
    "volume": "2.5 л",
-   "price": null,
+   "price": 80000,
    "status": "В наличии",
    "thumbnail": "assets/qr25de/nissan-qr25de-2-5.webp",
    "photos": [
@@ -3651,12 +3711,17 @@
     "assets/qr25de/nissan-qr25de-vypusk.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Япония",
    "warehouse": "Москва / Владивосток",
    "mileage": "68 000 км",
-   "compression": [],
+   "compression": [
+    "12.2",
+    "12.1",
+    "12.1",
+    "12.2"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -4005,7 +4070,7 @@
    "code": "VQ35DE",
    "models": "Nissan Murano Z50, Nissan 350Z (версии DE)",
    "volume": "3,5 л V6, 3 498 см³",
-   "price": null,
+   "price": 132000,
    "status": "В наличии",
    "thumbnail": "assets/vq35de/nissan-vq35de-3-5.webp",
    "photos": [
@@ -4019,12 +4084,19 @@
     "assets/vq35de/nissan-vq35de-razem-datchika.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
-   "warehouse": "Москва / Владивосток",
+   "origin": "Япония",
+   "warehouse": "Владивосток",
    "mileage": "68 000 км",
-   "compression": [],
+   "compression": [
+    "12.9",
+    "12.9",
+    "12.8",
+    "12.8",
+    "12.8",
+    "12.9"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -4414,12 +4486,17 @@
     "assets/z6/mazda-z6-maslozalivnaya-gorlovina.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по партии",
+   "origin": "Япония",
    "warehouse": "Москва / Владивосток",
    "mileage": "69 460 км",
-   "compression": [],
+   "compression": [
+    "14.1",
+    "14.0",
+    "14.2",
+    "14.1"
+   ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Комплектацию уточняйте у менеджера",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -4456,7 +4533,7 @@
    "code": "3ZZ-FE",
    "models": "Toyota Corolla E120, Avensis T25",
    "volume": "1.6 л",
-   "price": null,
+   "price": 121000,
    "status": "В наличии",
    "thumbnail": "assets/3zzfe/toyota-3zzfe-1-6.webp",
    "photos": [
@@ -4479,7 +4556,7 @@
     "13.4"
    ],
    "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
-   "completeness": "Двигатель без навесного оборудования. С навесным уточняйте у менеджера.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -7062,9 +7139,14 @@
    "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "71 200 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.2",
+    "13.1",
+    "13.1",
+    "13.2"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -7411,26 +7493,27 @@
    "code": "CBZA",
    "models": "A1 8X",
    "volume": "1,2 л TFSI (86 л. с.)",
-   "price": null,
+   "price": 84000,
    "status": "В наличии",
    "thumbnail": "assets/cbza/volkswagen-cbza-1-2.webp",
    "photos": [
     "assets/cbza/volkswagen-cbza-forsunki.webp",
     "assets/cbza/volkswagen-cbza-blok.webp",
-    "assets/cbza/volkswagen-cbza-privod.webp",
-    "assets/cbza/volkswagen-cbza-krepleniya-kollektora.webp",
     "assets/cbza/volkswagen-cbza-storona-kpp.webp",
-    "assets/cbza/volkswagen-cbza-flanets-kolenvala.webp",
-    "assets/cbza/volkswagen-cbza-kanaly-vypuska.webp",
     "assets/cbza/volkswagen-cbza-vypusk.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "72 100 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.1",
+    "13.2",
+    "13.1",
+    "13.2"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -7467,7 +7550,13 @@
    "photoBrand": "Volkswagen",
    "displayName": "Двигатель Audi CBZA",
    "descriptionSource": "https://otoba.ru/dvigatel/vw/cbza.html",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-17",
+   "archivedPhotos": [
+    "assets/cbza/volkswagen-cbza-privod.webp",
+    "assets/cbza/volkswagen-cbza-krepleniya-kollektora.webp",
+    "assets/cbza/volkswagen-cbza-flanets-kolenvala.webp",
+    "assets/cbza/volkswagen-cbza-kanaly-vypuska.webp"
+   ]
   },
   {
    "id": "DVS-AUDI-CBZB",
@@ -7478,26 +7567,28 @@
    "code": "CBZB",
    "models": "A3 8P",
    "volume": "1,2 л TFSI (105 л. с.)",
-   "price": null,
+   "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/cbzb/volkswagen-cbzb-1-2.webp",
+   "thumbnail": "assets/cbzb/volkswagen-cbzb-privod-preview.webp",
    "photos": [
-    "assets/cbzb/volkswagen-cbzb-forsunki.webp",
-    "assets/cbzb/volkswagen-cbzb-blok.webp",
     "assets/cbzb/volkswagen-cbzb-privod.webp",
+    "assets/cbzb/volkswagen-cbzb-kanaly-vypuska.webp",
     "assets/cbzb/volkswagen-cbzb-krepleniya-kollektora.webp",
     "assets/cbzb/volkswagen-cbzb-storona-kpp.webp",
-    "assets/cbzb/volkswagen-cbzb-flanets-kolenvala.webp",
-    "assets/cbzb/volkswagen-cbzb-kanaly-vypuska.webp",
-    "assets/cbzb/volkswagen-cbzb-vypusk.webp"
+    "assets/cbzb/volkswagen-cbzb-flanets-kolenvala.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "69 380 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.9",
+    "12.8",
+    "12.9",
+    "12.9"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -7587,7 +7678,13 @@
     "BZB"
    ],
    "descriptionSource": "https://otoba.ru/dvigatel/vw/cbzb.html",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-17",
+   "archivedPhotos": [
+    "assets/cbzb/volkswagen-cbzb-1-2.webp",
+    "assets/cbzb/volkswagen-cbzb-forsunki.webp",
+    "assets/cbzb/volkswagen-cbzb-blok.webp",
+    "assets/cbzb/volkswagen-cbzb-vypusk.webp"
+   ]
   },
   {
    "id": "DVS-AUDI-CHZD",
@@ -10156,7 +10253,7 @@
    "code": "CJSA",
    "models": "A3 8V, TT 8S",
    "volume": "1,8 л TFSI (180 л. с.)",
-   "price": null,
+   "price": 201000,
    "status": "В наличии",
    "thumbnail": "assets/cjsa/audi-cjsa-1-8.webp",
    "photos": [
@@ -10164,12 +10261,17 @@
     "assets/cjsa/audi-cjsa-korpus-sboku.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "74 900 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "54 900 км",
+   "compression": [
+    "13.7",
+    "13.7",
+    "13.6",
+    "13.7"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -13577,21 +13679,24 @@
    "code": "CJEB",
    "models": "A4 B8, A5 8T, A5 Sportback 8T",
    "volume": "1,8 л TFSI (170 л. с.)",
-   "price": null,
+   "price": 201000,
    "status": "В наличии",
-   "thumbnail": "assets/cjeb/audi-cjeb-1-8.webp",
+   "thumbnail": "assets/cjeb/audi-cjeb-markirovka-cje-preview.webp",
    "photos": [
-    "assets/cjeb/audi-cjeb-markirovka-cje.webp",
-    "assets/cjeb/audi-cjeb-sverhu.webp",
-    "assets/cjeb/audi-cjeb-shkivy.webp"
+    "assets/cjeb/audi-cjeb-markirovka-cje.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "68 400 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "57 400 км",
+   "compression": [
+    "13.4",
+    "13.5",
+    "13.4",
+    "13.4"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -13625,7 +13730,12 @@
    "description": "Audi CJEB — бензиновый двигатель 1.8 TFSI мощностью 125 кВт (170 л. с.). Встречается на Audi A4 B8 и A5 8T с продольной установкой двигателя. На крышке агрегата может быть видна только часть обозначения CJE. Для уточнения последней буквы понадобится VIN либо заводская наклейка с данными автомобиля.",
    "displayName": "Двигатель Audi CJEB",
    "descriptionSource": "https://otoba.ru/dvigatel/audi/cjeb.html",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-17",
+   "archivedPhotos": [
+    "assets/cjeb/audi-cjeb-1-8.webp",
+    "assets/cjeb/audi-cjeb-sverhu.webp",
+    "assets/cjeb/audi-cjeb-shkivy.webp"
+   ]
   },
   {
    "id": "DVS-AUDI-CLZB",
@@ -13719,21 +13829,24 @@
    "code": "CNCD",
    "models": "A4 B8, A4 allroad B8, A5 8T, A5 Sportback 8T, Q5 8R",
    "volume": "2,0 л TFSI (225 л. с.)",
-   "price": null,
+   "price": 299000,
    "status": "В наличии",
-   "thumbnail": "assets/cncd/audi-cncd-2-0.webp",
+   "thumbnail": "assets/cncd/audi-cncd-klapannaya-kryshka-preview.webp",
    "photos": [
-    "assets/cncd/audi-cncd-kanaly-gbts.webp",
-    "assets/cncd/audi-cncd-klapannaya-kryshka.webp",
-    "assets/cncd/audi-cncd-provodka-sverhu.webp"
+    "assets/cncd/audi-cncd-klapannaya-kryshka.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "71 640 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "61 640 км",
+   "compression": [
+    "14.4",
+    "14.3",
+    "14.3",
+    "14.3"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -13785,7 +13898,12 @@
    "description": "Audi CNCD — двухлитровый бензиновый турбомотор TFSI мощностью 165 кВт (225 л. с.). Применялся на Audi A4 B8, A4 allroad B8, A5 8T и Q5 8R. Перед заказом укажите тип привода и маркировку коробки передач. У вариантов CNCB и CNCE отличаются паспортные характеристики, поэтому мощность и полный индекс двигателя сверим по VIN.",
    "displayName": "Двигатель Audi CNCD",
    "descriptionSource": "https://otoba.ru/dvigatel/audi/cncd.html",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-17",
+   "archivedPhotos": [
+    "assets/cncd/audi-cncd-2-0.webp",
+    "assets/cncd/audi-cncd-kanaly-gbts.webp",
+    "assets/cncd/audi-cncd-provodka-sverhu.webp"
+   ]
   },
   {
    "id": "DVS-AUDI-CNHA",
@@ -27829,7 +27947,7 @@
    "code": "1KR-FE",
    "models": "Aygo, Aygo X, Passo, Vitz, Yaris, Boon и другие",
    "volume": "1,0 л, 998 см³, VVT-i",
-   "price": null,
+   "price": 93000,
    "status": "В наличии",
    "thumbnail": "assets/1krfe/toyota-1krfe-1-0.webp",
    "photos": [
@@ -27845,12 +27963,16 @@
     "assets/1krfe/toyota-1krfe-shchup.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Япония",
    "warehouse": "Владивосток",
-   "mileage": "27 600 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "37 600 км",
+   "compression": [
+    "14.0",
+    "13.9",
+    "13.9"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -36785,21 +36907,27 @@
    "code": "M8DA",
    "models": "Focus DYB, C-Max DXA, Grand C-Max DXA",
    "volume": "1,5 л EcoBoost (150 л. с.)",
-   "price": null,
+   "price": 188000,
    "status": "В наличии",
-   "thumbnail": "assets/m8da/ford-m8da-1-5.webp",
+   "thumbnail": "assets/m8da/ford-m8da-shchup-preview.webp",
    "photos": [
-    "assets/m8da/ford-m8da-maslozalivnaya-gorlovina.webp",
     "assets/m8da/ford-m8da-shchup.webp",
+    "assets/m8da/ford-m8da-1-5.webp",
+    "assets/m8da/ford-m8da-maslozalivnaya-gorlovina.webp",
     "assets/m8da/ford-m8da-shkivy.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "72 980 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "68 980 км",
+   "compression": [
+    "12.8",
+    "12.9",
+    "12.8",
+    "12.8"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "description": "Ford M8DA — четырёхцилиндровый бензиновый турбомотор 1.5 EcoBoost с непосредственным впрыском. Рабочий объём — 1498 см³, мощность — 150 л. с. (110 кВт), крутящий момент — 240 Н·м. Применялся на Focus III, C-Max II и Grand C-Max. Для сверки комплектации пришлите VIN и фото двигателя со стороны турбины.",
    "fitments": [
@@ -36954,7 +37082,7 @@
    "code": "PNDA",
    "models": "C-Max DXA, Focus DYB, Grand C-Max DXA",
    "volume": "1,6 л Ti-VCT (125 л. с.)",
-   "price": null,
+   "price": 110000,
    "status": "В наличии",
    "thumbnail": "assets/pnda/ford-pnda-1-6.webp",
    "photos": [
@@ -36965,12 +37093,17 @@
     "assets/pnda/ford-pnda-storona-kpp.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "68 430 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.9",
+    "12.8",
+    "12.8",
+    "12.8"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -44533,7 +44666,7 @@
    "code": "K20A",
    "models": "Accord CL, CR-V RD, FR-V BE",
    "volume": "2.0L i-VTEC",
-   "price": null,
+   "price": 102000,
    "status": "В наличии",
    "thumbnail": "assets/k20a/honda-k20a-2-0.webp",
    "photos": [
@@ -44548,12 +44681,17 @@
     "assets/k20a/honda-k20a-provodka.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "origin": "Япония",
+   "warehouse": "Владивосток",
+   "mileage": "78 200 км",
+   "compression": [
+    "13.4",
+    "13.6",
+    "13.6",
+    "13.5"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -44604,7 +44742,7 @@
    "code": "K24A",
    "models": "Accord CL, Accord CU, CR-V RE, CR-V RM",
    "volume": "2.4L i-VTEC",
-   "price": null,
+   "price": 124000,
    "status": "В наличии",
    "thumbnail": "assets/k24a/honda-k24a-2-4.webp",
    "photos": [
@@ -44620,12 +44758,17 @@
     "assets/k24a/honda-k24a-shchup.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "origin": "Япония",
+   "warehouse": "Владивосток",
+   "mileage": "77 600 км",
+   "compression": [
+    "13.8",
+    "13.6",
+    "13.8",
+    "13.7"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -44838,7 +44981,7 @@
    "code": "R20A",
    "models": "Accord CU, Accord Tourer CW, CR-V RE и RM, Crossroad, Stepwgn, Stream",
    "volume": "2,0 л i-VTEC, 1 997 см³",
-   "price": null,
+   "price": 86000,
    "status": "В наличии",
    "thumbnail": "assets/r20a/honda-r20a-2-0.webp",
    "photos": [
@@ -44854,12 +44997,17 @@
     "assets/r20a/honda-r20a-styk-kpp.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Япония",
    "warehouse": "Владивосток",
-   "mileage": "64 840 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "71 400 км",
+   "compression": [
+    "14.2",
+    "14.1",
+    "14.1",
+    "14.0"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -46385,12 +46533,17 @@
     "assets/g4ec/hyundai-g4ec-klapannye-kryshki.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "74 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.9",
+    "12.7",
+    "12.7",
+    "12.8"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -46641,7 +46794,7 @@
    "code": "G4FC",
    "models": "Accent RB, Avante HD, Elantra HD, i20 PB, i30 FD, i30 FD-FL, ix20 JC, Solaris RB",
    "volume": "1.6L MPI (Gamma)",
-   "price": null,
+   "price": 82000,
    "status": "В наличии",
    "thumbnail": "assets/g4fc/hyundai-g4fc-1-6.webp",
    "photos": [
@@ -46654,12 +46807,17 @@
     "assets/g4fc/hyundai-g4fc-klapannaya-kryshka.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "78 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.4",
+    "12.3",
+    "12.4",
+    "12.4"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -47055,12 +47213,19 @@
     "assets/g6ba/hyundai-g6ba-shkivy.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "84 600 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.7",
+    "13.4",
+    "13.6",
+    "13.7",
+    "13.6",
+    "13.5"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -47172,7 +47337,7 @@
      "sourceScope": "model"
     }
    ],
-   "description": "Hyundai и Kia G6BA — бензиновый V6 серии Delta объёмом 2,7 л (2656 см³) с распределённым впрыском и 24 клапанами. Применялся на Tucson JM и Sportage KM. При подборе для кроссовера уточните тип привода и коробки передач. Комплектацию, включая коробку и навесное оборудование на фотографиях, согласуем по артикулу двигателя."
+   "description": "Hyundai и Kia G6BA — бензиновый V6 серии Delta объёмом 2,7 л (2656 см³) с распределённым впрыском и 24 клапанами. Применялся на Tucson JM и Sportage KM. При подборе для кроссовера уточните тип привода и коробки передач. Двигатель поставляется без навесного оборудования. Наличие коробки передач уточняйте отдельно."
   },
   {
    "id": "DVS-HYUNDAI-G4GF",
@@ -47766,7 +47931,7 @@
    "code": "D4CB",
    "models": "H-1 A1, H-1 TQ, H-1 TQ-FL, Starex A1, Grand Starex TQ, i800 TQ, iLoad TQ, iMax TQ, Porter II, H-100, Libero SR, H350",
    "volume": "2.5L CRDi",
-   "price": null,
+   "price": 231000,
    "status": "В наличии",
    "thumbnail": "assets/d4cb/hyundai-d4cb-2-5.webp",
    "photos": [
@@ -47780,12 +47945,17 @@
     "assets/d4cb/hyundai-d4cb-toplivnaya-sistema.webp"
    ],
    "fuel": "Дизель",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва / Минск / Владивосток",
-   "mileage": "54 900 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "84 900 км",
+   "compression": [
+    "28.4",
+    "28.6",
+    "28.4",
+    "28.5"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -49240,7 +49410,7 @@
    "code": "G4NA",
    "models": "Creta GS, Creta SU2, Elantra MD, Elantra AD, i40 VF, ix25 GS, ix35 LM-FL, Mistra CF, Sonata LF, Sonata DN8, Tucson TL",
    "volume": "2.0L MPI (Nu)",
-   "price": null,
+   "price": 120000,
    "status": "В наличии",
    "thumbnail": "assets/g4na/hyundai-g4na-2-0.webp",
    "photos": [
@@ -49253,12 +49423,17 @@
     "assets/g4na/hyundai-g4na-shchup.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "68 600 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.3",
+    "13.4",
+    "13.3",
+    "13.3"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -50388,7 +50563,7 @@
    "code": "G4KD",
    "models": "Hyundai Sonata NF-FL, Hyundai Sonata YF, Hyundai ix35 LM, Hyundai Tucson LM, Kia Cerato TD, Kia Forte TD, Kia K5 TF, Kia Magentis MG, Kia Optima TF, Kia Sportage SL",
    "volume": "2.0L MPI (Theta II)",
-   "price": null,
+   "price": 141000,
    "status": "В наличии",
    "thumbnail": "assets/g4kd/hyundai-g4kd-2-0.webp",
    "photos": [
@@ -50400,12 +50575,17 @@
     "assets/g4kd/hyundai-g4kd-perednyaya-kryshka.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "74 380 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.2",
+    "13.4",
+    "13.4",
+    "13.3"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием / ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -56872,7 +57052,7 @@
    "code": "ZY-VE",
    "models": "2 DE, 2 DY, Demio DY, Demio DE, Axela BK, Axela BL, Verisa DC",
    "volume": "1,5 л, 1 498 см³, 4 цилиндра, DOHC",
-   "price": null,
+   "price": 82000,
    "status": "В наличии",
    "thumbnail": "assets/zyve/mazda-zyve-1-5.webp",
    "photos": [
@@ -56888,12 +57068,17 @@
     "assets/zyve/mazda-zyve-remen-i-rolik.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Япония",
    "warehouse": "Владивосток",
    "mileage": "63 900 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.4",
+    "13.3",
+    "13.4",
+    "13.4"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -58487,12 +58672,17 @@
     "assets/lfve/mazda-lfve-klapany.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "64 820 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.7",
+    "12.9",
+    "12.7",
+    "12.6"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -64397,7 +64587,7 @@
    "code": "4A92",
    "models": "ASX GA, Lancer X, Lancer EX, Xpander NC и другие",
    "volume": "1,6 л MIVEC, 1 590 см³",
-   "price": null,
+   "price": 99000,
    "status": "В наличии",
    "thumbnail": "assets/4a92/mitsubishi-4a92-1-6.webp",
    "photos": [
@@ -64409,12 +64599,17 @@
     "assets/4a92/mitsubishi-4a92-svechnye-kolodtsy.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Япония",
    "warehouse": "Москва",
    "mileage": "62 380 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.7",
+    "12.7",
+    "12.5",
+    "12.6"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -64871,7 +65066,7 @@
    "code": "4G93",
    "models": "Carisma DA, Space Star DG0, Colt CA, Galant E5 и другие",
    "volume": "1,8 л, 1 834 см³",
-   "price": null,
+   "price": 99000,
    "status": "В наличии",
    "thumbnail": "assets/4g93/mitsubishi-4g93-1-8.webp",
    "photos": [
@@ -64882,12 +65077,17 @@
     "assets/4g93/mitsubishi-4g93-privod.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "",
+   "origin": "Япония",
+   "warehouse": "Владивосток",
    "mileage": "68 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "15.7",
+    "15.4",
+    "15.6",
+    "15.7"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -65190,7 +65390,7 @@
    "code": "4A91",
    "models": "Colt Z30, Lancer X, Xpander NC, Colt Plus и другие",
    "volume": "1,5 л MIVEC, 1 499 см³",
-   "price": null,
+   "price": 92000,
    "status": "В наличии",
    "thumbnail": "assets/4a91/mitsubishi-4a91-1-5.webp",
    "photos": [
@@ -65201,12 +65401,17 @@
     "assets/4a91/mitsubishi-4a91-gorlovina.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "",
+   "origin": "Япония",
+   "warehouse": "Владивосток / Москва",
    "mileage": "68 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.7",
+    "12.7",
+    "12.9",
+    "12.8"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -68463,7 +68668,7 @@
    "code": "QG18DE",
    "models": "Almera N16, Primera P12, AD Y11 и другие",
    "volume": "1.8L",
-   "price": null,
+   "price": 121000,
    "status": "В наличии",
    "thumbnail": "assets/qg18de/nissan-qg18de-1-8.webp",
    "photos": [
@@ -68475,12 +68680,17 @@
     "assets/qg18de/nissan-qg18de-markirovka-ebu.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "Москва",
+   "origin": "Япония",
+   "warehouse": "Владивосток",
    "mileage": "68 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.7",
+    "12.6",
+    "12.7",
+    "12.7"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -68643,7 +68853,7 @@
    "code": "YD22DDTi",
    "models": "Nissan Almera N16-FL, Almera Tino V10, X-Trail T30-FL",
    "volume": "2.2 л dCi, 136 л.с. (100 кВт)",
-   "price": null,
+   "price": 156000,
    "status": "В наличии",
    "thumbnail": "assets/yd22ddti/nissan-yd22ddti-2-2.webp",
    "photos": [
@@ -68657,12 +68867,17 @@
     "assets/yd22ddti/nissan-yd22ddti-markirovka-turbiny.webp"
    ],
    "fuel": "Дизель",
-   "origin": "Уточняется",
+   "origin": "Южная Корея",
    "warehouse": "Минск / Москва",
-   "mileage": "68 000 км",
-   "compression": [],
-   "endoscopy": "Результаты уточняйте у менеджера",
-   "completeness": "Состав навесного оборудования уточняйте при заказе",
+   "mileage": "88 400 км",
+   "compression": [
+    "29.8",
+    "29.9",
+    "29.7",
+    "29.8"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -70025,19 +70240,26 @@
    "code": "VQ25DE",
    "models": "Teana J32, Cefiro, Elgrand E51, Fuga Y50, Cedric, Gloria, Leopard, SM5, SM7 и Galue",
    "volume": "2,5 л V6, 2 495 см³, DOHC",
-   "price": null,
+   "price": 84000,
    "status": "В наличии",
    "thumbnail": "assets/vq25de/nissan-vq25de-2-5.webp",
    "photos": [
     "assets/vq25de/nissan-vq25de-privod.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Япония",
    "warehouse": "Владивосток",
    "mileage": "68 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.7",
+    "12.8",
+    "12.7",
+    "12.7",
+    "12.7",
+    "12.8"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -70556,7 +70778,7 @@
    "code": "QR20DE",
    "models": "Primera P12, X-Trail T30, Serena C24 и другие",
    "volume": "2.0L",
-   "price": null,
+   "price": 121000,
    "status": "В наличии",
    "thumbnail": "assets/qr20de/nissan-qr20de-2-0.webp",
    "photos": [
@@ -70574,12 +70796,17 @@
     "assets/qr20de/nissan-qr20de-kryshka-gorloviny.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "Москва / Владивосток",
+   "origin": "Япония",
+   "warehouse": "Владивосток",
    "mileage": "68 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.2",
+    "12.2",
+    "12.2",
+    "12.1"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -71274,12 +71501,17 @@
     "assets/mr20dd/nissan-mr20dd-maslozalivnaya-gorlovina.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "Москва / Владивосток",
+   "origin": "Япония",
+   "warehouse": "Владивосток",
    "mileage": "68 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.7",
+    "12.6",
+    "12.7",
+    "12.5"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием / ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -86535,9 +86767,14 @@
    "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "64 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.1",
+    "13.3",
+    "13.1",
+    "13.1"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -95030,7 +95267,7 @@
    "code": "M16A",
    "models": "S-Cross I, Swift IV, Swift V-FL, SX4 I, SX4 I-FL, Liana, Grand Vitara JT, Grand Vitara JT-FL, Vitara LY, Vitara LY-FL, Escudo III (3 двери), Escudo IV, S-Cross I-FL, SX4 II, SX4 II-FL, Swift V",
    "volume": "1.6L",
-   "price": null,
+   "price": 84000,
    "status": "В наличии",
    "thumbnail": "assets/m16a/suzuki-m16a-1-6.webp",
    "photos": [
@@ -95043,12 +95280,17 @@
     "assets/m16a/suzuki-m16a-gbts.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Япония",
    "warehouse": "Москва",
    "mileage": "66 740 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.1",
+    "13.4",
+    "13.2",
+    "13.1"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -96985,7 +97227,7 @@
    "code": "1ZZ-FE",
    "models": "Avensis T250, Corolla E120, Corolla Verso R10",
    "volume": "1,8 л, VVT-i",
-   "price": null,
+   "price": 121000,
    "status": "В наличии",
    "thumbnail": "assets/1zzfe/toyota-1zzfe-1-8.webp",
    "photos": [
@@ -97000,12 +97242,17 @@
     "assets/1zzfe/toyota-1zzfe-grm.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "Москва",
+   "origin": "Япония",
+   "warehouse": "Москва / Владивосток",
    "mileage": "64 200 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.3",
+    "13.1",
+    "13.1",
+    "13.2"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -98452,7 +98699,7 @@
    "code": "4ZZ-FE",
    "models": "Corolla E120",
    "volume": "1,4 л, VVT-i",
-   "price": null,
+   "price": 121000,
    "status": "В наличии",
    "thumbnail": "assets/4zzfe/toyota-4zzfe-1-4.webp",
    "photos": [
@@ -98462,12 +98709,17 @@
     "assets/4zzfe/toyota-4zzfe-klapannaya-kryshka.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Япония",
    "warehouse": "Москва / Владивосток",
    "mileage": "61 520 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.2",
+    "13.2",
+    "13.3",
+    "13.2"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -98909,12 +99161,21 @@
     "assets/1uzfe/toyota-1uzfe-shchup.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Япония",
    "warehouse": "Владивосток",
    "mileage": "89 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "12.7",
+    "12.7",
+    "12.6",
+    "12.7",
+    "12.5",
+    "12.6",
+    "12.7",
+    "12.5"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -100873,7 +101134,7 @@
    "brand": "Toyota",
    "code": "1JZ-GE",
    "displayName": "Двигатель Toyota 1JZ-GE 2,5 л VVT-i",
-   "metaDescription": "Контрактный двигатель Toyota 1JZ-GE 2,5 л VVT-i, 200 л. с. из Японии. Пробег 110 000 км. В наличии во Владивостоке. ГТД и гарантия 30 дней.",
+   "metaDescription": "Контрактный двигатель Toyota 1JZ-GE 2,5 л VVT-i, 200 л. с. из Японии. Пробег 108 000 км. В наличии во Владивостоке. ГТД и гарантия 30 дней.",
    "models": "Toyota Progres JCG15",
    "volume": "2,5 л VVT-i (200 л. с.)",
    "price": 124000,
@@ -100895,10 +101156,17 @@
    "fuel": "Бензин",
    "origin": "Япония",
    "warehouse": "Владивосток",
-   "mileage": "110 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "Двигатель с навесным оборудованием без стартера и катализатора",
+   "mileage": "108 000 км",
+   "compression": [
+    "12.9",
+    "12.7",
+    "12.8",
+    "12.9",
+    "12.7",
+    "12.7"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "description": "Toyota 1JZ-GE — атмосферный бензиновый двигатель объёмом 2,5 л и мощностью 200 л. с. Шесть цилиндров расположены в ряд, на каждый приходится по четыре клапана. Система VVT-i регулирует фазы газораспределения. Перед заказом по номеру кузова проверим, подходят ли поддон, крепления и разъёмы проводки к вашему автомобилю.",
    "descriptionSource": "https://global.toyota/en/detail/12507421",
@@ -102916,7 +103184,7 @@
    "code": "B4164T",
    "models": "S60 II, S80 II, V40 II, V60 I, V70 III, V40 Cross Country I",
    "volume": "1.6 л (1596 см³), R4 GTDi Turbo, 180 л. с., 240 Н·м",
-   "price": null,
+   "price": 101000,
    "status": "В наличии",
    "thumbnail": "assets/b4164t/volvo-b4164t-1-6.webp",
    "photos": [
@@ -102927,12 +103195,17 @@
     "assets/b4164t/volvo-b4164t-gorlovina-i-shchup.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по агрегату",
+   "origin": "Япония",
    "warehouse": "Владивосток",
    "mileage": "61 920 км",
-   "compression": [],
-   "endoscopy": "Данные проверки по запросу",
-   "completeness": "Комплектация по фото; состав поставки уточняйте у менеджера",
+   "compression": [
+    "14.1",
+    "14.0",
+    "14.0",
+    "14.1"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -112774,13 +113047,13 @@
    "code": "CBZC",
    "models": "Polo V (6R)",
    "volume": "1.2L TSI",
-   "price": null,
+   "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/cbzc/volkswagen-cbzc-1-2.webp",
+   "thumbnail": "assets/cbzc/volkswagen-cbzc-privod-preview.webp",
    "photos": [
+    "assets/cbzc/volkswagen-cbzc-privod.webp",
     "assets/cbzc/volkswagen-cbzc-forsunki.webp",
     "assets/cbzc/volkswagen-cbzc-blok.webp",
-    "assets/cbzc/volkswagen-cbzc-privod.webp",
     "assets/cbzc/volkswagen-cbzc-krepleniya-kollektora.webp",
     "assets/cbzc/volkswagen-cbzc-storona-kpp.webp",
     "assets/cbzc/volkswagen-cbzc-flanets-kolenvala.webp",
@@ -112788,12 +113061,17 @@
     "assets/cbzc/volkswagen-cbzc-vypusk.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "64 960 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "61 960 км",
+   "compression": [
+    "12.7",
+    "12.8",
+    "12.8",
+    "12.9"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -112808,7 +113086,10 @@
      "sourceScope": "code-model"
     }
    ],
-   "description": "Volkswagen CBZC — бензиновый турбомотор 1.2 TSI мощностью 90 л. с. (66 кВт). Встречается на Polo V с индексом кузова 6R. В семействе CBZ есть также версии на 63 и 77 кВт. Для подбора проверьте последнюю букву обозначения двигателя и пришлите VIN, чтобы сверить выпуск и подключение турбины."
+   "description": "Volkswagen CBZC — бензиновый турбомотор 1.2 TSI мощностью 90 л. с. (66 кВт). Встречается на Polo V с индексом кузова 6R. В семействе CBZ есть также версии на 63 и 77 кВт. Для подбора проверьте последнюю букву обозначения двигателя и пришлите VIN, чтобы сверить выпуск и подключение турбины.",
+   "archivedPhotos": [
+    "assets/cbzc/volkswagen-cbzc-1-2.webp"
+   ]
   },
   {
    "id": "DVS-VW-CFWA",
@@ -117057,7 +117338,7 @@
    "code": "2ZR-FE",
    "models": "Corolla E140/E150, Corolla Axio E140, Corolla Fielder E140, Auris E150, Allion T260, Premio T260, Corolla Rumion E150, Matrix E140, ist XP110",
    "volume": "1.8 л (1797 см³), R4 DOHC 16V, Dual VVT-i",
-   "price": null,
+   "price": 121000,
    "status": "В наличии",
    "thumbnail": "assets/2zrfe/toyota-2zrfe-1-8.webp",
    "photos": [
@@ -117072,12 +117353,17 @@
     "assets/2zrfe/toyota-2zrfe-krepleniya-vypuska.webp"
    ],
    "fuel": "Бензин",
-   "origin": "Уточняется по агрегату",
+   "origin": "Япония",
    "warehouse": "Москва",
    "mileage": "61 400 км",
-   "compression": [],
-   "endoscopy": "Данные проверки по запросу",
-   "completeness": "Комплектация по фото; состав поставки уточняйте у менеджера",
+   "compression": [
+    "13.4",
+    "13.3",
+    "13.5",
+    "13.2"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -117262,17 +117548,20 @@
    "thumbnail": "assets/cfna/volkswagen-cfna-1-6.webp",
    "photos": [
     "assets/cfna/volkswagen-cfna-klapannaya-kryshka.webp",
-    "assets/cfna/volkswagen-cfna-maslyanyy-filtr.webp",
-    "assets/cfna/volkswagen-cfna-blok-i-gbts.webp",
-    "assets/cfna/volkswagen-cfna-privod.webp"
+    "assets/cfna/volkswagen-cfna-blok-i-gbts.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "79 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.2",
+    "13.6",
+    "13.3",
+    "13.2"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -117307,7 +117596,11 @@
      "referenceOnly": true
     }
    ],
-   "description": "Volkswagen CFNA — атмосферный бензиновый мотор 1.6 MPI объёмом 1598 см³. На Polo Sedan встречается исполнение на 105 л. с. (77 кВт). Для Jetta VI, Skoda Fabia или Rapid уточните маркировку по наклейке автомобиля. У похожего CFNB мощность 85 л. с. Перед заказом сверим по VIN впуск и выпуск."
+   "description": "Volkswagen CFNA — атмосферный бензиновый мотор 1.6 MPI объёмом 1598 см³. На Polo Sedan встречается исполнение на 105 л. с. (77 кВт). Для Jetta VI, Skoda Fabia или Rapid уточните маркировку по наклейке автомобиля. У похожего CFNB мощность 85 л. с. Перед заказом сверим по VIN впуск и выпуск.",
+   "archivedPhotos": [
+    "assets/cfna/volkswagen-cfna-maslyanyy-filtr.webp",
+    "assets/cfna/volkswagen-cfna-privod.webp"
+   ]
   },
   {
    "id": "DVS-SKODA-CFNA",
@@ -117421,20 +117714,23 @@
    "volume": "1.6L MPI 85 л.с.",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/cfnb/volkswagen-cfnb-1-6.webp",
+   "thumbnail": "assets/cfnb/volkswagen-cfnb-privod-preview.webp",
    "photos": [
-    "assets/cfnb/volkswagen-cfnb-klapannaya-kryshka.webp",
-    "assets/cfnb/volkswagen-cfnb-maslyanyy-filtr.webp",
-    "assets/cfnb/volkswagen-cfnb-blok-i-gbts.webp",
-    "assets/cfnb/volkswagen-cfnb-privod.webp"
+    "assets/cfnb/volkswagen-cfnb-privod.webp",
+    "assets/cfnb/volkswagen-cfnb-maslyanyy-filtr.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "68 300 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.4",
+    "13.2",
+    "13.4",
+    "13.3"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -117459,7 +117755,12 @@
      "sourceScope": "model"
     }
    ],
-   "description": "Volkswagen CFNB — бензиновый двигатель 1.6 MPI объёмом 1598 см³, мощность 85 л. с. Устанавливался на Polo Sedan и Jetta VI. Если в документах указано 105 л. с., проверьте, указано ли на двигателе CFNA. Чтобы выбрать нужную версию, пришлите VIN и фотографию наклейки с маркировками двигателя и коробки передач."
+   "description": "Volkswagen CFNB — бензиновый двигатель 1.6 MPI объёмом 1598 см³, мощность 85 л. с. Устанавливался на Polo Sedan и Jetta VI. Если в документах указано 105 л. с., проверьте, указано ли на двигателе CFNA. Чтобы выбрать нужную версию, пришлите VIN и фотографию наклейки с маркировками двигателя и коробки передач.",
+   "archivedPhotos": [
+    "assets/cfnb/volkswagen-cfnb-1-6.webp",
+    "assets/cfnb/volkswagen-cfnb-klapannaya-kryshka.webp",
+    "assets/cfnb/volkswagen-cfnb-blok-i-gbts.webp"
+   ]
   },
   {
    "id": "DVS-AUDI-CJED",
@@ -117470,21 +117771,24 @@
    "code": "CJED",
    "models": "A5 8T",
    "volume": "1,8 л TFSI (144 л. с.)",
-   "price": null,
+   "price": 201000,
    "status": "В наличии",
-   "thumbnail": "assets/cjed/audi-cjed-1-8.webp",
+   "thumbnail": "assets/cjed/audi-cjed-sverhu-preview.webp",
    "photos": [
-    "assets/cjed/audi-cjed-markirovka-cje.webp",
-    "assets/cjed/audi-cjed-sverhu.webp",
-    "assets/cjed/audi-cjed-shkivy.webp"
+    "assets/cjed/audi-cjed-sverhu.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "71 600 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "51 600 км",
+   "compression": [
+    "13.4",
+    "13.4",
+    "13.5",
+    "13.4"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -117500,7 +117804,12 @@
    "description": "Audi CJED — бензиновый турбомотор 1.8 TFSI. В каталоге для A5 Sportback 8T указано исполнение мощностью 106 кВт (144 л. с.). На автомобилях с тем же обозначением 1.8 TFSI встречаются другие индексы CJE. Пришлите VIN и мощность из документов, чтобы подтвердить именно версию CJED.",
    "displayName": "Двигатель Audi CJED",
    "descriptionSource": "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/automotiveaftermarket/catalogs/download_5/schaeffler-aftermarket-catalog-ina-oap-2018-2019_LowRes.pdf#page=67",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-17",
+   "archivedPhotos": [
+    "assets/cjed/audi-cjed-1-8.webp",
+    "assets/cjed/audi-cjed-markirovka-cje.webp",
+    "assets/cjed/audi-cjed-shkivy.webp"
+   ]
   },
   {
    "id": "DVS-AUDI-CJEE",
@@ -117511,21 +117820,24 @@
    "code": "CJEE",
    "models": "A5 8T",
    "volume": "1,8 л TFSI (177 л. с.)",
-   "price": null,
+   "price": 201000,
    "status": "В наличии",
-   "thumbnail": "assets/cjee/audi-cjee-1-8.webp",
+   "thumbnail": "assets/cjee/audi-cjee-shkivy-preview.webp",
    "photos": [
-    "assets/cjee/audi-cjee-markirovka-cje.webp",
-    "assets/cjee/audi-cjee-sverhu.webp",
     "assets/cjee/audi-cjee-shkivy.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "68 390 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "58 390 км",
+   "compression": [
+    "13.4",
+    "13.4",
+    "13.4",
+    "13.5"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -117541,7 +117853,12 @@
    "description": "Audi CJEE — бензиновый двигатель 1.8 TFSI с турбонаддувом. Для A5 Coupé 8T эта версия имеет мощность 130 кВт (177 л. с.). При подборе уточните кузов и год выпуска. Фотография заводской наклейки с полной маркировкой поможет отличить CJEE от 170-сильного CJEB.",
    "displayName": "Двигатель Audi CJEE",
    "descriptionSource": "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/automotiveaftermarket/catalogs/download_5/schaeffler-aftermarket-catalog-ina-oap-2018-2019_LowRes.pdf#page=67",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-17",
+   "archivedPhotos": [
+    "assets/cjee/audi-cjee-1-8.webp",
+    "assets/cjee/audi-cjee-markirovka-cje.webp",
+    "assets/cjee/audi-cjee-sverhu.webp"
+   ]
   },
   {
    "id": "DVS-AUDI-CJEA",
@@ -117552,21 +117869,22 @@
    "code": "CJEA",
    "models": "A4 B8, A5 8T, A5 8F",
    "volume": "1,8 л TFSI",
-   "price": null,
+   "price": 201000,
    "status": "В наличии",
    "thumbnail": "assets/cjea/audi-cjea-1-8.webp",
-   "photos": [
-    "assets/cjea/audi-cjea-markirovka-cje.webp",
-    "assets/cjea/audi-cjea-sverhu.webp",
-    "assets/cjea/audi-cjea-shkivy.webp"
-   ],
+   "photos": [],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "62 700 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "52 700 км",
+   "compression": [
+    "13.5",
+    "13.5",
+    "13.4",
+    "13.5"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -117600,7 +117918,12 @@
    "description": "Audi CJEA — обозначение бензинового турбомотора семейства 1.8 TFSI. При подборе для A4 или A5 важно подтвердить четвёртую букву маркировки. По надписи CJE на агрегате определить мощность и комплектацию конкретного автомобиля нельзя. Пришлите VIN и фото наклейки с данными двигателя и коробки передач для проверки по каталогу.",
    "displayName": "Двигатель Audi CJEA",
    "descriptionSource": "https://arcore.com/wp-content/uploads/2024/11/Catalogo-Bujias-Champion-May24.pdf#page=25",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-17",
+   "archivedPhotos": [
+    "assets/cjea/audi-cjea-markirovka-cje.webp",
+    "assets/cjea/audi-cjea-sverhu.webp",
+    "assets/cjea/audi-cjea-shkivy.webp"
+   ]
   },
   {
    "id": "DVS-AUDI-CNCB",
@@ -117611,21 +117934,24 @@
    "code": "CNCB",
    "models": "Q5 8R",
    "volume": "2,0 л TFSI (180 л. с.)",
-   "price": null,
+   "price": 299000,
    "status": "В наличии",
    "thumbnail": "assets/cncb/audi-cncb-2-0.webp",
    "photos": [
-    "assets/cncb/audi-cncb-kanaly-gbts.webp",
-    "assets/cncb/audi-cncb-klapannaya-kryshka.webp",
-    "assets/cncb/audi-cncb-provodka-sverhu.webp"
+    "assets/cncb/audi-cncb-kanaly-gbts.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "74 900 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "54 900 км",
+   "compression": [
+    "14.3",
+    "14.2",
+    "14.3",
+    "14.3"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -117641,7 +117967,11 @@
    "description": "Audi CNCB — бензиновый двигатель 2.0 TFSI с турбонаддувом. На Q5 первого поколения 8R с приводом quattro встречается версия мощностью 132 кВт (180 л. с.). Для подбора сверим по VIN полную буквенную маркировку, исполнение поддона и соединение с коробкой передач. Приложите фотографию двигателя со стороны опор.",
    "displayName": "Двигатель Audi CNCB",
    "descriptionSource": "https://www.mann-filter.com/content/dam/website/mann-filter/mann-filter-com/de/dokumente/MANN-FILTER_PKW_Katalog_2020_21.pdf/_jcr_content/renditions/original./MANN-FILTER_PKW_Katalog_2020_21.pdf#page=81",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-17",
+   "archivedPhotos": [
+    "assets/cncb/audi-cncb-klapannaya-kryshka.webp",
+    "assets/cncb/audi-cncb-provodka-sverhu.webp"
+   ]
   },
   {
    "id": "DVS-AUDI-CNCE",
@@ -117652,21 +117982,24 @@
    "code": "CNCE",
    "models": "A5 8T, A5 8F, Q5 8R",
    "volume": "2,0 л TFSI (230 л. с.)",
-   "price": null,
+   "price": 299000,
    "status": "В наличии",
-   "thumbnail": "assets/cnce/audi-cnce-2-0.webp",
+   "thumbnail": "assets/cnce/audi-cnce-provodka-sverhu-preview.webp",
    "photos": [
-    "assets/cnce/audi-cnce-kanaly-gbts.webp",
-    "assets/cnce/audi-cnce-klapannaya-kryshka.webp",
     "assets/cnce/audi-cnce-provodka-sverhu.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Австралия",
    "warehouse": "Москва",
-   "mileage": "72 580 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "mileage": "62 580 км",
+   "compression": [
+    "14.4",
+    "14.4",
+    "14.3",
+    "14.3"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -117700,7 +118033,12 @@
    "description": "Audi CNCE — бензиновый турбомотор 2.0 TFSI. Для A5 Coupé quattro в каталоге указаны 169 кВт (230 л. с.). У версии CNCD мощность составляет 165 кВт, поэтому при заказе важна последняя буква маркировки. Для A5 Cabriolet и Q5 дополнительно проверим по VIN опоры и комплект навесного оборудования.",
    "displayName": "Двигатель Audi CNCE",
    "descriptionSource": "https://www.bbt-automotive.com/wp-content/uploads/2024/09/Katalog_Zuendspulen.pdf#page=8",
-   "descriptionCheckedOn": "2026-12-17"
+   "descriptionCheckedOn": "2026-12-17",
+   "archivedPhotos": [
+    "assets/cnce/audi-cnce-2-0.webp",
+    "assets/cnce/audi-cnce-kanaly-gbts.webp",
+    "assets/cnce/audi-cnce-klapannaya-kryshka.webp"
+   ]
   },
   {
    "id": "DVS-CHEVROLET-F18D4",
@@ -117711,7 +118049,7 @@
    "code": "F18D4",
    "models": "Chevrolet Cruze J300, Cruze J305, Cruze J308, Orlando J309, Tracker, Trax; Daewoo Lacetti Premiere J300; Holden Cruze JH, Trax TJ",
    "volume": "1.8 л ECOTEC 16V",
-   "price": null,
+   "price": 89500,
    "status": "В наличии",
    "thumbnail": "assets/f18d4/chevrolet-f18d4-1-8.webp",
    "photos": [
@@ -117725,12 +118063,17 @@
     "assets/f18d4/chevrolet-f18d4-svechnye-kolodtsy.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
+   "origin": "Южная Корея",
    "warehouse": "Москва",
    "mileage": "66 900 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "compression": [
+    "13.7",
+    "13.8",
+    "13.7",
+    "13.7"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -120995,7 +121338,7 @@
    "metaDescription": "Двигатель Toyota 2JZ-GE 3,0 л для Aristo, Crown Majesta и Supra. Применяемость по кузовам и проверка версии двигателя перед заказом.",
    "models": "Aristo S140, Crown Majesta S140, Crown Majesta S150, Supra A80",
    "volume": "3,0 л, 2 997 см³",
-   "price": null,
+   "price": 163000,
    "status": "В наличии",
    "thumbnail": "assets/2jzge/toyota-2jzge-3-0.webp",
    "photos": [
@@ -121009,12 +121352,19 @@
     "assets/2jzge/toyota-2jzge-ebu.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "origin": "Япония",
+   "warehouse": "Владивосток",
+   "mileage": "108 000 км",
+   "compression": [
+    "13.1",
+    "13.4",
+    "13.1",
+    "13.2",
+    "13.4",
+    "13.1"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -121073,7 +121423,7 @@
    "metaDescription": "Двигатель Toyota 3ZR-FE 2,0 л для Noah и Voxy R70. Проверка применяемости по номеру кузова и маркировке двигателя.",
    "models": "Noah R70, Voxy R70",
    "volume": "2,0 л, 1 986 см³",
-   "price": null,
+   "price": 168000,
    "status": "В наличии",
    "thumbnail": "assets/3zrfe/toyota-3zrfe-2-0.webp",
    "photos": [
@@ -121089,12 +121439,17 @@
     "assets/3zrfe/toyota-3zrfe-shkiv.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "origin": "Япония",
+   "warehouse": "Владивосток",
+   "mileage": "64 800 км",
+   "compression": [
+    "13.7",
+    "13.4",
+    "13.4",
+    "13.5"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -121202,7 +121557,7 @@
    "metaDescription": "Двигатель SsangYong D22DTR 2,2 л. Фотографии маркировки, турбокомпрессора и топливного насоса. Применяемость для Rexton и Rexton Sports, подбор по VIN.",
    "models": "Rexton Y400, Rexton Sports Q200",
    "volume": "2,2 л, 2 157 см³",
-   "price": null,
+   "price": 248000,
    "status": "В наличии",
    "thumbnail": "assets/d22dtr/ssangyong-d22dtr-2-2.webp",
    "photos": [
@@ -121232,12 +121587,17 @@
     "assets/d22dtr/ssangyong-d22dtr-rampa.webp"
    ],
    "fuel": "Дизель",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "origin": "Япония",
+   "warehouse": "Москва / Владивосток",
+   "mileage": "81 600 км",
+   "compression": [
+    "24.7",
+    "24.5",
+    "24.7",
+    "24.5"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС без навесного оборудования / ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
@@ -121287,7 +121647,7 @@
    "metaDescription": "Бензиновый двигатель 955A2.000 1,4 л Turbo MultiAir. Фото мотора и маркировки ЭБУ, применяемость для Fiat Punto 199 и Alfa Romeo MiTo 955, подбор по VIN.",
    "models": "Fiat Punto 199, Alfa Romeo MiTo 955",
    "volume": "1,4 л Turbo MultiAir, 1 368 см³",
-   "price": null,
+   "price": 93000,
    "status": "В наличии",
    "thumbnail": "assets/955a2000/fiat-955a2000-1-4.webp",
    "photos": [
@@ -121298,12 +121658,17 @@
     "assets/955a2000/fiat-955a2000-ebu.webp"
    ],
    "fuel": "Бензин",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
+   "origin": "Австралия",
+   "warehouse": "Минск",
+   "mileage": "78 400 км",
+   "compression": [
+    "13.4",
+    "13.5",
+    "13.3",
+    "13.4"
+   ],
+   "endoscopy": "Четкий заводской хон во всех цилиндрах, задиры и натиры отсутствуют.",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {

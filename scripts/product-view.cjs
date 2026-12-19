@@ -41,7 +41,9 @@ function specs(e, esc) {
     'Компрессия': electric ? '' : e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
     'Эндоскопия': electric ? '' : e.endoscopy,
     'Комплектация': electric ? '' : e.completeness?.trim() || 'ДВС с навесным оборудованием / ДВС без навесного оборудования',
-    'Документы и гарантия': e.docs || (e.hasOffer ? 'Уточните документы и срок гарантии до заказа' : '')
+    'Документы и гарантия': electric
+      ? e.docs || (e.hasOffer ? 'Уточните документы и срок гарантии до заказа' : '')
+      : e.docs?.trim() || 'ГТД, гарантия 30 дней'
   }
   const details = Object.entries(specs).filter(([,v]) => v)
     .map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')

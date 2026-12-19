@@ -43,9 +43,13 @@ function checkProduct(path,url,html,product,trail){
  if(item.type==='engine'){
   const specs=html.match(/<h2>Характеристики и проверка<\/h2><dl>([\s\S]*?)<\/dl>/)?.[1]
   assert(specs,path)
+  const docs=[...specs.matchAll(/<dt>Документы и гарантия<\/dt><dd>([^<]*)<\/dd>/g)].map(m=>m[1])
   if(item.fuel==='Электричество'||item.fuelCell){
    assert(!specs.includes('<dt>Комплектация</dt>'),path)
+   const value=item.docs || (require('./consolidate.cjs').hasOffer(item) ? 'Уточните документы и срок гарантии до заказа' : '')
+   assert.deepEqual(docs,value?[esc(value)]:[],path)
   }else{
+   assert.deepEqual(docs,['ГТД, гарантия 30 дней'],path)
    const values=[...specs.matchAll(/<dt>Комплектация<\/dt><dd>([^<]*)<\/dd>/g)].map(m=>m[1])
    assert.deepEqual(values,[esc(item.completeness?.trim() || 'ДВС с навесным оборудованием / ДВС без навесного оборудования')],path)
   }

@@ -53,7 +53,8 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   descriptions.add(p.description)
   assert(html.includes('</figure></div><section class="product-spec product-description">'), page)
   assert(html.includes('<p>'+esc(p.description)+'</p>'), page)
-  const warranty = gear ? ['Гарантия',db.transmissionWarranty] : ['Документы и гарантия',p.docs]
+  const ice = !gear && p.fuel !== 'Электричество' && !p.fuelCell
+  const warranty = gear ? ['Гарантия',db.transmissionWarranty] : ['Документы и гарантия',ice ? 'ГТД, гарантия 30 дней' : p.docs]
   // A gallery alone says nothing about availability or the mileage of a unit.
   const offer = hasOffer(p)
   const pending = !gear && offer && !p.stockItem && !p.price

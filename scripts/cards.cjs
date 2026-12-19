@@ -11,8 +11,8 @@ function build(esc,items){
  const gallery=photosFor(e)
  // Only explicit offer model lists restrict stock matches. Never parse a reference summary as one.
  const offerModels=e.stockItem?e.models:''
- // Text-only listings share one HTML template. JSON carries the varying fields.
- const tile=!gear&&!gallery.length&&hasOffer(e)?[e.brand,e.models,e.volume,e.origin,e.compression?.length?e.compression.join(' / ')+' бар':'',e.warehouse]:undefined
+ // Model labels already come from indexModels. Keep only the other tile fields here.
+ const tile=!gear&&!gallery.length&&hasOffer(e)?[e.brand,e.volume,e.origin,e.compression?.length?e.compression.join(' / ')+' бар':'',e.warehouse]:undefined
  return {...e,gallery,tile,hasOffer:hasOffer(e),offerModels,makes,files,url}
  })
  const stock=products.filter(e=>e.hasOffer)

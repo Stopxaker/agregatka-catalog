@@ -43,11 +43,10 @@ for(const r of rows){
 }
 const {stock,products,byUrl,templates}=require('./cards.cjs')(esc,items)
 // Reference-only hits link to the compatibility section, not the offer.
-const reviewRows=new Set(items.flatMap(e=>e.fitments.filter(r=>r.sourceScope==='review'&&e.hasOffer).map(r=>[r.brand,r.model,e.url].join('|'))))
-const searchRows=rows.map(r=>{
+const searchRows=rows.map((r,i)=>{
  const item=byUrl.get(r[4])
  const approved=item.offerMake===r[0]&&item.offerApplications?.includes(r[1])
- const reference=reviewRows.has([r[0],r[1],r[4]].join('|')) || (item.offerModels&&!approved) || (item.hasOffer && item.offerMake && item.offerMake!==r[0] && !item.additionalOfferMakes?.includes(r[0]))
+ const reference=(item.hasOffer && applications[i].sourceScope==='review') || (item.offerModels&&!approved) || (item.hasOffer && item.offerMake && item.offerMake!==r[0] && !item.additionalOfferMakes?.includes(r[0]))
  return reference ? [...r.slice(0,4),r[4]+'#fit-title'] : r
 })
 const fitments=require('./fitments.cjs')(rows,stock)

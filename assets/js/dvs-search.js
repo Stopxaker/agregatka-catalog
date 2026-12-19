@@ -550,7 +550,7 @@ function renderCards(grid,index){
   pick('.motor-id').textContent='Арт. '+sku
   pick('.motor-state').textContent=r.status
   if(r.status==='В наличии')pick('.motor-state').classList.add('ready')
-  const [make,,volume,origin,compression,warehouse]=compact
+  const [make,volume,origin,compression,warehouse]=compact
   pick('.make').textContent=make
   pick('.motor-location').textContent=warehouse||'Склад уточняется'
   pick('strong').textContent=r.price>0?r.price.toLocaleString('ru')+' ₽':'Цена по запросу'
@@ -581,7 +581,7 @@ function renderCards(grid,index){
   const sourceName=owner.offerMake||owner.tile?.[0]||owner.displayName
   card.querySelector('.motor-state').textContent='Проверить по VIN'
   const note=card.querySelector('.motor-location')
-  const place=owner.tile?.[5]||note.textContent?.replace(/^Склад предложения · /,'')
+  const place=owner.tile?.[4]||note.textContent?.replace(/^Склад предложения · /,'')
   note.textContent=['Предложение '+sku,sourceName,owner.status,place!=='Склад уточняется'?place:''].filter(Boolean).join(' · ')
   title.textContent='Подбор '+r[2]+' для '+[...r.makes].map(labelMake).join(' / ')
   card.querySelector('strong').textContent='Совместимость по VIN'

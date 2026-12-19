@@ -48,7 +48,7 @@ for(const html of [cat,read('index.html')]){
   if(e.tile){
    const p=byId.get(e.id)
    assert(!html.includes('id="item-'+e.id+'"'))
-   assert.deepEqual(e.tile,[p.brand,p.models,p.volume,p.origin,p.compression?.length?p.compression.join(' / ')+' бар':'',p.warehouse])
+   assert.deepEqual(e.tile,[p.brand,p.volume,p.origin,p.compression?.length?p.compression.join(' / ')+' бар':'',p.warehouse])
    for(const k of ['price','mileage','status','url','code'])assert.equal(e[k],p[k],e.id+' '+k)
    continue
   }
@@ -206,12 +206,13 @@ for(const html of [cat,read('index.html')]){
  for(const [query,target] of [
   ['PT204','land-rover-pt204.html'],['Evoque L551 AJ200P','land-rover-pt204.html'],
   ['Jaguar XF Sportbrake AJ20P4','land-rover-pt204.html'],['Defender Ingenium 1997','land-rover-pt204.html'],
-  ['Jaguar XE 204PT','dv-204pt.html#fit-title'],['Discovery Sport GTDi','dv-204pt.html#fit-title']
+  ['Jaguar XE 204PT','dv-204pt.html#fit-title'],['Discovery Sport GTDi','dv-204pt.html#fit-title'],
+  ['BME','vw-bme.html'],['A18XER','opel-a18xer.html'],['Opel Astra J A18XER','opel-a18xer.html#fit-title']
  ]){
   els.resetDvs.onclick()
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
   assert.equal(els.dvsGrid.cards[0]['h3 a'].href,els.dvsGrid.dataset.prefix+target,query)
-  els.scope.value='stock';els.scope.onchange();count(0)
+  els.scope.value='stock';els.scope.onchange();count(target.endsWith('#fit-title')?0:1)
  }
  for(const query of ['204PT Ingenium','PT204 GTDi','L551 204PT','Velar 204PT','XJ PT204','Freelander PT204']){
   els.resetDvs.onclick()

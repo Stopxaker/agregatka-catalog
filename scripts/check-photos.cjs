@@ -63,7 +63,8 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
     if (!value && pending && label === 'Склад') expectedValue = 'Уточните склад перед заказом'
     if (!value && pending && label === 'Документы и гарантия') expectedValue = 'Уточните документы и срок гарантии до заказа'
     if (!expectedValue) {
-      assert(!offer, page+' missing '+label)
+      // An in-stock engine can have photos before its mileage is supplied.
+      assert(!offer || (pending && label === 'Пробег'), page+' missing '+label)
       assert(!html.includes('<dt>'+label+'</dt>'), page+' '+label)
     } else {
       assert(html.includes('<dt>'+label+'</dt><dd>'+esc(expectedValue)+'</dd>'),page+' '+label)

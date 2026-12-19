@@ -251,10 +251,17 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
   const page=window.dvsProducts.find(p=>p.id===sku).url
   assert.deepEqual([...new Set(find(sku.toLowerCase()).map(r=>r[4]))],[page])
  }
- for(const name of ['DVS-NISSAN-YD22DDT','YD22DDT','Ниссан Альмера YD22DDT'])
-  assert.deepEqual([...new Set(find(name).map(r=>r[2]))],['YD22DDT'],name)
- assert(find('YD22DDT').length)
- assert(find('YD22DDTi').some(r=>r[2]==='YD22DDTi'))
+ // A retired SKU must not match the longer YD22DDTi SKU by prefix.
+ const removed='nissan-yd22ddt.html'
+ assert(!window.dvsProducts.some(p=>p.url===removed||p.sku==='DVS-NISSAN-YD22DDT'))
+ assert(!read('sitemap.xml').includes('/'+removed+'</loc>'))
+ assert(read('dvigateli/'+removed).includes('content="0;url=marka-nissan.html"'))
+ for(const name of ['Ниссан Альмера YD22DDT','DVS-NISSAN-YD22DDT','YD22DDT']){
+  assert.deepEqual(find(name),[],name)
+  assert.deepEqual([...new Set(find(name+'i').map(r=>r[2]))],['YD22DDTi'],name+'i')
+ }
+ assert.deepEqual(find('','Nissan','','YD22DDT'),[])
+ assert(find('','Nissan','','YD22DDTi').some(r=>r[2]==='YD22DDTi'))
  for(const q of ['Ariya EM57','Leaf ZE0','Leaf E12 EM57','Note E13 EM57','Townstar JE0','Serena C28 HR12DE'])
   assert(!find(q,'Nissan').length,q)
  for(const [label,model] of [['Frontier D40','Navara / Frontier'],['Tiida C11','Tiida / Versa'],['Pulsar C13','Almera / Pulsar']])

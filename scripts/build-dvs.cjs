@@ -203,7 +203,7 @@ save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
 console.log(rows.length,groups.size)
 
 // Keep old bookmarks useful when a retired listing has no direct replacement.
-for(const [retired,make] of [['audi-cjek.html','Audi'],['hyundai-hyundai-fcev.html','Hyundai']]){
+for(const [retired,make] of [['audi-cjek.html','Audi'],['hyundai-hyundai-fcev.html','Hyundai'],['nissan-yd22ddt.html','Nissan']]){
  if(!byUrl.has(retired)&&!redirects.has(retired))redirects.set(retired,brandFile(make))
 }
 const rules=['/','/dvigateli/','/kpp/'].map(path=>path+'index.html '+path+' 301')

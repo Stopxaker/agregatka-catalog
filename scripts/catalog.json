@@ -68635,51 +68635,6 @@
    "offerMake": "Nissan"
   },
   {
-   "id": "DVS-NISSAN-YD22DDT",
-   "type": "engine",
-   "stockItem": false,
-   "url": "nissan-yd22ddt.html",
-   "brand": "Nissan",
-   "code": "YD22DDT",
-   "models": "Almera N16, Almera Tino V10",
-   "volume": "2,2 л Di, турбодизель",
-   "price": null,
-   "status": "В наличии",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "Дизель",
-   "origin": "",
-   "warehouse": "",
-   "mileage": "68 000 км",
-   "compression": [],
-   "endoscopy": "",
-   "completeness": "",
-   "docs": "ГТД, гарантия 30 дней",
-   "fitments": [
-    {
-     "brand": "Nissan",
-     "model": "Almera N16",
-     "code": "YD22DDT",
-     "spec": "2,2 л Di, уточнить мощность и насос",
-     "url": "nissan-yd22ddt.html",
-     "index": 2299,
-     "source": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/w920/48_mann-filter.html"
-    },
-    {
-     "brand": "Nissan",
-     "model": "Almera Tino V10",
-     "code": "YD22DDT",
-     "spec": "2,2 л Di, минивэн",
-     "url": "nissan-yd22ddt.html",
-     "index": 4485,
-     "source": "https://www.drom.ru/catalog/nissan/engine/yd22ddt/"
-    }
-   ],
-   "description": "Дизель Nissan YD22DDT применялся на Almera N16 и Almera Tino V10. В каталогах для объёма 2,2 л встречаются близкие индексы с разной топливной аппаратурой. Перед заказом сверим мощность в кВт, номер ТНВД и год выпуска по VIN.",
-   "descriptionSource": "https://www.drom.ru/catalog/nissan/engine/yd22ddt/",
-   "descriptionCheckedOn": "2026-12-17"
-  },
-  {
    "id": "DVS-NISSAN-YD22DDTI",
    "type": "engine",
    "stockItem": true,
@@ -68752,7 +68707,8 @@
    "descriptionSource": "https://www.drom.ru/catalog/nissan/engine/yd22ddti/",
    "descriptionCheckedOn": "2026-12-17",
    "searchExclusions": [
-    "YD22DDT"
+    "YD22DDT",
+    "DVS-NISSAN-YD22DDT"
    ]
   },
   {

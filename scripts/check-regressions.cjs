@@ -86,8 +86,17 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
   ['Тойота Рав4 XA40 гибрид','2AR-FXE'],['Тойота Приус ZVW60','2ZR-FXE'],['Лексус NX 300h','2AR-FXE'],
   ['Landy ZWR90C','2ZR-FXE'],['C-HR MAXH21','M20A-FXS (PHEV)'],['C-HR ZYX20','2ZR-FXE'],
   ['Солтерра YEAM15X','1YM'],['bZ4X XEAM10','1XM'],['Ленд Крузер Прадо J150 2.8','1GD-FTV'],
-  ['Toyota Supra 3.0','B58B30'],['Subaru BRZ ZC6','4U-GSE'],['Subaru BRZ ZD8','FA24']
+  ['Toyota Supra A90 3.0','B58B30'],['Toyota Supra A80 3.0','2JZ-GE'],
+  ['Subaru BRZ ZC6','4U-GSE'],['Subaru BRZ ZD8','FA24']
  ])assert.deepEqual([...new Set(find(q).map(r=>r[2]))],[code],q)
+ assert.deepEqual(new Set(find('Toyota Supra 3.0').map(r=>r[2])),new Set(['B58B30','2JZ-GE']))
+ for(const [query,target] of [
+  ['2JZGE','toyota-2jz-ge.html'],['3ZRFE','toyota-3zr-fe.html'],['4A91','dvs-4a91.html'],
+  ['4G93','mitsubishi-4g93.html'],['4g93 ТНВД MD367149','mitsubishi-4g93.html'],['BME','vw-bme.html'],['D22DTR','ssangyong-d22dtr.html'],
+  ['K24A','honda-k24a.html'],['ZFA 955A2.000','fiat-955a2-000.html'],['955A2000','fiat-955a2-000.html']
+ ])assert.deepEqual(urls(query),[target],query)
+ assert.equal(urls('K20A')[0],'honda-k20a.html')
+ assert.deepEqual(urls('K20A2'),['honda-k20a2.html'])
  const guide=read('spravochnik/150.html')
  for(const [model,url] of [['Aygo X',page],['GR Supra','dvs-b48b20.html'],['GR 86','toyota-fa24.html'],['GT 86','toyota-4u-gse.html'],['Land Cruiser / Prado','toyota-1gd-ftv.html']]){
   const section=guide.split('>'+model+'</summary>')[1]?.split('<details')[0]

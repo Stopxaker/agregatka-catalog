@@ -44535,9 +44535,19 @@
    "volume": "2.0L i-VTEC",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/k20a/honda-k20a-2-0.webp",
+   "photos": [
+    "assets/k20a/honda-k20a-privod.webp",
+    "assets/k20a/honda-k20a-vpusk.webp",
+    "assets/k20a/honda-k20a-kpp.webp",
+    "assets/k20a/honda-k20a-vypusk.webp",
+    "assets/k20a/honda-k20a-ivtec.webp",
+    "assets/k20a/honda-k20a-gorlovina.webp",
+    "assets/k20a/honda-k20a-nomer.webp",
+    "assets/k20a/honda-k20a-ebu.webp",
+    "assets/k20a/honda-k20a-provodka.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -44581,7 +44591,9 @@
     }
    ],
    "description": "K20A (2.0L i-VTEC) — двигатель для Honda Accord CL, Honda CR-V RD, Honda FR-V BE. Для подбора укажите год выпуска, VIN или номер кузова. Перед заказом сверим крепления, разъёмы и навесное оборудование.",
-   "descriptionBasis": "catalog-specs"
+   "descriptionBasis": "catalog-specs",
+   "displayName": "Двигатель Honda K20A 2,0 л",
+   "metaDescription": "Двигатель Honda K20A 2,0 л i-VTEC. Фотографии маркировки на блоке и ЭБУ, применяемость по поколениям автомобилей и подбор по VIN или номеру кузова."
   },
   {
    "id": "DVS-HONDA-K24A",
@@ -44594,9 +44606,20 @@
    "volume": "2.4L i-VTEC",
    "price": null,
    "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
-   "fuel": "",
+   "thumbnail": "assets/k24a/honda-k24a-2-4.webp",
+   "photos": [
+    "assets/k24a/honda-k24a-privod.webp",
+    "assets/k24a/honda-k24a-vpusk.webp",
+    "assets/k24a/honda-k24a-ebu.webp",
+    "assets/k24a/honda-k24a-nomer.webp",
+    "assets/k24a/honda-k24a-privodnoy-disk.webp",
+    "assets/k24a/honda-k24a-drossel.webp",
+    "assets/k24a/honda-k24a-vypusk.webp",
+    "assets/k24a/honda-k24a-ivtec.webp",
+    "assets/k24a/honda-k24a-gorlovina.webp",
+    "assets/k24a/honda-k24a-shchup.webp"
+   ],
+   "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
    "mileage": "",
@@ -44651,7 +44674,9 @@
     }
    ],
    "description": "K24A (2.4L i-VTEC) — двигатель для Honda Accord CL, Honda Accord CU, Honda CR-V RE, Honda CR-V RM. Для подбора укажите год выпуска, VIN или номер кузова. Перед заказом сверим крепления, разъёмы и навесное оборудование.",
-   "descriptionBasis": "catalog-specs"
+   "descriptionBasis": "catalog-specs",
+   "displayName": "Двигатель Honda K24A 2,4 л",
+   "metaDescription": "Двигатель Honda K24A 2,4 л i-VTEC. Фотографии маркировки на блоке и ЭБУ, применяемость по поколениям автомобилей и подбор по VIN или номеру кузова."
   },
   {
    "id": "DVS-HONDA-N22A",
@@ -64848,8 +64873,14 @@
    "volume": "1,8 л, 1 834 см³",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/4g93/mitsubishi-4g93-1-8.webp",
+   "photos": [
+    "assets/4g93/mitsubishi-4g93-vypusk.webp",
+    "assets/4g93/mitsubishi-4g93-vpusk.webp",
+    "assets/4g93/mitsubishi-4g93-sverhu.webp",
+    "assets/4g93/mitsubishi-4g93-gorlovina.webp",
+    "assets/4g93/mitsubishi-4g93-privod.webp"
+   ],
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
@@ -65098,7 +65129,10 @@
    "description": "Mitsubishi 4G93 — 1,8 л, 1 834 см³. У 4G93 были версии с распределённым и непосредственным впрыском. Для Carisma или Space Star с обозначением GDI уточните номер топливного насоса высокого давления. Для Pajero iO и Pinin дополнительно сверим расположение опор и поддон.",
    "descriptionSource": "https://otoba.ru/dvigatel/mitsubishi/4g93.html",
    "displayName": "Двигатель Mitsubishi 4G93 1,8 л",
-   "offerMake": "Mitsubishi"
+   "offerMake": "Mitsubishi",
+   "searchAliases": [
+    "ТНВД MD367149"
+   ]
   },
   {
    "id": "DVS-MITSUBISHI-F9Q",
@@ -65158,8 +65192,14 @@
    "volume": "1,5 л MIVEC, 1 499 см³",
    "price": null,
    "status": "В наличии",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/4a91/mitsubishi-4a91-1-5.webp",
+   "photos": [
+    "assets/4a91/mitsubishi-4a91-markirovka.webp",
+    "assets/4a91/mitsubishi-4a91-vpusk.webp",
+    "assets/4a91/mitsubishi-4a91-teploekran.webp",
+    "assets/4a91/mitsubishi-4a91-sverhu.webp",
+    "assets/4a91/mitsubishi-4a91-gorlovina.webp"
+   ],
    "fuel": "Бензин",
    "origin": "",
    "warehouse": "",
@@ -120987,6 +121027,363 @@
      "axis": "FWD"
     }
    ]
+  },
+  {
+   "id": "DVS-TOYOTA-2JZ-GE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "toyota-2jz-ge.html",
+   "brand": "Toyota",
+   "code": "2JZ-GE",
+   "displayName": "Двигатель Toyota 2JZ-GE 3,0 л",
+   "metaDescription": "Двигатель Toyota 2JZ-GE 3,0 л для Aristo, Crown Majesta и Supra. Применяемость по кузовам и проверка версии двигателя перед заказом.",
+   "models": "Aristo S140, Crown Majesta S140, Crown Majesta S150, Supra A80",
+   "volume": "3,0 л, 2 997 см³",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/2jzge/toyota-2jzge-3-0.webp",
+   "photos": [
+    "assets/2jzge/toyota-2jzge-ventilyator.webp",
+    "assets/2jzge/toyota-2jzge-vpusknoy-kollektor.webp",
+    "assets/2jzge/toyota-2jzge-kryshka.webp",
+    "assets/2jzge/toyota-2jzge-vypusk.webp",
+    "assets/2jzge/toyota-2jzge-zaslonka.webp",
+    "assets/2jzge/toyota-2jzge-etcs.webp",
+    "assets/2jzge/toyota-2jzge-flanets.webp",
+    "assets/2jzge/toyota-2jzge-ebu.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Aristo S140",
+     "code": "2JZ-GE",
+     "spec": "3,0 л, JZS147, 3.0Q",
+     "url": "toyota-2jz-ge.html",
+     "index": 6357,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60000091/index.html",
+     "sourceCheckedOn": "2026-12-19"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Crown Majesta S140",
+     "code": "2JZ-GE",
+     "spec": "3,0 л, JZS149",
+     "url": "toyota-2jz-ge.html",
+     "index": 6358,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60005492B/index.html",
+     "sourceCheckedOn": "2026-12-19"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Crown Majesta S150",
+     "code": "2JZ-GE",
+     "spec": "3,0 л, JZS155, VVT-i",
+     "url": "toyota-2jz-ge.html",
+     "index": 6359,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60005600/",
+     "sourceCheckedOn": "2026-12-19"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Supra A80",
+     "code": "2JZ-GE",
+     "spec": "3,0 л, JZA80, без наддува",
+     "url": "toyota-2jz-ge.html",
+     "index": 6360,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60006850/index.html",
+     "sourceCheckedOn": "2026-12-19"
+    }
+   ],
+   "description": "Toyota 2JZ-GE — атмосферная рядная шестёрка объёмом 2 997 см³. На Aristo JZS147 и Supra JZA80 встречалась также турбированная версия 2JZ-GTE. Для подбора 2JZ-GE сверим маркировку, номер кузова и наличие системы VVT-i.",
+   "descriptionSource": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60000091/index.html",
+   "descriptionCheckedOn": "2026-12-19"
+  },
+  {
+   "id": "DVS-TOYOTA-3ZR-FE",
+   "type": "engine",
+   "stockItem": false,
+   "url": "toyota-3zr-fe.html",
+   "brand": "Toyota",
+   "code": "3ZR-FE",
+   "displayName": "Двигатель Toyota 3ZR-FE 2,0 л",
+   "metaDescription": "Двигатель Toyota 3ZR-FE 2,0 л для Noah и Voxy R70. Проверка применяемости по номеру кузова и маркировке двигателя.",
+   "models": "Noah R70, Voxy R70",
+   "volume": "2,0 л, 1 986 см³",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/3zrfe/toyota-3zrfe-2-0.webp",
+   "photos": [
+    "assets/3zrfe/toyota-3zrfe-privod.webp",
+    "assets/3zrfe/toyota-3zrfe-klapannaya-kryshka.webp",
+    "assets/3zrfe/toyota-3zrfe-gorlovina.webp",
+    "assets/3zrfe/toyota-3zrfe-vpusk.webp",
+    "assets/3zrfe/toyota-3zrfe-ebu.webp",
+    "assets/3zrfe/toyota-3zrfe-privodnoy-disk.webp",
+    "assets/3zrfe/toyota-3zrfe-drossel.webp",
+    "assets/3zrfe/toyota-3zrfe-sverhu.webp",
+    "assets/3zrfe/toyota-3zrfe-vypusk.webp",
+    "assets/3zrfe/toyota-3zrfe-shkiv.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Toyota",
+     "model": "Noah R70",
+     "code": "3ZR-FE",
+     "spec": "2,0 л, ZRR70G, Япония",
+     "url": "toyota-3zr-fe.html",
+     "index": 6361,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60009041/index.html",
+     "sourceCheckedOn": "2026-12-19"
+    },
+    {
+     "brand": "Toyota",
+     "model": "Voxy R70",
+     "code": "3ZR-FE",
+     "spec": "2,0 л, ZRR70G, Япония",
+     "url": "toyota-3zr-fe.html",
+     "index": 6362,
+     "source": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60009785/index.html",
+     "sourceCheckedOn": "2026-12-19"
+    }
+   ],
+   "description": "Toyota 3ZR-FE — рядный четырёхцилиндровый бензиновый двигатель объёмом 1 986 см³. На Noah и Voxy поколения R70 встречается и 3ZR-FAE с системой Valvematic. Для точного подбора укажите номер кузова и полную маркировку двигателя.",
+   "descriptionSource": "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60009041/index.html",
+   "descriptionCheckedOn": "2026-12-19"
+  },
+  {
+   "id": "DVS-VW-BME",
+   "type": "engine",
+   "stockItem": false,
+   "url": "vw-bme.html",
+   "brand": "VW / Skoda / Seat",
+   "code": "BME",
+   "displayName": "Двигатель Volkswagen BME 1,2 л",
+   "metaDescription": "Бензиновый двигатель BME 1,2 л для Volkswagen Polo IV, Skoda Fabia, Seat Ibiza и Cordoba. Сверка маркировки и применяемости по VIN.",
+   "models": "Volkswagen Polo IV (9N), Skoda Fabia 6Y, Seat Ibiza 6L, Cordoba 6L",
+   "volume": "1,2 л, 1 198 см³, 47 кВт",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/bme/volkswagen-bme-1-2.webp",
+   "photos": [
+    "assets/bme/volkswagen-bme-kryshka.webp",
+    "assets/bme/volkswagen-bme-shkivy.webp",
+    "assets/bme/volkswagen-bme-trubki.webp",
+    "assets/bme/volkswagen-bme-katushki.webp",
+    "assets/bme/volkswagen-bme-vypusk.webp",
+    "assets/bme/volkswagen-bme-vpusk.webp",
+    "assets/bme/volkswagen-bme-provodka.webp",
+    "assets/bme/volkswagen-bme-poddon.webp",
+    "assets/bme/volkswagen-bme-flanets.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "VW",
+     "model": "Polo IV (9N)",
+     "code": "BME",
+     "spec": "1,2 л, 12V, 47 кВт",
+     "url": "vw-bme.html",
+     "index": 6363,
+     "source": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/hu710x_mann-filter.html",
+     "sourceCheckedOn": "2026-12-19"
+    },
+    {
+     "brand": "Skoda",
+     "model": "Fabia 6Y",
+     "code": "BME",
+     "spec": "1,2 л, 47 кВт",
+     "url": "vw-bme.html",
+     "index": 6364,
+     "source": "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/automotiveaftermarket/catalogs/download_5/schaeffler-aftermarket-catalog-ina-pc-valve-train-2012-2013.pdf#page=139",
+     "sourceCheckedOn": "2026-12-19"
+    },
+    {
+     "brand": "Seat",
+     "model": "Ibiza 6L",
+     "code": "BME",
+     "spec": "1,2 л, 12V, 47 кВт, 6L1",
+     "url": "vw-bme.html",
+     "index": 6365,
+     "source": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/hu710x_mann-filter.html",
+     "sourceCheckedOn": "2026-12-19"
+    },
+    {
+     "brand": "Seat",
+     "model": "Cordoba 6L",
+     "code": "BME",
+     "spec": "1,2 л, 12V, 47 кВт, 6L2",
+     "url": "vw-bme.html",
+     "index": 6366,
+     "source": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/hu710x_mann-filter.html",
+     "sourceCheckedOn": "2026-12-19"
+    }
+   ],
+   "description": "BME — бензиновый двигатель объёмом 1 198 см³ и мощностью 47 кВт. Для тех же моделей в каталогах встречается обозначение AZQ. Перед заказом сверим код двигателя и VIN автомобиля.",
+   "descriptionSource": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/hu710x_mann-filter.html",
+   "descriptionCheckedOn": "2026-12-19"
+  },
+  {
+   "id": "DVS-SSANGYONG-D22DTR",
+   "type": "engine",
+   "stockItem": false,
+   "url": "ssangyong-d22dtr.html",
+   "brand": "SsangYong",
+   "code": "D22DTR",
+   "displayName": "Двигатель SsangYong D22DTR 2,2 л",
+   "metaDescription": "Двигатель SsangYong D22DTR 2,2 л. Фотографии маркировки, турбокомпрессора и топливного насоса. Применяемость для Rexton и Rexton Sports, подбор по VIN.",
+   "models": "Rexton Y400, Rexton Sports Q200",
+   "volume": "2,2 л, 2 157 см³",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/d22dtr/ssangyong-d22dtr-2-2.webp",
+   "photos": [
+    "assets/d22dtr/ssangyong-d22dtr-privod.webp",
+    "assets/d22dtr/ssangyong-d22dtr-vpusk.webp",
+    "assets/d22dtr/ssangyong-d22dtr-privodnoy-disk.webp",
+    "assets/d22dtr/ssangyong-d22dtr-vypusk.webp",
+    "assets/d22dtr/ssangyong-d22dtr-sverhu.webp",
+    "assets/d22dtr/ssangyong-d22dtr-zaslonka.webp",
+    "assets/d22dtr/ssangyong-d22dtr-etiketka.webp",
+    "assets/d22dtr/ssangyong-d22dtr-datchik.webp",
+    "assets/d22dtr/ssangyong-d22dtr-ebu.webp",
+    "assets/d22dtr/ssangyong-d22dtr-razem.webp",
+    "assets/d22dtr/ssangyong-d22dtr-tyaga.webp",
+    "assets/d22dtr/ssangyong-d22dtr-nasos.webp",
+    "assets/d22dtr/ssangyong-d22dtr-nasos-etiketka.webp",
+    "assets/d22dtr/ssangyong-d22dtr-turbina-vypusk.webp",
+    "assets/d22dtr/ssangyong-d22dtr-turbokompressor.webp",
+    "assets/d22dtr/ssangyong-d22dtr-turbina-tablichka.webp",
+    "assets/d22dtr/ssangyong-d22dtr-krylchatka.webp",
+    "assets/d22dtr/ssangyong-d22dtr-aktuator.webp",
+    "assets/d22dtr/ssangyong-d22dtr-shkiv.webp",
+    "assets/d22dtr/ssangyong-d22dtr-shchup.webp",
+    "assets/d22dtr/ssangyong-d22dtr-gorlovina.webp",
+    "assets/d22dtr/ssangyong-d22dtr-markirovka.webp",
+    "assets/d22dtr/ssangyong-d22dtr-r-sports.webp",
+    "assets/d22dtr/ssangyong-d22dtr-rampa.webp"
+   ],
+   "fuel": "Дизель",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "SsangYong",
+     "model": "Rexton Y400",
+     "code": "D22DTR",
+     "spec": "2,2 л Xdi, 133 кВт (181 л. с.), 4WD",
+     "url": "ssangyong-d22dtr.html",
+     "index": 6367,
+     "source": "https://www.valeoservice.com/en-com/techassist/vehicle/P-128946?country=FR",
+     "sourceCheckedOn": "2026-12-19"
+    },
+    {
+     "brand": "SsangYong",
+     "model": "Rexton Sports Q200",
+     "code": "D22DTR",
+     "spec": "2,2 л, пикап",
+     "url": "ssangyong-d22dtr.html",
+     "index": 6368,
+     "source": "https://jikiu.jp/catalogue/application?body%5B%5D=Q200+-+PICK+UP&brand_id=84&eng_no%5B%5D=D22DTR&engine%5B%5D=2200&model_id%5B%5D=22740&product_id=771877",
+     "sourceCheckedOn": "2026-12-19"
+    }
+   ],
+   "description": "SsangYong D22DTR — дизель объёмом 2 157 см³. На наклейках двигателя в галерее видны обозначения D22U-272 и R-SPORTS. Для подбора сверим номер двигателя, разъёмы и исполнение турбокомпрессора по VIN.",
+   "descriptionSource": "https://www.valeoservice.com/en-com/techassist/vehicle/P-128946?country=FR",
+   "descriptionCheckedOn": "2026-12-19",
+   "searchAliases": [
+    "СсангЙонг",
+    "СсангЙон",
+    "Саньенг",
+    "Рекстон",
+    "D22U-272"
+   ]
+  },
+  {
+   "id": "DVS-FIAT-955A2-000",
+   "type": "engine",
+   "stockItem": false,
+   "url": "fiat-955a2-000.html",
+   "brand": "Fiat / Alfa Romeo",
+   "code": "955A2.000",
+   "displayName": "Двигатель Fiat 955A2.000 1,4 л",
+   "searchAliases": [
+    "955A2000",
+    "ZFA 955A2.000"
+   ],
+   "metaDescription": "Бензиновый двигатель 955A2.000 1,4 л Turbo MultiAir. Фото мотора и маркировки ЭБУ, применяемость для Fiat Punto 199 и Alfa Romeo MiTo 955, подбор по VIN.",
+   "models": "Fiat Punto 199, Alfa Romeo MiTo 955",
+   "volume": "1,4 л Turbo MultiAir, 1 368 см³",
+   "price": null,
+   "status": "Уточнить наличие",
+   "thumbnail": "assets/955a2000/fiat-955a2000-1-4.webp",
+   "photos": [
+    "assets/955a2000/fiat-955a2000-privod.webp",
+    "assets/955a2000/fiat-955a2000-teploekran.webp",
+    "assets/955a2000/fiat-955a2000-vpusk.webp",
+    "assets/955a2000/fiat-955a2000-patrubki.webp",
+    "assets/955a2000/fiat-955a2000-ebu.webp"
+   ],
+   "fuel": "Бензин",
+   "origin": "",
+   "warehouse": "",
+   "mileage": "",
+   "compression": [],
+   "endoscopy": "",
+   "completeness": "",
+   "docs": "",
+   "fitments": [
+    {
+     "brand": "Fiat",
+     "model": "Punto 199",
+     "code": "955A2.000",
+     "spec": "1,4 л Turbo MultiAir",
+     "url": "fiat-955a2-000.html",
+     "index": 6369,
+     "source": "https://aftersales.fiat.com/eLumData/EN/00/199_PUNTO2012/00_199_PUNTO2012_603.99.502_EN_01_06.14_L_EL/00_199_PUNTO2012_603.99.502_EN_01_06.14_L_EL.pdf#page=237",
+     "sourceCheckedOn": "2026-12-19"
+    },
+    {
+     "brand": "Alfa Romeo",
+     "model": "MiTo 955",
+     "code": "955A2.000",
+     "spec": "1,4 л Turbo MultiAir, 135 л. с. без TCT",
+     "url": "fiat-955a2-000.html",
+     "index": 6370,
+     "source": "https://aftersales.fiat.com/eLumData/EN/83/145_MITO/83_145_MITO_604.90.005_EN_01_05.16_L_LG/83_145_MITO_604.90.005_EN_01_05.16_L_LG.pdf#page=158",
+     "sourceCheckedOn": "2026-12-19"
+    }
+   ],
+   "description": "Fiat 955A2.000 — бензиновый турбомотор 1,4 л с системой MultiAir. В заводских руководствах код пишется также без точки — 955A2000. Для проверки совместимости нужны VIN, тип коробки и маркировка на блоке. Номер ЭБУ и состав навесного оборудования сверим отдельно.",
+   "descriptionSource": "https://aftersales.fiat.com/eLumData/EN/00/199_PUNTO2012/00_199_PUNTO2012_603.99.502_EN_01_06.14_L_EL/00_199_PUNTO2012_603.99.502_EN_01_06.14_L_EL.pdf#page=237",
+   "descriptionCheckedOn": "2026-12-19"
   }
  ],
  "vehicles": [

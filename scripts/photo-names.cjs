@@ -1,7 +1,7 @@
 // Use the offer's make for photos, even if the fitment list includes other makes.
 function photoIdentity(product) {
   const { id, code, volume, brand, photoBrand } = product
-  const folder = code.trim().split(/\s/)[0].toLowerCase().replace(/-/g, '')
+  const folder = code.trim().split(/\s/)[0].toLowerCase().replace(/[-.]/g, '')
   const make = photoBrand || brand.replace(/^VAG \(/, '').split(' / ')[0]
   const name = make === 'VW' ? 'Volkswagen' : make
   const slug = name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ +/g, '-')

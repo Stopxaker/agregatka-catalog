@@ -54,12 +54,18 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   assert(html.includes('</figure></div><section class="product-spec product-description">'), page)
   assert(html.includes('<p>'+esc(p.description)+'</p>'), page)
   const warranty = gear ? ['Гарантия',db.transmissionWarranty] : ['Документы и гарантия',p.docs]
+  // A gallery alone says nothing about availability or the mileage of a unit.
+  const offer = hasOffer(p)
+  const pending = !gear && offer && !p.stockItem && !p.price
   for (const [label, value] of [['Склад',p.warehouse],warranty,['Пробег',p.mileage]]) {
-    // A reference gearbox with a gallery may lack stock details. Never invent them.
-    if (gear && !hasOffer(p) && !value) {
+    let expectedValue = value
+    if (!value && pending && label === 'Склад') expectedValue = 'Уточните склад перед заказом'
+    if (!value && pending && label === 'Документы и гарантия') expectedValue = 'Уточните документы и срок гарантии до заказа'
+    if (!expectedValue) {
+      assert(!offer, page+' missing '+label)
       assert(!html.includes('<dt>'+label+'</dt>'), page+' '+label)
     } else {
-      assert(value && html.includes('<dt>'+label+'</dt><dd>'+esc(value)+'</dd>'),page+' '+label)
+      assert(html.includes('<dt>'+label+'</dt><dd>'+esc(expectedValue)+'</dd>'),page+' '+label)
     }
   }
 

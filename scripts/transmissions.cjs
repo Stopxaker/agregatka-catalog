@@ -54,7 +54,7 @@ module.exports = function transmissions(source, engineRows, esc) {
   const cards = require('./cards.cjs')(esc, items)
   if (cards.byUrl.size !== items.length) throw Error('Duplicate transmission URL')
   if (new Set(items.map(p => p.sku.toUpperCase())).size !== items.length) throw Error('Duplicate transmission SKU')
-  const index = cards.products.map(({id,sku,url,price,status,mileage,hasOffer,displayName,summarySpec,code,kind,aliases}) =>
-    ({id,sku,url,price,status,mileage,hasOffer,displayName,summarySpec,code,kind,aliases}))
+  const index = cards.products.map(({id,sku,url,price,status,mileage,origin,hasOffer,displayName,summarySpec,code,kind,aliases}) =>
+    ({id,sku,url,price,status,mileage,origin:origin||undefined,hasOffer,displayName,summarySpec,code,kind,aliases}))
   return {...cards, rows, index, reverse, brands, groups: Map.groupBy(rows, r=>r[4])}
 }

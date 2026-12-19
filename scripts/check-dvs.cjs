@@ -41,6 +41,7 @@ for(const [file,g] of Object.entries(groups)){
 }
 assert.equal(titles.size,Object.keys(groups).length)
 for(const html of [cat,read('index.html')]){
+ assert(!/\bid="(?:filterCode|scope)"/.test(html))
  const els={}
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:html===cat?'':'dvigateli/'},replaceChildren(){this.value='';this.cards=[]},add(){},append(c){this.cards.push(c)},scrollIntoView(){}}
  for(const el of Object.values(els))el.content={cloneNode(){return {querySelector(k){return this[k]??={dataset:{},style:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}},replaceChildren(src){this.src=src}}}}}}
@@ -87,12 +88,26 @@ for(const html of [cat,read('index.html')]){
  els.catalogTrail.append=first=>{if(first.textContent==='Главная')homeLink=first.href}
  const count=n=>assert.equal(els.catalogCount.textContent,n.toLocaleString('ru'))
  const allCount=titles.size+window.dvsStock.filter(e=>!e.files.length).length-window.dvsStock.reduce((n,e)=>n+Math.max(0,e.files.length-1),0)
- for(const filters of ['make=Nissan&model=Frontier','make=Nissan&model=Frontier&gen=Frontier+D40&q=qr&code=QR25DE&min=1&max=90000&scope=stock&sort=cheap&page=2&size=1','page=3&size=12']){
-  ctx.location.search='?utm_source=demo&'+filters+'&yclid=42'
+ for(const [filters,expectedQuery] of [
+  ['make=Nissan&model=Frontier'],
+  ['make=Nissan&model=Frontier&gen=Frontier+D40&q=qr&code=QR25DE&min=1&max=90000&scope=stock&sort=cheap&page=2&size=1','qr QR25DE'],
+  ['page=3&size=12'],
+  ['scope=request&code=MR20DE','MR20DE'],
+  ['q=Qashqai+MR20DE&code=MR20DE&scope=priced','Qashqai MR20DE']
+ ]){
+  const search='?utm_source=demo&'+filters+'&yclid=42'
+  ctx.location.search=search
   loadSearch('reload')
-  assert.equal(ctx.location.search,'?utm_source=demo&'+filters+'&yclid=42')
+  if(expectedQuery===undefined)assert.equal(ctx.location.search,search)
+  else{
+   const expected=new URLSearchParams(search)
+   expected.delete('scope');expected.delete('code');expected.set('q',expectedQuery)
+   assert.deepEqual([...ctx.location.searchParams].sort(),[...expected].sort())
+   assert.equal(els.heroSearchInput.value,expectedQuery)
+   if(expectedQuery.endsWith('MR20DE'))count(1)
+  }
   assert.equal(ctx.location.hash,'#catalog')
-  for(const [field,k] of Object.entries({filterBrand:'make',filterModel:'model',generation:'gen',filterSearch:'q',filterCode:'code',priceMin:'min',priceMax:'max',scope:'scope',sortDvs:'sort'}))
+  for(const [field,k] of Object.entries({filterBrand:'make',filterModel:'model',generation:'gen',filterSearch:'q',priceMin:'min',priceMax:'max',sortDvs:'sort'}))
    assert.equal(els[field].value,ctx.location.searchParams.get(k)||'',field)
  }
  ctx.location.href=link
@@ -146,7 +161,6 @@ for(const html of [cat,read('index.html')]){
    assert.equal(lead.details.generation,'Focus CC')
    assert.equal(lead.details.variant,'AODA')
    assert(card.templateHref.endsWith('ford-aoda.html'))
-   els.scope.value='stock';els.scope.onchange();count(1)
   }else if(id==='DVS-1KR-FE')assert(!lead.details.generation)
  }
  els.resetDvs.onclick()
@@ -187,12 +201,12 @@ for(const html of [cat,read('index.html')]){
  mark.button.onclick()
  assert.equal(lead.details.selection,'Toyota Mark II')
  assert(!lead.details.generation)
- for(const [scope,n] of [['goods',1],['stock',1],['request',0],['priced',1]]){
-  els.scope.value=scope;els.scope.onchange();count(n)
-  assert.equal(window.lookupDvs('','Toyota','Mark II','1JZ-GE').length>0,!!n)
- }
+ const hasMarkII=()=>window.lookupDvs('','Toyota','Mark II','1JZ-GE').length>0
+ assert(hasMarkII())
  els.priceMax.value=String(jz.price-1);els.priceMax.oninput();count(0)
+ assert(!hasMarkII())
  els.priceMax.value=String(jz.price);els.priceMax.oninput();count(1)
+ assert(hasMarkII())
  els.generation.value='Mark II JZX105';els.generation.onchange();count(1)
  els.dvsGrid.cards[0].button.onclick()
  assert.equal(lead.details.generation,'Mark II JZX105')
@@ -214,7 +228,6 @@ for(const html of [cat,read('index.html')]){
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
   const foundCard=els.dvsGrid.cards[0]
   assert.equal(foundCard.templateHref||foundCard['h3 a'].href,els.dvsGrid.dataset.prefix+target.split('#')[0],query)
-  els.scope.value='stock';els.scope.onchange();count(1)
  }
  for(const query of ['204PT Ingenium','PT204 GTDi','L551 204PT','Velar 204PT','XJ PT204','Freelander PT204']){
   els.resetDvs.onclick()
@@ -247,7 +260,6 @@ for(const html of [cat,read('index.html')]){
   els.filterSearch.value=query;els.filterSearch.oninput();count(1)
   assert(els.dvsGrid.cards[0].templateHref.endsWith('nissan-yd22ddti.html'))
   assert(els.dvsGrid.cards[0].preview.endsWith(previewFor('YD22DDTi')))
-  els.scope.value='stock';els.scope.onchange();count(1)
  }
  for(const query of ['Nissan Qashqai J11 MR20DE','Serena C26 MR20DE','Bluebird U14 MR20DE','Bluebird Sylphy G10 MR20DE','X-Trail T32 MR20DE','Suzuki Landy C26 MR20DE']){
   els.resetDvs.onclick()
@@ -258,7 +270,7 @@ for(const html of [cat,read('index.html')]){
  els.filterBrand.value='Nissan';els.filterBrand.onchange()
  els.filterModel.value='Sentra';els.filterModel.onchange()
  els.generation.value='Sentra B18';els.generation.onchange()
- els.filterCode.value='MR20DD';els.filterCode.oninput();count(1)
+ els.filterSearch.value='MR20DD';els.filterSearch.oninput();count(1)
  const sentra=els.dvsGrid.cards[0]
  assert.equal(sentra['.motor-models'].textContent,mrModels)
  assert(!/\.motor-models\s*\{[^}]*line-clamp/.test(read('assets/css/site.min.css')))
@@ -286,8 +298,6 @@ for(const html of [cat,read('index.html')]){
   assert(card.preview.endsWith(previewFor('MR20DE')))
   card.button.onclick()
   assert.equal(lead.details.sku,'DVS-NISSAN-MR20DE')
-  els.scope.value='goods';els.scope.onchange();count(1)
-  els.scope.value='stock';els.scope.onchange();count(1)
  }
  for(const [make,model,code] of [['Nissan','Serena C25','MR20DE'],['Suzuki','Landy C25','MR20DE'],['Infiniti','ESQ','HR16DE'],['Infiniti','FX35','VQ35DE']]){
   els.resetDvs.onclick()
@@ -311,7 +321,7 @@ for(const html of [cat,read('index.html')]){
   const card=els.dvsGrid.cards[0]
   assert.equal(card.templateHref,els.dvsGrid.dataset.prefix+'audi-caxc.html',query)
   assert(card.preview.endsWith(previewFor('CAXC')),query)
-  els.scope.value='priced';els.scope.onchange();count(1)
+  els.priceMin.value='1';els.priceMin.oninput();count(1)
  }
  for(const query of ['A3 8V','Leon 5F','Toledo KG','Superb 3V','Octavia','VW Golf']){
   els.resetDvs.onclick()
@@ -320,13 +330,12 @@ for(const html of [cat,read('index.html')]){
  for(const make of ['Opel','Chevrolet','Vauxhall','Holden']){
   els.resetDvs.onclick()
   els.filterBrand.value=make;els.filterBrand.onchange()
-  els.filterCode.value='Z18XER';els.filterCode.oninput();count(1)
+  els.filterSearch.value='Z18XER';els.filterSearch.oninput();count(1)
   const tile=els.dvsGrid.cards[0]
   assert(tile.templateHref.endsWith('opel-z18xer.html'))
   assert(tile.preview.endsWith(previewFor('Z18XER')))
   tile.button.onclick()
   assert.equal(lead.details.sku,'DVS-OPEL-Z18XER')
-  els.scope.value='stock';els.scope.onchange();count(1)
   els.priceMax.value='97999';els.priceMax.oninput();count(0)
   els.priceMax.value='98000';els.priceMax.oninput();count(1)
  }
@@ -335,8 +344,7 @@ for(const html of [cat,read('index.html')]){
  for(const r of rows.filter(r=>product.files.includes(r[4]))){
  els.resetDvs.onclick()
  els.filterBrand.value=r[0];els.filterBrand.onchange()
- els.filterCode.value=r[2];els.filterCode.oninput()
- els.filterSearch.value=r[1];els.filterSearch.oninput()
+ els.filterSearch.value=r[1]+' '+r[2];els.filterSearch.oninput()
  count(1)
  // The newly listed PSA 2.0 models share the code, but only Mitsubishi has this offer.
  if(id==='DV-4B11' && ['Peugeot','Citroën'].includes(r[0])){
@@ -351,9 +359,14 @@ for(const html of [cat,read('index.html')]){
  els.priceMax.value='100000';els.priceMax.oninput();count(priced.filter(p=>p.price>=74000&&p.price<=100000).length)
  els.priceMin.value='101000';els.priceMin.oninput();count(0)
  els.resetDvs.onclick()
- for(const [scope,n] of [['goods',window.dvsStock.length],['request',catalog.length-priced.length],['priced',priced.length],['stock',catalog.filter(e=>e.status==='В наличии').length]]){
- els.scope.value=scope;els.scope.onchange();count(n)
+ for(const scope of ['goods','request','priced','stock']){
+  ctx.location.search='?scope='+scope+'&utm_source=demo'
+  listeners.popstate()
+  count(allCount)
+  assert.equal(ctx.location.search,'?utm_source=demo')
  }
+ els.priceMin.value='1';els.priceMin.oninput();count(priced.length)
+ els.priceMin.value='';els.priceMin.oninput();count(allCount)
  els.resetDvs.onclick()
  for(const e of window.dvsStock){
   els.heroSearchInput.value=e.id;window.jumpToCatalogSearch();count(1)
@@ -363,11 +376,10 @@ for(const html of [cat,read('index.html')]){
   if(e.code==='D4CB')assert(!models.includes('i800'))
  }
  els.heroSearchInput.value='DVS-NISSAN-MR20DD';window.jumpToCatalogSearch();count(1)
- els.scope.value='goods';els.scope.onchange();count(1)
  const mr20dd=byId.get('DVS-NISSAN-MR20DD')
- els.scope.value='stock';els.scope.onchange();count(Number(mr20dd.status==='В наличии'))
- els.scope.value='request';els.scope.onchange();count(Number(!mr20dd.price))
- els.scope.value='priced';els.scope.onchange();count(Number(mr20dd.price>0))
+ assert(els.dvsGrid.cards[0].templateHref.endsWith(mr20dd.url))
+ els.priceMin.value=String(mr20dd.price+1);els.priceMin.oninput();count(0)
+ els.priceMin.value='';els.priceMin.oninput();count(1)
  els.resetDvs.onclick()
  els.heroSearchInput.value='Chevrolet Astra';window.jumpToCatalogSearch();count(0)
  for(const [query,file] of [
@@ -391,7 +403,7 @@ for(const html of [cat,read('index.html')]){
  }
  els.heroSearchInput.value='nissan xtrail mr-20dd';window.jumpToCatalogSearch();count(1)
  assert.equal((els.dvsGrid.cards[0].templateHref||els.dvsGrid.cards[0]['h3 a']?.href),els.dvsGrid.dataset.prefix+'nissan-mr20dd.html')
- els.resetDvs.onclick();els.filterBrand.value='Nissan';els.filterBrand.onchange();els.filterCode.value='mr20de';els.filterCode.oninput();count(1);assert(!els.dvsGrid.cards[0]['h3 a'])
+ els.resetDvs.onclick();els.filterBrand.value='Nissan';els.filterBrand.onchange();els.filterSearch.value='mr20de';els.filterSearch.oninput();count(1);assert(!els.dvsGrid.cards[0]['h3 a'])
  els.filterModel.value='X-Trail';els.filterModel.onchange();count(1)
  assert(els.generation.options.some(o=>o.value==='X-Trail T31'))
  els.generation.value='X-Trail T31';els.generation.onchange();count(1)

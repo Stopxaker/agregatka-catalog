@@ -81,7 +81,7 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
   const label=[...models].join(', ')||byUrl.get(f)?.sku||byUrl.get(f)?.id||c
   return `<a href="${brandHref(b,f)}"><b>${esc(c)}</b><span>${esc(label)}</span></a>`
  }).join('')
- page(dir+brandFile(b),gear?'КПП '+b+' — подбор по модели и двигателю':'Двигатели '+b+' — модели и коды ДВС','Подбор '+noun+' '+b+(gear?' по двигателю, приводу и поколению автомобиля.':' по поколению автомобиля и маркировке.')+' Проверка по VIN перед заказом.',`<main>${catalog(false,b)}<section class="brand-page"><h2 class="text-xl font-bold">Маркировки и артикулы ${esc(b)}</h2><div class="brand-cards">${cards}</div>${cta}</section></main>`,{search:true})
+ page(dir+brandFile(b),gear?'КПП '+b+' — подбор по модели и двигателю':'Двигатели '+b+' — модели и маркировки ДВС','Подбор '+noun+' '+b+(gear?' по двигателю, приводу и поколению автомобиля.':' по поколению автомобиля и маркировке.')+' Проверка по VIN перед заказом.',`<main>${catalog(false,b)}<section class="brand-page"><h2 class="text-xl font-bold">Маркировки и артикулы ${esc(b)}</h2><div class="brand-cards">${cards}</div>${cta}</section></main>`,{search:true})
  }
  }
  return {decorate,renderBrands,brandFile,brandHref}

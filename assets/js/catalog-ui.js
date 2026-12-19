@@ -54,14 +54,14 @@
  document.addEventListener('change',e=>{if(e.target.closest('#catalog select,#productKind'))source='filters'},true)
 
  function log({page,catalog,intent,results,sensitive,restored}){
- const active=['filterSearch','filterCode','filterBrand','generation','filterModel','gearType','gearEngine','gearDrive','scope','priceMin','priceMax'].some(id=>$(id)?.value)
+ const active=['filterSearch','filterBrand','generation','filterModel','gearType','gearEngine','gearDrive','priceMin','priceMax'].some(id=>$(id)?.value)
  if(active&&!restored)window.markCatalogSearch?.()
  clearTimeout(timer)
  timer=setTimeout(()=>{
- const q=$('filterSearch').value+' '+$('filterCode').value
- const params={source:restored?'url':source,page,catalog,intent,type:$('gearType')?.value,engine:$('gearEngine')?.value,drive:$('gearDrive')?.value,price_filter:!!($('priceMin').value||$('priceMax').value),query:sensitive?'private':safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,scope:$('scope').value,results}
+ const q=$('filterSearch').value
+ const params={source:restored?'url':source,page,catalog,intent,type:$('gearType')?.value,engine:$('gearEngine')?.value,drive:$('gearDrive')?.value,price_filter:!!($('priceMin').value||$('priceMax').value),query:sensitive?'private':safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,results}
  const sig=JSON.stringify(params)
- if(!q.trim()&&!params.make&&!params.model&&!params.scope&&!params.price_filter&&!params.type&&!params.engine&&!params.drive){previous='';return}
+ if(!q.trim()&&!params.make&&!params.model&&!params.price_filter&&!params.type&&!params.engine&&!params.drive){previous='';return}
  if(previous===sig)return
  previous=sig
  metric('catalog_search',params)
@@ -70,7 +70,7 @@
  }
  window.onCatalogResult=log
  if(window.lastCatalogResult)log(window.lastCatalogResult)
- for(const field of [$('heroSearchInput'),$('filterSearch'),$('filterCode')].filter(Boolean)){
+ for(const field of [$('heroSearchInput'),$('filterSearch')].filter(Boolean)){
  const box=document.createElement('div')
  box.className='search-suggest';box.hidden=true;box.id=field.id+'-hints'
  box.setAttribute('role','listbox');box.setAttribute('aria-label','Варианты поиска')
@@ -98,14 +98,13 @@
  close();box.replaceChildren()
  const val=field.value.trim().split(/\s+/).map(key).join('')
  if(val.length<2)return
- const isCode=field.id==='filterCode'
- const pool=window.lookupDvs(isCode?$('filterSearch').value:field.value,$('filterBrand').value,$('filterModel').value,$('filterCode').value)
- const options=new Set(isCode||$('filterCode').value?[]:window.vehicleHints),checked=new Set()
+ const pool=window.lookupDvs(field.value,$('filterBrand').value,$('filterModel').value)
+ const options=new Set(window.vehicleHints),checked=new Set()
  for(const [b,m,c] of pool){
- const label=isCode?c:b+' '+m+' '+c
+ const label=b+' '+m+' '+c
  if(checked.has(label))continue
  checked.add(label)
- if(!window.lookupDvs(isCode?$('filterSearch').value:label,$('filterBrand').value,$('filterModel').value,isCode?label:$('filterCode').value).length)continue
+ if(!window.lookupDvs(label,$('filterBrand').value,$('filterModel').value).length)continue
  options.add(label)
  if(options.size===6)break
  }

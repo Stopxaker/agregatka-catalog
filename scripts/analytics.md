@@ -4,7 +4,7 @@
 
 | Идентификатор | Что измеряет |
 |---|---|
-| catalog_search | Поиск после паузы 600 мс. Параметры page, catalog, intent, source, query, make, model, scope, price_filter, results |
+| catalog_search | Поиск после паузы 600 мс. Параметры page, catalog, intent, source, query, make, model, price_filter, results |
 | catalog_no_results | Запрос с пустой выдачей |
 | catalog_suggestion | Выбор подсказки |
 | catalog_open | Открытие товара, применяемости или фото |

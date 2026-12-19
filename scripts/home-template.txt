@@ -181,7 +181,7 @@
                         <form id="vinRequestForm" aria-describedby="vinRequestError" data-lead-form data-lead-subject="Подбор двигателя по VIN" method="post" action="https://functions.yandexcloud.net/d4eqj7e15cr3li9t5r7r" class="ym-disable-keys ym-hide-content space-y-4">
                             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                             <div>
-                                <label for="vinInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">VIN-код, Frame, или Маркировка</label>
+                                <label for="vinInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">VIN, Frame или маркировка</label>
                                 <input type="text" id="vinInput" name="VIN или Frame номер" required maxlength="160" placeholder="Например: JTMZD33V105089412" class="w-full bg-white/95 border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none uppercase">
                             </div>
                             <div>
@@ -197,7 +197,7 @@
                                     <label for="vinConsent">Даю согласие на обработку персональных данных.</label>
                                 </div>
                                 <div id="vinConsentLinks" class="lead-consent__links">
-                                    <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия</a>
+                                    <a href="personal-data-consent.html" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
                                     <a href="privacy-policy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a>
                                 </div>
                                 <input type="hidden" name="Редакция согласия" value="10.12.2026 (редакция 3)">
@@ -423,7 +423,7 @@
                         <label for="callbackConsent">Даю согласие на обработку персональных данных.</label>
                     </div>
                     <div id="callbackConsentLinks" class="lead-consent__links">
-                        <a href="personal-data-consent.html" target="_blank" rel="noopener">Текст согласия</a>
+                        <a href="personal-data-consent.html" target="_blank" rel="noopener">Согласие на обработку персональных данных</a>
                         <a href="privacy-policy.html" target="_blank" rel="noopener">Политика обработки персональных данных</a>
                     </div>
                     <input type="hidden" name="Редакция согласия" value="10.12.2026 (редакция 3)">

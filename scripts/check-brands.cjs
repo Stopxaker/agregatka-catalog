@@ -11,8 +11,11 @@ assert.equal(files.length,makes.size+1)
 assert.deepEqual(links(read('index.html')),files.map(f=>'dvigateli/'+f.replace(/^\.\//,'')))
 // Keep visual and keyboard order consistent throughout the shared catalog.
 for(const path of ['index.html','dvigateli/index.html','kpp/index.html','spravochnik/index.html']){
- const controls=[...read(path).matchAll(/id="(filterSearch|filterBrand|filterModel|productKind)"/g)]
- assert.deepEqual(controls.map(m=>m[1]),['filterSearch','filterBrand','filterModel','productKind'],path)
+ const html=read(path)
+ assert(!/id="(filterCode|scope|vehicleFilters)"/.test(html),path)
+ const picker=html.slice(html.indexOf('<div class="vehicle-picker">'),html.indexOf('<div id="makeLinks">'))
+ const controls=[...picker.matchAll(/id="(filterSearch|filterBrand|filterModel|priceMin|priceMax|productKind)"/g)]
+ assert.deepEqual(controls.map(m=>m[1]),['filterSearch','filterBrand','filterModel','priceMin','priceMax','productKind'],path)
 }
 // All make links must be available before the scripts run, including mobile.
 const gears={}

@@ -17,12 +17,17 @@ assert.equal(rows.length,items.flatMap(p=>p.fitments).length)
 assert.equal(new Set(items.map(p=>p.description)).size,items.length)
 const engines = data.dvsRows.concat(data.dvsFitments)
 const brands = new Set(rows.map(r=>r[0]))
+const originOf = item => item?.origin || 'По запросу'
 for(const item of items){
  const html = read('kpp/'+item.url)
  assert(catalog.includes('href="'+item.url+'"'),item.id)
  assert(html.includes('Описание КПП') && html.includes('Применяемость КПП '+item.code), item.id)
  assert(!html.includes('>Рассчитать доставку</a>'),item.id)
  assert(!/<dt>Документы/i.test(html),item.id)
+ assert(!html.includes('<dt>Двигатель</dt>'),item.id)
+ assert.deepEqual([...html.matchAll(/<dt>Страна вывоза<\/dt><dd>([^<]*)<\/dd>/g)].map(m=>m[1]),[originOf(item)],item.id)
+ assert.equal(data.kppProducts.find(p=>p.id===item.id).origin||'',item.origin||'',item.id)
+ assert(html.includes('<th scope="col">Двигатель и привод</th>'),item.id)
  assert.deepEqual([...html.matchAll(/<dt>Гарантия<\/dt><dd>([^<]*)<\/dd>/g)].map(m=>m[1]),['30 дней'],item.id)
  assert(!/Компрессия|Эндоскопия|Запрос ДВС|Описание двигателя/.test(html), item.id)
  assert.equal(html.split('<th scope="row">').length-1,item.fitments.length)
@@ -52,8 +57,9 @@ for(const make of brands){
   assert.equal(links.includes('href="'+p.url+(reference?'#fit-title':'')+'"'),p.fitments.some(r=>r.brand===make),make+' '+p.code)
  }
 }
-function visit(path, query='', navigation='navigate'){
+function visit(path, query='', navigation='navigate',products=data.kppProducts){
  const html=read(path),els={}
+ assert(!/\bid="(?:filterCode|scope)"/.test(html),path)
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g)){
   els[id]={value:'',dataset:{},replaceChildren(){this.cards=[]},add(){},append(node){this.cards.push(node)},scrollIntoView(){},
    content:{querySelector(){return null},cloneNode(){return {id,querySelector(selector){return this[selector]??={dataset:{},style:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}}}}}}}}
@@ -62,13 +68,14 @@ function visit(path, query='', navigation='navigate'){
  els.filterBrand.closest=()=>({})
  const window={kppRows:rows,kppProducts:data.kppProducts,innerWidth:1350,performance:{getEntriesByType:()=>[{type:navigation}]}}
  if(!els.gearType)Object.assign(window,data)
+ window.kppProducts=products
  const ctx=require('./catalog-dom.cjs')(els,window)
  ctx.location=new URL('https://example.org/'+path+query)
  ctx.history.replaceState=ctx.history.pushState=(_state,_title,url)=>{ctx.location.href=url}
  vm.runInNewContext(read('assets/js/dvs-search.js'),ctx)
  return {els,window,ctx}
 }
-// Photo-only listings retain the matching engine and drive without becoming stock offers.
+// Photo-only listings retain the origin and drive without becoming stock offers.
 for(const p of items.filter(p=>p.thumbnail&&!hasOffer(p))){
  for(const path of ['index.html','dvigateli/index.html','kpp/index.html']){
   const {els,window}=visit(path)
@@ -76,13 +83,12 @@ for(const p of items.filter(p=>p.thumbnail&&!hasOffer(p))){
   window.jumpToCatalogSearch()
   const card=els.dvsGrid.cards.find(c=>c.id==='item-'+p.id)
   assert(card,path+' '+p.code)
-  assert.equal(card['.gear-engine'].textContent,[...new Set(p.fitments.map(r=>r.engine))].join(', '))
+  assert.equal(card['.gear-origin'].textContent,originOf(p))
   assert.equal(card['.gear-drive'].textContent,[...new Set(p.fitments.map(r=>r.drive))].join(', '))
-  for(const scope of ['stock','goods']){
-   els.scope.value=scope
-   els.scope.onchange()
-   assert(!els.dvsGrid.cards.some(c=>c.id==='item-'+p.id))
-  }
+  els.priceMin.value='1';els.priceMin.oninput()
+  assert(!els.dvsGrid.cards.some(c=>c.id==='item-'+p.id))
+  els.priceMin.value='';els.priceMin.oninput()
+  assert(els.dvsGrid.cards.some(c=>c.id==='item-'+p.id))
  }
 }
 // Stock and reference cards share one set of fields and actions on every catalog surface.
@@ -90,24 +96,27 @@ const offerItems=items.filter(hasOffer)
 for(const page of [home,catalog,read('dvigateli/index.html')]){
  for(const id of ['kppCard',...offerItems.map(p=>'item-'+p.id)]){
   const tile=page.split('<template id="'+id+'">')[1].split('</template>')[0]
-  assert.deepEqual([...tile.matchAll(/<dt>([^<]+)<\/dt>/g)].map(m=>m[1]),['Тип КПП','Привод','Двигатель','Пробег'],id)
+  assert.deepEqual([...tile.matchAll(/<dt>([^<]+)<\/dt>/g)].map(m=>m[1]),['Тип КПП','Привод','Страна вывоза','Пробег'],id)
+  const p=offerItems.find(p=>'item-'+p.id===id)
+  assert(tile.includes('<dd class="gear-origin">'+originOf(p)+'</dd>'),id)
   assert(tile.includes('>Подробнее</a>') && tile.includes('>Запросить КПП</button>'),id)
   if(id==='kppCard'){
    assert(tile.includes('>По запросу</dd>')&&tile.includes('>Цена по запросу</strong>'))
    continue
   }
-  const p=offerItems.find(p=>'item-'+p.id===id)
   for(const label of [p.status,p.warehouse,p.mileage,p.price>0?p.price.toLocaleString('ru')+' ₽':'Цена по запросу',
-      'Арт. '+(p.sku||p.code),[p.kind,p.brand,p.code,p.offerDrive].join(' '),
-      [...new Set(p.fitments.filter(r=>r.offer).map(r=>r.engine))].join(', ')].filter(Boolean)){
+      'Арт. '+(p.sku||p.code),[p.kind,p.brand,p.code,p.offerDrive].join(' ')].filter(Boolean)){
    assert(tile.includes('>'+label+'<'),id+' '+label)
   }
  }
 }
 for(const engine of ['HWDA','AODA']){
- const path='?q=4F27E&make=Ford&model=Focus&drive=2WD&engine='+engine+'&scope=stock'
+ const path='?code=4F27E&make=Ford&model=Focus&drive=2WD&engine='+engine+'&scope=request'
  for(const file of ['kpp/index.html','kpp/marka-ford.html']){
   const {els,ctx}=visit(file,path)
+  assert.equal(els.filterSearch.value,'4F27E')
+  assert.equal(ctx.location.searchParams.get('q'),'4F27E')
+  assert(!ctx.location.searchParams.has('scope')&&!ctx.location.searchParams.has('code'))
   const [tile]=els.dvsGrid.cards
   assert.equal(els.dvsGrid.cards.length,1)
   assert.equal(tile.id,'item-KPP-4F27E')
@@ -124,6 +133,12 @@ for(const engine of ['HWDA','AODA']){
 }
 const jfModels='Nissan Qashqai, X-Trail, Serena, Juke · Renault Samsung QM5'
 for(const path of ['index.html','dvigateli/index.html','spravochnik/index.html']){
+ const legacy=visit(path,'?code=JF011E&scope=request&utm_source=qa')
+ assert.equal(legacy.els.productGear.checked,true,path)
+ assert.equal(legacy.els.dvsGrid.cards[0].id,'item-JF011E',path)
+ assert.equal(legacy.ctx.location.searchParams.get('q'),'JF011E')
+ assert.equal(legacy.ctx.location.searchParams.get('utm_source'),'qa')
+ assert(!legacy.ctx.location.searchParams.has('scope')&&!legacy.ctx.location.searchParams.has('code'))
  const {els,window,ctx}=visit(path)
  const check=(gear,count)=>{
   assert.equal(els.productGear.checked,gear)
@@ -162,20 +177,25 @@ for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/mar
  els.heroSearchInput.value='Nissan JF011E QR25DE'
  window.jumpToCatalogSearch()
  assert.equal(els.dvsGrid.cards[0]['.more'].href,els.dvsGrid.dataset.kppPrefix+'jf011e.html#fit-title')
+ assert.equal(els.dvsGrid.cards[0]['.gear-origin'].textContent,'По запросу',path)
  assert.equal(els.dvsGrid.cards[0]['.motor-models'].textContent,jfModels,path)
- els.scope.value='stock'
- els.scope.onchange()
+ els.priceMin.value='1';els.priceMin.oninput()
  assert.equal(els.catalogCount.textContent,'0')
+ els.priceMin.value='';els.priceMin.oninput()
+ assert.equal(els.catalogCount.textContent,'1')
  els.resetDvs.onclick()
  assert.equal(els.heroSearchInput.value,'')
 }
 const query='?make=Nissan&model=Qashqai&gen=Qashqai+J10&type=Вариатор&engine=MR20DE&drive=4WD'
-const {els}=visit('kpp/index.html',query)
+// Simulate a known origin for the 4WD offer only, and for a non-stock gearbox.
+const withOrigin=data.kppProducts.map(p=>['JF011E','KPP-JF015E'].includes(p.id)?{...p,origin:'Япония'}:p)
+const {els}=visit('kpp/index.html',query,'navigate',withOrigin)
 assert.equal(els.catalogCount.textContent,'1')
 assert.equal(els.dvsGrid.cards[0].id,'item-JF011E')
 els.gearDrive.value='2WD'
 els.gearDrive.onchange()
 assert.equal(els.dvsGrid.cards[0].id,'kppCard')
+assert.equal(els.dvsGrid.cards[0]['.gear-origin'].textContent,'По запросу')
 assert.equal(els.dvsGrid.cards[0]['h3 a'].textContent,'Вариатор Nissan JF011E 2WD')
 assert.equal(els.dvsGrid.cards[0]['.motor-id'].textContent,'Арт. JF011E')
 els.gearType.value='МКПП'
@@ -188,6 +208,8 @@ els.resetDvs.onclick()
 assert.equal(+els.catalogCount.textContent,items.length)
 require('./catalog-dom.cjs').checkModelLabels(els,items.length)
 const fresh=visit('kpp/index.html',query+'&utm_source=demo','reload')
+const known=visit('kpp/index.html','?q=JF015E','navigate',withOrigin)
+assert.equal(known.els.dvsGrid.cards[0]['.gear-origin'].textContent,'Япония')
 assert.equal(fresh.ctx.location.search,new URL('https://example.org/'+query+'&utm_source=demo').search)
 assert.equal(fresh.els.gearEngine.value,'MR20DE')
 assert.equal(fresh.els.gearDrive.value,'4WD')
@@ -201,10 +223,12 @@ console.log('KPP OK',items.length,'products,',brands.size,'brands,',rows.length,
  assert(hits('JF011E полный привод').length)
  assert(hits('JF011E передний привод').length)
  assert(!hits('двигатель').length)
- els.scope.value='stock'
+ assert(hits('JF011E 2WD').length)
+ assert(hits('JF011E 4WD').length)
+ els.priceMin.value='1'
  assert(!hits('JF011E 2WD').length)
  assert(hits('JF011E 4WD').length)
- els.scope.value=''
+ els.priceMin.value=''
  els.priceMax.value='89999'
  assert(!hits('JF011E').length)
  els.priceMax.value='90000'

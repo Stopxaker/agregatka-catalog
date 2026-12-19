@@ -30,7 +30,6 @@
 @container (max-width:350px){.motor-top{gap:6px}.motor-actions{width:100%}.motor-actions>*{flex:1;padding-inline:6px}.motor-photo{height:200px}.motor-tile h3{font-size:21px}.motor-id,.motor-state{font-size:11px;padding:4px 7px}.motor-specs{padding:11px}}
 @media(max-width:640px){.motor-tile{padding:16px;border-radius:22px}}
 #catalog{max-width:1660px}
-.catalog-layout{grid-template-columns:minmax(0,1fr)}
 .motor-slide{position:absolute;inset:0;pointer-events:none}
 .motor-carousel{container:catalog-grid / inline-size;display:grid;grid-template-columns:minmax(0,1fr);position:relative;isolation:isolate;overflow:clip;touch-action:pan-y pinch-zoom;--rail:44px;--gutter:8px}
 :is(#dvsGrid,.motor-slide),.motor-nav{grid-area:1/1}
@@ -63,20 +62,11 @@
 }
 @media(min-width:620px){:is(#dvsGrid,.motor-slide){grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-@media(min-width:1200px){.catalog-layout{grid-template-columns:clamp(216px,17vw,274px) minmax(0,1fr)}#catalog aside{padding:14px}}
-/* Keep the 12-item page divisible by the column count, including with filters open. */
+/* Keep the 12-item page divisible by the column count. */
 @media(min-width:930px){:is(#dvsGrid,.motor-slide){grid-template-columns:repeat(3,minmax(0,1fr))}}
 @container catalog-grid (min-width:1160px){:is(#dvsGrid,.motor-slide){grid-template-columns:repeat(4,minmax(0,1fr))}}
 @container(max-width:255px){.motor-actions>*{font-size:11px;padding-inline:3px}.motor-specs{padding:8px;gap:7px}.motor-photo{height:166px}.motor-top{min-height:54px;align-content:flex-start}}
 
-@media(min-width:930px) and (max-width:1199px){
- #catalog .catalog-layout aside{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px}
- #catalog .catalog-layout aside>*{margin:0;grid-column:auto;min-width:0}
- #catalog .catalog-layout aside>label:first-child,#catalog .catalog-layout aside>label:has(#filterCode){grid-column:auto}
- #catalog .catalog-layout aside .price-fields{grid-column:span 2}
- #catalog .catalog-layout aside label{display:flex;flex-direction:column;justify-content:space-between;font-size:13px}
- #catalog .catalog-layout aside button{align-self:end;min-height:44px}
-}
 @media(min-width:930px) and (max-width:1279px){
  #catalog{padding-inline:20px}
  :is(#dvsGrid,.motor-slide){gap:12px}

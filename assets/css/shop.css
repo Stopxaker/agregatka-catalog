@@ -17,38 +17,33 @@
 .search-suggest{background:white;color:#142338;position:fixed;z-index:80;overflow:auto;border:1px solid #bfdbfe;box-shadow:0 12px 28px #14233826;border-radius:14px;padding:4px}
 .search-suggest [role=option]{padding:13px 12px;cursor:pointer;border-radius:10px;font-weight:600;font-size:14px}
 .search-suggest [aria-selected=true],.search-suggest [role=option]:hover{background:#eff6ff;color:#1d4ed8}
-#heroSearchInput,#catalog select,#catalog input,#catalog aside,#catalog aside+div{min-width:0;max-width:100%}
+#heroSearchInput,#catalog select,#catalog input{min-width:0;max-width:100%}
 
 #missAction{margin:16px 0}
 #dvsGrid article{overflow-wrap:anywhere}
 #dvsGrid article img{background:#f8fafc}
 #dvsGrid article:first-child:last-child{max-width:520px;width:100%}
-#catalog aside label select{font-size:15px}
 #catalog input:focus-visible,#heroSearchInput:focus-visible{outline:2px solid #2563eb;border-radius:12px}
 #callbackTitle{overflow-wrap:anywhere}
 #toast{z-index:110}
 @media(max-width:1150px){header nav.hidden{display:none}}
-@media(max-width:767px){#catalog{padding-top:26px}#catalog aside{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#catalog aside>*{margin:0}#catalog aside label:first-child{grid-column:1/-1}#catalog aside button{grid-column:1/-1;min-height:40px}#catalog aside label{font-size:13px;display:flex;flex-direction:column;justify-content:space-between}#catalog aside select,#catalog aside input{padding:10px 7px!important;font-size:16px!important}.buy-guide,.brand-page{padding:28px 16px}.vin-box button{width:100%}#catalog .text-4xl{font-size:30px;line-height:1.16}}
-@media(max-width:420px){header a.group img{display:none}header button[data-vk-click-goal]{padding:10px;font-size:13px}h1{overflow-wrap:anywhere}#catalog aside{gap:9px}#catalog aside label{font-size:12px}}
+@media(max-width:767px){#catalog{padding-top:26px}.buy-guide,.brand-page{padding:28px 16px}.vin-box button{width:100%}#catalog .text-4xl{font-size:30px;line-height:1.16}}
+@media(max-width:420px){header a.group img{display:none}header button[data-vk-click-goal]{padding:10px;font-size:13px}h1{overflow-wrap:anywhere}}
 
-.price-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;grid-column:1/-1}
-.price-fields label{font-weight:600;font-size:14px}
-.price-fields input{display:block;width:100%;padding:11px 9px;margin-top:8px;border:1px solid #e2e8f0;border-radius:12px;font-weight:400}
 #catalog>a{display:inline-block;margin-top:16px}
 .shop-hero .space-y-8{display:flex;flex-direction:column;align-items:stretch;gap:22px;min-width:0}
 .shop-hero .space-y-8>*{margin:0}
 .shop-hero .space-y-8>div:first-child{flex-direction:row;flex-wrap:wrap}
 .shop-hero .space-y-8>div:first-child>span{padding:7px 12px;font-size:13px}
-@media(max-width:1023px){.contact-dock{display:none!important}#catalog aside{padding:14px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#catalog aside>*{margin:0}#catalog aside>label:first-child{grid-column:1/-1}#catalog aside button{min-height:44px;align-self:end}#catalog aside label{display:flex;flex-direction:column;justify-content:space-between}#catalog .price-fields{grid-column:1/-1}.shop-hero{padding:24px 0 32px}.shop-hero .space-y-8{gap:18px}.shop-hero .space-y-8>div:first-child>span{font-size:12px}.shop-hero .space-y-8 p{font-size:16px;line-height:1.5}.shop-hero h1{font-size:clamp(30px,7vw,42px);line-height:1.1}.shop-hero .grid.lg\:grid-cols-12{gap:32px}}
-@media(max-width:540px){.shop-hero .space-y-8>div:first-child>span:first-child{display:none}.shop-hero .space-y-8>div:first-child>span:last-child{background:none;border:0;box-shadow:none;padding:0}.shop-hero .space-y-8 .text-2xl{font-size:19px;line-height:1.2}.shop-hero .space-y-8 .grid-cols-3{gap:10px}.shop-hero .space-y-8 .grid-cols-3 .text-xs{font-size:11px;line-height:1.35}#catalog aside button{grid-column:auto}#catalog .price-fields label{font-size:13px}#catalog aside .price-fields input{margin-top:6px}}
+@media(max-width:1023px){.contact-dock{display:none!important}.shop-hero{padding:24px 0 32px}.shop-hero .space-y-8{gap:18px}.shop-hero .space-y-8>div:first-child>span{font-size:12px}.shop-hero .space-y-8 p{font-size:16px;line-height:1.5}.shop-hero h1{font-size:clamp(30px,7vw,42px);line-height:1.1}.shop-hero .grid.lg\:grid-cols-12{gap:32px}}
+@media(max-width:540px){.shop-hero .space-y-8>div:first-child>span:first-child{display:none}.shop-hero .space-y-8>div:first-child>span:last-child{background:none;border:0;box-shadow:none;padding:0}.shop-hero .space-y-8 .text-2xl{font-size:19px;line-height:1.2}.shop-hero .space-y-8 .grid-cols-3{gap:10px}.shop-hero .space-y-8 .grid-cols-3 .text-xs{font-size:11px;line-height:1.35}}
 
 .shop-hero .space-y-8>*+*{margin-top:0!important}
 #delivery .grid>*,.shop-hero .grid>*,#delivery select{min-width:0;max-width:100%}
 #delivery .carrier-btn{overflow-wrap:anywhere}
 #callbackTitle{padding-right:2rem}
-#catalog aside>label:has(#filterCode){grid-column:1/-1}
 @media(max-width:540px){.shop-hero .grid-cols-3{gap:8px}.shop-hero .grid-cols-3 .text-2xl{font-size:17px}#delivery .bg-white\/90{padding:14px}#delivery h2{font-size:25px}#delivery select{padding:10px 5px;font-size:13px}#delivery button{white-space:normal}#delivery .flex.justify-between{flex-wrap:wrap}.shop-hero .-right-3{right:0}.shop-hero input{min-width:0}}
-#catalog aside label[hidden],#resetDvs[hidden],#openGearCatalog[hidden]{display:none}
+#generationField[hidden],#resetDvs[hidden],#openGearCatalog[hidden]{display:none}
 .make-picker{grid-column:1/-1;min-width:0;border-top:1px solid #e3eaf3;padding-top:13px;margin-top:3px}
 .make-tools{display:flex;align-items:center;gap:12px;min-height:30px;margin-bottom:9px;color:#253752;font-size:14px;font-weight:650}
 #resetDvs{margin-left:auto;color:#1d4ed8;font-size:13px;font-weight:600;min-height:30px}
@@ -110,13 +105,11 @@
 }
 #catalogTrail a{color:#1d4ed8}
 #catalogTrail a:hover{text-decoration:underline}
-.result-tools{justify-content:space-between;margin-bottom:16px;gap:12px}
 .result-tools label{font-size:14px;color:#475569;margin-left:auto}
 #sortDvs,#activeSelection button{border-radius:10px;font-size:14px;padding:9px 12px;min-height:44px}
 #sortDvs{background:white;border:1px solid #cbd5e1;color:#142338;max-width:100%}
 #activeSelection button{background:#2563eb;color:white;font-weight:600}
 #activeSelection button:hover{background:#1d4ed8}
-#catalog aside #generationField[hidden]{display:none}
 .store-phone>a{white-space:nowrap}
 @media(max-width:1023px){
  .store-phone>div{display:none}
@@ -178,7 +171,7 @@ body :is(.motor-id,.motor-state,.motor-location,.motor-actions>*,.motor-specs dt
  header.is-compact:not(:has(.store-head+div:focus-within)) .compact-contact{display:flex;align-items:center;justify-content:space-evenly;flex-wrap:wrap}
  .compact-contact :is(button,a){display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:700;color:#1746a3}
  .compact-contact button{border-radius:10px;padding:0 10px}
- form[data-lead-form] :is(input:not([type="checkbox"]),textarea),#catalog aside :is(select,input){font-size:max(16px,1rem)}
+ form[data-lead-form] :is(input:not([type="checkbox"]),textarea){font-size:max(16px,1rem)}
 }
 @media(max-width:1023px){header .store-links a{min-height:40px}}
 
@@ -221,18 +214,31 @@ main .grid>*,footer .grid>*{min-width:0}
 .not-found nav a:first-child{background:#1d4ed8;color:#fff}
 .not-found a:focus-visible{outline:3px solid #142338;outline-offset:3px}
 
-/* Search, model, make and product share the same results and URL. */
+/* Search and filters share the same results and URL. */
 .vehicle-picker,.car-fields{display:grid;align-items:end;gap:14px;min-width:0}
-.vehicle-picker{grid-template-columns:minmax(0,1.55fr) repeat(2,minmax(0,1fr)) minmax(208px,1fr);background:#fff;border:1px solid #dbe3ee;border-radius:20px;margin:20px 0 18px;padding:20px;box-shadow:0 3px 12px #16355c05}
+.vehicle-picker{grid-template-columns:minmax(294px,1.65fr) repeat(2,minmax(0,1fr)) minmax(230px,1.3fr) minmax(200px,1.1fr);background:#fff;border:1px solid #dbe3ee;border-radius:20px;margin:20px 0 18px;padding:20px;box-shadow:0 3px 12px #16355c05}
 .vehicle-picker label,#productKind legend,.car-fields label{min-width:0;font-size:14px;font-weight:650;color:#253752}
-.vehicle-picker :is(select,input[type=search]),.car-fields select{display:block;width:100%;height:48px;min-width:0;background:#f8fafc;border:1px solid #cbd6e5;border-radius:12px;padding:0 12px;color:#142338;overflow:hidden;text-overflow:ellipsis;font-weight:450;margin-top:7px}
+.price-fields,.gear-fields{display:grid;min-width:0;gap:10px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.gear-fields{grid-column:1/-1;gap:14px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.vehicle-picker :is(select,input[type=search],input[type=number]),.car-fields select{display:block;font-size:16px;width:100%;height:48px;min-width:0;background:#f8fafc;border:1px solid #cbd6e5;border-radius:12px;padding:0 12px;color:#142338;overflow:hidden;text-overflow:ellipsis;font-weight:450;margin-top:7px}
 .vehicle-picker select:disabled{opacity:1;color:#475569}
 #catalog :is(select,button,summary):focus-visible{outline:2px solid #2563eb;outline-offset:3px}
-.vehicle-filters>summary,.car-detail summary{cursor:pointer;color:#1d4ed8;font-size:14px;font-weight:650;min-height:44px;padding:12px 0}
-.catalog-search span{display:block;position:relative}
+.car-detail summary{cursor:pointer;color:#1d4ed8;font-size:14px;font-weight:650;min-height:44px;padding:12px 0}
+.catalog-search span{display:block;position:relative;container:search-field / inline-size}
 .catalog-search svg{position:absolute;top:50%;left:14px;transform:translateY(-50%);color:#64748b;pointer-events:none}
 #catalog #filterSearch{padding-left:42px}
-#catalog #filterSearch::placeholder{color:#65758c}
+#catalog #filterSearch::placeholder,.price-fields input::placeholder{color:#65758c}
+@container search-field (max-width:325px){
+ #catalog #filterSearch::placeholder{font-size:14px}
+}
+@container search-field (max-width:295px){
+ .catalog-search svg{display:none}
+ #catalog #filterSearch{padding-inline:8px}
+}
+@media(max-width:370px){
+ #catalog .vehicle-picker select{padding:0 1px 0 6px}
+ #heroSearchInput::placeholder{font-size:14px}
+}
 #productKind{min-width:0}
 .product-switch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;height:48px;margin-top:7px;background:#f1f5fa;border:1px solid #d1dce9;padding:3px;border-radius:12px}
 .product-switch label{position:relative;display:flex;cursor:pointer}
@@ -258,22 +264,30 @@ main .grid>*,footer .grid>*{min-width:0}
 .car-vin:hover{background:#1d4ed8}
 .car-note{font-size:13px;color:#475569;padding:5px 0 14px}
 .car-note a{color:#1d4ed8;font-weight:550;padding:6px 0}
-.vehicle-filters{min-width:0}
-.vehicle-filters>summary{display:none}
 @media(max-width:1023px){
- .vehicle-filters>summary{display:list-item;padding:12px 16px;border:1px solid #dbe3ee;border-radius:12px;background:white}
- .vehicle-filters[open]>summary{margin-bottom:10px}
- .vehicle-picker{grid-template-columns:repeat(3,minmax(0,1fr))}
- .vehicle-picker .catalog-search{grid-column:1/-1}
  .car-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
  .car-vin{grid-column:1/-1}
- #catalog .catalog-layout{gap:14px}
+}
+@media(min-width:1200px){
+ .vehicle-picker:has(#generationField:not([hidden])){grid-template-columns:minmax(256px,1.8fr) repeat(2,minmax(0,1fr)) minmax(160px,1.1fr) minmax(216px,1.4fr) minmax(180px,1.1fr);gap:10px}
+ .vehicle-picker:has(#generationField:not([hidden])) select{padding-inline:7px 1px}
+}
+@media(min-width:930px) and (max-width:1199px){
+ .vehicle-picker{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .vehicle-picker>label{grid-column:span 2}
+ .price-fields,#productKind{grid-column:span 3}
+ #generationField:not([hidden])~:is(.price-fields,#productKind){grid-column:span 2}
+}
+@media(max-width:929px){
+ .vehicle-picker{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .catalog-search,#generationField{grid-column:1/-1}
 }
 @media(max-width:650px){
- .vehicle-picker{padding:13px;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
- #productKind,.car-choices strong{grid-column:1/-1;width:100%}
+ .vehicle-picker{padding:13px;gap:12px;margin:14px 0 12px}
+ .price-fields,#productKind,.car-choices strong{grid-column:1/-1;width:100%}
+ .gear-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .gear-fields label:last-child{grid-column:1/-1}
  .product-switch{height:52px}
- .vehicle-picker{margin-bottom:12px}
  .car-fields{grid-template-columns:minmax(0,1fr);gap:10px}
  .car-detail{padding:0 13px}
  .car-detail summary span{display:block;margin-left:0;margin-top:3px}
@@ -281,5 +295,4 @@ main .grid>*,footer .grid>*{min-width:0}
  .car-choices button{padding:8px 11px}
  .catalog-summary{font-size:14px;margin:6px 0 10px}
  #catalog h1{font-size:28px;line-height:1.15}
- #catalog aside label{min-width:0}
 }

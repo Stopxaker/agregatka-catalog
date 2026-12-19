@@ -41,15 +41,15 @@ function createVehicleSearch({index,engines,gears,families,currentMake,gearOnly,
  }
  const collator=new Intl.Collator('ru',{numeric:true,sensitivity:'base'})
  cars.sort((a,b)=>collator.compare(a.model,b.model)||collator.compare(a.make,b.make))
- function find({text,make,name,gen,code,rows,restricted}){
-  if(!make&&!name&&!text&&!code&&!gen)return []
+ function find({text,make,name,gen,rows,restricted}){
+  if(!make&&!name&&!text&&!gen)return []
   // A product query already identifies the item. Switching to a suggested
   // vehicle would unnecessarily discard that query.
-  if(!name&&(code||text&&rows.length&&rows.every(r=>r[4].split('#')[0]===rows[0][4].split('#')[0])))return []
+  if(!name&&text&&rows.length&&rows.every(r=>r[4].split('#')[0]===rows[0][4].split('#')[0]))return []
   const found=new Set()
   for(const row of rows)for(const car of byRow.get(row)||[])found.add(car)
   const words=terms(withoutBuy(text))
-  const requireMatch=code||gen||restricted||text&&!words.length
+  const requireMatch=gen||restricted||text&&!words.length
   const exact=[],other=[]
   const selected=name&&[...(makesFor.get(name)||[])].some(b=>(!make||make===b)&&applications.has(b+'|'+name))
   for(const car of cars){

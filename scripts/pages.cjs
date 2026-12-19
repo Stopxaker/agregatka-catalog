@@ -6,7 +6,7 @@ const {generationId}=require('./vehicle-index.cjs')
 const refs=db.vehicles
 save('assets/vehicles/index.json',JSON.stringify(refs.map(({name,file})=>({name,file}))))
 const linkTo=b=>anchor(b.file.replace('.json','.html'),b.name)
-page('spravochnik/index.html','Поиск по автомобилю — двигатели и КПП','Модели, поколения и модификации автомобилей. Поиск двигателей и КПП по марке, модели и коду.', '<main>'+catalog(false,'',false,true)+'<details class="guide-index '+box+'"><summary>Все марки автомобилей</summary><div class="flex flex-wrap gap-5">'+refs.map(linkTo).join('')+'</div></details></main>',{search:true})
+page('spravochnik/index.html','Поиск по автомобилю — двигатели и КПП','Модели, поколения и модификации автомобилей. Поиск двигателей и КПП по марке, модели и маркировке.', '<main>'+catalog(false,'',false,true)+'<details class="guide-index '+box+'"><summary>Все марки автомобилей</summary><div class="flex flex-wrap gap-5">'+refs.map(linkTo).join('')+'</div></details></main>',{search:true})
 for(const [i,{name,file,data}] of refs.entries()){
  save('assets/vehicles/'+file,JSON.stringify(data))
  const [make,,models]=vehicleIndex[i]

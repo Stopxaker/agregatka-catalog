@@ -40,7 +40,7 @@ function build(esc,items){
  const specs=gear?[
   spec('Тип КПП',e?.summarySpec,'gear-type'),
   spec('Привод',e?.offerDrive||e?.drives,'gear-drive'),
-  spec('Двигатель',e?.offerEngine||e?.enginesLabel,'gear-engine'),
+  spec('Страна вывоза',e?.origin,'gear-origin'),
   spec('Пробег',e?.mileage,e?.mileage?'mileage':'gear-mileage')
  ]:[
   spec('Объём / тип',e?.volume,'volume'),

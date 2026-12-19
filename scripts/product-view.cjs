@@ -28,8 +28,8 @@ function specs(e, esc) {
   const specs = e.type === 'transmission' ? {
     'Артикул': e.sku !== e.code ? e.sku : '', 'Маркировка': e.code, 'Тип КПП': e.summarySpec,
     'Обозначения семейства': e.aliases.join(', '), 'Привод': e.offerDrive || e.drives,
-    'Двигатель': e.offerEngine || e.enginesLabel, 'Пробег': e.mileage,
-    'Страна вывоза': e.origin, 'Склад': e.warehouse || (e.hasOffer ? 'Уточните склад перед заказом' : ''), 'Комплектация': e.completeness,
+    'Страна вывоза': e.origin || 'По запросу', 'Пробег': e.mileage,
+    'Склад': e.warehouse || (e.hasOffer ? 'Уточните склад перед заказом' : ''), 'Комплектация': e.completeness,
     'Гарантия': e.warranty
   } : {
     'Артикул': e.sku, [e.catalogDesignation ? 'Обозначение в каталоге' : 'Маркировка']: e.code,

@@ -17,6 +17,7 @@ async function check(published=false){
   for(const form of forms){
    assert(form.includes('action="'+endpoint+'"')&&form.includes('method="post"'),page)
    assert(form.includes('name="Редакция согласия" value="'+contract.consent+'"'),page)
+   assert.match(form,/<a href="(?:\.\.\/)?personal-data-consent\.html"[^>]*>Согласие на обработку персональных данных<\/a>/,page)
    for(const flag of ['data-review-request','data-new-request','data-copy-request','data-form-error'])assert(form.includes(flag),flag)
   }
  }

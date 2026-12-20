@@ -196,6 +196,10 @@ const urls=['',dir,'dostavka.html',...names.map(b=>dir+brandFile(b)),'spravochni
 urls.push(kppDir,...[...gears.brands.keys()].map(b=>kppDir+brandFile(b)),...gears.products.map(p=>kppDir+p.url))
 const pagesByPath=new Map([...products.map(p=>[dir+p.url,p]),...gears.products.map(p=>[kppDir+p.url,p])])
 save('sitemap.xml', require('./sitemap.cjs')({site,urls,pagesByPath,esc}))
+save('llms.txt', require('./llms.cjs')({site,brandFile,pagesByPath,sections:[
+ {title:'Двигатели',dir,brands:directory},
+ {title:'Коробки передач',dir:kppDir,brands:gears.brands}
+]}))
 save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
 console.log(rows.length,groups.size)
 

@@ -54,7 +54,7 @@ if(!siteOnly){
  require('node:assert/strict').deepEqual(identity.backend,expected,'Recheck the backend and update its release pin')
 }
 const hashes={}
-const main=new Set([...fixed,'robots.txt','sitemap.xml','_redirects','index.html','dostavka.html'])
+const main=new Set([...fixed,'robots.txt','sitemap.xml','llms.txt','_redirects','index.html','dostavka.html'])
 for(const f of files(work).sort()){
  if(f.startsWith('scripts/'))continue
  if(!main.has(f)&&!asset.test(f)&&!/^(?:dvigateli|kpp|spravochnik)\/[a-z0-9-]+\.html$/.test(f)){

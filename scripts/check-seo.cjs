@@ -1,8 +1,21 @@
 const fs=require('fs'),assert=require('node:assert/strict')
 process.chdir(__dirname+'/..')
 const read=p=>fs.readFileSync(p,'utf8')
-const urls=[...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
+const sitemap=read('sitemap.xml')
+const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1])
 assert.equal(urls.length,new Set(urls).size)
+{
+ const guide=read('llms.txt').replaceAll('\r\n','\n')
+ assert(guide.startsWith('# Agregatka\n\n> '))
+ const links=[...guide.matchAll(/^- \[.+\]\((https:\/\/[^\s)]+)\)$/gm)].map(m=>m[1])
+ const root='https://agregatka77.ru/'
+ const expected=['','dvigateli/','kpp/','spravochnik/index.html','dostavka.html','#diagnostics','sitemap.xml'].map(p=>root+p)
+ assert(read('index.html').includes('id="diagnostics"'))
+ for(const [,url,tags] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)){
+  if(url.includes('/marka-')||tags.includes('<image:image>'))expected.push(url)
+ }
+ assert.deepEqual(links.sort(),expected.sort(),'llms.txt must list canonical brands and products with photos once')
+}
 global.window={}
 require('../assets/js/dvs-data.js')
 const source=require('./catalog.json').products.filter(p=>p.type==='engine')

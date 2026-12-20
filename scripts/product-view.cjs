@@ -1,3 +1,4 @@
+const engineQuestions = require('./engine-questions.cjs')
 const { warrantyText } = require('./merchant.cjs')
 const status = (e, esc) => `<span class="${e.status === 'В наличии' ? 'product-stock-ready' : ''}">${esc(e.status)}</span>`
 
@@ -204,7 +205,7 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
         <button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':item.fuelCell?'блока топливных элементов':item.fuel==='Электричество'?'электродвигателя':'ДВС'} '+this.dataset.item, productSelection())">${gear ? 'Запросить КПП' : item.price > 0 ? 'Запросить двигатель' : 'Запросить цену'}</button>
       </div>
       ${versions ? `<section class="product-related"><h2>Другие исполнения ${esc(item.code)}</h2><div>${versions}</div></section>` : ''}
-      ${layout(item, fit, esc, comparison)}
+      ${layout(item, fit, esc, comparison)}${engineQuestions(item, esc)}
       ${pairs ? `<section class="product-related"><h2>Коробки передач для ${esc(item.code)}</h2><p class="fit-note">Выберите модель и проверьте привод и исполнение КПП в таблице применяемости.</p><div>${pairs}</div></section>` : ''}
       ${alternatives ? `<section class="product-related"><h2>Другие ${gear ? 'КПП' : 'двигатели'} для этих моделей</h2>${gear ? '<p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p>' : ''}<div>${alternatives}</div></section>` : ''}
       <section class="vin-box"><div><h2>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}, рассчитаем стоимость отправки.</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}</div><button type="button" data-quote="${esc(subject)}" onclick="openCallbackModal(${gear ? "'Расчёт доставки КПП '+":''}this.dataset.quote)">Запросить расчёт</button></section>

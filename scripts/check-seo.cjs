@@ -246,6 +246,16 @@ function checkProduct(path,url,html,product,trail){
  const sku=item.sku||(item.type==='transmission'?item.code:item.id)
  assert.equal(search.sku,sku,path)
  assert.equal(product.sku,sku,path)
+ const questions=html.match(/<section id="questions"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+ assert.equal(Boolean(questions),sku==='DVS-NISSAN-MR20DE',path)
+ if(questions){
+  assert(html.includes('assets/css/knowledge.min.css?v='),path)
+  assert(questions.includes('href="../baza-znaniy/#questions"'),path)
+  assert(questions.includes('href="nissan-mr20dd.html"')&&urls.includes(site+'dvigateli/nissan-mr20dd.html'),path)
+  assert.equal((questions.match(/<details open>/g)||[]).length,1,path)
+  assert(questions.includes('Serena C25')&&questions.includes('X-Trail T31'),path)
+  for(const [q] of require('./knowledge.cjs').questions)assert(!questions.includes('<summary>'+esc(q)+'</summary>'),path)
+ }
  assert(html.includes('data-sku="'+sku+'"')&&html.includes('class="product-sku">Арт. '+sku+'</span>'),path)
  assert.equal(product.model,item.code,path)
  assert.equal(product.mpn,item.mpnSource?item.mpn:undefined,path)

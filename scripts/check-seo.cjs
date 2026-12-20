@@ -87,14 +87,17 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
  const {articles,questions}=require('./knowledge.cjs')
  const home=read('index.html'),start=home.indexOf('id="knowledge"')
  assert(!home.includes('Перед заказом двигателя'))
- assert(home.includes('id="reviews"')&&start>home.indexOf('id="reviews"')&&start<home.indexOf('</main>'))
- assert(home.includes('id="questions"'))
+ const questionsStart=home.indexOf('id="questions"'),reviews=home.indexOf('id="reviews"')
+ assert(start>=0&&start<questionsStart&&questionsStart<reviews)
+ assert.equal(home.lastIndexOf('id="reviews"'),reviews)
+ assert(home.includes('href="#reviews"'))
+ assert.match(home.slice(home.indexOf('</section>',reviews)),/^<\/section>\s*<\/main>\s*(?:<!--[\s\S]*?-->\s*)?<footer\b/)
  assert.equal(new Set(articles.map(a=>a.path)).size,articles.length)
  for(const [question,answer,,target] of questions){
   assert(home.includes('<summary>'+esc(question)+'</summary>')&&home.includes('<p>'+esc(answer)+'</p>'),question)
   if(target?.startsWith('#'))assert(home.includes('id="'+target.slice(1)+'"'),target)
  }
- const cards=home.slice(start,home.indexOf('id="questions"'))
+ const cards=home.slice(start,questionsStart)
  for(const a of articles){
   const html=read(a.path)
   assert(urls.includes(site+a.path)&&cards.split('href="'+a.path+'"').length===2,a.path)

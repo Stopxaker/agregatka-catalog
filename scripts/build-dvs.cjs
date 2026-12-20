@@ -135,7 +135,10 @@ function page(path,title,desc,body,{search=false,product,article}={}){
  if(section && head.split('<a href="'+section+'index.html#catalog"').length!==2)throw Error('Missing or repeated navigation link '+path)
  const header=section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
  const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+(home||delivery?deliveryScripts:commonScripts)
- if(home)body=fill(body,'searchHint','Марка, модель, год, маркировка')+knowledge.home(esc)
+ if(home){
+  body=fill(body,'searchHint','Марка, модель, год, маркировка')
+  body=fill(body,'knowledge',knowledge.home(esc))
+ }
  if(home||path===dir||path===kppDir)body='<main>'+body+'</main>'
  const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product,article)
  if(/{{\w+}}/.test(result))throw Error('Incomplete template '+path)

@@ -37,7 +37,7 @@ for(const file of files){
   assert(s.includes('Verification: '+verification[1]),file)
   continue
  }
- const knowledge=file==='index.html'||file.startsWith('baza-znaniy/')
+ const knowledge=file==='index.html'||file.startsWith('baza-znaniy/')||s.includes('class="kb-questions"')
  const warehouse=file==='index.html'||file==='adres-sklada.html'
  const contacts=file==='kontakty.html'
  const calculator=file==='index.html'||file==='dostavka.html'

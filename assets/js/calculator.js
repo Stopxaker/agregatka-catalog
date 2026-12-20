@@ -2,12 +2,21 @@
     const get = id => document.getElementById(id);
     const city = get('calcCity');
     const cargo = get('calcWeight');
-    const carrier = get('calcCarrier');
     const buttons = Array.from(document.querySelectorAll('.carrier-btn'));
-    const links = carrier ? document.querySelectorAll('a[href="dostavka.html"]') : [];
+    const links = document.querySelectorAll('body[data-page="home"] a[href="dostavka.html"]');
     const price = get('deliveryPrice');
     const days = get('deliveryDays');
     const selected = field => field.options[field.selectedIndex];
+
+    // Keep the full descriptions for requests when only the short labels fit the screen.
+    const narrow = window.matchMedia('(max-width: 400px)');
+    function labelCargo() {
+        for (const option of cargo.options) {
+            if (option.dataset.short) option.label = narrow.matches ? option.dataset.short : option.textContent;
+        }
+    }
+    labelCargo();
+    narrow.addEventListener('change', labelCargo);
 
     function chooseCarrier(button) {
         for (const item of buttons) {
@@ -19,12 +28,12 @@
     function calculate() {
         const route = selected(city);
         const load = selected(cargo);
-        const company = carrier ? selected(carrier) : buttons.find(b => b.getAttribute('aria-pressed') === 'true');
+        const company = buttons.find(b => b.getAttribute('aria-pressed') === 'true');
         const amount = Math.round(load.dataset.base * route.dataset.factor * company.dataset.factor / 100) * 100;
         price.textContent = amount.toLocaleString('ru-RU') + ' ₽';
-        days.textContent = carrier ? route.dataset.days : 'В пути с учётом обрешётки — ' + route.dataset.days;
+        days.textContent = 'Срок в пути: ' + route.dataset.days + ' (включая обрешётку)';
         // Only public identifiers travel between pages. Rates and labels always come from the template.
-        if (carrier) {
+        if (links.length) {
             const params = new URLSearchParams({city: route.value, cargo: load.value, carrier: company.value});
             for (const link of links) link.hash = params.toString();
         }
@@ -41,21 +50,21 @@
         calculate();
     }
 
-    for (const field of [city, cargo, carrier]) field?.addEventListener('change', calculate);
-    if (carrier) {
+    for (const field of [city, cargo]) field.addEventListener('change', calculate);
+    for (const button of buttons) button.addEventListener('click', () => {
+        chooseCarrier(button);
+        calculate();
+    });
+    get('requestDelivery').addEventListener('click', () => {
+        window.openCallbackModal('Доставка · ' + selected(city).textContent, {delivery: calculate()});
+    });
+    if (links.length) {
         // The global tracker only handles unparameterized links ending in dostavka.html.
         for (const link of links) link.addEventListener('click', () => {
             if (link.hash) window.ym?.(114954399, 'reachGoal', 'delivery_click');
         });
         calculate();
     } else {
-        for (const button of buttons) button.addEventListener('click', () => {
-            chooseCarrier(button);
-            calculate();
-        });
-        get('requestDelivery').addEventListener('click', () => {
-            window.openCallbackModal('Доставка · ' + selected(city).textContent, {delivery: calculate()});
-        });
         window.addEventListener('hashchange', restore);
         restore();
     }

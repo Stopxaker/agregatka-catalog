@@ -17,23 +17,8 @@ function fill(text, key, value) {
  return text.replace(token,()=>value)
 }
 layout.intro=fill(layout.intro,'searchForm',layout.searchForm)
-const carriers=[['kit','КИТ',1],['pek','ПЭК',1],['dellin','Деловые Линии',1.15],['cdek','СДЭК Грузовой',1.25]]
-function calculator(compact){
- const choices=carriers.map(([id,label,factor])=>{
-  const selected=id==='pek'
-  const attrs=`value="${id}" data-factor="${factor}"`
-  return compact?`<option ${attrs}${selected?' selected':''}>${label}</option>`:
-   `<button type="button" ${attrs} aria-pressed="${selected}" class="carrier-btn${selected?' active':''} rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm">${label}</button>`
- }).join('\n')
- const field=compact?`<label class="mb-1.5 block text-sm" for="calcCarrier">Перевозчик</label>
-<select id="calcCarrier" class="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3">${choices}</select>`:
-  `<span id="carrierLabel" class="mb-2 block text-sm">Транспортная компания</span>
-<div role="group" aria-labelledby="carrierLabel" class="grid grid-cols-2 gap-2">${choices}</div>`
- const action=compact?'<a class="delivery-action" href="dostavka.html">Полный калькулятор →</a>':
-  '<button type="button" id="requestDelivery" class="delivery-action rounded-xl bg-blue-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-blue-700">Уточнить стоимость</button>'
- return fill(fill(read('scripts/calculator.html'),'carriers',field),'action',action)
-}
-layout.content=fill(layout.content,'calculator',calculator(true))
+const calculator=read('scripts/calculator.html')
+layout.content=fill(layout.content,'calculator',calculator)
 const knowledge=require('./knowledge.cjs')
 const warehouse=require('./warehouse.cjs')
 const addresses=warehouse.warehouses.map(({city,street,name},i)=>
@@ -174,7 +159,7 @@ page(knowledge.directory,'База знаний','Статьи о выборе �
 for(const article of knowledge.articles)page(article.path,article.title,article.description,knowledge.articlePage(article,esc),{article})
 page(warehouse.path,'Адрес склада','Адреса складов Agregatka в Москве, Калиновке и Владивостоке. Розничный и оптовые склады, цех дефектовки и ссылки на Яндекс Карты.',warehouse.page(esc))
 page('kontakty.html','Контакты','Телефон и мессенджеры Agregatka. Узнайте цену и наличие двигателя или КПП, уточните совместимость по VIN и условия доставки.',contacts.render(esc))
-page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',fill(read('scripts/delivery-template.html'),'calculator',calculator(false)))
+page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',fill(read('scripts/delivery-template.html'),'calculator',calculator))
 const links=(a,brand,gear)=>a.map(([file,c])=>{
  const href=gear?gearStore.brandHref(brand,file):brandHref(brand,file)
  return `<a href="${href}">${esc(c)}</a>`

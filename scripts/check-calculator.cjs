@@ -4,11 +4,16 @@ const vm = require('node:vm')
 // Exercise the controls generated for both pages, including equal-rate cities and carriers.
 module.exports = read => {
   const script = new vm.Script(read('assets/js/calculator.js'))
-  const compact = read('index.html').split('id="delivery"')[1].split('</section>')[0]
+  const section = read('index.html').split('id="delivery"')[1].split('</section>')[0]
   const full = read('dostavka.html')
-  assert.match(compact, /<a class="delivery-action" href="dostavka.html">Полный калькулятор/)
-  assert(!compact.includes('id="requestDelivery"'))
-  assert(full.includes('id="requestDelivery"') && !full.includes('id="calcCarrier"'))
+  assert.match(section, /<a class="delivery-page-link" href="dostavka\.html">\s*Открыть на отдельной странице/)
+  for (const html of [section,full]) {
+    assert.equal((html.match(/class="delivery-page-link"/g) || []).length,html===section?1:0)
+    assert(!html.includes('id="calcCarrier"'))
+    for (const id of ['calcCity','calcWeight','deliveryPrice','deliveryDays','requestDelivery']) {
+      assert.equal(html.split('id="'+id+'"').length,2,id)
+    }
+  }
 
   function mount(html, hash = '') {
     const link = Object.assign(new URL('https://agregatka77.ru/dostavka.html'), {addEventListener})
@@ -34,39 +39,55 @@ module.exports = read => {
         setAttribute(name,value) { assert.equal(name,'aria-pressed'); this.pressed = value==='true' },
         classList:{toggle(){}}})
     }
-    const document = {getElementById:id=>fields[id],querySelectorAll:s=>s==='.carrier-btn'?controls:[link]}
-    const window = {addEventListener, openCallbackModal(subject,details) { fields.request = {subject,...details} }}
-    script.runInNewContext({window,document,URLSearchParams,location:{hash}})
-    return {fields,controls,link,amount:()=>Number(fields.deliveryPrice.textContent.replace(/\D/g,''))}
+    const links = html===section ? [link] : []
+    const document = {getElementById:id=>fields[id],querySelectorAll:s=>({
+      '.carrier-btn':controls, 'body[data-page="home"] a[href="dostavka.html"]':links
+    }[s] || [])}
+    const narrow = {matches:html===section, addEventListener}
+    const window = {matchMedia:()=>narrow, addEventListener, openCallbackModal(subject,details) { fields.request = {subject,...details} }}
+    script.runInNewContext({window,document,URLSearchParams,location:{hash,pathname:html===section?'/':'/dostavka.html'}})
+    return {fields,controls,link,narrow,amount:()=>Number(fields.deliveryPrice.textContent.replace(/\D/g,''))}
   }
 
-  const home = mount(compact)
-  const {calcCity,calcWeight,calcCarrier} = home.fields
+  const home = mount(section,'#delivery')
+  const {calcCity,calcWeight} = home.fields
   assert.equal(home.amount(),3900)
+  assert.equal(calcWeight.options[1].label,'ДВС с навесным ≈ 115 кг')
+  home.narrow.matches = false
+  home.narrow.change()
+  assert.equal(calcWeight.options[1].label,calcWeight.options[1].textContent)
   assert.equal(mount(full,'#city=bad&cargo=0&carrier=2').amount(),3900)
-  assert.deepEqual([calcCity,calcWeight,calcCarrier].map(f=>f.options.length),[11,3,4])
+  assert.deepEqual([calcCity.options.length,calcWeight.options.length,home.controls.length],[11,3,4])
+  const params = () => Object.fromEntries(new URLSearchParams(home.link.hash.slice(1)))
+  assert.deepEqual(params(),{city:'spb',cargo:'assembled',carrier:'pek'})
   let count = 0
-  for (const city of calcCity.options) for (const load of calcWeight.options) for (const company of calcCarrier.options) {
+  for (const city of calcCity.options) for (const load of calcWeight.options) for (const company of home.controls) {
     calcCity.value = city.value
+    calcCity.change()
+    assert.equal(params().city,city.value)
     calcWeight.value = load.value
-    calcCarrier.value = company.value
-    calcCarrier.change()
+    calcWeight.change()
+    assert.equal(params().cargo,load.value)
+    company.click()
+    assert.deepEqual(params(),{city:city.value,cargo:load.value,carrier:company.value})
     const amount = Math.round(load.dataset.base * city.dataset.factor * company.dataset.factor / 100) * 100
-    assert.equal(home.amount(),amount)
-    assert.equal(home.fields.deliveryDays.textContent,city.dataset.days)
     const page = mount(full,home.link.hash)
-    const {fields,controls} = page
-    assert.equal(fields.calcCity.value,city.value)
-    assert.equal(fields.calcWeight.value,load.value)
-    assert.deepEqual(controls.filter(b=>b.pressed).map(b=>b.value),[company.value])
-    assert.equal(page.amount(),amount)
-    assert(fields.deliveryDays.textContent.includes(city.dataset.days))
-    fields.requestDelivery.click()
-    assert.equal(fields.request.subject,'Доставка · '+city.textContent)
-    assert.equal(fields.request.delivery,[city.textContent,load.textContent,company.textContent,home.fields.deliveryPrice.textContent,city.dataset.days].join(' · '))
-    for (const button of controls) {
+    for (const form of [home,page]) {
+      const {fields,controls} = form
+      assert.equal(fields.calcCity.value,city.value)
+      assert.equal(fields.calcWeight.value,load.value)
+      assert.equal(controls.length,4)
+      assert.deepEqual(controls.filter(b=>b.pressed).map(b=>b.value),[company.value])
+      assert.equal(form.amount(),amount)
+      assert(fields.deliveryDays.textContent.includes(city.dataset.days))
+      fields.request = null
+      fields.requestDelivery.click()
+      assert.equal(fields.request.subject,'Доставка · '+city.textContent)
+      assert.equal(fields.request.delivery,[city.textContent,load.textContent,company.textContent,home.fields.deliveryPrice.textContent,city.dataset.days].join(' · '))
+    }
+    for (const button of page.controls) {
       button.click()
-      assert(button.pressed && controls.filter(b=>b.pressed).length===1)
+      assert(button.pressed && page.controls.filter(b=>b.pressed).length===1)
       assert.equal(page.amount(),Math.round(load.dataset.base * city.dataset.factor * button.dataset.factor / 100) * 100)
     }
     count++

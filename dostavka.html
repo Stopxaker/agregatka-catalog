@@ -48,7 +48,7 @@
     <!-- /Yandex.Metrika counter -->
 
 
-<meta property="og:image" content="https://agregatka77.ru/assets/images/share-home.jpg"><meta property="og:image:alt" content="Agregatka — двигатели и КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://agregatka77.ru/#organization","name":"Agregatka","url":"https://agregatka77.ru/","telephone":"+79850461219","location":[{"@type":"Place","name":"Оптовый склад","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Видное","streetAddress":"д. Калиновка 85с3"}},{"@type":"Place","name":"Розничный склад","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Москва","streetAddress":"ул. Бусиновская горка 2Ас3"}},{"@type":"Place","name":"Оптовый склад и цех дефектовки","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Владивосток","streetAddress":"ул. Нейбута, д. 125с3"}}],"hasShippingService":{"@type":"ShippingService","@id":"https://agregatka77.ru/dostavka.html#shipping","url":"https://agregatka77.ru/dostavka.html","name":"Доставка по России и СНГ","description":"Груз упаковывают в жёсткую обрешётку и страхуют на полную стоимость. Стоимость и сроки доставки уточняют у менеджера.","shippingConditions":[{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"RU"}},{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"BY"}},{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"KZ"}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор доставки","item":"https://agregatka77.ru/dostavka.html"}]}]}</script><link rel="preload" as="font" href="assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.min.css?v=3b8d09ca57"><link rel="stylesheet" href="assets/css/calculator.min.css?v=aff4774692"></head>
+<meta property="og:image" content="https://agregatka77.ru/assets/images/share-home.jpg"><meta property="og:image:alt" content="Agregatka — двигатели и КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://agregatka77.ru/#organization","name":"Agregatka","url":"https://agregatka77.ru/","telephone":"+79850461219","location":[{"@type":"Place","name":"Оптовый склад","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Видное","streetAddress":"д. Калиновка 85с3"}},{"@type":"Place","name":"Розничный склад","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Москва","streetAddress":"ул. Бусиновская горка 2Ас3"}},{"@type":"Place","name":"Оптовый склад и цех дефектовки","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Владивосток","streetAddress":"ул. Нейбута, д. 125с3"}}],"hasShippingService":{"@type":"ShippingService","@id":"https://agregatka77.ru/dostavka.html#shipping","url":"https://agregatka77.ru/dostavka.html","name":"Доставка по России и СНГ","description":"Груз упаковывают в жёсткую обрешётку и страхуют на полную стоимость. Стоимость и сроки доставки уточняют у менеджера.","shippingConditions":[{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"RU"}},{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"BY"}},{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"KZ"}}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Калькулятор доставки","item":"https://agregatka77.ru/dostavka.html"}]}]}</script><link rel="preload" as="font" href="assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.min.css?v=3b8d09ca57"><link rel="stylesheet" href="assets/css/calculator.min.css?v=9bef3a23e1"></head>
 <body data-page="delivery" class="antialiased selection:bg-[#2563EB] selection:text-white"><a class="skip-main" href="#main-content">К содержимому</a>
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
 
@@ -124,24 +124,26 @@
 </select>
 </div>
 <div>
-<label for="calcWeight" class="mb-1.5 block text-sm">Комплектация</label>
+<label for="calcWeight" class="mb-1.5 block text-sm">Тип комплектации</label>
 <select id="calcWeight" class="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3">
-<option value="engine" data-base="2900">ДВС «Столбик» ≈ 80 кг</option>
-<option value="assembled" data-base="3900" selected>ДВС с навесным ≈ 115 кг</option>
-<option value="kit" data-base="6200">ДВС + АКПП ≈ 200 кг</option>
+<option value="engine" data-base="2900">ДВС «Столбик» (~80 кг)</option>
+<option value="assembled" data-base="3900" data-short="ДВС с навесным ≈ 115 кг" selected>ДВС в сборе с навесным (~115 кг)</option>
+<option value="kit" data-base="6200" data-short="ДВС + АКПП ≈ 200 кг">ДВС + АКПП в сборе (~200 кг)</option>
 </select>
 </div>
 <div>
 <span id="carrierLabel" class="mb-2 block text-sm">Транспортная компания</span>
-<div role="group" aria-labelledby="carrierLabel" class="grid grid-cols-2 gap-2"><button type="button" value="kit" data-factor="1" aria-pressed="false" class="carrier-btn rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm">КИТ</button>
+<div role="group" aria-labelledby="carrierLabel" class="grid grid-cols-2 gap-2">
+<button type="button" value="kit" data-factor="1" aria-pressed="false" class="carrier-btn rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm">КИТ</button>
 <button type="button" value="pek" data-factor="1" aria-pressed="true" class="carrier-btn active rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm">ПЭК</button>
 <button type="button" value="dellin" data-factor="1.15" aria-pressed="false" class="carrier-btn rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm">Деловые Линии</button>
-<button type="button" value="cdek" data-factor="1.25" aria-pressed="false" class="carrier-btn rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm">СДЭК Грузовой</button></div>
+<button type="button" value="cdek" data-factor="1.25" aria-pressed="false" class="carrier-btn rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm">СДЭК Грузовой</button>
+</div>
 </div>
 </div>
 <div class="delivery-quote">
 <div role="status" aria-atomic="true">
-<span class="text-xs text-slate-600">Примерная стоимость</span>
+<span class="text-xs text-slate-600">Ориентировочная стоимость</span>
 <div id="deliveryPrice" class="text-2xl font-extrabold"></div>
 <div id="deliveryDays" class="text-xs text-emerald-700"></div>
 </div>
@@ -271,6 +273,6 @@
         </div>
     </div>
 
-    <script defer src="assets/js/vitals.js?v=a5e608cea0"></script><script src="assets/js/site.js?v=b7a00608f5"></script><script src="assets/js/lead-config.js?v=b8cbd95861"></script><script src="assets/js/lead-forms.js?v=fef114d34a"></script><script src="assets/js/lead-captcha.js?v=f3b7e588e5"></script><script src="assets/js/contact-dock.js?v=074c53e270"></script><script src="assets/js/catalog-ui.js?v=4555ad7fa9"></script><script src="assets/js/requests.js?v=5c2f5224ce"></script><script src="assets/js/calculator.js?v=f18d87cce4"></script>
+    <script defer src="assets/js/vitals.js?v=a5e608cea0"></script><script src="assets/js/site.js?v=b7a00608f5"></script><script src="assets/js/lead-config.js?v=b8cbd95861"></script><script src="assets/js/lead-forms.js?v=fef114d34a"></script><script src="assets/js/lead-captcha.js?v=f3b7e588e5"></script><script src="assets/js/contact-dock.js?v=074c53e270"></script><script src="assets/js/catalog-ui.js?v=4555ad7fa9"></script><script src="assets/js/requests.js?v=5c2f5224ce"></script><script src="assets/js/calculator.js?v=c5a6e4763d"></script>
 </body>
 </html>

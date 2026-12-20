@@ -42,7 +42,12 @@ for(const file of files){
  const contacts=file==='kontakty.html'
  const calculator=file==='index.html'||file==='dostavka.html'
  const directory=file==='dvigateli/index.html'||file==='kpp/index.html'
- assert.equal((s.match(/rel="stylesheet"/g)||[]).length,1+Number(knowledge||contacts)+Number(warehouse)+Number(calculator)+Number(directory),file)
+ const generations=/class="gen-(?:catalog-link|related|page)\b/.test(s)
+ assert.equal(s.includes('assets/css/generations.min.css?v='),generations,file)
+ assert.equal(s.includes('assets/js/generations.js?v='),s.includes('class="gen-page'),file)
+ assert.equal((s.match(/rel="stylesheet"/g)||[]).length,1+Number(knowledge||contacts)+Number(warehouse)+Number(calculator)+Number(directory)+Number(generations)+Number(file==='index.html'),file)
+ assert.equal(s.includes('assets/css/home-feature.min.css?v='),file==='index.html',file)
+ assert.equal(s.includes('assets/js/home-feature.js?v='),file==='index.html',file)
  assert.equal(s.includes('assets/css/calculator.min.css?v='),calculator,file)
  assert.equal(s.includes('assets/js/calculator.js?v='),calculator,file)
  assert.equal(s.includes('assets/css/brand-directory.min.css?v='),directory,file)

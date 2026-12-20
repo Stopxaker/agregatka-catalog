@@ -47,6 +47,7 @@ async function run(){
   return file+'?v='+require('crypto').hash('sha256',css.styles).slice(0,10)
  }
  const knowledge=pageStyle('knowledge'),contacts=pageStyle('contacts'),warehouse=pageStyle('warehouse')
+ const generations=pageStyle('generations'),homeFeature=pageStyle('home-feature')
  const calculator=pageStyle('calculator'),directory=pageStyle('brand-directory')
  for(const file of files){
  const root=file==='404.html'?'/':file.includes('/')?'../':''
@@ -56,7 +57,10 @@ async function run(){
  if(file==='index.html'||file==='adres-sklada.html')head+='<link rel="stylesheet" href="'+warehouse+'">'
  if(file==='index.html'||file==='dostavka.html')head+='<link rel="stylesheet" href="'+calculator+'">'
  if(file==='dvigateli/index.html'||file==='kpp/index.html')head+='<link rel="stylesheet" href="'+root+directory+'">'
- const s=read(file).replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',head+'</head>')
+ const source=read(file)
+ if(/class="gen-(?:catalog-link|related|page)\b/.test(source))head+='<link rel="stylesheet" href="'+root+generations+'">'
+ if(file==='index.html')head+='<link rel="stylesheet" href="'+homeFeature+'">'
+ const s=source.replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',head+'</head>')
  if(/cdn\.tailwindcss|fonts\.googleapis/.test(s))throw Error(file)
  // Removing inline styles and font links can leave indented blank lines.
  write(file,s.replaceAll('\r\n','\n').replace(/[ \t]+$/gm,''))

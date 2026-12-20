@@ -6,7 +6,7 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  const noun=gear?'КПП':'двигателя'
 
  const cta=`<section class="vin-box"><div><h2>Не знаете маркировку ${noun}?</h2><p>Укажите VIN или номер кузова. Сверим модификацию, комплектацию и наличие, уточним цену и доставку.</p></div><button onclick="openCallbackModal('Подбор ${noun} по VIN')">Подобрать по VIN</button></section>`
- function decorate(html,path,title,productPage,article){
+ function decorate(html,path,title,productPage,article,generation){
  const home=!path
  const item=productPage?.item
  const schema=[]
@@ -45,6 +45,18 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  collection.mainEntity={'@type':'ItemList',itemListElement:links.map(([f,name],i)=>({'@type':'ListItem',position:i+1,name,url:site+dir+f}))}
  }
  schema.push(collection)
+ }
+ if(generation){
+  const {name,trail,links,cover}=generation
+  schema.push({'@type':'BreadcrumbList',itemListElement:trail.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
+  schema.push({'@type':'CollectionPage',name,url:site+path,inLanguage:'ru-RU',publisher:seller(site),
+   mainEntity:{'@type':'ItemList',numberOfItems:links.length,itemListElement:links.map(([name,url],i)=>({
+    '@type':'ListItem',position:i+1,name,url:site+url
+   }))}})
+  if(cover){
+   const {webp,width,height}=cover.original
+   html=html.replace('</head>',`<meta property="og:image" content="${site+webp}"><meta property="og:image:alt" content="${esc(cover.alt)}"><meta property="og:image:width" content="${width}"><meta property="og:image:height" content="${height}"></head>`)
+  }
  }
  const images = item ? imageUrls(item,site) : []
  if(images.length){

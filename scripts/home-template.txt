@@ -145,7 +145,7 @@
                         Контрактные двигатели и КПП <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#60A5FA] via-[#3B82F6] to-[#2563EB]">без пробега по РФ и СНГ</span>
                     </h1>
                     <p class="text-lg sm:text-xl text-slate-700 max-w-2xl leading-8 mt-1">
-                        Подберём агрегат по VIN или номеру кузова. Уточним комплектацию, результаты проверки и стоимость доставки.
+                        Найдите двигатель по автомобилю или маркировке. Если сомневаетесь в совместимости, подберём по VIN или номеру кузова.
                     </p>
 
                     <!-- Quick VIN / Code Search Bar -->
@@ -176,9 +176,12 @@
                     </dl>
                 </div>
 
-                <!-- Right Column: Interactive Quick VIN Form -->
+                <!-- Vehicle navigation and VIN request -->
                 <div class="lg:col-span-5">
                     <div class="glass-card rounded-3xl p-6 sm:p-8 shadow-2xl relative">
+                        {{homePicker}}
+                        <details class="home-vin">
+                        <summary>Подобрать по VIN</summary>
                         <div class="absolute -top-3 -right-3 bg-[#2563EB] text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-lg">
                             Ответ за 10 минут
                         </div>
@@ -225,6 +228,7 @@
                 </div>
                 <noscript><p class="lead-captcha__status">Для отправки заявки включите JavaScript в браузере или свяжитесь с нами по телефону.</p></noscript>
                         </form>
+                        </details>
                     </div>
                 </div>
             </div>

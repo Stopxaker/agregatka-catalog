@@ -128,7 +128,8 @@ function productSwitch(gear){
 }
 const {decorate,renderBrands,brandFile,brandHref}=require('./storefront.cjs')({brands:directory,groups,searchRows,fitments,byUrl,site,esc,dir})
 const gearStore=require('./storefront.cjs')({brands:gears.brands,groups:gears.groups,fitments:[],byUrl:gears.byUrl,site,esc,dir:kppDir,gear:true})
-function page(path,title,desc,body,{search=false,product,article}={}){
+const generations=require('./generations.cjs')({esc,byUrl,engineRows:engineRows.filter((_,i)=>applications[i]?.sourceScope!=='review'),brandFile,redirects})
+function page(path,title,desc,body,{search=false,product,article,generation}={}){
  const gear=path.startsWith(kppDir)
  const home=!path,delivery=path==="dostavka.html"
  const adjust=s=>home?s:!path.includes('/')?s.replace(/href="#/g,'href="index.html#'):s.replace(/href="#/g,'href="../index.html#').replace(/(href|src)="(?=assets\/|dvigateli\/|kpp\/|[\w-]+\.html)/g,'$1="../')
@@ -143,14 +144,14 @@ function page(path,title,desc,body,{search=false,product,article}={}){
    section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
  const warehouseScript=home||path===warehouse.path?script('assets/js/warehouse.js'):''
  const directoryScript=path===dir||path===kppDir?script('assets/js/brand-directory.js'):''
- const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+directoryScript+(home||delivery?deliveryScripts:commonScripts)
+ const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+directoryScript+(home?script('assets/js/home-feature.js'):'')+(generation?script('assets/js/generations.js'):'')+(home||delivery?deliveryScripts:commonScripts)
  if(home){
   body=fill(body,'searchHint','Марка, модель, год, маркировка')
   body=fill(body,'knowledge',knowledge.home(esc))
   body=fill(body,'warehouse',warehouse.render(esc))
  }
  if(home||path===dir||path===kppDir)body='<main>'+body+'</main>'
- const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product,article)
+ const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product,article,generation)
  if(/{{\w+}}/.test(result))throw Error('Incomplete template '+path)
  save(home||path.endsWith('/')?path+'index.html':path,require('./presentation.cjs')(result,path,product?.item?.sku||product?.item?.id))
 }
@@ -179,10 +180,11 @@ function catalog(home,current='',gear=false,guide=false){
  const picker=(name,id,choices='')=>`<label class="block text-sm font-semibold">${name}<select id="${id}" ${attr}>${choices}</select></label>`
  const generation=`<label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>`
  const prices=`<div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div>`
+ const modelLinks=gear||guide?'':current?generations.nav(current):'<a class="gen-catalog-link" href="'+prefix+generations.hub+'">Двигатели по моделям и поколениям →</a>'
  const fields=picker('Марка','filterBrand')+picker('Модель','filterModel')+generation+prices+productSwitch(gear)
  return `<section id="catalog" class="${box}">
 ${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?(gear?'КПП ':'Двигатели ')+esc(current):heading)+'</h1>'}
-<nav id="catalogTrail" aria-label="Путь по каталогу">${trail}</nav>
+<nav id="catalogTrail" aria-label="Путь по каталогу">${trail}</nav>${modelLinks?'\n'+modelLinks:''}
 <div class="vehicle-picker">
 <label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Марка, модель или маркировка"></span></label>
 ${fields}
@@ -202,7 +204,7 @@ ${gear?'':`<a id="openGearCatalog" hidden class="${link}" href="${gearPrefix}ind
 ${current||guide?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и маркировки двигателей →</a>':'{{catalogCTA}}'+require('./brand-directory.cjs')({makes,gear,links,esc})}
 </section>`
 }
-page('','','Контрактные двигатели и КПП Agregatka. Поиск по марке, модели и маркировке агрегата, проверка по VIN и доставка по России.',layout.intro+catalog(true)+layout.content,{search:true})
+page('','','Контрактные двигатели и КПП Agregatka. Поиск по марке, модели и маркировке агрегата, проверка по VIN и доставка по России.',require('./home-feature.cjs')(layout.intro,generations.pages,esc,fill)+catalog(true)+layout.content,{search:true})
 page(dir,'Каталог двигателей по марке, модели и маркировке ДВС','Поиск двигателя по маркировке, марке, модели и поколению автомобиля. Характеристики и применяемость.',catalog(false),{search:true})
 
 page(kppDir,'Каталог КПП — вариаторы, АКПП, МКПП и роботы','Подбор коробки передач по марке, модели, поколению, приводу и маркировке двигателя. Маркировки КПП, фотографии и цены. Проверка по VIN.',catalog(false,'',true),{search:true})
@@ -211,7 +213,9 @@ view.renderProducts({products:gears.products,models:indexModels(gears.rows),opti
 view.renderProducts({products,models:indexModels(engineRows,new Set(searchData.dvsReviewRows)),options:Map.groupBy(engineRows,fileOf),fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse})
 require('./pages.cjs')({db,vehicleIndex,engineRows,gearRows:gears.rows,byUrl,page,box,esc,save,catalog})
 renderBrands(page,catalog)
+generations.render(page)
 const urls=['',dir,'dostavka.html','kontakty.html',warehouse.path,...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]
+urls.push(...generations.paths)
 urls.push(knowledge.directory,...knowledge.articles.map(a=>a.path))
 urls.push(kppDir,...[...gears.brands.keys()].map(b=>kppDir+brandFile(b)),...gears.products.map(p=>kppDir+p.url))
 const pagesByPath=new Map([...products.map(p=>[dir+p.url,p]),...gears.products.map(p=>[kppDir+p.url,p])])

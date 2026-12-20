@@ -42,6 +42,7 @@ function render(esc) {
 ${['max','telegram','whatsapp'].map(link).join('')}
 </section>
 </div>
+<a class="contact-link" href="adres-sklada.html">Адрес склада и маршрут →</a>
 <section class="contact-social"><h2>Мы в соцсетях</h2>
 <div class="contact-grid">${['vk','rutube'].map(link).join('')}</div>
 </section>

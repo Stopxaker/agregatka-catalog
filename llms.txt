@@ -13,6 +13,7 @@
 - [Проверка агрегатов и гарантия](https://agregatka77.ru/#diagnostics)
 - [Доставка](https://agregatka77.ru/dostavka.html)
 - [Контакты Agregatka](https://agregatka77.ru/kontakty.html)
+- [Адрес склада и маршрут](https://agregatka77.ru/adres-sklada.html)
 - [Карта сайта со всеми карточками ДВС и КПП](https://agregatka77.ru/sitemap.xml)
 
 ## База знаний

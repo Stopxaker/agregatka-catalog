@@ -4,15 +4,11 @@ function seller(site) {
 }
 
 function organization(site) {
-  const warehouses = [
-    ['Оптовый склад', 'Видное', 'д. Калиновка 85с3'],
-    ['Розничный склад', 'Москва', 'ул. Бусиновская горка 2Ас3'],
-    ['Оптовый склад и цех дефектовки', 'Владивосток', 'ул. Нейбута, д. 125с3']
-  ]
+  const { warehouses } = require('./warehouse.cjs')
   return {
     ...seller(site),
     telephone: require('./contacts.cjs').phone,
-    location: warehouses.map(([name, addressLocality, streetAddress]) => ({
+    location: warehouses.map(({ name, city: addressLocality, street: streetAddress }) => ({
       '@type': 'Place', name,
       address: { '@type': 'PostalAddress', addressCountry: 'RU', addressLocality, streetAddress }
     })),

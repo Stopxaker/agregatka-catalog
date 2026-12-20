@@ -9,7 +9,7 @@ function published(href,path){
  return href.slice(0,-'index.html'.length)||'./'
 }
 module.exports=(html,path,sku)=>{
- const type=sku?'product':!path?'home':/^(spravochnik|baza-znaniy)\//.test(path)?'guide':path==='dostavka.html'?'delivery':path==='kontakty.html'?'contacts':'catalog'
+ const type=sku?'product':!path?'home':/^(spravochnik|baza-znaniy)\//.test(path)?'guide':path==='dostavka.html'?'delivery':path==='adres-sklada.html'?'warehouse':path==='kontakty.html'?'contacts':'catalog'
  for(const tag of ['body','main']){
   if(html.split(new RegExp('<'+tag+'\\b','g')).length!==2)throw Error('Invalid '+tag+' in '+path)
  }

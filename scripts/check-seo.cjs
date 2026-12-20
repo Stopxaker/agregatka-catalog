@@ -9,7 +9,7 @@ assert.equal(urls.length,new Set(urls).size)
  assert(guide.startsWith('# Agregatka\n\n> '))
  const links=[...guide.matchAll(/^- \[.+\]\((https:\/\/[^\s)]+)\)$/gm)].map(m=>m[1])
  const root='https://agregatka77.ru/'
- const expected=['','dvigateli/','kpp/','spravochnik/index.html','dostavka.html','kontakty.html','#diagnostics','sitemap.xml'].map(p=>root+p)
+ const expected=['','dvigateli/','kpp/','spravochnik/index.html','dostavka.html','kontakty.html','adres-sklada.html','#diagnostics','sitemap.xml'].map(p=>root+p)
  assert(read('index.html').includes('id="diagnostics"'))
  for(const [,url,tags] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)){
   if(url.includes('/marka-')||url.includes('/baza-znaniy/')||tags.includes('<image:image>'))expected.push(url)
@@ -115,11 +115,59 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
  const {directory,articles,featured,questions}=require('./knowledge.cjs')
  const home=read('index.html'),start=home.indexOf('id="knowledge"'),reviews=home.indexOf('id="reviews"')
  assert(!home.includes('Перед заказом двигателя'))
- assert(start>=0&&start<reviews)
+ const warehouse=home.indexOf('id="warehouse"')
+ assert(start>=0&&start<warehouse&&warehouse<reviews)
+ assert.equal(home.lastIndexOf('id="warehouse"'),warehouse)
+ const info=home.slice(warehouse,reviews)
+ const {phone,channels}=require('./contacts.cjs')
+ const {location,path,branches}=require('./warehouse.cjs')
+ const standalone=read(path)
+ assert(urls.includes(site+path)&&info.includes('href="'+path+'"')&&read('kontakty.html').includes('href="'+path+'"'))
+ assert(standalone.includes('<h1 id="warehouse-title">Адрес склада</h1>'))
+ const panel=s=>s.split('<div class="warehouse-card">')[1].split('</section>')[0]
+ assert.equal(panel(info),panel(standalone).replace('\n<h2>'+esc(location.name)+'</h2>',''))
+ const main=standalone.split('<main ')[1].split('</main>')[0]
+ assert(!info.includes('warehouse-branches'))
+ assert.equal((main.match(/<iframe /g)||[]).length,1)
+ assert.equal((main.match(/class="warehouse-hours"/g)||[]).length,1)
+ const cards=main.split('<article class="warehouse-branch">').slice(1).map(s=>s.split('</article>')[0])
+ const places=JSON.parse(standalone.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'].find(n=>n['@type']==='WebPage').mainEntity
+ assert.equal(cards.length,2)
+ assert.equal(places.length,3)
+ for(const {name,city,address,street} of branches){
+  const card=cards.find(s=>s.includes('<strong>'+city+'</strong>'))
+  assert(card?.includes(esc(name))&&card.replace(/<[^>]+>/g,'').includes(esc(address)))
+  const map=new URL(card.match(/href="([^"]+)"/)[1])
+  assert.equal(map.origin+map.pathname,'https://yandex.ru/maps/')
+  assert.equal(map.searchParams.get('text'),city+', '+address)
+  assert(places.some(p=>p.address.addressLocality===city&&p.address.streetAddress===address))
+  assert(home.includes(esc('г. '+city+', '+street+' ('+name+')')))
+ }
+ const menu=info.split('<details class="warehouse-write">')[1].split('</details>')[0]
+ assert(menu.includes('<summary>Написать нам'))
+ assert.deepEqual([...menu.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),[channels.whatsapp.url,channels.max.url,channels.telegram.url,'mailto:'+location.email])
+ for(const href of ['kontakty.html','tel:'+phone,'mailto:'+location.email,channels.telegram.url])
+  assert(info.includes('href="'+esc(href)+'"'),href)
+ assert(info.includes(location.address)&&info.includes(location.region))
+ for(const [days,from,to] of location.hours){
+  const row=info.split('<dt>'+days+'</dt><dd>')[1]?.split('</dd>')[0]
+  assert.equal(row?.replace(/<[^>]+>/g,''),from?from+'–'+to:'Выходной')
+ }
+ const frames=info.match(/<iframe [^>]+>/g)||[]
+ assert.equal(frames.length,1)
+ assert(frames[0].includes('loading="lazy"')&&frames[0].includes('title="Яндекс Карты'))
+ const destination=new URL(frames[0].match(/src="([^"]+)"/)[1].replaceAll('&amp;','&'))
+ assert.equal(destination.origin+destination.pathname,'https://yandex.ru/map-widget/v1/')
+ const point=location.lon+','+location.lat
+ assert.equal(destination.searchParams.get('ll'),point)
+ assert.equal(destination.searchParams.get('pt'),point+',pm2rdm')
+ const maps=[...info.matchAll(/href="(https:\/\/yandex[.]ru\/maps\/[^"]+)"/g)].map(m=>new URL(m[1].replaceAll('&amp;','&')))
+ assert(maps.some(u=>u.searchParams.get('pt')===destination.searchParams.get('pt')))
+ assert(maps.some(u=>u.searchParams.get('rtext')==='~'+location.lat+','+location.lon))
  assert.equal(home.lastIndexOf('id="reviews"'),reviews)
  assert(home.includes('href="#reviews"'))
  assert.match(home.slice(home.indexOf('</section>',reviews)),/^<\/section>\s*<\/main>\s*(?:<!--[\s\S]*?-->\s*)?<footer\b/)
- const preview=home.slice(start,reviews),hub=read(directory+'index.html')
+ const preview=home.slice(start,warehouse),hub=read(directory+'index.html')
  assert(preview.includes('<h2 id="knowledge-title"><a href="'+directory+'">База знаний'))
  assert(!home.includes('id="questions"')&&!preview.includes('<details')&&!preview.includes('kb-help'))
  assert.equal(featured.length,4)

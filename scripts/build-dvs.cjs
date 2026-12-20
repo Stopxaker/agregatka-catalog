@@ -20,6 +20,11 @@ layout.intro=fill(layout.intro,'searchForm',layout.searchForm)
 const calculator=read('scripts/calculator.html')
 layout.content=fill(layout.content,'calculator',calculator)
 const knowledge=require('./knowledge.cjs')
+const warehouse=require('./warehouse.cjs')
+const addresses=warehouse.warehouses.map(({city,street,name},i)=>
+ `<p class="text-xs leading-relaxed text-slate-700 mt-${i?1:2}">${esc(`г. ${city}, ${street} (${name})`)}</p>`
+).join('')
+layout.footer=fill(layout.footer,'warehouseAddresses',addresses)
 const view=require('./product-view.cjs')
 const db=require('./catalog.json')
 const {products:items,redirects}=require('./consolidate.cjs')(db.products.filter(p=>p.type==='engine'))
@@ -136,10 +141,12 @@ function page(path,title,desc,body,{search=false,product,article}={}){
  if(section && head.split('<a href="'+section+'index.html#catalog"').length!==2)throw Error('Missing or repeated navigation link '+path)
  const header=path==='kontakty.html'?head.replace('<a href="kontakty.html"','<a aria-current="page" href="kontakty.html"'):
    section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
- const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+(home||delivery?deliveryScripts:commonScripts)
+ const warehouseScript=home||path===warehouse.path?script('assets/js/warehouse.js'):''
+ const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+(home||delivery?deliveryScripts:commonScripts)
  if(home){
   body=fill(body,'searchHint','Марка, модель, год, маркировка')
   body=fill(body,'knowledge',knowledge.home(esc))
+  body=fill(body,'warehouse',warehouse.render(esc))
  }
  if(home||path===dir||path===kppDir)body='<main>'+body+'</main>'
  const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product,article)
@@ -149,6 +156,7 @@ function page(path,title,desc,body,{search=false,product,article}={}){
 fs.mkdirSync(knowledge.directory,{recursive:true})
 page(knowledge.directory,'База знаний','Статьи о выборе и проверке контрактных двигателей и коробок передач. Ответы на вопросы о комплектации, гарантии и доставке.',knowledge.indexPage(esc))
 for(const article of knowledge.articles)page(article.path,article.title,article.description,knowledge.articlePage(article,esc),{article})
+page(warehouse.path,'Адрес склада','Адреса складов Agregatka в Москве, Калиновке и Владивостоке. Розничный и оптовые склады, цех дефектовки и ссылки на Яндекс Карты.',warehouse.page(esc))
 page('kontakty.html','Контакты','Телефон и мессенджеры Agregatka. Узнайте цену и наличие двигателя или КПП, уточните совместимость по VIN и условия доставки.',contacts.render(esc))
 page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',fill(read('scripts/delivery-template.html'),'calculator',calculator))
 const links=(a,brand,gear)=>a.map(([file,c])=>{
@@ -202,7 +210,7 @@ view.renderProducts({products:gears.products,models:indexModels(gears.rows),opti
 view.renderProducts({products,models:indexModels(engineRows,new Set(searchData.dvsReviewRows)),options:Map.groupBy(engineRows,fileOf),fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse})
 require('./pages.cjs')({db,vehicleIndex,engineRows,gearRows:gears.rows,byUrl,page,box,esc,save,catalog})
 renderBrands(page,catalog)
-const urls=['',dir,'dostavka.html','kontakty.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]
+const urls=['',dir,'dostavka.html','kontakty.html',warehouse.path,...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]
 urls.push(knowledge.directory,...knowledge.articles.map(a=>a.path))
 urls.push(kppDir,...[...gears.brands.keys()].map(b=>kppDir+brandFile(b)),...gears.products.map(p=>kppDir+p.url))
 const pagesByPath=new Map([...products.map(p=>[dir+p.url,p]),...gears.products.map(p=>[kppDir+p.url,p])])

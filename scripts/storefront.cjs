@@ -14,6 +14,19 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  const guide=path.startsWith('spravochnik/')
  if(home)schema.push({'@type':'WebSite',name:'Agregatka',url:site,inLanguage:'ru-RU',publisher:{'@id':seller(site)['@id']}})
  if(home||path==='dostavka.html')schema.push(organization(site))
+ if(path==='adres-sklada.html'){
+  const {location:w,branches}=require('./warehouse.cjs')
+  const places=branches.map(({name,city,address})=>({
+   '@type':'Place',name:name+' Agregatka',
+   address:{'@type':'PostalAddress',addressCountry:'RU',addressLocality:city,streetAddress:address}
+  }))
+  places.push({
+   '@type':'Place',name:w.name+' Agregatka',telephone:require('./contacts.cjs').phone,
+   address:{'@type':'PostalAddress',addressCountry:'RU',addressRegion:w.region,streetAddress:w.address},
+   geo:{'@type':'GeoCoordinates',latitude:Number(w.lat),longitude:Number(w.lon)}
+  })
+  schema.push({'@type':'WebPage',name:title,url:site+path,inLanguage:'ru-RU',mainEntity:places})
+ }
  if(path==='kontakty.html'){
   const {telephone,location}=organization(site)
   const {channels}=require('./contacts.cjs')
@@ -81,7 +94,7 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
   const {width,height}=article.image
   html=html.replace('</head>',`<meta property="og:image" content="${site+article.photo}"><meta property="og:image:alt" content="${esc(article.alt)}"><meta property="og:image:width" content="${width}"><meta property="og:image:height" content="${height}"></head>`)
  }
- if(path==='dostavka.html'||path==='kontakty.html'||path===knowledge.directory)schema.push({'@type':'BreadcrumbList',itemListElement:[['Главная',''],[title,path]].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
+ if(path==='dostavka.html'||path==='kontakty.html'||path==='adres-sklada.html'||path===knowledge.directory)schema.push({'@type':'BreadcrumbList',itemListElement:[['Главная',''],[title,path]].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
  if(!html.includes('property="og:image"')){
   const section=gear?'kpp':path.startsWith(dir)?'dvs':'home'
   const alt={home:'Agregatka — двигатели и КПП',dvs:'Agregatka — каталог двигателей',kpp:'Agregatka — каталог КПП'}[section]

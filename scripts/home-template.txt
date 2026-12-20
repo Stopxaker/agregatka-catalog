@@ -307,6 +307,8 @@
 
 {{knowledge}}
 
+{{warehouse}}
+
     <!-- Reviews Section -->
     <section id="reviews" class="py-16 border-t border-slate-200 bg-slate-100/30">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -355,7 +357,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
             <div>
                 <div class="text-lg font-extrabold text-[#142338]"><span class="text-[#1D4ED8]">Agregatka</span></div>
-                <p class="text-xs leading-relaxed text-slate-700 mt-2">г. Видное, д. Калиновка 85с3 (Оптовый склад)</p><p class="text-xs leading-relaxed text-slate-700 mt-1">г. Москва, ул. Бусиновская горка 2Ас3 (Розничный склад)</p><p class="text-xs leading-relaxed text-slate-700 mt-1">г. Владивосток, ул. Нейбута, д. 125с3 (Оптовый склад и цех дефектовки)</p>
+                {{warehouseAddresses}}
                 
             </div>
             <div class="w-full md:w-auto flex flex-col gap-5 text-sm text-slate-600">

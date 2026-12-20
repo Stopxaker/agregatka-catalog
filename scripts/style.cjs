@@ -44,12 +44,13 @@ async function run(){
   write(file,css.styles)
   return file+'?v='+require('crypto').hash('sha256',css.styles).slice(0,10)
  }
- const knowledge=pageStyle('knowledge'),contacts=pageStyle('contacts')
+ const knowledge=pageStyle('knowledge'),contacts=pageStyle('contacts'),warehouse=pageStyle('warehouse')
  for(const file of files){
  const root=file==='404.html'?'/':file.includes('/')?'../':''
  let head='<link rel="preload" as="font" href="'+root+dir+'inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="'+root+'assets/css/site.min.css?v='+hash+'">'
  const extra=file==='kontakty.html'?contacts:file==='index.html'||file.startsWith('baza-znaniy/')?knowledge:null
  if(extra)head+='<link rel="stylesheet" href="'+root+extra+'">'
+ if(file==='index.html'||file==='adres-sklada.html')head+='<link rel="stylesheet" href="'+warehouse+'">'
  const s=read(file).replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',head+'</head>')
  if(/cdn\.tailwindcss|fonts\.googleapis/.test(s))throw Error(file)
  // Removing inline styles and font links can leave indented blank lines.

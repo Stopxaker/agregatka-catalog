@@ -82,3 +82,10 @@ body[data-page="contacts"] .store-head + [aria-label="Связаться в ме
   .contact-social h2 {margin:24px 0 14px}
   .contact-social .contact-link {padding:16px var(--panel-pad)}
 }
+.contact-page > .contact-link {
+  margin-top:var(--panel-gap);
+  padding:18px var(--panel-pad);
+  background:white;
+  border:1px solid #d7e0eb;
+  border-radius:18px;
+}

@@ -20,6 +20,7 @@ module.exports = ({ site, brandFile, pagesByPath, articles, sections }) => {
   link('Проверка агрегатов и гарантия', '#diagnostics')
   link('Доставка', 'dostavka.html')
   link('Контакты Agregatka', 'kontakty.html')
+  link('Адрес склада и маршрут', 'adres-sklada.html')
   link('Карта сайта со всеми карточками ДВС и КПП', 'sitemap.xml')
 
   lines.push('', '## База знаний', '')

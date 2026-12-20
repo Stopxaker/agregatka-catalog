@@ -1,4 +1,5 @@
 const { imageUrls } = require('./photos.cjs')
+const { seller, organization, warranty } = require('./merchant.cjs')
 const brandFile=b=>'marka-'+b.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
 module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false})=>{
  const noun=gear?'КПП':'двигателя'
@@ -11,7 +12,8 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  const schema=[]
  const brand=[...brands.keys()].find(b=>dir+brandFile(b)===path)
  const guide=path.startsWith('spravochnik/')
- if(home)schema.push({'@type':'WebSite',name:'Agregatka',url:site,inLanguage:'ru-RU'})
+ if(home)schema.push({'@type':'WebSite',name:'Agregatka',url:site,inLanguage:'ru-RU',publisher:{'@id':seller(site)['@id']}})
+ if(home||path==='dostavka.html')schema.push(organization(site))
  if(brand||path===dir||guide){
  const section=guide?'spravochnik/index.html':dir
  const trail=[['Главная',''],[guide?'Справочник автомобилей':gear?'Каталог КПП':'Каталог двигателей',section]]
@@ -49,7 +51,10 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
    }
    if(item.mpnSource&&item.mpn)product.mpn=item.mpn
    if(images.length)product.image=images
-   if(item.price>0)product.offers={'@type':'Offer',price:item.price,priceCurrency:'RUB',url:site+path,itemCondition:'https://schema.org/UsedCondition'}
+   if(item.price>0)product.offers={
+     '@type':'Offer',price:item.price,priceCurrency:'RUB',url:site+path,itemCondition:'https://schema.org/UsedCondition',
+     seller:seller(site),warranty:warranty(item)
+   }
    if(product.offers&&item.status==='В наличии')product.offers.availability='https://schema.org/InStock'
    if(product.offers&&item.status==='Под заказ'&&item.preorderConfirmed===true)product.offers.availability='https://schema.org/PreOrder'
    schema.push(product)

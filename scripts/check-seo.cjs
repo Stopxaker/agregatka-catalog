@@ -24,6 +24,40 @@ require('../assets/js/kpp-data.js')
 for(const p of require('./catalog.json').products.filter(p=>p.type==='transmission'))catalog.set('kpp/'+p.url,p)
 const indexed=new Map([...window.dvsProducts.map(p=>['dvigateli/'+p.url,p]),...window.kppProducts.map(p=>['kpp/'+p.url,p])])
 const titles=new Set(),descriptions=new Set()
+const site='https://agregatka77.ru/'
+const merchantId=site+'#organization'
+function checkMerchant(path,html){
+ const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
+ const merchants=graph.filter(e=>e['@type']==='Organization')
+ assert.equal(merchants.length,1,path)
+ const [merchant]=merchants
+ assert.equal(merchant['@id'],merchantId,path)
+ assert.equal(merchant.name,'Agregatka',path)
+ assert.equal(merchant.url,site,path)
+ assert(html.includes('href="tel:'+merchant.telephone+'"'),path)
+ assert.equal(merchant.location.length,3,path)
+ for(const {address} of merchant.location){
+  assert(html.includes(address.addressLocality)&&html.includes(address.streetAddress),path)
+ }
+ if(path==='index.html')assert.equal(graph.find(e=>e['@type']==='WebSite').publisher['@id'],merchantId)
+ const service=merchant.hasShippingService
+ assert.equal(service['@type'],'ShippingService')
+ assert.equal(service.url,site+'dostavka.html')
+ assert.deepEqual(service.shippingConditions.map(c=>c.shippingDestination.addressCountry),['RU','BY','KZ'])
+ assert(html.includes('Минск')&&html.includes('Астана')&&html.includes('СНГ'),path)
+ for(const c of service.shippingConditions){
+  assert.equal(c['@type'],'ShippingConditions')
+  assert.equal(c.shippingDestination['@type'],'DefinedRegion')
+  assert(!('shippingRate' in c||'transitTime' in c),path)
+ }
+ assert(!merchant.hasMerchantReturnPolicy,path)
+ return merchant
+}
+assert.deepEqual(checkMerchant('index.html',read('index.html')),checkMerchant('dostavka.html',read('dostavka.html')))
+const {warranty}=require('./merchant.cjs')
+assert.equal(warranty({type:'engine',docs:'Гарантия до 180 дней'}),undefined)
+assert.equal(warranty({type:'engine',fuel:'Электричество',hasOffer:true}),undefined)
+assert.equal(warranty({type:'transmission',warranty:'45 дней'}).durationOfWarranty.value,45)
 function checkLayout(html,path){
  for(const pattern of [/<main\b/g,/id="main-content"/g,/class="skip-main" href="#main-content"/g,/property="og:image"/g]){
   assert.equal((html.match(pattern)||[]).length,1,path+' '+pattern)
@@ -105,6 +139,13 @@ function checkProduct(path,url,html,product,trail){
  assert(html.includes('<strong>'+price+'</strong>')&&html.includes('>'+esc(status)+'</span>'),path)
  assert.equal(Boolean(product.offers),item.price>0,path)
  if(product.offers){
+  assert.deepEqual(product.offers.seller,{'@type':'Organization','@id':merchantId,name:'Agregatka',url:site},path)
+  assert(!product.offers.hasMerchantReturnPolicy,path)
+  const term=html.match(/<dt>(?:Документы и гарантия|Гарантия)<\/dt><dd>(?:ГТД, гарантия )?(\d+) (?:день|дня|дней)<\/dd>/i)
+  if(term)assert.deepEqual(product.offers.warranty,{
+   '@type':'WarrantyPromise',durationOfWarranty:{'@type':'QuantitativeValue',value:Number(term[1]),unitCode:'DAY'}
+  },path)
+  else assert.equal(product.offers.warranty,undefined,path)
   assert.equal(product.offers.price,item.price,path)
   assert.equal(product.offers.url,url,path)
   assert.equal(product.offers.availability,status==='В наличии'?'https://schema.org/InStock':item.preorderConfirmed&&status==='Под заказ'?'https://schema.org/PreOrder':undefined,path)

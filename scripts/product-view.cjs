@@ -1,3 +1,4 @@
+const { warrantyText } = require('./merchant.cjs')
 const status = (e, esc) => `<span class="${e.status === 'В наличии' ? 'product-stock-ready' : ''}">${esc(e.status)}</span>`
 
 // Keep units with the number in narrow columns. The search index keeps the source notation.
@@ -30,7 +31,7 @@ function specs(e, esc) {
     'Обозначения семейства': e.aliases.join(', '), 'Привод': e.offerDrive || e.drives,
     'Страна вывоза': e.origin || 'По запросу', 'Пробег': e.mileage,
     'Склад': e.warehouse || (e.hasOffer ? 'Уточните склад перед заказом' : ''), 'Комплектация': e.completeness,
-    'Гарантия': e.warranty
+    'Гарантия': warrantyText(e)
   } : {
     'Артикул': e.sku, [e.catalogDesignation ? 'Обозначение в каталоге' : 'Маркировка']: e.code,
     'Другие обозначения': e.engineAliases?.join(', '),
@@ -41,9 +42,7 @@ function specs(e, esc) {
     'Компрессия': electric ? '' : e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
     'Эндоскопия': electric ? '' : e.endoscopy,
     'Комплектация': electric ? '' : e.completeness?.trim() || 'ДВС с навесным оборудованием / ДВС без навесного оборудования',
-    'Документы и гарантия': electric
-      ? e.docs || (e.hasOffer ? 'Уточните документы и срок гарантии до заказа' : '')
-      : e.docs?.trim() || 'ГТД, гарантия 30 дней'
+    'Документы и гарантия': warrantyText(e)
   }
   const details = Object.entries(specs).filter(([,v]) => v)
     .map(([k,v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')

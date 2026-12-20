@@ -1,4 +1,5 @@
 const shapes={
+ '↓':'M12 4v16m-7-7 7 7 7-7',
  '→':'M4 12h16m-7-7 7 7-7 7','←':'M20 12H4m7-7-7 7 7 7',
  '✕':'M5 5l14 14M19 5 5 19','✓':'M4 12l5 5L20 6',
  '★':'M12 2l3 6.5 7 1-5 5 1 7-6-3.5L6 21.5l1-7-5-5 7-1Z'
@@ -21,7 +22,7 @@ module.exports=(html,path,sku)=>{
  if(path)html=html.replace('<div class="motor-carousel','<h2 class="sr-only">Результаты подбора</h2><div class="motor-carousel')
  // Convert only text nodes in visible markup, never attributes, scripts or structured data.
  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<[^>]+>|[^<]+/gi,s=>{
-  if(s[0]==='<'||!/[←→✓✕★]/.test(s))return s
-  return s.replace(/★★★★★|[←→✓✕★]/g,c=>c.length===5?'<span role="img" aria-label="5 из 5">'+icon('★').repeat(5)+'</span>':icon(c))
+  if(s[0]==='<'||!/[←→↓✓✕★]/.test(s))return s
+  return s.replace(/★★★★★|[←→↓✓✕★]/g,c=>c.length===5?'<span role="img" aria-label="5 из 5">'+icon('★').repeat(5)+'</span>':icon(c))
  })
 }

@@ -28,6 +28,7 @@
     </script>
     <!-- Yandex.Metrika counter -->
     <script>
+        if (location.protocol === 'https:' && ['agregatka77.ru','www.agregatka77.ru'].includes(location.hostname)) {
         (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();
@@ -44,11 +45,12 @@
         document.addEventListener('agregatka:lead-success',function(event){
             if (event.target.matches('form[data-lead-form]')) ym(114954399,'reachGoal','lead_submit_success',{form:event.target.id==='vinRequestForm'?'vin':'callback',stage:'accepted',source:event.target.dataset.openedFrom||'inline',...window.contactStats?.(event.target)});
         });
+        }
     </script>
     <!-- /Yandex.Metrika counter -->
 
 
-<meta property="og:image" content="https://agregatka77.ru/assets/images/share-kpp.jpg"><meta property="og:image:alt" content="Agregatka — каталог КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог КПП","item":"https://agregatka77.ru/kpp/"},{"@type":"ListItem","position":3,"name":"Suzuki","item":"https://agregatka77.ru/kpp/marka-suzuki.html"}]},{"@type":"CollectionPage","name":"КПП Suzuki — подбор по модели и двигателю","url":"https://agregatka77.ru/kpp/marka-suzuki.html","inLanguage":"ru-RU","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"AW80-40LS","url":"https://agregatka77.ru/kpp/aw80-40ls.html"}]}}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=3b8d09ca57"></head>
+<meta property="og:image" content="https://agregatka77.ru/assets/images/share-kpp.jpg"><meta property="og:image:alt" content="Agregatka — каталог КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог КПП","item":"https://agregatka77.ru/kpp/"},{"@type":"ListItem","position":3,"name":"Suzuki","item":"https://agregatka77.ru/kpp/marka-suzuki.html"}]},{"@type":"CollectionPage","name":"КПП Suzuki — подбор по модели и двигателю","url":"https://agregatka77.ru/kpp/marka-suzuki.html","inLanguage":"ru-RU","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"AW80-40LS","url":"https://agregatka77.ru/kpp/aw80-40ls.html"}]}}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=821ab9d99e"></head>
 <body data-page="catalog" class="antialiased selection:bg-[#2563EB] selection:text-white"><a class="skip-main" href="#main-content">К содержимому</a>
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
 
@@ -69,14 +71,19 @@
                 <nav aria-label="Разделы сайта" class="store-links flex items-center gap-4 text-sm font-medium text-slate-700">
                     <a href="../dvigateli/#catalog" class="hover:text-[#1D4ED8] transition"><span class="catalog-label">Каталог&nbsp;</span>ДВС</a>
                     <a aria-current="true" href="../kpp/#catalog" class="hover:text-[#1D4ED8] transition"><span class="catalog-label">Каталог&nbsp;</span>КПП</a>
-                    <a href="../#diagnostics" class="hover:text-[#1D4ED8] transition">Проверка и гарантия</a>
-                    <a href="../dostavka.html" class="hover:text-[#1D4ED8] transition"><span>Калькулятор доставки</span><span class="short-shipping">Доставка</span></a>
-                    <a href="../#reviews" class="hover:text-[#1D4ED8] transition">Отзывы</a>
-                    <a href="../kontakty.html" class="hover:text-[#1D4ED8] transition">Контакты</a>
+                    <button class="store-menu" type="button" aria-expanded="false" aria-label="Меню сайта" aria-controls="store-extra" hidden>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                    </button>
+                    <div class="store-extra" id="store-extra">
+                        <a href="../#diagnostics" class="hover:text-[#1D4ED8] transition">Проверка и гарантия</a>
+                        <a href="../dostavka.html" class="hover:text-[#1D4ED8] transition"><span>Калькулятор доставки</span><span class="short-shipping">Доставка</span></a>
+                        <a href="../#reviews" class="hover:text-[#1D4ED8] transition">Отзывы</a>
+                        <a href="../kontakty.html" class="hover:text-[#1D4ED8] transition">Контакты</a>
+                    </div>
                 </nav>
 
                 <!-- Contact & CTA -->
-                <div class="flex items-center gap-4">
+                <div class="store-actions flex items-center gap-4">
                     <div class="store-phone text-right">
                         <a href="tel:+79850461219" class="text-base font-bold text-[#142338] hover:text-[#1D4ED8] transition">+7 (985) 046-12-19</a>
                         <div class="flex items-center justify-end gap-3 text-xs mt-1"><a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900">WhatsApp</a><a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900">Telegram</a><a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="text-[#1D4ED8] hover:text-[#142338]">MAX</a></div>
@@ -84,17 +91,16 @@
                     <button type="button" data-vk-click-goal="vin_pick_click" onclick="openCallbackModal('Подбор по VIN')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
                         Подбор по VIN
                     </button>
+                    <details class="compact-contact">
+                        <summary>Написать нам<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                        <div>
+                            <a href="https://wa.me/79850461219" target="_blank" rel="noopener noreferrer"><img src="../assets/icons/whatsapp.svg" width="24" height="24" alt="">WhatsApp</a>
+                            <a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener noreferrer"><img src="../assets/icons/telegram.svg" width="24" height="24" alt="">Telegram</a>
+                            <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener noreferrer"><img src="../assets/icons/max.svg" width="24" height="24" alt="">MAX</a>
+                        </div>
+                    </details>
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 pb-3 lg:hidden" aria-label="Связаться в мессенджере">
-                <a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#25D366] px-2 py-2 text-xs font-bold text-[#073B1E] shadow-sm transition hover:bg-[#20BD5A]">WhatsApp</a>
-                <a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg telegram-action px-2 py-2 text-xs font-bold text-white shadow-sm transition">Telegram</a>
-                <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#2563EB] px-2 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]">MAX</a>
-            </div>
-        </div>
-        <div class="compact-contact">
-            <a href="tel:+79850461219">+7 (985) 046-12-19</a>
-            <button type="button" onclick="openCallbackModal('Подбор по VIN')" data-vk-click-goal="vin_pick_click">Подбор по VIN</button>
         </div>
     </header>
 <main id="main-content" tabindex="-1"><section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]">
@@ -102,13 +108,19 @@
 <nav id="catalogTrail" aria-label="Путь по каталогу"></nav>
 <div class="vehicle-picker">
 <label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal" placeholder="Марка, модель или маркировка"></span></label>
-<label class="block text-sm font-semibold">Марка<select id="filterBrand" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Модель<select id="filterModel" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><fieldset id="productKind"><legend>Товар</legend><div class="product-switch"><label><input id="productEngine" type="radio" name="productKind" value="engine" aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h2l2-2h6v3h2v8h-3l-2 2H9l-3-3H4V8h3Zm5-5h5m-2.5 0v3M1 9v6m0-3h3m15 0h3m0-3v6"/></svg>ДВС</span></label><label><input id="productGear" type="radio" name="productKind" value="gear" checked aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M12 7v10M19 7v5H5"/><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/></svg>КПП</span></label></div></fieldset>
+<label class="block text-sm font-semibold">Марка<select id="filterBrand" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Модель<select id="filterModel" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><div class="price-fields" id="priceFields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><fieldset id="productKind"><legend>Товар</legend><div class="product-switch"><label><input id="productEngine" type="radio" name="productKind" value="engine" aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h2l2-2h6v3h2v8h-3l-2 2H9l-3-3H4V8h3Zm5-5h5m-2.5 0v3M1 9v6m0-3h3m15 0h3m0-3v6"/></svg>ДВС</span></label><label><input id="productGear" type="radio" name="productKind" value="gear" checked aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M12 7v10M19 7v5H5"/><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/></svg>КПП</span></label></div></fieldset>
+<div class="lb-filter-buttons" role="group" aria-label="Наличие и цена">
+<button type="button" class="lb-stock" id="readyOnly" value="" aria-pressed="false" aria-controls="dvsGrid">В наличии</button>
+<button type="button" class="lb-stock" id="pricedOnly" value="" aria-pressed="false" aria-controls="dvsGrid">С ценой</button>
+<button type="button" class="lb-filter" id="moreFilters" aria-expanded="false" aria-controls="priceFields">Цена, ₽</button>
+</div>
 <div class="gear-fields"><label class="block text-sm font-semibold">Тип КПП<select id="gearType" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Двигатель<select id="gearEngine" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Привод<select id="gearDrive" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label></div>
 <nav class="make-picker" aria-label="Марки автомобилей">
  <div class="make-tools"><span id="makeHeading">Марки<span> автомобилей</span></span>
  <a id="backToMakes" href="./#catalog" class="text-blue-700 font-semibold hover:underline py-2" hidden><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Все марки</a>
  <span id="modelHeading" aria-live="polite" class="hidden"></span>
  <button type="button" id="resetDvs" aria-label="Сбросить фильтры" hidden>Сбросить<span> фильтры</span></button>
+ <button type="button" id="moreMakes" aria-expanded="false" aria-controls="makeLinks">Развернуть</button>
  <div class="make-arrows"><button type="button" id="prevMakes" aria-controls="makeLinks" aria-label="Предыдущие марки" disabled></button><button type="button" id="nextMakes" aria-controls="makeLinks" aria-label="Следующие марки"></button></div></div>
  <div id="makeLinks"><a href="./#catalog">Все марки</a><a href="marka-audi.html">Audi</a><a href="marka-citroen.html">Citroën</a><a href="marka-ford.html">Ford</a><a href="marka-honda.html">Honda</a><a href="marka-hyundai.html">Hyundai</a><a href="marka-kia.html">Kia</a><a href="marka-mazda.html">Mazda</a><a href="marka-mitsubishi.html">Mitsubishi</a><a href="marka-nissan.html">Nissan</a><a href="marka-opel.html">Opel</a><a href="marka-renault.html">Renault</a><a href="marka-renault-samsung.html">Renault Samsung</a><a href="marka-skoda.html">Skoda</a><a href="marka-suzuki.html" aria-current="page">Suzuki</a><a href="marka-toyota.html">Toyota</a><a href="marka-vw.html">Volkswagen</a></div>
  </nav>
@@ -121,20 +133,34 @@
 <h2 class="sr-only">Результаты подбора</h2><div class="motor-carousel" role="region" aria-label="Карточки КПП" aria-roledescription="карусель">
 <div id="dvsGrid" aria-label="Товары каталога" data-prefix="" data-kpp-prefix="" data-make="Suzuki" class="grid"></div>
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
-<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button type="button" id="catalogRequest" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl">Запросить подбор по VIN</button></div><template id="kppCard"><article class="glass-card motor-tile gear-tile">
- <div class="motor-top"><span class="motor-id"></span><span class="motor-state ">Уточнить наличие</span></div>
+<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button type="button" id="catalogRequest" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl">Запросить подбор по VIN</button></div><template id="compare-gear">{&quot;warranty&quot;:&quot;30 дней&quot;,&quot;extra&quot;:{},&quot;labels&quot;:[&quot;&quot;],&quot;drives&quot;:{}}</template><template id="compareTools">
+  <div class="compare-bar" hidden>
+   <span role="status" aria-live="polite"></span>
+   <button id="compareOpen" type="button" aria-haspopup="dialog" aria-controls="compareDialog"></button>
+   <button id="compareClear" type="button" aria-label="Очистить сравнение">Очистить</button>
+  </div>
+  <dialog id="compareDialog" aria-labelledby="compareTitle" aria-describedby="compareNote">
+   <div class="compare-top"><h2 id="compareTitle"></h2><button type="button" autofocus aria-label="Закрыть сравнение">×</button></div>
+   <div class="compare-scroll" role="region" aria-label="Характеристики товаров" tabindex="0">
+    <p id="compareNote">Совместимость с автомобилем проверьте отдельно по VIN или номеру кузова.</p>
+    <table aria-labelledby="compareTitle"></table>
+   </div>
+  </dialog>
+ </template><template id="kppCard"><article class="glass-card motor-tile gear-tile">
  <a class="motor-photo" href="#"><span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 9v34m20-34v34M52 9v17H12"/><circle cx="32" cy="43" r="4" fill="currentColor"/></svg>Фото по запросу</span></a>
  <div class="make"></div>
  <h3><a href="#"></a></h3>
- <p class="motor-models"></p>
- <dl class="motor-specs">
- <div><dt>Тип КПП</dt><dd class="gear-type">По запросу</dd></div>
- <div><dt>Привод</dt><dd class="gear-drive">По запросу</dd></div>
- <div><dt>Страна вывоза</dt><dd class="gear-origin">По запросу</dd></div>
- <div><dt>Пробег</dt><dd class="gear-mileage">По запросу</dd></div>
- </dl>
+ <strong>Цена по запросу</strong>
+ <dl class="motor-specs"><div><dt>Тип КПП</dt><dd class="gear-type">По запросу</dd></div><div><dt>Привод</dt><dd class="gear-drive">По запросу</dd></div></dl>
+ <span class="motor-state ">Уточнить наличие</span>
+ <div class="motor-location">Склад уточняется</div>
+ <details class="motor-info">
+   <summary>Характеристики</summary>
+   <p class="motor-models"></p>
+   <dl class="motor-specs"><div><dt>Страна вывоза</dt><dd class="gear-origin">По запросу</dd></div><div><dt>Пробег</dt><dd class="gear-mileage">По запросу</dd></div></dl>
+   <span class="motor-id"></span>
+ </details>
  <div class="motor-footer">
- <div><div class="motor-location">Склад уточняется</div><strong>Цена по запросу</strong></div>
  <div class="motor-actions"><a class="more" href="#">Подробнее</a><button type="button" data-item="" onclick="openCallbackModal('Запрос КПП '+this.dataset.item)">Запросить КПП</button></div>
  </div></article></template>
 <div id="dvsPage" aria-live="polite" class="text-center my-6 font-semibold"></div>
@@ -247,6 +273,6 @@
         </div>
     </div>
 
-<script src="../assets/js/kpp-data.js?v=f631de4c46"></script><script src="../assets/js/vehicle-data.js?v=4773715eb3"></script><script src="../assets/js/vehicle-search.js?v=206a311713"></script><script src="../assets/js/dvs-search.js?v=34a5f67fa9"></script>    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=b7a00608f5"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=f3b7e588e5"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=4555ad7fa9"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
+<script src="../assets/js/kpp-data.js?v=f631de4c46"></script><script src="../assets/js/vehicle-data.js?v=4773715eb3"></script><script src="../assets/js/vehicle-search.js?v=cb7177ed22"></script><script src="../assets/js/dvs-search.js?v=8130a91dc2"></script>    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=6bc092269a"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=993798317f"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=680c3ad0c1"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
 </body>
 </html>

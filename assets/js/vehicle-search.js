@@ -77,12 +77,25 @@ function createVehicleSearch({index,engines,gears,families,currentMake,gearOnly,
 
 function bindVehicleResults({root,onChoose,base,gearOnly}){
  const cache=new Map()
+ let offline
+ function vehicleFile(file){
+  // Browsers restrict fetch(file:). Only a local archive uses the bundled data.
+  if(globalThis.location?.protocol!=='file:')return fetch(base+'assets/vehicles/'+file).then(res=>{
+   if(!res.ok)throw Error('Missing vehicle data')
+   return res.json()
+  })
+  if(!offline)offline=new Promise((resolve,reject)=>{
+   const script=document.createElement('script')
+   script.src=base+'assets/vehicles/offline.js'
+   script.onload=()=>resolve(window.localVehicleData)
+   script.onerror=()=>{offline=null;reject(Error('Missing local vehicle data'))}
+   document.head.append(script)
+  })
+  return offline.then(rows=>rows[file])
+ }
  function load(file){
   if(!cache.has(file)){
-   const pending=fetch(base+'assets/vehicles/'+file).then(res=>{
-    if(!res.ok)throw Error('Missing vehicle data')
-    return res.json()
-   }).then(data=>typeof data[0]==='string'?[data]:data)
+   const pending=vehicleFile(file).then(data=>typeof data[0]==='string'?[data]:data)
    cache.set(file,pending)
    pending.catch(()=>cache.delete(file))
   }

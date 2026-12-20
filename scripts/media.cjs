@@ -1,11 +1,25 @@
 const fs = require('node:fs')
+const crypto = require('node:crypto')
 const sharp = require('sharp')
+const path = require('node:path')
+const captions = require('./photo-captions.json')
+
+// Keep tiny selectors separate from the original photos and the image sitemap.
+async function makeThumbnail(file) {
+  const dest = file.replace(/^assets\//, 'assets/thumbs/')
+  if (file === dest) throw Error('Bad thumbnail path ' + file)
+  fs.mkdirSync(path.dirname(dest), {recursive: true})
+  await sharp(file).resize(128, 128, {fit: 'inside', withoutEnlargement: true})
+    .webp({quality: 78, effort: 4}).toFile(dest)
+  return dest
+}
 process.chdir(__dirname + '/..')
 const { products } = require('./catalog.json')
 const { photoFiles } = require('./photo-names.cjs')
 
 async function buildMedia() {
   const map = {}
+  const thumbs = {}
   const folders = new Set()
   for (const product of products) {
     const { id, thumbnail, photos } = product
@@ -13,6 +27,8 @@ async function buildMedia() {
     const { folder, files } = photoFiles(product)
     if (folders.has(folder)) throw Error('Duplicate photo folder for ' + id)
     folders.add(folder)
+    const cover = captions[thumbnail]?.full
+    const frames = new Set([thumbnail,...photos].filter(f => f && f !== cover))
     for (const [i, file] of files.entries()) {
       if (!i && !file) continue
       if (!fs.existsSync(file)) {
@@ -25,6 +41,10 @@ async function buildMedia() {
       }
       const { width, height, format } = await sharp(file).metadata()
       if (format !== 'webp') throw Error('Invalid WebP ' + file)
+      if (frames.size > 1 && frames.has(file)) {
+        const thumb = await makeThumbnail(file)
+        thumbs[thumb] = crypto.hash('sha256', fs.readFileSync(thumb))
+      }
       const item = { webp: file, width, height }
       const alt = file.slice(0, -4) + 'avif'
       if (!i && fs.existsSync(alt)) {
@@ -36,6 +56,7 @@ async function buildMedia() {
     }
   }
   fs.writeFileSync('scripts/media.json', JSON.stringify(map))
+  fs.writeFileSync('scripts/thumbnail-hashes.json', JSON.stringify(thumbs, null, 2) + '\n')
   console.log(folders.size, 'products with photos,', Object.keys(map).length, 'images')
 }
 

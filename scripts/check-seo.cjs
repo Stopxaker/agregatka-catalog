@@ -246,6 +246,34 @@ function checkProduct(path,url,html,product,trail){
  const sku=item.sku||(item.type==='transmission'?item.code:item.id)
  assert.equal(search.sku,sku,path)
  assert.equal(product.sku,sku,path)
+ const questions=html.match(/<section id="questions"[^>]*>([\s\S]*?)<\/section>/)?.[1]
+ const hasPhoto=Boolean(item.photos?.length||item.thumbnail)
+ assert.equal(Boolean(questions),item.price>0 && hasPhoto,path)
+ if(questions){
+  const faq=require('./product-questions.json')[sku]
+  const summaries=[...questions.matchAll(/<summary>(.*?)<\/summary>/g)].map(m=>m[1])
+  assert(html.includes('assets/css/knowledge.min.css?v='),path)
+  assert(questions.includes('href="../baza-znaniy/#questions"') && questions.includes('href="#fit-title"'),path)
+  assert.equal((questions.match(/<details open>/g)||[]).length,1,path)
+  assert(questions.includes(esc(item.code)),path)
+  assert.equal(summaries.length,new Set(summaries).size,path)
+  if(faq){
+   assert.equal(faq.code,item.code,path)
+   assert(faq.sources.length>=2 && faq.sources.every(s=>new URL(s.url).protocol==='https:' && s.name && s.note),path)
+   assert(faq.group && questions.includes(esc(faq.group)),path)
+   assert.equal(faq.rows.length,item.type==='engine'?4:5,path)
+   for(const [q,a] of faq.rows)assert(summaries.includes(esc(q)) && questions.includes('<p>'+esc(a)+'</p>'),path+' '+q)
+   if(faq.related){
+    assert(urls.includes(site+'dvigateli/'+faq.related.url) && questions.includes('href="'+faq.related.url+'"'),path)
+   }
+   if(item.type==='transmission'||item.compression?.length>1) assert.equal(summaries.length,5,path)
+  }
+  if(item.headTest){
+   assert(html.includes('<dt>Проверка ГБЦ</dt><dd>'+esc(item.headTest)+'</dd>'),path)
+   assert(!questions.includes('микротрещин в ГБЦ нет'),path)
+  }
+  for(const [q] of require('./knowledge.cjs').questions)assert(!summaries.includes(esc(q)),path)
+ }
  assert(html.includes('data-sku="'+sku+'"')&&html.includes('class="product-sku">Арт. '+sku+'</span>'),path)
  assert.equal(product.model,item.code,path)
  assert.equal(product.mpn,item.mpnSource?item.mpn:undefined,path)

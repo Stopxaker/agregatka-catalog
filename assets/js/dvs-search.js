@@ -406,8 +406,9 @@ function rawMatches(text,make,name,c){
  if(!kind)return gears
  return gears.filter(r=>(!kind.value||r[7]===kind.value)&&(!engine.value||r[5]===engine.value)&&(!drive.value||r[6]===drive.value))
 }
-const priceMin=$('priceMin'),priceMax=$('priceMax')
+const priceMin=$('priceMin'),priceMax=$('priceMax'),pricedOnly=$('pricedOnly')
 function passesPrice(p) {
+ if(pricedOnly.value==='1'&&!(p.price>0))return false
  const min=priceMin.value,max=priceMax.value
  return !min&&!max||(+min>=0&&+max>=0&&p.price>0&&p.price>=Number(min)&&(!max||p.price<=Number(max)))
 }
@@ -415,12 +416,12 @@ function passesPrice(p) {
 // card. Resolve duplicate stock rows and transmission variants first.
 window.lookupDvs=(...args)=>{
  const rows=rawMatches(...args)
- if(!priceMin.value&&!priceMax.value)return rows
+ if(!priceMin.value&&!priceMax.value&&pricedOnly.value!=='1')return rows
  const urls=new Set(groupCards(rows).filter(passesPrice).map(p=>p.url||p[4]))
  return rows.filter(r=>urls.has(r[4].split('#')[0]))
 }
 function cardsPerPage(){
- return window.innerWidth<620?1:window.innerWidth<930?2:12
+ return window.innerWidth<930?2:12
 }
 let pageSize=cardsPerPage()
 let list=[],page=0,invalidRange=false
@@ -532,7 +533,9 @@ function renderChoices(make,name,gear,names,catalog){
   document.querySelector('.make-picker').setAttribute('aria-label',heading)
   prevMakes.setAttribute('aria-label',make?'Предыдущие модели':'Предыдущие марки')
   nextMakes.setAttribute('aria-label',make?'Следующие модели':'Следующие марки')
-  const values=make?quickModels(make,gear):names
+  // The quick-access rail has its own order. Keep the dropdown alphabetical.
+  const quickMakes=['Nissan','Toyota','Ford','Opel','Kia','BMW'].filter(v=>names.includes(v))
+  const values=make?quickModels(make,gear):[...quickMakes,...names.filter(v=>!quickMakes.includes(v))]
   choices.clear()
   for(const value of ['',...values]){
    const a=make
@@ -545,6 +548,11 @@ function renderChoices(make,name,gear,names,catalog){
     a.style.maxWidth='min(75vw, 15rem)'
    }
    choices.set(value,a)
+  }
+  if(makeLinks.parentElement){
+   makeLinks.parentElement.classList.remove('show-makes')
+   $('moreMakes').setAttribute('aria-expanded','false')
+   $('moreMakes').textContent='Развернуть'
   }
   makeLinks.replaceChildren(...choices.values())
   makeLinks.scrollLeft=0
@@ -596,7 +604,12 @@ function renderPicker(){
 }
 function appendCard(grid,card,r){
  const tile=card.firstElementChild
- if(tile)tile.dataset.sku=r.sku||r.id
+ if(tile){
+  tile.dataset.sku=r.sku||r.id
+  comparison?.pick(tile,r)
+  // Keep the fitment warning visible when a possible match needs review.
+  if(r.reviewSelection)tile.querySelector('.motor-info').open=true
+ }
  const url=r.url||r[4]
  const models=(r.kind?gearModels:engineModels).get(url.split('#')[0])
  card.querySelector('.motor-models').textContent=r.reviewSelection
@@ -708,6 +721,7 @@ function draw(){
  updateControls()
 }
 function updateControls(){
+ comparison?.refresh()
  const grid=deck
  $('catalogCount').textContent=list.length.toLocaleString('ru')
  $('missAction').hidden=!!list.length
@@ -738,6 +752,8 @@ function updateHeading(){
   if(sameModel.length&&generation.value)params.set('gen',generation.value)
   const query=[!sameMake.length&&brand.value,!sameModel.length&&(generation.value||model.value),q.value].filter(Boolean).join(' ').trim()
   if(query&&!window.privateTerm?.(query))params.set('q',query)
+  if(readyOnly.value==='1')params.set('ready','1')
+  if(pricedOnly.value==='1')params.set('priced','1')
   if(priceMin.value)params.set('min',priceMin.value)
   if(priceMax.value)params.set('max',priceMax.value)
   cross.href=landing(deck.dataset.kppPrefix)+(params.toString()?'?'+params:'')+'#catalog'
@@ -801,6 +817,7 @@ function groupCards(rows){
    context.variant=(versions.length<=3?versions.join(' / '):item.code||'').slice(0,240)
   }
   item.context=context
+  item.compareRows=specific
   return item
  })
 }
@@ -808,11 +825,16 @@ function search(historyMode='replace',start=0){
  const began=window.performance?.now?.()
  page=0
  const min=priceMin.value,max=priceMax.value,range=!!(min||max)
+ if(historyMode==='restore'&&range)$('moreFilters').setAttribute?.('aria-expanded','true')
+ $('moreFilters').textContent=range?'Цена • 1':'Цена, ₽'
+ pricedOnly.setAttribute?.('aria-pressed',String(pricedOnly.value==='1'))
  invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
  const matched=rawMatches(q.value,brand.value,model.value)
- list=groupCards(matched).filter(passesPrice)
+ const inStock=readyOnly.value==='1'
+ readyOnly.setAttribute?.('aria-pressed',String(inStock))
+ list=groupCards(matched).filter(p=>passesPrice(p)&&(!inStock||p.status==='В наличии'))
  if(vehicle){
-  const restricted=!!(range||kind?.value||drive?.value||engine?.value)
+  const restricted=!!(inStock||pricedOnly.value==='1'||range||kind?.value||drive?.value||engine?.value)
   const shown=restricted?new Set(list.map(p=>p.url)):null
   const state={text:q.value.trim(),make:brand.value,name:model.value,gen:generation.value,
    total:list.length,restricted,rows:shown?matched.filter(r=>shown.has(r[4].split('#')[0])):matched}
@@ -852,7 +874,12 @@ function search(historyMode='replace',start=0){
  }
  window.onCatalogResult?.(window.lastCatalogResult)
 }
-const fields={make:brand,model,gen:generation,q,min:priceMin,max:priceMax,sort}
+const readyOnly=$('readyOnly')
+const fields={make:brand,model,gen:generation,q,min:priceMin,max:priceMax,sort,ready:readyOnly,priced:pricedOnly}
+for(const toggle of [readyOnly,pricedOnly])toggle.onclick=()=>{
+ toggle.value=toggle.value==='1'?'':'1'
+ search('push')
+}
 if(!kind)fields.product=productKind
 if(kind){
  Object.assign(fields,{type:kind,drive,engine})
@@ -913,7 +940,7 @@ function restore(){
   if(k==='engine')engineOptions()
   const value=params.get(k)||''
   el.value=k==='make'&&currentMake?currentMake:k==='model'&&vehicle?vehicle.resolve(brand.value,value):value
-  if(el.selectedIndex===-1)el.value=''
+  if(el.selectedIndex===-1||(k==='ready'||k==='priced')&&value!=='1')el.value=''
  }
  if(kind)productKind.value='gear'
  else if(!['gear','engine'].includes(params.get('product')))productKind.value=detectProduct(q.value)
@@ -941,8 +968,17 @@ function searchInput(mode){
  search(mode)
 }
 window.jumpToCatalogSearch=()=>{
- q.value=hero.value
- searchInput('push')
+ const term=hero.value
+ if(hero!==q && term.trim()){
+  // A new top-level search starts in the complete inventory.
+  for(const field of Object.values(fields))field.value=''
+  productKind.value=detectProduct(term)||'engine'
+  q.value=hero.value=term
+  select('')
+ }else{
+  q.value=term
+  searchInput('push')
+ }
  resultStart().scrollIntoView({block:'start'})
 }
 priceMin.oninput=priceMax.oninput=()=>search()
@@ -974,8 +1010,170 @@ sort.onchange=()=>search('push')
 q.oninput=()=>{hero.value=q.value;searchInput()}
 if(hero!==q)hero.oninput=()=>{q.value=hero.value;searchInput()}
 $('resetDvs').onclick=reset
+$('moreMakes').onclick=event=>{
+ const expanded=makeLinks.parentElement.classList.toggle('show-makes')
+ event.currentTarget.setAttribute('aria-expanded',String(expanded))
+ event.currentTarget.textContent=expanded?'Свернуть':'Развернуть'
+ updateArrows()
+}
+$('moreFilters').onclick=event=>{
+ const expanded=event.currentTarget.getAttribute('aria-expanded')!=='true'
+ event.currentTarget.setAttribute('aria-expanded',String(expanded))
+}
+for(const button of document.querySelectorAll?.('.lb-examples button')||[]){
+ button.onclick=()=>{
+  hero.value=button.textContent
+  window.jumpToCatalogSearch()
+ }
+}
 const deck=$('dvsGrid')
 const carousel=deck.parentElement||deck
+// Compare snapshots of the offers as shown, not the visitor's raw search.
+// Each product kind has its own three slots, independent of filters or pagination.
+function setupComparison(){
+ const tools=$('compareTools')
+ if(!tools||!window.HTMLDialogElement?.prototype.showModal)return
+ const wrap=document.createElement('div')
+ carousel.before(wrap)
+ wrap.append(carousel,document.importNode(tools.content,true))
+ const bar=wrap.querySelector('.compare-bar'),dialog=$('compareDialog'),open=$('compareOpen'),clear=$('compareClear')
+ const table=dialog.querySelector('table'),scroller=dialog.querySelector('.compare-scroll')
+ const buckets={engine:new Map(),gear:new Map()}
+ const extras={}
+ const bucket=()=>buckets[productKind.value]
+ const unknown='По запросу'
+ const element=(parent,tag,text)=>{
+  const el=document.createElement(tag)
+  if(text)el.textContent=text
+  parent.append(el)
+  return el
+ }
+ function snapshot(r,card){
+  const type=productKind.value
+  const {warranty,extra,labels,drives}=extras[type]??=JSON.parse($('compare-'+type).content.textContent)
+  const fields=extra[r.id]
+  const read=selector=>card.querySelector(selector)?.textContent.trim()
+  const applications=r.compareRows.filter(row=>!reviewRows.has(row))
+  const models=[...new Set(applications.map(row=>labelMake(row[0])+' '+row[1].replace(/ ---$/,'')))]
+  const warehouse=read('.motor-location')
+  const knownDrives=applications.flatMap(row=>drives[r.id]?.[row[0]+'|'+row[1]]||[])
+  return {
+   url:card.querySelector('.more').href,sku:r.sku||r.id,
+   name:read('h3'),photo:card.querySelector('.motor-photo img')?.src,
+   models,drive:read('.gear-drive')||[...new Set(knownDrives)].join(', '),
+   price:read('strong'),status:read('.motor-state'),
+   volume:read('.volume')||read('.gear-type'),mileage:r.mileage,
+   origin:read('.origin')||read('.gear-origin'),compression:read('.compression'),
+   kit:!r.reference&&fields&&labels[fields[0]],
+   warehouse:/уточня/i.test(warehouse)?'':warehouse,
+   warranty:r.reference?'':fields?labels[fields[1]]:warranty
+  }
+ }
+ function paint(button){
+  const selected=bucket(),active=selected.has(button.dataset.compareKey)
+  button.setAttribute('aria-pressed',String(active))
+  button.disabled=selected.size===3&&!active
+  button.textContent=active?'В сравнении':'Сравнить'
+ }
+ function refresh(){
+  const selected=bucket(),n=selected.size
+  bar.hidden=n===0
+  bar.querySelector('span').textContent=n===1?'Выберите ещё товар':n===2?'Можно добавить ещё один':'Выбрано 3 из 3'
+  open.hidden=n<2
+  open.textContent='Сравнить ('+n+')'
+  deck.querySelectorAll('.compare-pick').forEach(paint)
+ }
+ function pick(tile,r){
+  const button=document.createElement('button')
+  button.type='button'
+  button.className='compare-pick'
+  const id=r.id+(r.reference?'#variant':'')
+  button.dataset.compareKey=id
+  button.setAttribute('aria-label','Сравнить '+tile.querySelector('h3').textContent)
+  button.onclick=()=>{
+   const selected=bucket()
+   if(selected.has(id))selected.delete(id)
+   else if(selected.size<3)selected.set(id,snapshot(r,tile))
+   refresh()
+  }
+  tile.querySelector('.motor-footer').append(button)
+  paint(button)
+ }
+ function render(){
+  const selected=bucket(),gear=productKind.value==='gear'
+  $('compareTitle').textContent=gear?'Сравнение КПП':'Сравнение двигателей'
+  table.replaceChildren()
+  table.style.setProperty('--count',selected.size)
+  const head=element(element(table,'thead'),'tr')
+  element(head,'th','Характеристики').scope='col'
+  for(const [id,p] of selected){
+   const th=element(head,'th')
+   th.scope='col'
+   const link=element(th,'a',p.name)
+   link.href=p.url
+   const remove=element(th,'button','Убрать')
+   remove.type='button'
+   remove.className='compare-remove'
+   remove.setAttribute('aria-label','Убрать из сравнения '+p.name)
+   remove.onclick=()=>{
+    selected.delete(id)
+    refresh()
+    if(selected.size<2){
+     dialog.close()
+     clear.focus({preventScroll:true})
+    }else{
+     render()
+     table.querySelector('.compare-remove').focus({preventScroll:true})
+    }
+   }
+  }
+  const body=element(table,'tbody')
+  const rows=[
+   ['Цена','price'],['Модель и поколение','models'],['Привод','drive'],
+   [gear?'Тип КПП':'Объём / тип','volume'],['Пробег','mileage'],['Комплектация','kit'],
+   ['Наличие','status'],['Склад','warehouse'],['Гарантия','warranty'],
+   ['Страна вывоза','origin'],['Компрессия','compression'],['Артикул','sku']
+  ]
+  if([...selected.values()].some(p=>p.photo))rows.unshift(['Фото','photo'])
+  for(const [name,key] of rows){
+   if(key==='compression'&&![...selected.values()].some(p=>p[key]))continue
+   const tr=element(body,'tr')
+   tr.className='compare-'+key
+   element(tr,'th',name).scope='row'
+   for(const p of selected.values()){
+    const td=element(tr,'td')
+    if(key==='models'&&p.models.length){
+     td.textContent=p.models.slice(0,2).join(', ')
+     if(p.models.length>2){
+      const more=element(td,'details')
+      element(more,'summary','Ещё '+(p.models.length-2))
+      element(more,'p',p.models.slice(2).join(', '))
+     }
+    }else if(key==='photo'&&p.photo){
+     const img=element(td,'img')
+     img.alt=p.name
+     img.src=p.photo
+    }else td.textContent=p[key]&&key!=='models'?p[key]:unknown
+   }
+  }
+  scroller.scrollTop=0
+ }
+ clear.onclick=()=>{
+  bucket().clear()
+  refresh()
+  deck.querySelector('.compare-pick')?.focus()
+ }
+ open.onclick=()=>{
+  if(bucket().size<2)return
+  render()
+  dialog.showModal()
+ }
+ dialog.querySelector('.compare-top button').onclick=()=>dialog.close()
+ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
+ return {pick,refresh}
+}
+const comparison=setupComparison()
+
 let neighbor=null,offset=0,animations=[]
 const canFlip=d=>page+d>=0&&(page+d)*pageSize<list.length
 const motion=()=>deck.animate&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches

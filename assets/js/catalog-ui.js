@@ -25,10 +25,14 @@
  if(!a)return
  if(a.matches('[data-quote]'))metric('quote_click')
  if(a.matches('a[href$="dostavka.html"]'))metric('delivery_click')
- if(a.matches('#dvsGrid a,.product-gallery a'))metric('catalog_open',{kind:a.closest('.product-gallery')?'photo':a.hash==='#fit-title'?'fitment':'detail'})
+ if(a.matches('#dvsGrid a,.product-gallery a'))metric('catalog_open',{...window.contactStats?.(),kind:a.closest('.product-gallery')?'photo':a.hash==='#fit-title'?'fitment':'detail'})
  if(a.matches('a[href^="tel:"]'))metric('contact_phone',window.contactStats?.())
  if(a.matches('a[href^="https://wa.me"],a[href^="https://t.me"],a[href^="https://max.ru"]'))metric('contact_chat',{channel:a.hostname,...window.contactStats?.()})
- if(a.closest('#dvsGrid')&&a.matches('button'))metric('catalog_order')
+ if(a.matches('#dvsGrid .motor-actions button[data-item]'))metric('catalog_order',window.contactStats?.())
+ if(a.matches('#compareOpen')&&!a.disabled)metric('comparison_open',window.contactStats?.())
+ if(a.matches('#compareDialog a[href]'))metric('comparison_detail',window.contactStats?.())
+ if(a.matches('a.product-questions-link'))metric('product_questions',window.contactStats?.())
+ if(a.matches('a.hero-warranty'))metric('warranty_open',window.contactStats?.())
  },true)
  if(!$('dvsGrid'))return
  let known
@@ -54,14 +58,14 @@
  document.addEventListener('change',e=>{if(e.target.closest('#catalog select,#productKind'))source='filters'},true)
 
  function log({page,catalog,intent,results,sensitive,restored}){
- const active=['filterSearch','filterBrand','generation','filterModel','gearType','gearEngine','gearDrive','priceMin','priceMax'].some(id=>$(id)?.value)
+ const active=['filterSearch','filterBrand','generation','filterModel','gearType','gearEngine','gearDrive','priceMin','priceMax','pricedOnly','readyOnly'].some(id=>$(id)?.value)
  if(active&&!restored)window.markCatalogSearch?.()
  clearTimeout(timer)
  timer=setTimeout(()=>{
  const q=$('filterSearch').value
- const params={source:restored?'url':source,page,catalog,intent,type:$('gearType')?.value,engine:$('gearEngine')?.value,drive:$('gearDrive')?.value,price_filter:!!($('priceMin').value||$('priceMax').value),query:sensitive?'private':safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,results}
+ const params={source:restored?'url':source,page,catalog,intent,type:$('gearType')?.value,engine:$('gearEngine')?.value,drive:$('gearDrive')?.value,device:window.contactStats?.().device,price_filter:!!($('priceMin').value||$('priceMax').value||$('pricedOnly')?.value),in_stock:!!$('readyOnly')?.value,query:sensitive?'private':safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,results}
  const sig=JSON.stringify(params)
- if(!q.trim()&&!params.make&&!params.model&&!params.price_filter&&!params.type&&!params.engine&&!params.drive){previous='';return}
+ if(!q.trim()&&!params.make&&!params.model&&!params.price_filter&&!params.in_stock&&!params.type&&!params.engine&&!params.drive){previous='';return}
  if(previous===sig)return
  previous=sig
  metric('catalog_search',params)
@@ -120,7 +124,7 @@
  field.addEventListener('keydown',e=>{
  if(box.hidden)return
  const nodes=[...box.children]
- if(e.key==='Escape'){close();return}
+ if(e.key==='Escape'){e.preventDefault();close();return}
  if(e.key==='Enter'&&active>=0){e.stopImmediatePropagation();e.preventDefault();pick(nodes[active].textContent);return}
  if(e.key==='Enter'){close();return}
  if(!['ArrowDown','ArrowUp'].includes(e.key))return

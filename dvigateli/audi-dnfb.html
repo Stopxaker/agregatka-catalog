@@ -28,6 +28,7 @@
     </script>
     <!-- Yandex.Metrika counter -->
     <script>
+        if (location.protocol === 'https:' && ['agregatka77.ru','www.agregatka77.ru'].includes(location.hostname)) {
         (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();
@@ -44,11 +45,12 @@
         document.addEventListener('agregatka:lead-success',function(event){
             if (event.target.matches('form[data-lead-form]')) ym(114954399,'reachGoal','lead_submit_success',{form:event.target.id==='vinRequestForm'?'vin':'callback',stage:'accepted',source:event.target.dataset.openedFrom||'inline',...window.contactStats?.(event.target)});
         });
+        }
     </script>
     <!-- /Yandex.Metrika counter -->
 
 
-<meta property="og:image" content="https://agregatka77.ru/assets/images/share-dvs.jpg"><meta property="og:image:alt" content="Agregatka — каталог двигателей"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог двигателей","item":"https://agregatka77.ru/dvigateli/"},{"@type":"ListItem","position":3,"name":"Двигатель Audi DNFB","item":"https://agregatka77.ru/dvigateli/audi-dnfb.html"}]},{"@type":"Product","name":"Двигатель Audi DNFB","sku":"DVS-AUDI-DNFB","model":"DNFB","description":"Audi DNFB — бензиновый двигатель 2,0 л TFSI (310 л. с.). Устанавливался на S3 8Y. Для подбора сверим по VIN систему наддува и расположение патрубков.","url":"https://agregatka77.ru/dvigateli/audi-dnfb.html","category":"Двигатели","additionalProperty":[{"@type":"PropertyValue","name":"Маркировка","value":"DNFB"},{"@type":"PropertyValue","name":"Тип питания","value":"Бензин"},{"@type":"PropertyValue","name":"Исполнение","value":"2,0 л TFSI (310 л. с.)"}]}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=3b8d09ca57"></head>
+<meta property="og:image" content="https://agregatka77.ru/assets/images/share-dvs.jpg"><meta property="og:image:alt" content="Agregatka — каталог двигателей"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог двигателей","item":"https://agregatka77.ru/dvigateli/"},{"@type":"ListItem","position":3,"name":"Двигатель Audi DNFB","item":"https://agregatka77.ru/dvigateli/audi-dnfb.html"}]},{"@type":"Product","name":"Двигатель Audi DNFB","sku":"DVS-AUDI-DNFB","model":"DNFB","description":"Audi DNFB — бензиновый двигатель 2,0 л TFSI (310 л. с.). Устанавливался на S3 8Y. Для подбора сверим по VIN систему наддува и расположение патрубков.","url":"https://agregatka77.ru/dvigateli/audi-dnfb.html","category":"Двигатели","additionalProperty":[{"@type":"PropertyValue","name":"Маркировка","value":"DNFB"},{"@type":"PropertyValue","name":"Тип питания","value":"Бензин"},{"@type":"PropertyValue","name":"Исполнение","value":"2,0 л TFSI (310 л. с.)"}]}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=821ab9d99e"></head>
 <body data-page="product" data-sku="DVS-AUDI-DNFB" class="antialiased selection:bg-[#2563EB] selection:text-white"><a class="skip-main" href="#main-content">К содержимому</a>
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
 
@@ -69,14 +71,19 @@
                 <nav aria-label="Разделы сайта" class="store-links flex items-center gap-4 text-sm font-medium text-slate-700">
                     <a aria-current="true" href="../dvigateli/#catalog" class="hover:text-[#1D4ED8] transition"><span class="catalog-label">Каталог&nbsp;</span>ДВС</a>
                     <a href="../kpp/#catalog" class="hover:text-[#1D4ED8] transition"><span class="catalog-label">Каталог&nbsp;</span>КПП</a>
-                    <a href="../#diagnostics" class="hover:text-[#1D4ED8] transition">Проверка и гарантия</a>
-                    <a href="../dostavka.html" class="hover:text-[#1D4ED8] transition"><span>Калькулятор доставки</span><span class="short-shipping">Доставка</span></a>
-                    <a href="../#reviews" class="hover:text-[#1D4ED8] transition">Отзывы</a>
-                    <a href="../kontakty.html" class="hover:text-[#1D4ED8] transition">Контакты</a>
+                    <button class="store-menu" type="button" aria-expanded="false" aria-label="Меню сайта" aria-controls="store-extra" hidden>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                    </button>
+                    <div class="store-extra" id="store-extra">
+                        <a href="../#diagnostics" class="hover:text-[#1D4ED8] transition">Проверка и гарантия</a>
+                        <a href="../dostavka.html" class="hover:text-[#1D4ED8] transition"><span>Калькулятор доставки</span><span class="short-shipping">Доставка</span></a>
+                        <a href="../#reviews" class="hover:text-[#1D4ED8] transition">Отзывы</a>
+                        <a href="../kontakty.html" class="hover:text-[#1D4ED8] transition">Контакты</a>
+                    </div>
                 </nav>
 
                 <!-- Contact & CTA -->
-                <div class="flex items-center gap-4">
+                <div class="store-actions flex items-center gap-4">
                     <div class="store-phone text-right">
                         <a href="tel:+79850461219" class="text-base font-bold text-[#142338] hover:text-[#1D4ED8] transition">+7 (985) 046-12-19</a>
                         <div class="flex items-center justify-end gap-3 text-xs mt-1"><a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900">WhatsApp</a><a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900">Telegram</a><a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="text-[#1D4ED8] hover:text-[#142338]">MAX</a></div>
@@ -84,42 +91,40 @@
                     <button type="button" data-vk-click-goal="vin_pick_click" onclick="openCallbackModal('Подбор по VIN')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
                         Подбор по VIN
                     </button>
+                    <details class="compact-contact">
+                        <summary>Написать нам<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                        <div>
+                            <a href="https://wa.me/79850461219" target="_blank" rel="noopener noreferrer"><img src="../assets/icons/whatsapp.svg" width="24" height="24" alt="">WhatsApp</a>
+                            <a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener noreferrer"><img src="../assets/icons/telegram.svg" width="24" height="24" alt="">Telegram</a>
+                            <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener noreferrer"><img src="../assets/icons/max.svg" width="24" height="24" alt="">MAX</a>
+                        </div>
+                    </details>
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 pb-3 lg:hidden" aria-label="Связаться в мессенджере">
-                <a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#25D366] px-2 py-2 text-xs font-bold text-[#073B1E] shadow-sm transition hover:bg-[#20BD5A]">WhatsApp</a>
-                <a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg telegram-action px-2 py-2 text-xs font-bold text-white shadow-sm transition">Telegram</a>
-                <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#2563EB] px-2 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]">MAX</a>
-            </div>
-        </div>
-        <div class="compact-contact">
-            <a href="tel:+79850461219">+7 (985) 046-12-19</a>
-            <button type="button" onclick="openCallbackModal('Подбор по VIN')" data-vk-click-goal="vin_pick_click">Подбор по VIN</button>
         </div>
     </header>
 <main id="main-content" tabindex="-1" class="product-page max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]">
       <nav class="product-trail" aria-label="Путь по каталогу"><ol><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="../">Главная</a></li><li><a class="text-[#1D4ED8] font-semibold hover:underline" href="./#catalog">Каталог двигателей</a></li><li aria-current="page">Двигатель Audi DNFB</li></ol></nav>
       <h1>ДВС DNFB</h1>
       <p class="product-models">Cupra Formentor, Leon · Seat Leon · Audi S3 <a href="#fit-title">Применяемость</a></p>
-      <div class="product-info" data-options="[[&quot;Cupra Formentor I&quot;,&quot;Formentor I&quot;,[&quot;DNFB&quot;]],[&quot;Cupra Formentor I-FL&quot;,&quot;Formentor I-FL&quot;,[&quot;DNFB&quot;]],[&quot;Cupra Leon KL&quot;,&quot;Leon KL&quot;,[&quot;DNFB&quot;]],[&quot;Cupra Leon KL-FL&quot;,&quot;Leon KL-FL&quot;,[&quot;DNFB&quot;]],[&quot;Seat Leon KL&quot;,&quot;Leon KL&quot;,[&quot;DNFB&quot;]],[&quot;Audi S3 8Y&quot;,&quot;S3 8Y&quot;,[&quot;DNFB&quot;]]]"><div class="price-line"><strong>Цена по запросу</strong><span class="product-sku">Арт. DVS-AUDI-DNFB</span><span class="product-stock-ready">В наличии</span></div>
-        <button type="button" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl" data-item="DNFB (DVS-AUDI-DNFB)" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item, productSelection())">Запросить цену</button>
-      </div>
+      <div class="product-info" data-options="[[&quot;Cupra Formentor I&quot;,&quot;Formentor I&quot;,[&quot;DNFB&quot;]],[&quot;Cupra Formentor I-FL&quot;,&quot;Formentor I-FL&quot;,[&quot;DNFB&quot;]],[&quot;Cupra Leon KL&quot;,&quot;Leon KL&quot;,[&quot;DNFB&quot;]],[&quot;Cupra Leon KL-FL&quot;,&quot;Leon KL-FL&quot;,[&quot;DNFB&quot;]],[&quot;Seat Leon KL&quot;,&quot;Leon KL&quot;,[&quot;DNFB&quot;]],[&quot;Audi S3 8Y&quot;,&quot;S3 8Y&quot;,[&quot;DNFB&quot;]]]"><div class="price-line"><strong>Цена по запросу</strong><span class="product-sku">Арт. DVS-AUDI-DNFB</span><span class="product-stock-ready">В наличии</span></div><button type="button" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl" data-item="DNFB (DVS-AUDI-DNFB)" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item, productSelection())">Запросить цену</button></div>
 
       <div class="product-layout">
     <div class="product-media"><p class="fit-note">Фото экземпляра пока нет в карточке. Чтобы уточнить состояние и комплектацию, запросите снимки по артикулу DVS-AUDI-DNFB.</p><section class="product-spec product-description"><h2 class="mb-4">Описание двигателя</h2><p>Audi DNFB — бензиновый двигатель 2,0 л TFSI (310 л. с.). Устанавливался на S3 8Y. Для подбора сверим по VIN систему наддува и расположение патрубков.</p></section></div>
     <div class="product-details"><section class="fit-panel" aria-labelledby="fit-title">
     <h2 id="fit-title">Применяемость двигателя DNFB</h2>
+
     <p class="fit-note">Наличие и пробег указаны для двигателя Audi. Для других марок с этой же маркировкой проверим исполнение отдельно.</p>
     <table class="fit-table" aria-labelledby="fit-title">
     <thead><tr><th scope="col">Модель и поколение</th><th scope="col">Характеристики ДВС</th></tr></thead>
     <tbody><tr><th scope="row">Cupra Formentor I</th><td>2,0 л TSI</td></tr><tr><th scope="row">Cupra Formentor I-FL</th><td>2,0 л TSI</td></tr><tr><th scope="row">Cupra Leon KL</th><td>2,0 л TSI</td></tr><tr><th scope="row">Cupra Leon KL-FL</th><td>2,0 л TSI</td></tr><tr><th scope="row">Audi S3 8Y</th><td>2,0 л TFSI (310 л. с.)</td></tr><tr><th scope="row">Seat Leon KL</th><td>2,0 л TSI</td></tr></tbody></table>
     <div class="fit-foot"><p>Укажите VIN или номер кузова и год выпуска автомобиля. Сверим крепления, разъёмы и навесное оборудование.</p>
     <button type="button" data-item="DNFB (DVS-AUDI-DNFB)" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item, productSelection())">Проверить по VIN</button></div>
-  </section><section class="product-spec"><h2>Характеристики и проверка</h2><dl><div><dt>Артикул</dt><dd>DVS-AUDI-DNFB</dd></div><div><dt>Маркировка</dt><dd>DNFB</dd></div><div><dt>Объём и тип</dt><dd>2,0 л TFSI (310 л. с.)</dd></div><div><dt>Топливо</dt><dd>Бензин</dd></div><div><dt>Пробег</dt><dd>64 000 км</dd></div><div><dt>Склад</dt><dd>Уточните склад перед заказом</dd></div><div><dt>Компрессия</dt><dd>Уточняется</dd></div><div><dt>Комплектация</dt><dd>ДВС с навесным оборудованием / ДВС без навесного оборудования</dd></div><div><dt>Документы и гарантия</dt><dd>ГТД, гарантия 30 дней</dd></div></dl></section></div>
+  </section><section class="product-spec" id="lb-details" tabindex="-1" data-native-scroll><h2>Характеристики и проверка</h2><dl><div><dt>Артикул</dt><dd>DVS-AUDI-DNFB</dd></div><div><dt>Маркировка</dt><dd>DNFB</dd></div><div><dt>Объём и тип</dt><dd>2,0 л TFSI (310 л. с.)</dd></div><div><dt>Топливо</dt><dd>Бензин</dd></div><div><dt>Пробег</dt><dd>64 000 км</dd></div><div><dt>Склад</dt><dd>Уточните склад перед заказом</dd></div><div><dt>Компрессия</dt><dd>Уточняется</dd></div><div><dt>Комплектация</dt><dd>ДВС с навесным оборудованием / ДВС без навесного оборудования</dd></div><div><dt>Документы и гарантия</dt><dd>ГТД, гарантия 30 дней</dd></div></dl></section></div>
   </div>
 
       <section class="product-related"><h2>Другие двигатели для этих моделей</h2><div><a class="text-[#1D4ED8] font-semibold hover:underline" href="audi-dpca.html">DPCA</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="cupra-dnna.html">DNNA</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="audi-dgea.html">DGEA</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="cupra-dnpa.html">DNPA</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="cupra-dnwb.html">DNWB</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="cupra-dtt.html">DTT</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="cupra-duc.html">DUC</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="cupra-dxd.html">DXD</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="cupra-dnfc.html">DNFC</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="audi-dlaa.html">DLAA</a></div></section>
-      <section class="vin-box"><div><h2>Что входит в стоимость?</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену двигателя DNFB, рассчитаем стоимость отправки.</p><a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a></div><button type="button" data-quote="DNFB (DVS-AUDI-DNFB)" onclick="openCallbackModal(this.dataset.quote)">Запросить расчёт</button></section>
+      <section class="vin-box"><div><h2 id="lb-delivery" tabindex="-1" data-native-scroll>Что входит в стоимость?</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену двигателя DNFB, рассчитаем стоимость отправки.</p><a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a></div><button type="button" data-quote="DNFB (DVS-AUDI-DNFB)" onclick="openCallbackModal(this.dataset.quote)">Запросить расчёт</button></section>
     </main>
     <!-- Footer -->
     <footer class="border-t border-slate-200 py-12 bg-[#FFFFFF]">
@@ -228,6 +233,6 @@
         </div>
     </div>
 
-    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=b7a00608f5"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=f3b7e588e5"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=4555ad7fa9"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
+    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=6bc092269a"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=993798317f"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=680c3ad0c1"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
 </body>
 </html>

@@ -28,6 +28,7 @@
     </script>
     <!-- Yandex.Metrika counter -->
     <script>
+        if (location.protocol === 'https:' && ['agregatka77.ru','www.agregatka77.ru'].includes(location.hostname)) {
         (function(m,e,t,r,i,k,a){
             m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
             m[i].l=1*new Date();
@@ -44,11 +45,12 @@
         document.addEventListener('agregatka:lead-success',function(event){
             if (event.target.matches('form[data-lead-form]')) ym(114954399,'reachGoal','lead_submit_success',{form:event.target.id==='vinRequestForm'?'vin':'callback',stage:'accepted',source:event.target.dataset.openedFrom||'inline',...window.contactStats?.(event.target)});
         });
+        }
     </script>
     <!-- /Yandex.Metrika counter -->
 
 
-<meta property="og:image" content="https://agregatka77.ru/assets/images/share-dvs.jpg"><meta property="og:image:alt" content="Agregatka — каталог двигателей"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог двигателей","item":"https://agregatka77.ru/dvigateli/"},{"@type":"ListItem","position":3,"name":"Renault Samsung","item":"https://agregatka77.ru/dvigateli/marka-renault-samsung.html"}]},{"@type":"CollectionPage","name":"Двигатели Renault Samsung — модели и маркировки ДВС","url":"https://agregatka77.ru/dvigateli/marka-renault-samsung.html","inLanguage":"ru-RU","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"QR25DE","url":"https://agregatka77.ru/dvigateli/nissan-qr25de.html"},{"@type":"ListItem","position":2,"name":"VQ25DE","url":"https://agregatka77.ru/dvigateli/nissan-vq25de.html"},{"@type":"ListItem","position":3,"name":"VQ35DE","url":"https://agregatka77.ru/dvigateli/nissan-vq35de.html"},{"@type":"ListItem","position":4,"name":"QG15DE","url":"https://agregatka77.ru/dvigateli/nissan-qg15de.html"},{"@type":"ListItem","position":5,"name":"QG16DE","url":"https://agregatka77.ru/dvigateli/nissan-qg16de.html"}]}}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=3b8d09ca57"></head>
+<meta property="og:image" content="https://agregatka77.ru/assets/images/share-dvs.jpg"><meta property="og:image:alt" content="Agregatka — каталог двигателей"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог двигателей","item":"https://agregatka77.ru/dvigateli/"},{"@type":"ListItem","position":3,"name":"Renault Samsung","item":"https://agregatka77.ru/dvigateli/marka-renault-samsung.html"}]},{"@type":"CollectionPage","name":"Двигатели Renault Samsung — модели и маркировки ДВС","url":"https://agregatka77.ru/dvigateli/marka-renault-samsung.html","inLanguage":"ru-RU","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"QR25DE","url":"https://agregatka77.ru/dvigateli/nissan-qr25de.html"},{"@type":"ListItem","position":2,"name":"VQ25DE","url":"https://agregatka77.ru/dvigateli/nissan-vq25de.html"},{"@type":"ListItem","position":3,"name":"VQ35DE","url":"https://agregatka77.ru/dvigateli/nissan-vq35de.html"},{"@type":"ListItem","position":4,"name":"QG15DE","url":"https://agregatka77.ru/dvigateli/nissan-qg15de.html"},{"@type":"ListItem","position":5,"name":"QG16DE","url":"https://agregatka77.ru/dvigateli/nissan-qg16de.html"}]}}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=821ab9d99e"></head>
 <body data-page="catalog" class="antialiased selection:bg-[#2563EB] selection:text-white"><a class="skip-main" href="#main-content">К содержимому</a>
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
 
@@ -69,14 +71,19 @@
                 <nav aria-label="Разделы сайта" class="store-links flex items-center gap-4 text-sm font-medium text-slate-700">
                     <a aria-current="true" href="../dvigateli/#catalog" class="hover:text-[#1D4ED8] transition"><span class="catalog-label">Каталог&nbsp;</span>ДВС</a>
                     <a href="../kpp/#catalog" class="hover:text-[#1D4ED8] transition"><span class="catalog-label">Каталог&nbsp;</span>КПП</a>
-                    <a href="../#diagnostics" class="hover:text-[#1D4ED8] transition">Проверка и гарантия</a>
-                    <a href="../dostavka.html" class="hover:text-[#1D4ED8] transition"><span>Калькулятор доставки</span><span class="short-shipping">Доставка</span></a>
-                    <a href="../#reviews" class="hover:text-[#1D4ED8] transition">Отзывы</a>
-                    <a href="../kontakty.html" class="hover:text-[#1D4ED8] transition">Контакты</a>
+                    <button class="store-menu" type="button" aria-expanded="false" aria-label="Меню сайта" aria-controls="store-extra" hidden>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                    </button>
+                    <div class="store-extra" id="store-extra">
+                        <a href="../#diagnostics" class="hover:text-[#1D4ED8] transition">Проверка и гарантия</a>
+                        <a href="../dostavka.html" class="hover:text-[#1D4ED8] transition"><span>Калькулятор доставки</span><span class="short-shipping">Доставка</span></a>
+                        <a href="../#reviews" class="hover:text-[#1D4ED8] transition">Отзывы</a>
+                        <a href="../kontakty.html" class="hover:text-[#1D4ED8] transition">Контакты</a>
+                    </div>
                 </nav>
 
                 <!-- Contact & CTA -->
-                <div class="flex items-center gap-4">
+                <div class="store-actions flex items-center gap-4">
                     <div class="store-phone text-right">
                         <a href="tel:+79850461219" class="text-base font-bold text-[#142338] hover:text-[#1D4ED8] transition">+7 (985) 046-12-19</a>
                         <div class="flex items-center justify-end gap-3 text-xs mt-1"><a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900">WhatsApp</a><a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900">Telegram</a><a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="text-[#1D4ED8] hover:text-[#142338]">MAX</a></div>
@@ -84,17 +91,16 @@
                     <button type="button" data-vk-click-goal="vin_pick_click" onclick="openCallbackModal('Подбор по VIN')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
                         Подбор по VIN
                     </button>
+                    <details class="compact-contact">
+                        <summary>Написать нам<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+                        <div>
+                            <a href="https://wa.me/79850461219" target="_blank" rel="noopener noreferrer"><img src="../assets/icons/whatsapp.svg" width="24" height="24" alt="">WhatsApp</a>
+                            <a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener noreferrer"><img src="../assets/icons/telegram.svg" width="24" height="24" alt="">Telegram</a>
+                            <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener noreferrer"><img src="../assets/icons/max.svg" width="24" height="24" alt="">MAX</a>
+                        </div>
+                    </details>
                 </div>
             </div>
-            <div class="grid grid-cols-3 gap-2 pb-3 lg:hidden" aria-label="Связаться в мессенджере">
-                <a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#25D366] px-2 py-2 text-xs font-bold text-[#073B1E] shadow-sm transition hover:bg-[#20BD5A]">WhatsApp</a>
-                <a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg telegram-action px-2 py-2 text-xs font-bold text-white shadow-sm transition">Telegram</a>
-                <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#2563EB] px-2 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]">MAX</a>
-            </div>
-        </div>
-        <div class="compact-contact">
-            <a href="tel:+79850461219">+7 (985) 046-12-19</a>
-            <button type="button" onclick="openCallbackModal('Подбор по VIN')" data-vk-click-goal="vin_pick_click">Подбор по VIN</button>
         </div>
     </header>
 <main id="main-content" tabindex="-1"><section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]">
@@ -102,13 +108,19 @@
 <nav id="catalogTrail" aria-label="Путь по каталогу"></nav>
 <div class="vehicle-picker">
 <label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal" placeholder="Марка, модель или маркировка"></span></label>
-<label class="block text-sm font-semibold">Марка<select id="filterBrand" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Модель<select id="filterModel" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><fieldset id="productKind"><legend>Товар</legend><div class="product-switch"><label><input id="productEngine" type="radio" name="productKind" value="engine" checked aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h2l2-2h6v3h2v8h-3l-2 2H9l-3-3H4V8h3Zm5-5h5m-2.5 0v3M1 9v6m0-3h3m15 0h3m0-3v6"/></svg>ДВС</span></label><label><input id="productGear" type="radio" name="productKind" value="gear" aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M12 7v10M19 7v5H5"/><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/></svg>КПП</span></label></div></fieldset>
+<label class="block text-sm font-semibold">Марка<select id="filterBrand" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label class="block text-sm font-semibold">Модель<select id="filterModel" class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label><div class="price-fields" id="priceFields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div><fieldset id="productKind"><legend>Товар</legend><div class="product-switch"><label><input id="productEngine" type="radio" name="productKind" value="engine" checked aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h2l2-2h6v3h2v8h-3l-2 2H9l-3-3H4V8h3Zm5-5h5m-2.5 0v3M1 9v6m0-3h3m15 0h3m0-3v6"/></svg>ДВС</span></label><label><input id="productGear" type="radio" name="productKind" value="gear" aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7v10M12 7v10M19 7v5H5"/><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/></svg>КПП</span></label></div></fieldset>
+<div class="lb-filter-buttons" role="group" aria-label="Наличие и цена">
+<button type="button" class="lb-stock" id="readyOnly" value="" aria-pressed="false" aria-controls="dvsGrid">В наличии</button>
+<button type="button" class="lb-stock" id="pricedOnly" value="" aria-pressed="false" aria-controls="dvsGrid">С ценой</button>
+<button type="button" class="lb-filter" id="moreFilters" aria-expanded="false" aria-controls="priceFields">Цена, ₽</button>
+</div>
 
 <nav class="make-picker" aria-label="Марки автомобилей">
  <div class="make-tools"><span id="makeHeading">Марки<span> автомобилей</span></span>
  <a id="backToMakes" href="./#catalog" class="text-blue-700 font-semibold hover:underline py-2" hidden><svg class="ui-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Все марки</a>
  <span id="modelHeading" aria-live="polite" class="hidden"></span>
  <button type="button" id="resetDvs" aria-label="Сбросить фильтры" hidden>Сбросить<span> фильтры</span></button>
+ <button type="button" id="moreMakes" aria-expanded="false" aria-controls="makeLinks">Развернуть</button>
  <div class="make-arrows"><button type="button" id="prevMakes" aria-controls="makeLinks" aria-label="Предыдущие марки" disabled></button><button type="button" id="nextMakes" aria-controls="makeLinks" aria-label="Следующие марки"></button></div></div>
  <div id="makeLinks"><a href="./#catalog">Все марки</a><a href="marka-alfa-romeo.html">Alfa Romeo</a><a href="marka-aston-martin.html">Aston Martin</a><a href="marka-audi.html">Audi</a><a href="marka-bmw.html">BMW</a><a href="marka-chevrolet.html">Chevrolet</a><a href="marka-chrysler.html">Chrysler</a><a href="marka-citroen.html">Citroën</a><a href="marka-cupra.html">Cupra</a><a href="marka-dacia.html">Dacia</a><a href="marka-daewoo.html">Daewoo</a><a href="marka-daihatsu.html">Daihatsu</a><a href="marka-datsun.html">Datsun</a><a href="marka-dodge.html">Dodge</a><a href="marka-fiat.html">Fiat</a><a href="marka-ford.html">Ford</a><a href="marka-holden.html">Holden</a><a href="marka-honda.html">Honda</a><a href="marka-hyundai.html">Hyundai</a><a href="marka-ineos.html">INEOS</a><a href="marka-infiniti.html">Infiniti</a><a href="marka-isuzu.html">Isuzu</a><a href="marka-jaguar.html">Jaguar</a><a href="marka-kia.html">Kia</a><a href="marka-lancia.html">Lancia</a><a href="marka-land-rover.html">Land Rover</a><a href="marka-lexus.html">Lexus</a><a href="marka-lotus.html">Lotus</a><a href="marka-mazda.html">Mazda</a><a href="marka-mercedes-benz.html">Mercedes-Benz</a><a href="marka-mini.html">MINI</a><a href="marka-mitsubishi.html">Mitsubishi</a><a href="marka-mitsuoka.html">Mitsuoka</a><a href="marka-morgan.html">Morgan</a><a href="marka-nissan.html">Nissan</a><a href="marka-opel.html">Opel</a><a href="marka-peugeot.html">Peugeot</a><a href="marka-pontiac.html">Pontiac</a><a href="marka-porsche.html">Porsche</a><a href="marka-proton.html">Proton</a><a href="marka-renault.html">Renault</a><a href="marka-renault-samsung.html" aria-current="page">Renault Samsung</a><a href="marka-rolls-royce.html">Rolls-Royce</a><a href="marka-scion.html">Scion</a><a href="marka-seat.html">Seat</a><a href="marka-skoda.html">Skoda</a><a href="marka-smart.html">Smart</a><a href="marka-ssangyong.html">SsangYong</a><a href="marka-subaru.html">Subaru</a><a href="marka-suzuki.html">Suzuki</a><a href="marka-toyota.html">Toyota</a><a href="marka-ud-trucks.html">UD Trucks</a><a href="marka-vauxhall.html">Vauxhall</a><a href="marka-vw.html">Volkswagen</a><a href="marka-volvo.html">Volvo</a></div>
  </nav>
@@ -121,20 +133,21 @@
 <h2 class="sr-only">Результаты подбора</h2><div class="motor-carousel" role="region" aria-label="Карточки двигателей" aria-roledescription="карусель">
 <div id="dvsGrid" aria-label="Товары каталога" data-prefix="" data-kpp-prefix="../kpp/" data-make="Renault Samsung" class="grid"></div>
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
-<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button type="button" id="catalogRequest" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl">Запросить подбор по VIN</button></div><template id="dvsCard"><article class="glass-card motor-tile">
- <div class="motor-top"><span class="motor-id"></span><span class="motor-state ">Уточнить наличие</span></div>
+<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button type="button" id="catalogRequest" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl">Запросить подбор по VIN</button></div><template id="compare-engine">{&quot;warranty&quot;:&quot;ГТД, гарантия 30 дней&quot;,&quot;extra&quot;:{&quot;DV-QR25DE&quot;:[1,2],&quot;DV-VQ35DE&quot;:[3,2],&quot;DVS-NISSAN-VQ25DE&quot;:[3,2]},&quot;labels&quot;:[&quot;&quot;,&quot;ДВС без навесного оборудования / ДВС с навесным оборудованием&quot;,&quot;ГТД, гарантия 30 дней&quot;,&quot;ДВС с навесным оборудованием&quot;],&quot;drives&quot;:{}}</template><template id="dvsCard"><article class="glass-card motor-tile">
  <a class="motor-photo" href="#"><span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M9 20h9l6-8h29v26l-9 8H23l-6-7H9zM2 21v17M2 29h7M53 24h8m0-8v22M36 12V5M25 5h22"/><path d="M34 17l-7 13 7 1-2 10 8-14-7-1z" fill="currentColor" stroke="none"/></svg>Фото по запросу</span></a>
  <div class="make"></div>
  <h3><a href="#"></a></h3>
- <p class="motor-models"></p>
- <dl class="motor-specs">
- <div><dt>Объём / тип</dt><dd class="volume">По запросу</dd></div>
- <div><dt>Пробег</dt><dd class="mileage">По запросу</dd></div>
- <div><dt>Страна вывоза</dt><dd class="origin">По запросу</dd></div>
- <div><dt>Компрессия</dt><dd class="compression">По запросу</dd></div>
- </dl>
+ <strong>Цена по запросу</strong>
+ <dl class="motor-specs"><div><dt>Объём / тип</dt><dd class="volume">По запросу</dd></div><div><dt>Пробег</dt><dd class="mileage">По запросу</dd></div></dl>
+ <span class="motor-state ">Уточнить наличие</span>
+ <div class="motor-location">Склад уточняется</div>
+ <details class="motor-info">
+   <summary>Характеристики</summary>
+   <p class="motor-models"></p>
+   <dl class="motor-specs"><div><dt>Страна вывоза</dt><dd class="origin">По запросу</dd></div><div><dt>Компрессия</dt><dd class="compression">По запросу</dd></div></dl>
+   <span class="motor-id"></span>
+ </details>
  <div class="motor-footer">
- <div><div class="motor-location">Склад уточняется</div><strong>Цена по запросу</strong></div>
  <div class="motor-actions"><a class="more" href="#">Подробнее</a><button type="button" data-item="" onclick="openCallbackModal('Запрос ДВС '+this.dataset.item)">Запросить цену</button></div>
  </div></article></template><template id="item-DV-QR25DE"><div data-summary="[&quot;DVS-NISSAN-QR25DE&quot;,&quot;Nissan / Suzuki / Renault / Isuzu / Renault Samsung&quot;,&quot;Nissan X-Trail T30, X-Trail T31, X-Trail T32, Altima 2.5&quot;,&quot;2.5 л&quot;,&quot;68 000 км&quot;,&quot;Япония&quot;,&quot;12.2 / 12.1 / 12.1 / 12.2 бар&quot;]" data-item="QR25DE (DVS-NISSAN-QR25DE)">
 <span class="motor-state ready">В наличии</span>
@@ -148,35 +161,50 @@
 <span class="motor-state ready">В наличии</span>
 <a class="motor-photo" href="nissan-vq25de.html"><picture><source type="image/avif" srcset="../assets/vq25de/nissan-vq25de-2-5.avif"><img width="800" height="598" src="../assets/vq25de/nissan-vq25de-2-5.webp" alt="Двигатель Nissan VQ25DE 2,5 л V6 со стороны ремня навесного оборудования, шкивов и генератора" loading="lazy" class="h-52 w-full object-contain object-center sm:h-60"></picture></a>
 <h3><a href="nissan-vq25de.html">ДВС VQ25DE</a></h3>
-<div class="motor-location">Владивосток</div><strong>84 000 ₽</strong></div></template><template id="kppCard"><article class="glass-card motor-tile gear-tile">
- <div class="motor-top"><span class="motor-id"></span><span class="motor-state ">Уточнить наличие</span></div>
+<div class="motor-location">Владивосток</div><strong>84 000 ₽</strong></div></template><template id="compare-gear">{&quot;warranty&quot;:&quot;30 дней&quot;,&quot;extra&quot;:{},&quot;labels&quot;:[&quot;&quot;],&quot;drives&quot;:{}}</template><template id="compareTools">
+  <div class="compare-bar" hidden>
+   <span role="status" aria-live="polite"></span>
+   <button id="compareOpen" type="button" aria-haspopup="dialog" aria-controls="compareDialog"></button>
+   <button id="compareClear" type="button" aria-label="Очистить сравнение">Очистить</button>
+  </div>
+  <dialog id="compareDialog" aria-labelledby="compareTitle" aria-describedby="compareNote">
+   <div class="compare-top"><h2 id="compareTitle"></h2><button type="button" autofocus aria-label="Закрыть сравнение">×</button></div>
+   <div class="compare-scroll" role="region" aria-label="Характеристики товаров" tabindex="0">
+    <p id="compareNote">Совместимость с автомобилем проверьте отдельно по VIN или номеру кузова.</p>
+    <table aria-labelledby="compareTitle"></table>
+   </div>
+  </dialog>
+ </template><template id="kppCard"><article class="glass-card motor-tile gear-tile">
  <a class="motor-photo" href="#"><span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 9v34m20-34v34M52 9v17H12"/><circle cx="32" cy="43" r="4" fill="currentColor"/></svg>Фото по запросу</span></a>
  <div class="make"></div>
  <h3><a href="#"></a></h3>
- <p class="motor-models"></p>
- <dl class="motor-specs">
- <div><dt>Тип КПП</dt><dd class="gear-type">По запросу</dd></div>
- <div><dt>Привод</dt><dd class="gear-drive">По запросу</dd></div>
- <div><dt>Страна вывоза</dt><dd class="gear-origin">По запросу</dd></div>
- <div><dt>Пробег</dt><dd class="gear-mileage">По запросу</dd></div>
- </dl>
+ <strong>Цена по запросу</strong>
+ <dl class="motor-specs"><div><dt>Тип КПП</dt><dd class="gear-type">По запросу</dd></div><div><dt>Привод</dt><dd class="gear-drive">По запросу</dd></div></dl>
+ <span class="motor-state ">Уточнить наличие</span>
+ <div class="motor-location">Склад уточняется</div>
+ <details class="motor-info">
+   <summary>Характеристики</summary>
+   <p class="motor-models"></p>
+   <dl class="motor-specs"><div><dt>Страна вывоза</dt><dd class="gear-origin">По запросу</dd></div><div><dt>Пробег</dt><dd class="gear-mileage">По запросу</dd></div></dl>
+   <span class="motor-id"></span>
+ </details>
  <div class="motor-footer">
- <div><div class="motor-location">Склад уточняется</div><strong>Цена по запросу</strong></div>
  <div class="motor-actions"><a class="more" href="#">Подробнее</a><button type="button" data-item="" onclick="openCallbackModal('Запрос КПП '+this.dataset.item)">Запросить КПП</button></div>
  </div></article></template><template id="item-JF011E"><article class="glass-card motor-tile gear-tile">
- <div class="motor-top"><span class="motor-id">Арт. JF011E</span><span class="motor-state ready">В наличии</span></div>
  <a class="motor-photo" href="../kpp/jf011e.html"><picture><source type="image/avif" srcset="../assets/jf011e/nissan-jf011e-4wd.avif"><img width="800" height="574" src="../assets/jf011e/nissan-jf011e-4wd.webp" alt="Вариатор Nissan JF011E 4WD со стороны гидротрансформатора" loading="lazy" class="h-52 w-full object-contain object-center sm:h-60"></picture></a>
  <div class="make">Nissan</div>
  <h3><a href="../kpp/jf011e.html">Вариатор Nissan JF011E 4WD</a></h3>
- <p class="motor-models">Nissan Qashqai, X-Trail, Serena</p>
- <dl class="motor-specs">
- <div><dt>Тип КПП</dt><dd class="gear-type">Вариатор (CVT)</dd></div>
- <div><dt>Привод</dt><dd class="gear-drive">4WD</dd></div>
- <div><dt>Страна вывоза</dt><dd class="gear-origin">По запросу</dd></div>
- <div><dt>Пробег</dt><dd class="mileage">62 000 км</dd></div>
- </dl>
+ <strong>90 000 ₽</strong>
+ <dl class="motor-specs"><div><dt>Тип КПП</dt><dd class="gear-type">Вариатор (CVT)</dd></div><div><dt>Привод</dt><dd class="gear-drive">4WD</dd></div></dl>
+ <span class="motor-state ready">В наличии</span>
+ <div class="motor-location">Москва</div>
+ <details class="motor-info">
+   <summary>Характеристики</summary>
+   <p class="motor-models">Nissan Qashqai, X-Trail, Serena</p>
+   <dl class="motor-specs"><div><dt>Страна вывоза</dt><dd class="gear-origin">По запросу</dd></div><div><dt>Пробег</dt><dd class="mileage">62 000 км</dd></div></dl>
+   <span class="motor-id">Арт. JF011E</span>
+ </details>
  <div class="motor-footer">
- <div><div class="motor-location">Москва</div><strong>90 000 ₽</strong></div>
  <div class="motor-actions"><a class="more" href="../kpp/jf011e.html">Подробнее</a><button type="button" data-item="JF011E MR20DE 4WD" onclick="openCallbackModal('Запрос КПП '+this.dataset.item)">Запросить КПП</button></div>
  </div></article></template>
 <div id="dvsPage" aria-live="polite" class="text-center my-6 font-semibold"></div>
@@ -289,6 +317,6 @@
         </div>
     </div>
 
-<script src="../assets/js/dvs-data.js?v=4a95889230"></script><script src="../assets/js/kpp-data.js?v=f631de4c46"></script><script src="../assets/js/vehicle-data.js?v=4773715eb3"></script><script src="../assets/js/vehicle-search.js?v=206a311713"></script><script src="../assets/js/dvs-search.js?v=34a5f67fa9"></script>    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=b7a00608f5"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=f3b7e588e5"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=4555ad7fa9"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
+<script src="../assets/js/dvs-data.js?v=4a95889230"></script><script src="../assets/js/kpp-data.js?v=f631de4c46"></script><script src="../assets/js/vehicle-data.js?v=4773715eb3"></script><script src="../assets/js/vehicle-search.js?v=cb7177ed22"></script><script src="../assets/js/dvs-search.js?v=8130a91dc2"></script>    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=6bc092269a"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=993798317f"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=680c3ad0c1"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
 </body>
 </html>

@@ -25,7 +25,8 @@ for(const item of items){
  assert(!html.includes('>Рассчитать доставку</a>'),item.id)
  assert(!/<dt>Документы/i.test(html),item.id)
  assert(!html.includes('<dt>Двигатель</dt>'),item.id)
- assert.deepEqual([...html.matchAll(/<dt>Страна вывоза<\/dt><dd>([^<]*)<\/dd>/g)].map(m=>m[1]),[originOf(item)],item.id)
+ assert.deepEqual([...html.matchAll(/<dt>Страна вывоза<\/dt><dd>([^<]*)<\/dd>/g)].map(m=>m[1]),
+  html.includes('class="lb-item"')?[originOf(item),originOf(item)]:[originOf(item)],item.id)
  assert.equal(data.kppProducts.find(p=>p.id===item.id).origin||'',item.origin||'',item.id)
  assert(html.includes('<th scope="col">Двигатель и привод</th>'),item.id)
  assert.deepEqual([...html.matchAll(/<dt>Гарантия<\/dt><dd>([^<]*)<\/dd>/g)].map(m=>m[1]),['30 дней'],item.id)

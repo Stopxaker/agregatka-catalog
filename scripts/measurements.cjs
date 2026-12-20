@@ -26,7 +26,7 @@ function inspect({pages=[],vitals=[],requests=[],outcomes=[]}){
  for(const {url,selected,system} of pages){
   const u=canonical(url)
   if(!u)continue
-  const type=['make','model','gen','q','code','scope','drive','engine','type','page','min','max','sort','size','fit','version'].some(k=>u.searchParams.has(k))
+  const type=['make','model','gen','q','code','scope','drive','engine','type','page','min','max','ready','priced','sort','size','fit','version'].some(k=>u.searchParams.has(k))
    ? 'filtered' : u.search?'other_params':'plain'
   const choice=selected&&canonical(selected)
   const expected=u.pathname==='/spravochnik/'?'/spravochnik/index.html':u.pathname.replace(/^\/((?:dvigateli\/|kpp\/|baza-znaniy\/)?)index\.html$/,'/$1')

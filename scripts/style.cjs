@@ -52,12 +52,12 @@ async function run(){
  for(const file of files){
  const root=file==='404.html'?'/':file.includes('/')?'../':''
  let head='<link rel="preload" as="font" href="'+root+dir+'inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="'+root+'assets/css/site.min.css?v='+hash+'">'
- const extra=file==='kontakty.html'?contacts:file==='index.html'||file.startsWith('baza-znaniy/')?knowledge:null
+ const source=read(file)
+ const extra=file==='kontakty.html'?contacts:file==='index.html'||file.startsWith('baza-znaniy/')||source.includes('class="kb-questions"')?knowledge:null
  if(extra)head+='<link rel="stylesheet" href="'+root+extra+'">'
  if(file==='index.html'||file==='adres-sklada.html')head+='<link rel="stylesheet" href="'+warehouse+'">'
  if(file==='index.html'||file==='dostavka.html')head+='<link rel="stylesheet" href="'+calculator+'">'
  if(file==='dvigateli/index.html'||file==='kpp/index.html')head+='<link rel="stylesheet" href="'+root+directory+'">'
- const source=read(file)
  if(/class="gen-(?:catalog-link|related|page)\b/.test(source))head+='<link rel="stylesheet" href="'+root+generations+'">'
  if(file==='index.html')head+='<link rel="stylesheet" href="'+homeFeature+'">'
  const s=source.replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',head+'</head>')

@@ -15,8 +15,19 @@ for(const [folder,items,rows] of [['dvigateli',window.dvsProducts,window.dvsRows
   const html=read(folder+'/'+p.url)
   const title=html.match(/<h1[^>]*>(.*?)<\/h1>/)[1].replaceAll('&amp;','&').replaceAll('&#39;',"'")
   assert(!/\d л(?=$|[\s,.)/])/.test(title),p.url)
-  const label=html.match(/<\/h1>\s*<p class="product-models">([^<]+) <a href="#fit-title">Применяемость<\/a><\/p>/)
-  assert(label && html.includes('id="fit-title"'),p.url)
+  const faq=html.includes('<section id="questions"')
+  const gallery=html.includes('class="lb-item"')
+  const label=gallery
+   ? [null,html.match(/<p class="product-models">([^<]+)<\/p>/)?.[1],html.match(/<div class="lb-item-links">(<a href="#[^"]+"[^>]*>.*?<\/a>)/)?.[1]]
+   : html.match(/<\/h1>\s*<p class="product-models">([^<]+) (<a href="#[^"]+"[^>]*>.*?<\/a>)<\/p>/)
+  assert(label?.[1] && label[2] && html.includes('id="fit-title"'),p.url)
+  if(gallery)assert(html.includes('href="#lb-details"')&&html.includes('href="#lb-delivery"'),p.url)
+  if(faq){
+   assert.match(label[2],/^<a href="#questions" class="product-questions-link">Вопросы и ответы <svg .*aria-hidden="true">.*<\/svg><\/a>$/,p.url)
+   assert.equal((html.match(/id="questions"/g)||[]).length,1,p.url)
+   assert(html.includes('tabindex="-1" data-native-scroll'),p.url)
+  }else if(gallery)assert.match(label[2],/^<a href="#fit-title">Применяемость по моделям <svg .*aria-hidden="true">.*<\/svg><\/a>$/,p.url)
+  else assert.equal(label[2],'<a href="#fit-title">Применяемость</a>',p.url)
   assert.equal(label[1].replaceAll('&amp;','&').replaceAll('&#39;',"'"),models.get(p.url)||'Модели уточняются',p.url)
   if(folder==='dvigateli'){
    assert.match(p.sku,/^DVS-[A-Z0-9]+(?:-[A-Z0-9]+)+$/)
@@ -570,9 +581,11 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
  assert(css.includes('.review-heading')&&css.includes('.compact-contact')&&css.includes('overflow-wrap:anywhere'))
  assert.equal((home.match(/aria-label="5 из 5"/g)||[]).length,3)
  const facts=home.match(/<dl class="hero-facts">([\s\S]*?)<\/dl>/)?.[1]||''
- const pairs=[...facts.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([^<]+)<\/dd>/g)].map(([,label,value])=>[label.replace(/<[^>]*>/g,'').trim(),value])
+ const pairs=[...facts.matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>(.*?)<\/dd>/g)].map(([,label,value])=>[label,value].map(s=>s.replace(/<[^>]*>/g,'').trim()))
+ const count=[...window.dvsProducts,...window.kppProducts].filter(p=>p.status==='В наличии').length
+ assert(facts.includes('href="#warranty"')&&home.includes('id="warranty"'))
  assert.deepEqual(pairs,[
-  ['В наличии','480+ ДВС и КПП'],
+  ['В наличии',count.toLocaleString('ru-RU')+' ДВС и КПП'],
   ['Гарантия','до 180 дней']
  ])
  assert.equal((facts.match(/<div\b/g)||[]).length,2,'Only stock and warranty in the hero')

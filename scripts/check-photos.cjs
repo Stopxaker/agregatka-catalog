@@ -56,7 +56,15 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   assert.equal(srcs[0][1], cover, page)
   assert(p.description?.includes(p.code.split(' ')[0]) && !descriptions.has(p.description), page)
   descriptions.add(p.description)
-  assert(html.includes('</figure></div><section class="product-spec product-description">'), page)
+  assert(html.includes('<div class="product-media"><section class="product-spec product-description">'), page)
+  const buttons = html.match(/<div class="lb-thumbs"[^>]*>([\s\S]*?)<\/div>/)?.[1] || ''
+  const thumbs = [...buttons.matchAll(/<img [^>]*?src="\.\.\/([^"]+)"[^>]*>/g)].map(m=>m[1])
+  assert.deepEqual(thumbs,expected.length < 2 ? [] : expected.map(pic=>pic.webp.replace(/^assets\//,'assets/thumbs/')),page)
+  for(const file of thumbs){
+    const data=fs.readFileSync(file)
+    assert(data.length>0 && data.toString('ascii',8,12)==='WEBP' && !map.includes(file),file)
+  }
+  assert.equal((buttons.match(/aria-current="true"/g)||[]).length,Number(thumbs.length>0),page)
   assert(html.includes('<p>'+esc(p.description)+'</p>'), page)
   const ice = !gear && p.fuel !== 'Электричество' && !p.fuelCell
   const warranty = gear ? ['Гарантия',db.transmissionWarranty] : ['Документы и гарантия',ice ? 'ГТД, гарантия 30 дней' : p.docs]

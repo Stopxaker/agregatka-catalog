@@ -5,3 +5,5 @@
 # Dependencies and local test pages must not be published
 node_modules/
 /qa/
+/assets/vehicles/offline.js
+/assets/thumbs/

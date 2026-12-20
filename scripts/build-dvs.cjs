@@ -61,6 +61,9 @@ const kppDir='kpp/'
 fs.mkdirSync(kppDir,{recursive:true})
 const gearItems=db.products.filter(p=>p.type==='transmission').map(p=>({...p,warranty:db.transmissionWarranty}))
 const gears=require('./transmissions.cjs')(gearItems,searchRows.concat(fitments),esc)
+// Count distinct published offers in the same post-consolidation data as the catalog.
+const availableCount=products.concat(gears.products).filter(p=>p.status==='В наличии').length
+layout.intro=fill(layout.intro,'availableCount',availableCount.toLocaleString('ru-RU'))
 // Generate exceptions only for real public numbers rejected by this exact guard.
 const privacy=require('./private-term.cjs')
 layout.header=fill(layout.header,'sensitive',privacy.toString().replaceAll('\r\n','\n'))
@@ -118,6 +121,7 @@ function makeNav(prefix,current,names){
  <a id="backToMakes" href="${prefix}index.html#catalog" class="text-blue-700 font-semibold hover:underline py-2" hidden>← Все марки</a>
  <span id="modelHeading" aria-live="polite" class="hidden"></span>
  <button type="button" id="resetDvs" aria-label="Сбросить фильтры" hidden>Сбросить<span> фильтры</span></button>
+ <button type="button" id="moreMakes" aria-expanded="false" aria-controls="makeLinks">Развернуть</button>
  <div class="make-arrows"><button type="button" id="prevMakes" aria-controls="makeLinks" aria-label="Предыдущие марки" disabled></button><button type="button" id="nextMakes" aria-controls="makeLinks" aria-label="Следующие марки"></button></div></div>
  <div id="makeLinks">${item('','Все марки','index.html#catalog')+ordered.map(b=>item(b,label(b),brandFile(b))).join('')}</div>
  </nav>`
@@ -146,11 +150,12 @@ function page(path,title,desc,body,{search=false,product,article,generation}={})
  const directoryScript=path===dir||path===kppDir?script('assets/js/brand-directory.js'):''
  const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+directoryScript+(home?script('assets/js/home-feature.js'):'')+(generation?script('assets/js/generations.js'):'')+(home||delivery?deliveryScripts:commonScripts)
  if(home){
-  body=fill(body,'searchHint','Марка, модель, год, маркировка')
+  body=fill(body,'searchHint','Марка или маркировка')
   body=fill(body,'knowledge',knowledge.home(esc))
   body=fill(body,'warehouse',warehouse.render(esc))
  }
  if(home||path===dir||path===kppDir)body='<main>'+body+'</main>'
+ if(product?.item?.gallery?.length)body+=require('./product-gallery.cjs')(product.item)
  const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product,article,generation)
  if(/{{\w+}}/.test(result))throw Error('Incomplete template '+path)
  save(home||path.endsWith('/')?path+'index.html':path,require('./presentation.cjs')(result,path,product?.item?.sku||product?.item?.id))
@@ -179,7 +184,7 @@ function catalog(home,current='',gear=false,guide=false){
  const attr='class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"'
  const picker=(name,id,choices='')=>`<label class="block text-sm font-semibold">${name}<select id="${id}" ${attr}>${choices}</select></label>`
  const generation=`<label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>`
- const prices=`<div class="price-fields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div>`
+ const prices=`<div class="price-fields" id="priceFields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div>`
  const modelLinks=gear||guide?'':current?generations.nav(current):'<a class="gen-catalog-link" href="'+prefix+generations.hub+'">Двигатели по моделям и поколениям →</a>'
  const fields=picker('Марка','filterBrand')+picker('Модель','filterModel')+generation+prices+productSwitch(gear)
  return `<section id="catalog" class="${box}">
@@ -188,6 +193,11 @@ ${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей<
 <div class="vehicle-picker">
 <label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Марка, модель или маркировка"></span></label>
 ${fields}
+<div class="lb-filter-buttons" role="group" aria-label="Наличие и цена">
+<button type="button" class="lb-stock" id="readyOnly" value="" aria-pressed="false" aria-controls="dvsGrid">В наличии</button>
+<button type="button" class="lb-stock" id="pricedOnly" value="" aria-pressed="false" aria-controls="dvsGrid">С ценой</button>
+<button type="button" class="lb-filter" id="moreFilters" aria-expanded="false" aria-controls="priceFields">Цена, ₽</button>
+</div>
 ${gearFields?'<div class="gear-fields">'+gearFields+'</div>':''}
 ${makeNav(prefix,current,gear?[...makes.keys()]:names)}
 </div>

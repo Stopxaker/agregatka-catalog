@@ -1,4 +1,22 @@
-/* Loaded only on the home page and in the knowledge base. */
+/* Also used by products with their own questions. */
+.product-page #questions {--kb-border:#d7e0eb;--kb-gap:clamp(16px,1.8vw,22px);scroll-margin-top:8px}
+.product-page a.product-questions-link {
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:44px;
+  padding:8px 14px;border:1px solid #c9dbfc;border-radius:12px;background:#eff6ff;
+  color:#1d4ed8;font-size:15px;line-height:1.35;font-weight:650;text-decoration:none
+}
+.product-page .product-questions-link svg {flex:none}
+.product-page .product-questions-link:focus-visible,
+.product-page #questions:focus-visible {outline:3px solid #2563eb;outline-offset:4px}
+@media(hover:hover) {
+  .product-page a.product-questions-link:hover {background:#dbeafe;border-color:#94baff;color:#1e40af}
+}
+@media(prefers-reduced-motion:no-preference) {
+  html:has(.product-questions-link) {scroll-behavior:smooth}
+}
+@media(prefers-reduced-motion:reduce) {
+  html:has(.product-questions-link) {scroll-behavior:auto!important}
+}
 #knowledge,.kb-index,.kb-article {
   --kb-border:#d7e0eb;
   --kb-gap:clamp(16px,1.8vw,22px);
@@ -209,3 +227,12 @@
   .kb-questions details[open] summary::after {content:"−"}
   .kb-action {border:1px solid}
 }
+
+.product-page #questions {overflow-wrap:anywhere}
+.product-page #questions > h2 .product-series {
+  display:block;margin-top:12px;font-size:15px;font-weight:550;line-height:1.55;
+  letter-spacing:0;color:#475569
+}
+.product-page #questions > .kb-answer a {min-height:44px;padding-block:6px}
+.product-page #questions .product-test {margin-top:12px;border-left:3px solid #93b9f4;padding-left:14px}
+.product-page #questions summary:focus-visible {outline:3px solid var(--site-blue);outline-offset:1px;border-radius:8px}

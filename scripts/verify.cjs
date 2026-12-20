@@ -37,7 +37,7 @@ for(const file of files){
   assert(s.includes('Verification: '+verification[1]),file)
   continue
  }
- const knowledge=file==='index.html'||file.startsWith('baza-znaniy/')
+ const knowledge=file==='index.html'||file.startsWith('baza-znaniy/')||s.includes('class="kb-questions"')
  const warehouse=file==='index.html'||file==='adres-sklada.html'
  const contacts=file==='kontakty.html'
  const calculator=file==='index.html'||file==='dostavka.html'
@@ -113,5 +113,15 @@ for(const [k,a] of Object.entries(require('./media.json'))){
  assert(info.width===a.width&&info.height===a.height)
  }
 }
-console.log({webpBytes:old,previewBytes:sm,avif:av})
+let thumbs=0,bytes=0
+for(const folder of fs.readdirSync('assets/thumbs')){
+ for(const f of fs.readdirSync('assets/thumbs/'+folder)){
+  const file='assets/thumbs/'+folder+'/'+f
+  const {width,height,format}=await sharp(file).metadata()
+  assert(format==='webp' && width<=128 && height<=128, file)
+  thumbs++
+  bytes+=fs.statSync(file).size
+ }
+}
+console.log({webpBytes:old,previewBytes:sm,avif:av,thumbs,thumbBytes:bytes})
 })().catch(e=>{console.error(e);process.exitCode=1})

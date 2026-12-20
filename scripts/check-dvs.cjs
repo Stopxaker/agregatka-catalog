@@ -298,7 +298,9 @@ for(const html of [cat,read('index.html')]){
  const sentra=els.dvsGrid.cards[0]
  assert.equal(sentra['.motor-models'].textContent,mrModels)
  assert(!/\.motor-models\s*\{[^}]*line-clamp/.test(read('assets/css/site.min.css')))
- assert(read('dvigateli/nissan-mr20dd.html').includes('<p class="product-models">'+mrModels+' <a href="#fit-title">'))
+ const mrPage=read('dvigateli/nissan-mr20dd.html')
+ assert(mrPage.includes('<p class="product-models">'+mrModels+(mrPage.includes('class="lb-item"')?'</p>':' <a href="#fit-title">')))
+ assert(mrPage.includes('href="#fit-title"'))
  assert.equal(new URL(sentra.link.href).searchParams.get('fit'),'Nissan Sentra B18')
  sentra.button.onclick()
  assert.equal(lead.details.selection,'Nissan Sentra B18')

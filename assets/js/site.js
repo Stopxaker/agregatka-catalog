@@ -1,28 +1,71 @@
 (() => {
     const header = document.querySelector('header.sticky');
-    const pinned = () => {
-        if(header?.classList?.toggle && !header.querySelector?.('.compact-contact')?.contains(document.activeElement))
-            header.classList.toggle('is-compact', window.scrollY > 115);
-    };
-    window.addEventListener('scroll', pinned, {passive:true});
-    header?.addEventListener?.('focusout', () => requestAnimationFrame(pinned));
-    pinned();
+    const menu = header?.querySelector?.('.store-menu');
+    const contacts = header?.querySelector?.('.compact-contact');
+    if (menu && contacts) {
+        const links = header.querySelector('.store-extra');
+        const summary = contacts.querySelector('summary');
+        const expanded = () => menu.getAttribute('aria-expanded') === 'true';
+        const showLinks = open => menu.setAttribute('aria-expanded', String(open));
+        const dismiss = () => {
+            contacts.open = false;
+            showLinks(false);
+        };
+        menu.hidden = false;
+        menu.addEventListener('click', () => {
+            contacts.open = false;
+            showLinks(!expanded());
+        });
+        contacts.addEventListener('toggle', () => {
+            if (contacts.open) showLinks(false);
+        });
+        // A click after hovering pins the choices until the user clicks away.
+        let hoverOnly = false;
+        contacts.addEventListener('pointerenter', e => {
+            if (e.pointerType === 'mouse' && !contacts.open && matchMedia('(hover:hover)').matches) {
+                hoverOnly = true;
+                contacts.open = true;
+            }
+        });
+        contacts.addEventListener('pointerleave', () => {
+            if (hoverOnly && !contacts.contains(document.activeElement)) contacts.open = false;
+            hoverOnly = false;
+        });
+        summary.addEventListener('click', e => {
+            if (hoverOnly && contacts.open) e.preventDefault();
+            hoverOnly = false;
+        });
+        document.addEventListener('keydown', e => {
+            if (e.key !== 'Escape' || (!contacts.open && !expanded())) return;
+            const trigger = contacts.open ? summary : menu;
+            dismiss();
+            trigger.focus({preventScroll:true});
+        });
+        for (const type of ['pointerdown', 'focusin']) {
+            document.addEventListener(type, e => {
+                if (!contacts.contains(e.target)) contacts.open = false;
+                if (!menu.contains(e.target) && !links.contains(e.target)) showLinks(false);
+            });
+        }
+        links.addEventListener('click', dismiss);
+        contacts.querySelector('div').addEventListener('click', dismiss);
+        matchMedia('(max-width:639px)').addEventListener?.('change', dismiss);
+        matchMedia('(max-width:1023px)').addEventListener?.('change', dismiss);
+    }
     function measure() {
         const height = header && getComputedStyle(header).position === 'sticky'
             ? Math.ceil(header.getBoundingClientRect().height) : 0;
-        // The top row scrolls away, leaving navigation and contacts in reach.
-        const nav = header?.querySelector?.('.store-links');
-        const offset = height && nav && window.innerWidth <= 1250
-            ? Math.max(0, Math.round(nav.getBoundingClientRect().top - header.getBoundingClientRect().top)) : 0;
-        document.documentElement.style.setProperty('--collapse-top', -offset+'px');
-        document.documentElement.style.setProperty('--header-offset', (height - offset + 12) + 'px');
+        document.documentElement.style.setProperty('--header-offset', (height + 12) + 'px');
     }
-    function anchor() {
+    function anchor(event) {
         const hash = location.hash.slice(1);
         if (!hash || hash.includes('=') || document.querySelector('[aria-modal=true]:not(.hidden)')) return;
         measure();
         const target = document.getElementById(hash);
         if (!target) return;
+        // Native fragment navigation already scrolls and focuses this section.
+        // A second instant scroll here would cancel the running animation.
+        if (event?.type === 'hashchange' && target.hasAttribute('data-native-scroll')) return;
         for (let node = target; node; node = node.parentElement) {
             if (node.tagName === 'DETAILS') node.open = true;
         }

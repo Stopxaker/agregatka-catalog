@@ -19,13 +19,13 @@ const htmlDirs=['dvigateli','spravochnik','kpp','baza-znaniy']
 const fixed=['404.html','privacy-policy.html','personal-data-consent.html','CNAME','googlee6f86209e86f448a.html','yandex_58adc76bc0b98f29.html']
 const normalized=file=>file.split(path.sep).join('/')
 const files=dir=>fs.readdirSync(dir,{recursive:true}).map(normalized).filter(f=>fs.statSync(path.join(dir,f)).isFile())
-const asset=/^assets\/(?:[a-z0-9-]+\/[a-zA-Z0-9_.-]+\.(?:webp|avif)|(?:icons|images)\/[a-z0-9-]+\.(?:svg|jpg)|fonts\/(?:inter-[a-z-]+\.woff2|Inter-LICENSE\.txt)|css\/(?:site|knowledge|contacts|warehouse|calculator|brand-directory|generations|home-feature)\.min\.css|vehicles\/(?:(?:\d+|index)\.json|LICENSE-DATA\.txt)|js\/(?:site|vitals|lead-forms|lead-config|lead-captcha|requests|calculator|catalog-ui|contact-dock|warehouse|brand-directory|generations|home-feature|dvs-data|kpp-data|vehicle-data|vehicle-search|dvs-search)\.js)$/
-const generated=/^assets\/(?:vehicles\/(?:\d+|index)\.json|css\/(?:site|knowledge|contacts|warehouse|calculator|brand-directory|generations|home-feature)\.min\.css|js\/(?:vitals|(?:dvs|kpp|vehicle)-data)\.js|fonts\/.*)$/
+const asset=/^assets\/(?:thumbs\/[a-z0-9]+\/[a-z0-9-]+\.webp|[a-z0-9-]+\/[a-zA-Z0-9_.-]+\.(?:webp|avif)|(?:icons|images)\/[a-z0-9-]+\.(?:svg|jpg)|fonts\/(?:inter-[a-z-]+\.woff2|Inter-LICENSE\.txt)|css\/(?:site|knowledge|contacts|warehouse|calculator|brand-directory|generations|home-feature)\.min\.css|vehicles\/(?:(?:\d+|index)\.json|LICENSE-DATA\.txt)|js\/(?:site|vitals|lead-forms|lead-config|lead-captcha|requests|calculator|catalog-ui|contact-dock|warehouse|brand-directory|generations|home-feature|dvs-data|kpp-data|vehicle-data|vehicle-search|dvs-search)\.js)$/
+const generated=/^assets\/(?:thumbs\/|vehicles\/(?:\d+|index)\.json|css\/(?:site|knowledge|contacts|warehouse|calculator|brand-directory|generations|home-feature)\.min\.css|js\/(?:vitals|(?:dvs|kpp|vehicle)-data)\.js|fonts\/.*)$/
 for(const dir of htmlDirs.concat('assets/vehicles'))fs.mkdirSync(path.join(work,dir),{recursive:true})
 for(const f of fixed)copy(f,root,work)
 for(const dir of ['scripts','assets'])for(const file of files(path.join(root,dir))){
  const f=dir+'/'+file
- if((dir==='scripts' && file!=='media.json') || (asset.test(f)&&!generated.test(f)) || /^assets\/css\/[a-z-]+\.css$/.test(f)&&!generated.test(f))
+ if((dir==='scripts' && !['media.json','thumbnail-hashes.json'].includes(file)) || (asset.test(f)&&!generated.test(f)) || /^assets\/css\/[a-z-]+\.css$/.test(f)&&!generated.test(f))
   copy(f,root,work)
 }
 const pkg=require('../package.json')
@@ -53,6 +53,10 @@ if(!siteOnly){
  const {consent:revision,...expected}=contract
  require('node:assert/strict').deepEqual(identity.backend,expected,'Recheck the backend and update its release pin')
 }
+// These small WebP files are rebuilt from the tracked photos. Verify the same
+// bytes as the reviewed gallery, including missing and unexpected thumbnail paths.
+const thumbs = JSON.parse(read(path.join(root,'scripts/thumbnail-hashes.json')))
+const builtThumbs = {}
 const hashes={}
 const main=new Set([...fixed,'robots.txt','sitemap.xml','llms.txt','_redirects','index.html','dostavka.html','kontakty.html','adres-sklada.html'])
 for(const f of files(work).sort()){
@@ -62,10 +66,15 @@ for(const f of files(work).sort()){
   throw Error('Unapproved file '+f)
  }
  const source=path.join(root,f),built=path.join(work,f)
+ if(f.startsWith('assets/thumbs/')) {
+  builtThumbs[f]=hashes[f]=digest(built)
+  continue
+ }
  if(!fs.existsSync(source)||digest(source)!==digest(built)&&(!/\.(?:html|css|js|json|xml|txt)$/.test(f)||read(source).replaceAll('\r\n','\n')!==read(built).replaceAll('\r\n','\n')))
   throw Error('Stale or untracked output. Rebuild and review '+f)
  hashes[f]=digest(built)
 }
+require('node:assert/strict').deepEqual(builtThumbs,thumbs,'Rebuild and review gallery thumbnails')
 for(const f of main)if(!hashes[f])throw Error('Missing '+f)
 for(const f of Object.keys(hashes))copy(f,work,out)
 fs.writeFileSync(path.join(release,'manifest.json'),JSON.stringify({...identity,hashes},null,2))

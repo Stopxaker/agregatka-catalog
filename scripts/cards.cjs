@@ -1,3 +1,4 @@
+const { warrantyText } = require('./merchant.cjs')
 const { photosFor } = require('./photos.cjs')
 const { hasOffer } = require('./consolidate.cjs')
 const { productTitle,engineTitle } = require('../assets/js/dvs-search.js')
@@ -49,21 +50,61 @@ function build(esc,items){
   spec('Компрессия',e?.compression?.length?e.compression.join(' / ')+' бар':'','compression')
  ]
  return `<article class="glass-card motor-tile${gear?' gear-tile':''}">
- <div class="motor-top"><span class="motor-id">${e?'Арт. '+esc(e.sku||e.id):''}</span><span class="motor-state ${available?'ready':''}">${esc(status)}</span></div>
  <a class="motor-photo" href="${href}">${photo}</a>
  <div class="make">${esc(e?.brand||'')}</div>
  <h3><a href="${href}">${e?esc(productTitle(e.displayName||'ДВС '+e.code)):''}</a></h3>
- <p class="motor-models">${esc(e?.models||'')}</p>
- <dl class="motor-specs">
- ${specs.join('\n ')}
- </dl>
+ <strong>${price}</strong>
+ <dl class="motor-specs">${specs.slice(0,2).join('')}</dl>
+ <span class="motor-state ${available?'ready':''}">${esc(status)}</span>
+ <div class="motor-location">${esc(e?.warehouse||'Склад уточняется')}</div>
+ <details class="motor-info">
+   <summary>Характеристики</summary>
+   <p class="motor-models">${esc(e?.models||'')}</p>
+   <dl class="motor-specs">${specs.slice(2).join('')}</dl>
+   <span class="motor-id">${e?'Арт. '+esc(e.sku||e.id):''}</span>
+ </details>
  <div class="motor-footer">
- <div><div class="motor-location">${esc(e?.warehouse||'Склад уточняется')}</div><strong>${price}</strong></div>
  <div class="motor-actions"><a class="more" href="${href}">Подробнее</a><button type="button" data-item="${data}" onclick="openCallbackModal('Запрос ${gear?'КПП':'ДВС'} '+this.dataset.item)">${gear?'Запросить КПП':e?.price>0?'Запросить двигатель':'Запросить цену'}</button></div>
  </div></article>`
  }
 
- const templates=(p,scope)=>`<template id="${gear?'kppCard':'dvsCard'}">`+card(null,p)+'</template>'+products.filter(e=>(!scope||scope.has(e.url))&&!e.tile&&(e.hasOffer||e.gallery.length||e.status!=='Уточнить наличие'||e.mileage||e.origin||e.warehouse||e.compression?.length)).map(e=>'<template id="item-'+e.id+'">'+card(e,p)+'</template>').join('')
+ // The search index already carries prices, stock and mileage. Encode only
+ // extra comparison facts, grouping repeated strings to keep each page small.
+ function comparison(scope){
+  const warranty=products.length?warrantyText(products[0])||'':''
+  const extra={},labels=[''],drives={}
+  function label(value){
+   if(!labels.includes(value))labels.push(value)
+   return labels.indexOf(value)
+  }
+  for(const item of products){
+   if(scope&&!scope.has(item.url))continue
+   const kit=item.completeness?.trim()||'',terms=warrantyText(item)||''
+   if(kit||terms!==warranty)extra[item.id]=[label(kit),label(terms)]
+   if(!gear)for(const {brand,model,drive,sourceScope} of item.fitments){
+    if(!drive||sourceScope==='review')continue
+    const map=drives[item.id]??={}
+    const values=map[brand+'|'+model]??=[]
+    if(!values.includes(drive))values.push(drive)
+   }
+  }
+  return `<template id="compare-${gear?'gear':'engine'}">${esc(JSON.stringify({warranty,extra,labels,drives}))}</template>`
+ }
+ const comparisonControls=`<template id="compareTools">
+  <div class="compare-bar" hidden>
+   <span role="status" aria-live="polite"></span>
+   <button id="compareOpen" type="button" aria-haspopup="dialog" aria-controls="compareDialog"></button>
+   <button id="compareClear" type="button" aria-label="Очистить сравнение">Очистить</button>
+  </div>
+  <dialog id="compareDialog" aria-labelledby="compareTitle" aria-describedby="compareNote">
+   <div class="compare-top"><h2 id="compareTitle"></h2><button type="button" autofocus aria-label="Закрыть сравнение">×</button></div>
+   <div class="compare-scroll" role="region" aria-label="Характеристики товаров" tabindex="0">
+    <p id="compareNote">Совместимость с автомобилем проверьте отдельно по VIN или номеру кузова.</p>
+    <table aria-labelledby="compareTitle"></table>
+   </div>
+  </dialog>
+ </template>`
+ const templates=(p,scope)=>comparison(scope)+(gear?comparisonControls:'')+`<template id="${gear?'kppCard':'dvsCard'}">`+card(null,p)+'</template>'+products.filter(e=>(!scope||scope.has(e.url))&&!e.tile&&(e.hasOffer||e.gallery.length||e.status!=='Уточнить наличие'||e.mileage||e.origin||e.warehouse||e.compression?.length)).map(e=>'<template id="item-'+e.id+'">'+card(e,p)+'</template>').join('')
  console.log(stock.length,'items',stock.filter(e=>e.files.length).length,'matched',stock.filter(e=>e.thumbnail).length,'images')
  return {stock,products,byUrl,templates}
 }

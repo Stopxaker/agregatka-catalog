@@ -104,6 +104,16 @@
             }
         }
 
+        // Preview copies must never post a real request or request a captcha.
+        const preview = window.location && (window.location.protocol === 'file:' ||
+            ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname));
+        if (preview) {
+            form.removeAttribute('action');
+            button.textContent = 'Локальная копия · отправка отключена';
+            button.disabled = true;
+            form.addEventListener('submit', event => event.preventDefault());
+            return;
+        }
         async function onSubmit(event) {
             event.preventDefault();
             if (button.disabled || !consent.checked || !form.reportValidity() || awaiting) return;

@@ -36,7 +36,7 @@
   }
 }
 .home-picker :focus-visible,.home-models a:focus-visible,.home-vin summary:focus-visible{outline:3px solid var(--site-blue-bright);outline-offset:3px}
-.home-models{max-width:1280px;padding:24px 32px 0;margin:auto}
+.home-models{max-width:1280px;padding:0 32px 48px;margin:auto}
 .home-models-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
 .home-models-title a{display:inline-flex;align-items:center;gap:8px;color:var(--site-blue);font-weight:650;min-height:44px}
 .home-models-title a:hover{text-decoration:underline}
@@ -56,7 +56,7 @@
   .home-models-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:639px){
-  .home-models{padding:18px 16px 0}
+  .home-models{padding:0 16px 28px}
   .home-models-grid a{padding:10px;border-radius:15px}
   .home-models-grid h3{font-size:1rem}
   .home-models-grid img{height:115px}

@@ -8,8 +8,8 @@ const makeName = p => p.brand === 'VW' ? 'Volkswagen' : p.brand
 const modelName = p => p.model + ' ' + p.generation
 const url = p => 'dvigateli/' + p.slug + '.html'
 
-module.exports = function homeFeature(hero, pages, esc, fill) {
-  if (!pages.length) return fill(hero, 'homePicker', '')
+module.exports = function homeFeature(pages, esc) {
+  if (!pages.length) return {picker:'', models:''}
   const sorted = [...pages].sort((a,b) => makeName(a).localeCompare(makeName(b),'en') ||
     modelName(a).localeCompare(modelName(b),'en',{numeric:true}))
   const groups = Map.groupBy(sorted, makeName)
@@ -29,7 +29,6 @@ module.exports = function homeFeature(hero, pages, esc, fill) {
       <a class="home-picker-go" id="homeVehicleLink" href="${hub}">Все модели</a>
     </div>`
 
-  const intro = fill(hero, 'homePicker', picker)
   const cards = [...new Set([...featured.map(slug=>pages.find(p=>p.slug===slug)).filter(Boolean), ...sorted])].slice(0,4)
   const links = cards.map(p => {
     const offer = p.offers.reduce((cheapest,item) => item.price < cheapest.price ? item : cheapest)
@@ -42,8 +41,9 @@ module.exports = function homeFeature(hero, pages, esc, fill) {
       <span>${price}</span>
     </a>`
   }).join('')
-  return intro + `<section class="home-models" aria-labelledby="homeModelsTitle">
+  const models = `<section class="home-models" aria-labelledby="homeModelsTitle">
     <div class="home-models-title"><h2 id="homeModelsTitle">Двигатели по моделям</h2><a href="${hub}">Все модели →</a></div>
     <div class="home-models-grid">${links}</div>
   </section>`
+  return {picker, models}
 }

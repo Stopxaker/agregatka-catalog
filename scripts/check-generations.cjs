@@ -150,6 +150,13 @@ const listed = pages.map(p => 'dvigateli/' + file(p))
 const options = [...home.matchAll(/<option value="(dvigateli\/[^"]+\.html)">/g)].map(m => m[1])
 assert.deepEqual(options.sort(), listed.sort(), 'homepage generation selector')
 if (listed.length) {
+  const order = ['homeVehicle', 'catalog', 'dvsGrid', 'dvsPage', 'homeModelsTitle', 'diagnostics']
+  let previous = -1
+  for (const id of order) {
+    const position = home.indexOf('id="' + id + '"')
+    assert(position > previous, 'homepage section missing or out of order: ' + id)
+    previous = position
+  }
   const block = one(home, /<div class="home-models-grid">([\s\S]*?)<\/div>/g, 'homepage vehicles')
   const cards = [...block.matchAll(/<a href="([^"]+)">([\s\S]*?)<\/a>/g)]
   assert.equal(cards.length, Math.min(4, listed.length))

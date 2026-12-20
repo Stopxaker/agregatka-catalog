@@ -204,7 +204,10 @@ ${gear?'':`<a id="openGearCatalog" hidden class="${link}" href="${gearPrefix}ind
 ${current||guide?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и маркировки двигателей →</a>':'{{catalogCTA}}'+require('./brand-directory.cjs')({makes,gear,links,esc})}
 </section>`
 }
-page('','','Контрактные двигатели и КПП Agregatka. Поиск по марке, модели и маркировке агрегата, проверка по VIN и доставка по России.',require('./home-feature.cjs')(layout.intro,generations.pages,esc,fill)+catalog(true)+layout.content,{search:true})
+const homeFeature=require('./home-feature.cjs')(generations.pages,esc)
+layout.intro=fill(layout.intro,'homePicker',homeFeature.picker)
+page('','','Контрактные двигатели и КПП Agregatka. Поиск по марке, модели и маркировке агрегата, проверка по VIN и доставка по России.',
+ layout.intro+catalog(true)+homeFeature.models+layout.content,{search:true})
 page(dir,'Каталог двигателей по марке, модели и маркировке ДВС','Поиск двигателя по маркировке, марке, модели и поколению автомобиля. Характеристики и применяемость.',catalog(false),{search:true})
 
 page(kppDir,'Каталог КПП — вариаторы, АКПП, МКПП и роботы','Подбор коробки передач по марке, модели, поколению, приводу и маркировке двигателя. Маркировки КПП, фотографии и цены. Проверка по VIN.',catalog(false,'',true),{search:true})

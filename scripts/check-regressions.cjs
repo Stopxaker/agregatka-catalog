@@ -470,35 +470,7 @@ for(const v of db.vehicles){
  }
 }
 assert(links>0)
-const html=read('scripts/calculator.html').trim()
-for(const file of ['index.html','dostavka.html'])assert(read(file).includes(html),file)
-const options=[...html.matchAll(/<option value="([^"]+)"([^>]*)>([^<]+)<\/option>/g)]
- .map(([,value,a,textContent])=>({value,textContent,dataset:{days:a.match(/data-days="([^"]+)"/)?.[1]}}))
-const buttons=[...html.matchAll(/selectCarrier\(this,([\d.]+)\)"[^>]*>([^<]+)</g)].map(([,k,textContent])=>
- ({textContent,k:+k,classList:{toggle(){}},setAttribute(name,value){this[name]=value}}))
-let delivery,count=0
-const fields={calcCity:{selectedIndex:0},calcWeight:{selectedIndex:0},deliveryPrice:{},deliveryDays:{}}
-const context={document:{getElementById:id=>fields[id],querySelectorAll:()=>buttons,querySelector:()=>buttons.find(b=>b['aria-pressed']==='true')||buttons[0]}}
-context.window=context
-context.openCallbackModal=(subject,info)=>{delivery=info.delivery}
-fields.calcCity.options=[options[0]]
-fields.calcWeight.options=[options.at(-2)]
-fields.calcWeight.value=options.at(-2).value
-vm.runInNewContext(read('assets/js/calculator.js'),context)
-assert.equal(fields.deliveryPrice.textContent.replace(/\D/g,''),'3900')
-for(const city of options.filter(o=>o.dataset.days))for(const weight of options.filter(o=>!o.dataset.days))for(const b of buttons){
- fields.calcCity.options=[city]
- fields.calcWeight.options=[weight]
- fields.calcWeight.value=weight.value
- context.selectCarrier(b,b.k)
- context.requestDelivery()
- const price=Math.round(+weight.value * +city.value * b.k/100)*100
- assert.equal(fields.deliveryPrice.textContent.replace(/\D/g,''),String(price))
- assert.equal(buttons.filter(btn=>btn['aria-pressed']==='true').length,1)
- for(const value of [city.textContent,weight.textContent,b.textContent,fields.deliveryPrice.textContent,city.dataset.days])assert(delivery.includes(value),value)
- count++
-}
-assert(count>0)
+const count=require('./check-calculator.cjs')(read)
 const seen=new Map()
 for(const [,url] of read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)){
  const file=new URL(url).pathname.slice(1).replace(/(^|\/)$/, '$1index.html')

@@ -31,7 +31,9 @@ for(const m of read('scripts/home-template.txt').matchAll(/<style>([\s\S]*?)<\/s
 const css=['base','forms','contact-dock','legal','product','shop','motor-tile'].map(f=>read('assets/css/'+f+'.css')).join('\n')
 const content=[{raw:[...classes].join(' '),extension:'html'},'./assets/js/{dvs-search,lead-*,contact-dock}.js','./dostavka.html','./index.html']
 async function run(){
- const built=await postcss([tw({content,safelist:['hidden','flex','bg-[#EFF6FF]','border-[#BFDBFE]','text-[#1D4ED8]','border-slate-300','bg-slate-100','text-slate-700']})]).process('@tailwind base;@tailwind components;@tailwind utilities;',{from:undefined})
+ // Keep the shared layout utilities stable for cached templates across Pages deployments.
+ const layoutUtilities=['bg-white/90','lg:col-span-6','lg:p-12','pt-2','pt-4','py-4']
+ const built=await postcss([tw({content,safelist:[...layoutUtilities,'hidden','flex','bg-[#EFF6FF]','border-[#BFDBFE]','text-[#1D4ED8]','border-slate-300','bg-slate-100','text-slate-700']})]).process('@tailwind base;@tailwind components;@tailwind utilities;',{from:undefined})
  const min=new Clean({rebase:false}).minify([fonts,built.css,css,...styles,'.legal-page,body{font-family:Inter,sans-serif}.carrier-btn.active{border-color:#bfdbfe;background:#eff6ff;color:#1d4ed8}'].join('\n'))
  if(min.errors.length)throw Error(min.errors)
  const hash=require('crypto').hash('sha256',min.styles).slice(0,10)
@@ -45,12 +47,15 @@ async function run(){
   return file+'?v='+require('crypto').hash('sha256',css.styles).slice(0,10)
  }
  const knowledge=pageStyle('knowledge'),contacts=pageStyle('contacts'),warehouse=pageStyle('warehouse')
+ const calculator=pageStyle('calculator'),directory=pageStyle('brand-directory')
  for(const file of files){
  const root=file==='404.html'?'/':file.includes('/')?'../':''
  let head='<link rel="preload" as="font" href="'+root+dir+'inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="'+root+'assets/css/site.min.css?v='+hash+'">'
  const extra=file==='kontakty.html'?contacts:file==='index.html'||file.startsWith('baza-znaniy/')?knowledge:null
  if(extra)head+='<link rel="stylesheet" href="'+root+extra+'">'
  if(file==='index.html'||file==='adres-sklada.html')head+='<link rel="stylesheet" href="'+warehouse+'">'
+ if(file==='index.html'||file==='dostavka.html')head+='<link rel="stylesheet" href="'+calculator+'">'
+ if(file==='dvigateli/index.html'||file==='kpp/index.html')head+='<link rel="stylesheet" href="'+root+directory+'">'
  const s=read(file).replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',head+'</head>')
  if(/cdn\.tailwindcss|fonts\.googleapis/.test(s))throw Error(file)
  // Removing inline styles and font links can leave indented blank lines.

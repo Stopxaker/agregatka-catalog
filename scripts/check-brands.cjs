@@ -28,7 +28,19 @@ for(const [dir,label,products,selected] of [['dvigateli','ДВС',window.dvsProd
  const options=[...html.matchAll(/type="radio" name="productKind" value="([^"]+)"( checked)?/g)]
  assert.deepEqual(options.map(x=>x[1]),['engine','gear'])
  assert.deepEqual(options.filter(x=>x[2]).map(x=>x[1]),[selected])
- assert.equal(links(html).length,1+new Set((dir==='kpp'?gears.kppRows:rows).map(r=>r[0])).size)
+ const expected=Map.groupBy(dir==='kpp'?gears.kppRows:rows,r=>r[0]==='VW'?'Volkswagen':r[0])
+ assert.equal(links(html).length,1+expected.size)
+ // The expanded directory is already in the HTML, including links for shared products.
+ const directory=html.split('id="brands">')[1].split('</section>')[0]
+ assert.equal(directory.includes('<div class="brand-directory" data-hover>'),dir==='dvigateli',dir)
+ const groups=[...directory.matchAll(/<details name="brand-directory">\s*<summary><span>([^<]+)<\/span> <span class="brand-count">(\d+)<\/span><\/summary>([\s\S]*?)<\/details>/g)]
+ assert.deepEqual(groups.map(m=>m[1]),[...expected.keys()].sort((a,b)=>a.localeCompare(b,'en')),dir)
+ for(const [,brand,count,content] of groups){
+  const files=[...content.matchAll(/<a href="([^"#]+)(?:#fit-title)?">/g)].map(m=>m[1])
+  assert.equal(files.length,Number(count),brand)
+  assert.equal(new Set(files).size,files.length,brand)
+  assert.deepEqual(new Set(files),new Set(expected.get(brand).map(r=>r[4].split('#')[0])),brand)
+ }
 }
 // Exercise the interactive picker with the same model links as the browser.
 Object.assign(window,gears)

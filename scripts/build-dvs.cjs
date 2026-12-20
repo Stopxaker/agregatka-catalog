@@ -17,8 +17,23 @@ function fill(text, key, value) {
  return text.replace(token,()=>value)
 }
 layout.intro=fill(layout.intro,'searchForm',layout.searchForm)
-const calculator=read('scripts/calculator.html')
-layout.content=fill(layout.content,'calculator',calculator)
+const carriers=[['kit','КИТ',1],['pek','ПЭК',1],['dellin','Деловые Линии',1.15],['cdek','СДЭК Грузовой',1.25]]
+function calculator(compact){
+ const choices=carriers.map(([id,label,factor])=>{
+  const selected=id==='pek'
+  const attrs=`value="${id}" data-factor="${factor}"`
+  return compact?`<option ${attrs}${selected?' selected':''}>${label}</option>`:
+   `<button type="button" ${attrs} aria-pressed="${selected}" class="carrier-btn${selected?' active':''} rounded-xl border border-slate-300 bg-slate-100 px-3 py-2 text-sm">${label}</button>`
+ }).join('\n')
+ const field=compact?`<label class="mb-1.5 block text-sm" for="calcCarrier">Перевозчик</label>
+<select id="calcCarrier" class="w-full rounded-xl border border-slate-300 bg-slate-100 px-4 py-3">${choices}</select>`:
+  `<span id="carrierLabel" class="mb-2 block text-sm">Транспортная компания</span>
+<div role="group" aria-labelledby="carrierLabel" class="grid grid-cols-2 gap-2">${choices}</div>`
+ const action=compact?'<a class="delivery-action" href="dostavka.html">Полный калькулятор →</a>':
+  '<button type="button" id="requestDelivery" class="delivery-action rounded-xl bg-blue-600 px-4 py-3 text-center text-sm font-bold text-white hover:bg-blue-700">Уточнить стоимость</button>'
+ return fill(fill(read('scripts/calculator.html'),'carriers',field),'action',action)
+}
+layout.content=fill(layout.content,'calculator',calculator(true))
 const knowledge=require('./knowledge.cjs')
 const warehouse=require('./warehouse.cjs')
 const addresses=warehouse.warehouses.map(({city,street,name},i)=>
@@ -139,10 +154,11 @@ function page(path,title,desc,body,{search=false,product,article}={}){
  const head=layout.head+(home?layout.title:'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="${product?'product':article?'article':'website'}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+headerLayout
  const section=gear?kppDir:home||path.startsWith(dir)?dir:''
  if(section && head.split('<a href="'+section+'index.html#catalog"').length!==2)throw Error('Missing or repeated navigation link '+path)
- const header=path==='kontakty.html'?head.replace('<a href="kontakty.html"','<a aria-current="page" href="kontakty.html"'):
+ const header=delivery||path==='kontakty.html'?head.replace(`<a href="${path}"`,`<a aria-current="page" href="${path}"`):
    section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
  const warehouseScript=home||path===warehouse.path?script('assets/js/warehouse.js'):''
- const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+(home||delivery?deliveryScripts:commonScripts)
+ const directoryScript=path===dir||path===kppDir?script('assets/js/brand-directory.js'):''
+ const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+directoryScript+(home||delivery?deliveryScripts:commonScripts)
  if(home){
   body=fill(body,'searchHint','Марка, модель, год, маркировка')
   body=fill(body,'knowledge',knowledge.home(esc))
@@ -158,7 +174,7 @@ page(knowledge.directory,'База знаний','Статьи о выборе �
 for(const article of knowledge.articles)page(article.path,article.title,article.description,knowledge.articlePage(article,esc),{article})
 page(warehouse.path,'Адрес склада','Адреса складов Agregatka в Москве, Калиновке и Владивостоке. Розничный и оптовые склады, цех дефектовки и ссылки на Яндекс Карты.',warehouse.page(esc))
 page('kontakty.html','Контакты','Телефон и мессенджеры Agregatka. Узнайте цену и наличие двигателя или КПП, уточните совместимость по VIN и условия доставки.',contacts.render(esc))
-page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',fill(read('scripts/delivery-template.html'),'calculator',calculator))
+page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',fill(read('scripts/delivery-template.html'),'calculator',calculator(false)))
 const links=(a,brand,gear)=>a.map(([file,c])=>{
  const href=gear?gearStore.brandHref(brand,file):brandHref(brand,file)
  return `<a href="${href}">${esc(c)}</a>`
@@ -198,7 +214,7 @@ ${gear?'':`<a id="openGearCatalog" hidden class="${link}" href="${gearPrefix}ind
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
 <p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button type="button" id="catalogRequest" class="${btn}">Запросить подбор по VIN</button></div>${gear?'':templates(prefix,scope(engineRows,current))}${gears.templates(gearPrefix,scope(gears.rows,current))}
 <div id="dvsPage" aria-live="polite" class="text-center my-6 font-semibold"></div>
-${current||guide?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и маркировки двигателей →</a>':'{{catalogCTA}}<h2 class="text-2xl font-bold my-6" id="brands">'+(gear?'КПП':'Двигатели')+' по маркам</h2>'+[...makes].map(([b,a])=>`<details class="py-3 border-b"><summary class="font-bold cursor-pointer">${b} (${a.length})</summary><div class="guide-index flex flex-wrap gap-4 py-4">${links(a,b,gear)}</div></details>`).join('')}
+${current||guide?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и маркировки двигателей →</a>':'{{catalogCTA}}'+require('./brand-directory.cjs')({makes,gear,links,esc})}
 </section>`
 }
 page('','','Контрактные двигатели и КПП Agregatka. Поиск по марке, модели и маркировке агрегата, проверка по VIN и доставка по России.',layout.intro+catalog(true)+layout.content,{search:true})

@@ -40,7 +40,13 @@ for(const file of files){
  const knowledge=file==='index.html'||file.startsWith('baza-znaniy/')
  const warehouse=file==='index.html'||file==='adres-sklada.html'
  const contacts=file==='kontakty.html'
- assert.equal((s.match(/rel="stylesheet"/g)||[]).length,1+Number(knowledge||contacts)+Number(warehouse),file)
+ const calculator=file==='index.html'||file==='dostavka.html'
+ const directory=file==='dvigateli/index.html'||file==='kpp/index.html'
+ assert.equal((s.match(/rel="stylesheet"/g)||[]).length,1+Number(knowledge||contacts)+Number(warehouse)+Number(calculator)+Number(directory),file)
+ assert.equal(s.includes('assets/css/calculator.min.css?v='),calculator,file)
+ assert.equal(s.includes('assets/js/calculator.js?v='),calculator,file)
+ assert.equal(s.includes('assets/css/brand-directory.min.css?v='),directory,file)
+ assert.equal(s.includes('assets/js/brand-directory.js?v='),directory,file)
  assert.equal(s.includes('assets/css/warehouse.min.css?v='),warehouse,file)
  assert.equal(s.includes('id="warehouse"'),warehouse,file)
  assert.equal(s.split('assets/js/warehouse.js?v=').length-1,Number(warehouse),file)

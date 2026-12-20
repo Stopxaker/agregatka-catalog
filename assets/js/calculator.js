@@ -41,7 +41,8 @@
     }
 
     function restore() {
-        const params = new URLSearchParams(location.hash.slice(1));
+        const hash = links.length ? history.state?.deliveryQuote || '' : location.hash;
+        const params = new URLSearchParams(hash.slice(1));
         for (const [field, key] of [[city, 'city'], [cargo, 'cargo']]) {
             if (Array.from(field.options).some(option => option.value === params.get(key))) field.value = params.get(key);
         }
@@ -61,12 +62,13 @@
     if (links.length) {
         // The global tracker only handles unparameterized links ending in dostavka.html.
         for (const link of links) link.addEventListener('click', () => {
-            if (link.hash) window.ym?.(114954399, 'reachGoal', 'delivery_click');
+            // Native history restores selects, but not a carrier chosen with a button.
+            history.replaceState({...history.state, deliveryQuote: link.hash}, '');
+            window.ym?.(114954399, 'reachGoal', 'delivery_click');
         });
-        calculate();
     } else {
         window.addEventListener('hashchange', restore);
-        restore();
     }
+    restore();
     window.addEventListener('pageshow', calculate);
 })();

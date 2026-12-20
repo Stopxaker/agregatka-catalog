@@ -15,7 +15,7 @@ module.exports = read => {
     }
   }
 
-  function mount(html, hash = '') {
+  function mount(html, hash = '', state = {other:'unchanged'}) {
     const link = Object.assign(new URL('https://agregatka77.ru/dostavka.html'), {addEventListener})
     const fields = {deliveryPrice:{}, deliveryDays:{}, requestDelivery:{addEventListener}}
     const controls = []
@@ -45,8 +45,9 @@ module.exports = read => {
     }[s] || [])}
     const narrow = {matches:html===section, addEventListener}
     const window = {matchMedia:()=>narrow, addEventListener, openCallbackModal(subject,details) { fields.request = {subject,...details} }}
-    script.runInNewContext({window,document,URLSearchParams,location:{hash,pathname:html===section?'/':'/dostavka.html'}})
-    return {fields,controls,link,narrow,amount:()=>Number(fields.deliveryPrice.textContent.replace(/\D/g,''))}
+    const history = {state, replaceState(value) { this.state = value }}
+    script.runInNewContext({window,document,history,URLSearchParams,location:{hash,pathname:html===section?'/':'/dostavka.html'}})
+    return {fields,controls,link,narrow,history,amount:()=>Number(fields.deliveryPrice.textContent.replace(/\D/g,''))}
   }
 
   const home = mount(section,'#delivery')
@@ -71,8 +72,11 @@ module.exports = read => {
     company.click()
     assert.deepEqual(params(),{city:city.value,cargo:load.value,carrier:company.value})
     const amount = Math.round(load.dataset.base * city.dataset.factor * company.dataset.factor / 100) * 100
+    home.link.click()
+    assert.equal(home.history.state.other,'unchanged')
     const page = mount(full,home.link.hash)
-    for (const form of [home,page]) {
+    const back = mount(section,'#delivery',home.history.state)
+    for (const form of [home,page,back]) {
       const {fields,controls} = form
       assert.equal(fields.calcCity.value,city.value)
       assert.equal(fields.calcWeight.value,load.value)

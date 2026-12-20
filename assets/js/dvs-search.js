@@ -406,25 +406,12 @@ function rawMatches(text,make,name,c){
  if(!kind)return gears
  return gears.filter(r=>(!kind.value||r[7]===kind.value)&&(!engine.value||r[5]===engine.value)&&(!drive.value||r[6]===drive.value))
 }
-const priceMin=$('priceMin'),priceMax=$('priceMax'),pricedOnly=$('pricedOnly')
-function passesPrice(p) {
- if(pricedOnly.value==='1'&&!(p.price>0))return false
- const min=priceMin.value,max=priceMax.value
- return !min&&!max||(+min>=0&&+max>=0&&p.price>0&&p.price>=Number(min)&&(!max||p.price<=Number(max)))
-}
-// A reference must use the same price as the displayed
-// card. Resolve duplicate stock rows and transmission variants first.
-window.lookupDvs=(...args)=>{
- const rows=rawMatches(...args)
- if(!priceMin.value&&!priceMax.value&&pricedOnly.value!=='1')return rows
- const urls=new Set(groupCards(rows).filter(passesPrice).map(p=>p.url||p[4]))
- return rows.filter(r=>urls.has(r[4].split('#')[0]))
-}
+window.lookupDvs=rawMatches
 function cardsPerPage(){
  return window.innerWidth<930?2:12
 }
 let pageSize=cardsPerPage()
-let list=[],page=0,invalidRange=false
+let list=[],page=0
 function options(el,arr,title){
  el.replaceChildren(new Option(title,''))
  for(const n of [...new Set(arr)].sort((a,b)=>a.localeCompare(b,'ru',{numeric:true})))el.add(new Option(n,n))
@@ -486,23 +473,20 @@ function select(make,name='',gen=''){
  renderPicker()
  search('push')
 }
-const prevMakes=$('prevMakes'),nextMakes=$('nextMakes'),backToMakes=$('backToMakes')
+const backToMakes=$('backToMakes')
 let renderedKind,pickerMake,activeChoice
 const choices=new Map()
-function updateArrows(){
- const end=makeLinks.scrollWidth-makeLinks.clientWidth
- prevMakes.disabled=makeLinks.scrollLeft<=1
- nextMakes.disabled=makeLinks.scrollLeft>=end-1
+function chooseMake(make){
+ select(make)
+ // A choice near the end of a long list can leave the first models above the header.
+ const picker=makeLinks.parentElement
+ if(!make||!picker)return
+ const top=picker.getBoundingClientRect().top
+ if(top<(document.querySelector('header')?.getBoundingClientRect().bottom||0)||top>window.innerHeight/2)
+  picker.scrollIntoView({block:'start',behavior:'instant'})
 }
-function moveMakes(direction){
- makeLinks.scrollBy({left:direction*makeLinks.clientWidth*.85,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})
-}
-prevMakes.onclick=()=>moveMakes(-1)
-nextMakes.onclick=()=>moveMakes(1)
-makeLinks.onscroll=updateArrows
-window.addEventListener('resize',updateArrows)
 function quickModels(make,gear){
- // Use the same fitments as the results, independent of price, query or
+ // Use the same fitments as the results, independent of the query or
  // generation. A make found only in the guide still offers its model list.
  const rows=(gear?gearRows:filterRows).filter(row=>row[0]===make)
  const names=Array.from(model.options,opt=>opt.value).filter(Boolean)
@@ -516,7 +500,7 @@ function modelHref(make,name,gear){
  return location.pathname+(params.size?'?'+params:'')+'#catalog'
 }
 // Rebuild only when changing level, make or product. Selecting another
-// model keeps the same controls, keyboard focus and horizontal scroll.
+// model keeps the same controls and keyboard focus.
 function renderChoices(make,name,gear,names,catalog){
  const changed=pickerMake!==make||renderedKind!==productKind.value
  const previous=pickerMake
@@ -531,31 +515,18 @@ function renderChoices(make,name,gear,names,catalog){
   $('modelHeading').textContent=make?heading:''
   $('modelHeading').className=make?'hidden sm:flex':'hidden'
   document.querySelector('.make-picker').setAttribute('aria-label',heading)
-  prevMakes.setAttribute('aria-label',make?'Предыдущие модели':'Предыдущие марки')
-  nextMakes.setAttribute('aria-label',make?'Следующие модели':'Следующие марки')
-  // The quick-access rail has its own order. Keep the dropdown alphabetical.
+  // Keep the most popular makes first and the dropdown alphabetical.
   const quickMakes=['Nissan','Toyota','Ford','Opel','Kia','BMW'].filter(v=>names.includes(v))
   const values=make?quickModels(make,gear):[...quickMakes,...names.filter(v=>!quickMakes.includes(v))]
   choices.clear()
   for(const value of ['',...values]){
    const a=make
     ?link(value||'Все модели',modelHref(make,value,gear),()=>select(make,value))
-    :link(value?labelMake(value):'Все марки',value?makeHref(value):catalog,()=>select(value))
+    :link(value?labelMake(value):'Все марки',value?makeHref(value):catalog,()=>chooseMake(value))
    a.dataset[make?'model':'make']=value
-   if(make){
-    a.className='text-center break-words'
-    // Keep multi-name models within the mobile scroll area.
-    a.style.maxWidth='min(75vw, 15rem)'
-   }
    choices.set(value,a)
   }
-  if(makeLinks.parentElement){
-   makeLinks.parentElement.classList.remove('show-makes')
-   $('moreMakes').setAttribute('aria-expanded','false')
-   $('moreMakes').textContent='Развернуть'
-  }
   makeLinks.replaceChildren(...choices.values())
-  makeLinks.scrollLeft=0
   activeChoice=null
  }
  const next=choices.get(make?name:'')
@@ -564,14 +535,8 @@ function renderChoices(make,name,gear,names,catalog){
   activeChoice=next
   next?.setAttribute('aria-current','true')
   const target=hadFocus&&!make?(choices.get(previous)||next):next
-  if(hadFocus)target?.focus({preventScroll:true})
-  if(target&&makeLinks.scrollWidth>makeLinks.clientWidth){
-   const x=target.offsetLeft
-   if(x<makeLinks.scrollLeft||x+target.offsetWidth>makeLinks.scrollLeft+makeLinks.clientWidth)
-    makeLinks.scrollLeft=x-(makeLinks.clientWidth-target.offsetWidth)/2
-  }
+  if(hadFocus)target?.focus({preventScroll:!!make})
  }
- updateArrows()
 }
 function renderPicker(){
  const make=brand.value,name=model.value,gen=generation.value,gear=productKind.value==='gear'
@@ -725,7 +690,7 @@ function updateControls(){
  const grid=deck
  $('catalogCount').textContent=list.length.toLocaleString('ru')
  $('missAction').hidden=!!list.length
- if(!list.length)grid.textContent=vehicle&&!$('vehicleResults').hidden?'Для этой модели пока нет товаров в каталоге. Уточните модификацию для запроса по VIN.':q.value.trim()&&!terms(q.value).length?'Введите марку, модель или маркировку агрегата.':invalidRange?'Проверьте диапазон цен. Суммы должны быть положительными, нижняя граница не выше верхней.':'Совпадений нет. Измените запрос или сбросьте фильтры.'
+ if(!list.length)grid.textContent=vehicle&&!$('vehicleResults').hidden?'Для этой модели пока нет товаров в каталоге. Уточните модификацию для запроса по VIN.':q.value.trim()&&!terms(q.value).length?'Введите марку, модель или маркировку агрегата.':'Совпадений нет. Измените запрос или сбросьте фильтры.'
  $('prevDvs').disabled=!page;$('nextDvs').disabled=(page+1)*pageSize>=list.length
  $('dvsPage').textContent=list.length?(page+1)+' / '+Math.ceil(list.length/pageSize):''
 }
@@ -752,10 +717,6 @@ function updateHeading(){
   if(sameModel.length&&generation.value)params.set('gen',generation.value)
   const query=[!sameMake.length&&brand.value,!sameModel.length&&(generation.value||model.value),q.value].filter(Boolean).join(' ').trim()
   if(query&&!window.privateTerm?.(query))params.set('q',query)
-  if(readyOnly.value==='1')params.set('ready','1')
-  if(pricedOnly.value==='1')params.set('priced','1')
-  if(priceMin.value)params.set('min',priceMin.value)
-  if(priceMax.value)params.set('max',priceMax.value)
   cross.href=landing(deck.dataset.kppPrefix)+(params.toString()?'?'+params:'')+'#catalog'
  }
 }
@@ -824,17 +785,10 @@ function groupCards(rows){
 function search(historyMode='replace',start=0){
  const began=window.performance?.now?.()
  page=0
- const min=priceMin.value,max=priceMax.value,range=!!(min||max)
- if(historyMode==='restore'&&range)$('moreFilters').setAttribute?.('aria-expanded','true')
- $('moreFilters').textContent=range?'Цена • 1':'Цена, ₽'
- pricedOnly.setAttribute?.('aria-pressed',String(pricedOnly.value==='1'))
- invalidRange=range&&(+min<0||+max<0||(max!==''&&+min>+max))
  const matched=rawMatches(q.value,brand.value,model.value)
- const inStock=readyOnly.value==='1'
- readyOnly.setAttribute?.('aria-pressed',String(inStock))
- list=groupCards(matched).filter(p=>passesPrice(p)&&(!inStock||p.status==='В наличии'))
+ list=groupCards(matched)
  if(vehicle){
-  const restricted=!!(inStock||pricedOnly.value==='1'||range||kind?.value||drive?.value||engine?.value)
+  const restricted=!!(kind?.value||drive?.value||engine?.value)
   const shown=restricted?new Set(list.map(p=>p.url)):null
   const state={text:q.value.trim(),make:brand.value,name:model.value,gen:generation.value,
    total:list.length,restricted,rows:shown?matched.filter(r=>shown.has(r[4].split('#')[0])):matched}
@@ -874,12 +828,7 @@ function search(historyMode='replace',start=0){
  }
  window.onCatalogResult?.(window.lastCatalogResult)
 }
-const readyOnly=$('readyOnly')
-const fields={make:brand,model,gen:generation,q,min:priceMin,max:priceMax,sort,ready:readyOnly,priced:pricedOnly}
-for(const toggle of [readyOnly,pricedOnly])toggle.onclick=()=>{
- toggle.value=toggle.value==='1'?'':'1'
- search('push')
-}
+const fields={make:brand,model,gen:generation,q,sort}
 if(!kind)fields.product=productKind
 if(kind){
  Object.assign(fields,{type:kind,drive,engine})
@@ -907,7 +856,8 @@ function saveState(mode){
 }
 function restore(){
  const url=new URL(location.href),params=url.searchParams
- // Preserve searches from old links without restoring the retired stock filter.
+ // Strip retired filters from bookmarks without losing the make, model or search.
+ for(const field of ['min','max','ready','priced'])params.delete(field)
  if(params.has('code')||params.has('scope')){
   const legacy=(params.get('code')||'').trim(),text=(params.get('q')||'').trim()
   const combined=legacy&&!text.toLowerCase().includes(legacy.toLowerCase())?[text,legacy].filter(Boolean).join(' '):text
@@ -915,7 +865,6 @@ function restore(){
   params.delete('scope')
   if(combined&&!window.privateTerm?.(combined))params.set('q',combined)
   else params.delete('q')
-  history.replaceState(null,'',url)
  }
  // Preserve explicit chassis, transmission and engine filters on old
  // mixed bookmarks. Ambiguous links without a more specific match use Axela.
@@ -931,8 +880,8 @@ function restore(){
   const three=gen?/^3 /.test(gen):gear||candidates?.has('3')&&!candidates.has('Axela')
   if(!currentMake)params.set('make','Mazda')
   params.set('model',three?'3':'Axela')
-  history.replaceState(null,'',url)
  }
+ if(url.href!==location.href)history.replaceState(null,'',url)
  brandsFor('',currentMake)
  for(const [k,el] of Object.entries(fields)){
   if(k==='model')models()
@@ -940,7 +889,7 @@ function restore(){
   if(k==='engine')engineOptions()
   const value=params.get(k)||''
   el.value=k==='make'&&currentMake?currentMake:k==='model'&&vehicle?vehicle.resolve(brand.value,value):value
-  if(el.selectedIndex===-1||(k==='ready'||k==='priced')&&value!=='1')el.value=''
+  if(el.selectedIndex===-1)el.value=''
  }
  if(kind)productKind.value='gear'
  else if(!['gear','engine'].includes(params.get('product')))productKind.value=detectProduct(q.value)
@@ -981,7 +930,6 @@ window.jumpToCatalogSearch=()=>{
  }
  resultStart().scrollIntoView({block:'start'})
 }
-priceMin.oninput=priceMax.oninput=()=>search()
 brand.onchange=()=>select(brand.value,vehicle?.makesFor.get(model.value)?.has(brand.value)?model.value:'')
 model.onchange=()=>{
  const valid=vehicle?.makesFor.get(model.value)
@@ -1010,16 +958,6 @@ sort.onchange=()=>search('push')
 q.oninput=()=>{hero.value=q.value;searchInput()}
 if(hero!==q)hero.oninput=()=>{q.value=hero.value;searchInput()}
 $('resetDvs').onclick=reset
-$('moreMakes').onclick=event=>{
- const expanded=makeLinks.parentElement.classList.toggle('show-makes')
- event.currentTarget.setAttribute('aria-expanded',String(expanded))
- event.currentTarget.textContent=expanded?'Свернуть':'Развернуть'
- updateArrows()
-}
-$('moreFilters').onclick=event=>{
- const expanded=event.currentTarget.getAttribute('aria-expanded')!=='true'
- event.currentTarget.setAttribute('aria-expanded',String(expanded))
-}
 for(const button of document.querySelectorAll?.('.lb-examples button')||[]){
  button.onclick=()=>{
   hero.value=button.textContent

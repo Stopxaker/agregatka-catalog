@@ -86,10 +86,7 @@ for(const p of items.filter(p=>p.thumbnail&&!hasOffer(p))){
   assert(card,path+' '+p.code)
   assert.equal(card['.gear-origin'].textContent,originOf(p))
   assert.equal(card['.gear-drive'].textContent,[...new Set(p.fitments.map(r=>r.drive))].join(', '))
-  els.priceMin.value='1';els.priceMin.oninput()
-  assert(!els.dvsGrid.cards.some(c=>c.id==='item-'+p.id))
-  els.priceMin.value='';els.priceMin.oninput()
-  assert(els.dvsGrid.cards.some(c=>c.id==='item-'+p.id))
+  assert(window.lookupDvs(p.code).some(r=>r[4]===p.url))
  }
 }
 // Stock and reference cards share one set of fields and actions on every catalog surface.
@@ -134,12 +131,15 @@ for(const engine of ['HWDA','AODA']){
 }
 const jfModels='Nissan Qashqai, X-Trail, Serena, Juke · Renault Samsung QM5'
 for(const path of ['index.html','dvigateli/index.html','spravochnik/index.html']){
- const legacy=visit(path,'?code=JF011E&scope=request&utm_source=qa')
+ const legacy=visit(path,'?code=JF011E&scope=request&min=99999999&max=1&priced=1&ready=1&utm_source=qa')
  assert.equal(legacy.els.productGear.checked,true,path)
  assert.equal(legacy.els.dvsGrid.cards[0].id,'item-JF011E',path)
  assert.equal(legacy.ctx.location.searchParams.get('q'),'JF011E')
  assert.equal(legacy.ctx.location.searchParams.get('utm_source'),'qa')
- assert(!legacy.ctx.location.searchParams.has('scope')&&!legacy.ctx.location.searchParams.has('code'))
+ for(const key of ['scope','code','min','max','ready','priced']){
+  assert(!legacy.ctx.location.searchParams.has(key))
+  assert(!new URL(legacy.els.openGearCatalog.href,'https://example.org/').searchParams.has(key))
+ }
  const {els,window,ctx}=visit(path)
  const check=(gear,count)=>{
   assert.equal(els.productGear.checked,gear)
@@ -153,6 +153,19 @@ for(const path of ['index.html','dvigateli/index.html','spravochnik/index.html']
  els.productGear.onchange()
  check(true,items.length)
  assert.equal(ctx.location.searchParams.get('product'),'gear')
+ assert.deepEqual(new Set(els.makeLinks.children.slice(1).map(a=>a.dataset.make)),brands)
+ const click=a=>a.onclick({preventDefault(){}})
+ click(els.makeLinks.children.find(a=>a.dataset.make==='Nissan'))
+ assert.equal(els.filterBrand.value,'Nissan')
+ const models=els.makeLinks.children.slice(1).map(a=>a.dataset.model)
+ assert(models.includes('Qashqai')&&models.includes('X-Trail'))
+ assert(models.every(name=>window.lookupDvs('','Nissan',name).length))
+ click(els.makeLinks.children.find(a=>a.dataset.model==='Qashqai'))
+ assert.equal(els.filterModel.value,'Qashqai')
+ assert.deepEqual(els.makeLinks.children.slice(1).map(a=>a.dataset.model),models)
+ click(els.backToMakes)
+ check(true,items.length)
+ assert.deepEqual(new Set(els.makeLinks.children.slice(1).map(a=>a.dataset.make)),brands)
  els.resetDvs.onclick()
  check(false,data.dvsProducts.length)
  for(const [text,gear] of [['Passat B6',false],['JF011E',true],['MR20DE',false]]){
@@ -180,9 +193,6 @@ for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/mar
  assert.equal(els.dvsGrid.cards[0]['.more'].href,els.dvsGrid.dataset.kppPrefix+'jf011e.html#fit-title')
  assert.equal(els.dvsGrid.cards[0]['.gear-origin'].textContent,'По запросу',path)
  assert.equal(els.dvsGrid.cards[0]['.motor-models'].textContent,jfModels,path)
- els.priceMin.value='1';els.priceMin.oninput()
- assert.equal(els.catalogCount.textContent,'0')
- els.priceMin.value='';els.priceMin.oninput()
  assert.equal(els.catalogCount.textContent,'1')
  els.resetDvs.onclick()
  assert.equal(els.heroSearchInput.value,'')
@@ -219,22 +229,21 @@ console.log('KPP OK',items.length,'products,',brands.size,'brands,',rows.length,
 
 // Suggestions and the final result must agree, including reference-only trims.
 {
- const {els,window}=visit('kpp/index.html')
+ const {els,window,ctx}=visit('kpp/index.html','?min=100000&max=1&priced=1&ready=1&utm_source=qa')
+ assert.equal(ctx.location.search,'?utm_source=qa')
+ assert.equal(+els.catalogCount.textContent,items.length)
  const hits=q=>window.lookupDvs(q,'','','').filter(row=>row[2]==='JF011E')
  assert(hits('JF011E полный привод').length)
  assert(hits('JF011E передний привод').length)
  assert(!hits('двигатель').length)
  assert(hits('JF011E 2WD').length)
  assert(hits('JF011E 4WD').length)
- els.priceMin.value='1'
+ els.gearDrive.value='4WD';els.gearDrive.onchange()
  assert(!hits('JF011E 2WD').length)
  assert(hits('JF011E 4WD').length)
- els.priceMin.value=''
- els.priceMax.value='89999'
- assert(!hits('JF011E').length)
- els.priceMax.value='90000'
- assert(hits('JF011E').length)
- assert(!hits('JF011E 2WD').length)
+ els.gearDrive.value='2WD';els.gearDrive.onchange()
+ assert(hits('JF011E 2WD').length)
+ assert(!hits('JF011E 4WD').length)
 }
 {
  const {window}=visit('dvigateli/index.html')

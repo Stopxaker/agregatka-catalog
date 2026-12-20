@@ -58,14 +58,14 @@
  document.addEventListener('change',e=>{if(e.target.closest('#catalog select,#productKind'))source='filters'},true)
 
  function log({page,catalog,intent,results,sensitive,restored}){
- const active=['filterSearch','filterBrand','generation','filterModel','gearType','gearEngine','gearDrive','priceMin','priceMax','pricedOnly','readyOnly'].some(id=>$(id)?.value)
+ const active=['filterSearch','filterBrand','generation','filterModel','gearType','gearEngine','gearDrive'].some(id=>$(id)?.value)
  if(active&&!restored)window.markCatalogSearch?.()
  clearTimeout(timer)
  timer=setTimeout(()=>{
  const q=$('filterSearch').value
- const params={source:restored?'url':source,page,catalog,intent,type:$('gearType')?.value,engine:$('gearEngine')?.value,drive:$('gearDrive')?.value,device:window.contactStats?.().device,price_filter:!!($('priceMin').value||$('priceMax').value||$('pricedOnly')?.value),in_stock:!!$('readyOnly')?.value,query:sensitive?'private':safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,results}
+ const params={source:restored?'url':source,page,catalog,intent,type:$('gearType')?.value,engine:$('gearEngine')?.value,drive:$('gearDrive')?.value,device:window.contactStats?.().device,query:sensitive?'private':safeQuery(q),make:$('filterBrand').value,model:$('generation').value||$('filterModel').value,results}
  const sig=JSON.stringify(params)
- if(!q.trim()&&!params.make&&!params.model&&!params.price_filter&&!params.in_stock&&!params.type&&!params.engine&&!params.drive){previous='';return}
+ if(!q.trim()&&!params.make&&!params.model&&!params.type&&!params.engine&&!params.drive){previous='';return}
  if(previous===sig)return
  previous=sig
  metric('catalog_search',params)

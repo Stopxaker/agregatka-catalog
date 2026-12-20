@@ -12,10 +12,11 @@ assert.deepEqual(links(read('index.html')),files.map(f=>'dvigateli/'+f.replace(/
 // Keep visual and keyboard order consistent throughout the shared catalog.
 for(const path of ['index.html','dvigateli/index.html','kpp/index.html','spravochnik/index.html']){
  const html=read(path)
- assert(!/id="(filterCode|scope|vehicleFilters)"/.test(html),path)
+ assert(!/id="(filterCode|scope|vehicleFilters|priceFields|priceMin|priceMax|readyOnly|pricedOnly|moreFilters|moreMakes|prevMakes|nextMakes)"/.test(html),path)
  const picker=html.slice(html.indexOf('<div class="vehicle-picker">'),html.indexOf('<div id="makeLinks">'))
- const controls=[...picker.matchAll(/id="(filterSearch|filterBrand|filterModel|priceMin|priceMax|productKind)"/g)]
- assert.deepEqual(controls.map(m=>m[1]),['filterSearch','filterBrand','filterModel','priceMin','priceMax','productKind'],path)
+ const controls=[...picker.matchAll(/id="(filterSearch|filterBrand|filterModel|productKind)"/g)]
+ assert.deepEqual(controls.map(m=>m[1]),['filterSearch','filterBrand','filterModel','productKind'],path)
+ assert(!/aria-controls="makeLinks"|class="make-arrows"|class="lb-filter-buttons"/.test(picker),path)
 }
 // All make links must be available before the scripts run, including mobile.
 const gears={}
@@ -76,11 +77,16 @@ for(const file of files.slice(1)){
  assert.equal(els.backToMakes.hidden,false)
  assert(models.length>0&&models.every(a=>a.dataset.model&&!('make' in a.dataset)),make)
  assert.equal(new Set(models.map(a=>a.dataset.model)).size,models.length,make)
- for(const {dataset:{model}} of models)assert(window.lookupDvs('',make,model).length,make+' '+model)
+ // Every selectable family with engine fitments must appear, including the last row.
+ const expectedModels=els.filterModel.options.map(o=>o.value).filter(name=>name&&window.lookupDvs('',make,name).length)
+ assert.deepEqual(new Set(models.map(a=>a.dataset.model)),new Set(expectedModels),make)
  const click=link=>link.onclick({preventDefault(){}})
  click(models[0])
  assert.equal(els.filterModel.value,models[0].dataset.model)
  assert.equal(els.filterBrand.value,make)
+ assert.equal(els.makeLinks.children.length,models.length+1,make)
+ click(models.at(-1))
+ assert.equal(els.filterModel.value,models.at(-1).dataset.model)
  click(all)
  assert.equal(els.filterModel.value,'')
  assert.equal(els.catalogCount.textContent,count)

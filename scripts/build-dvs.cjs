@@ -120,9 +120,9 @@ function makeNav(prefix,current,names){
  <div class="make-tools"><span id="makeHeading">Марки<span> автомобилей</span></span>
  <a id="backToMakes" href="${prefix}index.html#catalog" class="text-blue-700 font-semibold hover:underline py-2" hidden>← Все марки</a>
  <span id="modelHeading" aria-live="polite" class="hidden"></span>
+ <a class="make-skip" href="#catalog-results">К товарам ↓</a>
  <button type="button" id="resetDvs" aria-label="Сбросить фильтры" hidden>Сбросить<span> фильтры</span></button>
- <button type="button" id="moreMakes" aria-expanded="false" aria-controls="makeLinks">Развернуть</button>
- <div class="make-arrows"><button type="button" id="prevMakes" aria-controls="makeLinks" aria-label="Предыдущие марки" disabled></button><button type="button" id="nextMakes" aria-controls="makeLinks" aria-label="Следующие марки"></button></div></div>
+ </div>
  <div id="makeLinks">${item('','Все марки','index.html#catalog')+ordered.map(b=>item(b,label(b),brandFile(b))).join('')}</div>
  </nav>`
 }
@@ -184,26 +184,20 @@ function catalog(home,current='',gear=false,guide=false){
  const attr='class="ym-disable-keys w-full mt-2 p-3 border rounded-xl bg-white font-normal"'
  const picker=(name,id,choices='')=>`<label class="block text-sm font-semibold">${name}<select id="${id}" ${attr}>${choices}</select></label>`
  const generation=`<label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>`
- const prices=`<div class="price-fields" id="priceFields"><label>Цена от, ₽<input type="number" min="0" inputmode="numeric" id="priceMin" placeholder="От"></label><label>Цена до, ₽<input type="number" min="0" inputmode="numeric" id="priceMax" placeholder="До"></label></div>`
  const modelLinks=gear||guide?'':current?generations.nav(current):'<a class="gen-catalog-link" href="'+prefix+generations.hub+'">Двигатели по моделям и поколениям →</a>'
- const fields=picker('Марка','filterBrand')+picker('Модель','filterModel')+generation+prices+productSwitch(gear)
+ const fields=picker('Марка','filterBrand')+picker('Модель','filterModel')+generation+productSwitch(gear)
  return `<section id="catalog" class="${box}">
 ${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?(gear?'КПП ':'Двигатели ')+esc(current):heading)+'</h1>'}
 <nav id="catalogTrail" aria-label="Путь по каталогу">${trail}</nav>${modelLinks?'\n'+modelLinks:''}
 <div class="vehicle-picker">
 <label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Марка, модель или маркировка"></span></label>
 ${fields}
-<div class="lb-filter-buttons" role="group" aria-label="Наличие и цена">
-<button type="button" class="lb-stock" id="readyOnly" value="" aria-pressed="false" aria-controls="dvsGrid">В наличии</button>
-<button type="button" class="lb-stock" id="pricedOnly" value="" aria-pressed="false" aria-controls="dvsGrid">С ценой</button>
-<button type="button" class="lb-filter" id="moreFilters" aria-expanded="false" aria-controls="priceFields">Цена, ₽</button>
-</div>
 ${gearFields?'<div class="gear-fields">'+gearFields+'</div>':''}
 ${makeNav(prefix,current,gear?[...makes.keys()]:names)}
 </div>
 <noscript><a href="${home?'':'../'}spravochnik/index.html" class="${link}">Все модели автомобилей</a></noscript>
 <div id="vehicleResults" aria-label="Модели и поколения" role="region" hidden></div>
-<div class="catalog-summary result-tools"><b aria-live="polite">Найдено товаров <span id="catalogCount">${count}</span></b>
+<div class="catalog-summary result-tools" id="catalog-results" tabindex="-1" data-native-scroll><b aria-live="polite">Найдено товаров <span id="catalogCount">${count}</span></b>
 ${gear?'':`<a id="openGearCatalog" hidden class="${link}" href="${gearPrefix}index.html#catalog">Фильтры КПП по типу и приводу →</a>`}
 <div id="activeSelection"></div><label>Сортировка <select id="sortDvs"><option value="">По умолчанию</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="available">Сначала в наличии</option><option value="mileage">По возрастанию пробега</option></select></label></div>
 <div class="motor-carousel" role="region" aria-label="Карточки ${gear?'КПП':'двигателей'}" aria-roledescription="карусель">

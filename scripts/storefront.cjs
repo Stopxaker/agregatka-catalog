@@ -1,5 +1,6 @@
 const { imageUrls } = require('./photos.cjs')
 const { seller, organization, warranty } = require('./merchant.cjs')
+const knowledge = require('./knowledge.cjs')
 const brandFile=b=>'marka-'+b.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
 module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false})=>{
  const noun=gear?'КПП':'двигателя'
@@ -13,6 +14,13 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  const guide=path.startsWith('spravochnik/')
  if(home)schema.push({'@type':'WebSite',name:'Agregatka',url:site,inLanguage:'ru-RU',publisher:{'@id':seller(site)['@id']}})
  if(home||path==='dostavka.html')schema.push(organization(site))
+ if(path==='kontakty.html'){
+  const {telephone,location}=organization(site)
+  const {channels}=require('./contacts.cjs')
+  schema.push({...seller(site),telephone,location,sameAs:[channels.vk.url,channels.rutube.url]})
+  const company={'@id':seller(site)['@id']}
+  schema.push({'@type':'ContactPage',name:title,url:site+path,inLanguage:'ru-RU',mainEntity:company,publisher:company})
+ }
  if(brand||path===dir||guide){
  const section=guide?'spravochnik/index.html':dir
  const trail=[['Главная',''],[guide?'Справочник автомобилей':gear?'Каталог КПП':'Каталог двигателей',section]]
@@ -58,16 +66,22 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
    if(product.offers&&item.status==='Под заказ'&&item.preorderConfirmed===true)product.offers.availability='https://schema.org/PreOrder'
    schema.push(product)
  }
+ if(path===knowledge.directory){
+  schema.push({'@type':'CollectionPage',name:title,url:site+path,inLanguage:'ru-RU',publisher:seller(site),
+   mainEntity:{'@type':'ItemList',itemListElement:knowledge.articles.map((a,i)=>({
+    '@type':'ListItem',position:i+1,name:a.title,url:site+a.path
+   }))}})
+ }
  if(article){
   schema.push({'@type':'Article',headline:title,description:article.description,url:site+path,
    inLanguage:'ru-RU',image:site+article.photo,mainEntityOfPage:site+path,
    author:seller(site),publisher:seller(site)})
-  schema.push({'@type':'BreadcrumbList',itemListElement:[['Главная',''],['База знаний','#knowledge'],[title,path]]
+  schema.push({'@type':'BreadcrumbList',itemListElement:[['Главная',''],['База знаний',knowledge.directory],[title,path]]
    .map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
-  const {width,height}=require('./media.json')[article.photo]
+  const {width,height}=article.image
   html=html.replace('</head>',`<meta property="og:image" content="${site+article.photo}"><meta property="og:image:alt" content="${esc(article.alt)}"><meta property="og:image:width" content="${width}"><meta property="og:image:height" content="${height}"></head>`)
  }
- if(path==='dostavka.html')schema.push({'@type':'BreadcrumbList',itemListElement:[['Главная',''],[title,path]].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
+ if(path==='dostavka.html'||path==='kontakty.html'||path===knowledge.directory)schema.push({'@type':'BreadcrumbList',itemListElement:[['Главная',''],[title,path]].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
  if(!html.includes('property="og:image"')){
   const section=gear?'kpp':path.startsWith(dir)?'dvs':'home'
   const alt={home:'Agregatka — двигатели и КПП',dvs:'Agregatka — каталог двигателей',kpp:'Agregatka — каталог КПП'}[section]

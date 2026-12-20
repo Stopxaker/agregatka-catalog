@@ -36,16 +36,20 @@ async function run(){
  if(min.errors.length)throw Error(min.errors)
  const hash=require('crypto').hash('sha256',min.styles).slice(0,10)
  write('assets/css/site.min.css',min.styles)
- // Keep the reading layout off the product and catalog pages.
- const kb=new Clean({rebase:false}).minify(read('assets/css/knowledge.css'))
- if(kb.errors.length||kb.warnings.length)throw Error([...kb.errors,...kb.warnings].join(' '))
- write('assets/css/knowledge.min.css',kb.styles)
- const kbHash=require('crypto').hash('sha256',kb.styles).slice(0,10)
+ // Load page-specific styles only where they are used.
+ function pageStyle(name){
+  const css=new Clean({rebase:false}).minify(read('assets/css/'+name+'.css'))
+  if(css.errors.length||css.warnings.length)throw Error([...css.errors,...css.warnings].join(' '))
+  const file='assets/css/'+name+'.min.css'
+  write(file,css.styles)
+  return file+'?v='+require('crypto').hash('sha256',css.styles).slice(0,10)
+ }
+ const knowledge=pageStyle('knowledge'),contacts=pageStyle('contacts')
  for(const file of files){
  const root=file==='404.html'?'/':file.includes('/')?'../':''
  let head='<link rel="preload" as="font" href="'+root+dir+'inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="'+root+'assets/css/site.min.css?v='+hash+'">'
- if(file==='index.html'||file.startsWith('baza-znaniy/'))
-  head+='<link rel="stylesheet" href="'+root+'assets/css/knowledge.min.css?v='+kbHash+'">'
+ const extra=file==='kontakty.html'?contacts:file==='index.html'||file.startsWith('baza-znaniy/')?knowledge:null
+ if(extra)head+='<link rel="stylesheet" href="'+root+extra+'">'
  const s=read(file).replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',head+'</head>')
  if(/cdn\.tailwindcss|fonts\.googleapis/.test(s))throw Error(file)
  // Removing inline styles and font links can leave indented blank lines.

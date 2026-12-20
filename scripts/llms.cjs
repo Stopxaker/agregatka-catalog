@@ -19,9 +19,11 @@ module.exports = ({ site, brandFile, pagesByPath, articles, sections }) => {
   link('Справочник автомобилей по маркам и поколениям', 'spravochnik/index.html')
   link('Проверка агрегатов и гарантия', '#diagnostics')
   link('Доставка', 'dostavka.html')
+  link('Контакты Agregatka', 'kontakty.html')
   link('Карта сайта со всеми карточками ДВС и КПП', 'sitemap.xml')
 
   lines.push('', '## База знаний', '')
+  link('Все статьи и ответы на вопросы', require('./knowledge.cjs').directory)
   for (const { title, path } of articles) link(title, path)
 
   for (const { title, dir, brands } of sections) {

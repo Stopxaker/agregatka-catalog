@@ -12,13 +12,16 @@
 - [Справочник автомобилей по маркам и поколениям](https://agregatka77.ru/spravochnik/index.html)
 - [Проверка агрегатов и гарантия](https://agregatka77.ru/#diagnostics)
 - [Доставка](https://agregatka77.ru/dostavka.html)
+- [Контакты Agregatka](https://agregatka77.ru/kontakty.html)
 - [Карта сайта со всеми карточками ДВС и КПП](https://agregatka77.ru/sitemap.xml)
 
 ## База знаний
 
+- [Все статьи и ответы на вопросы](https://agregatka77.ru/baza-znaniy/)
 - [Как проверить совместимость двигателя](https://agregatka77.ru/baza-znaniy/sovmestimost-dvigatelya.html)
 - [ДВС с навесным и без него. В чём разница?](https://agregatka77.ru/baza-znaniy/komplektaciya-dvs.html)
 - [Как выбрать коробку передач по маркировке и приводу](https://agregatka77.ru/baza-znaniy/podbor-kpp.html)
+- [Как проверить состояние двигателя перед покупкой](https://agregatka77.ru/baza-znaniy/proverka-dvigatelya.html)
 
 ## Двигатели по маркам
 

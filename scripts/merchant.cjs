@@ -11,7 +11,7 @@ function organization(site) {
   ]
   return {
     ...seller(site),
-    telephone: '+79850461219',
+    telephone: require('./contacts.cjs').phone,
     location: warehouses.map(([name, addressLocality, streetAddress]) => ({
       '@type': 'Place', name,
       address: { '@type': 'PostalAddress', addressCountry: 'RU', addressLocality, streetAddress }

@@ -13,7 +13,7 @@ function canonical(url){
 function inspect({pages=[],vitals=[],requests=[],outcomes=[]}){
  const index=new Map(), samples=new Map(), leads=new Map(), baselines=new Map()
  const limits={LCP:2500,INP:200,CLS:0.1}
- const templates=['home','catalog','product_photo','product_reference','guide','delivery']
+ const templates=['home','catalog','product_photo','product_reference','guide','delivery','contacts']
  function baseline(build){
   if(!baselines.has(build)){
    const groups=new Map()
@@ -29,7 +29,7 @@ function inspect({pages=[],vitals=[],requests=[],outcomes=[]}){
   const type=['make','model','gen','q','code','scope','drive','engine','type','page','min','max','sort','size','fit','version'].some(k=>u.searchParams.has(k))
    ? 'filtered' : u.search?'other_params':'plain'
   const choice=selected&&canonical(selected)
-  const expected=u.pathname==='/spravochnik/'?'/spravochnik/index.html':u.pathname.replace(/^\/((?:dvigateli\/|kpp\/)?)index\.html$/,'/$1')
+  const expected=u.pathname==='/spravochnik/'?'/spravochnik/index.html':u.pathname.replace(/^\/((?:dvigateli\/|kpp\/|baza-znaniy\/)?)index\.html$/,'/$1')
   const result=!selected?'unreported':choice?.protocol==='https:'&&choice.pathname===expected&&!choice.search?'canonical':'different'
   count(index,[engine(system),type,result].join('/'))
  }

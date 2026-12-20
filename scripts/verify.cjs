@@ -38,7 +38,9 @@ for(const file of files){
   continue
  }
  const knowledge=file==='index.html'||file.startsWith('baza-znaniy/')
- assert.equal((s.match(/rel="stylesheet"/g)||[]).length,knowledge?2:1,file)
+ const contacts=file==='kontakty.html'
+ assert.equal((s.match(/rel="stylesheet"/g)||[]).length,knowledge||contacts?2:1,file)
+ assert.equal(s.includes('assets/css/contacts.min.css?v='),contacts,file)
  assert.equal(s.includes('assets/css/knowledge.min.css?v='),knowledge,file)
  assert(s.includes('assets/css/site.min.css?v='),file)
  assert(!/fonts\.googleapis|cdn\.tailwindcss|search-index\.js|engine-catalog\.js|catalog-search\.js|<style>/.test(s),file)

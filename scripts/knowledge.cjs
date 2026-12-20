@@ -1,29 +1,33 @@
 // Article cards, reading pages and their metadata share the same source.
+const directory = 'baza-znaniy/'
+const media = require('./media.json')
 const articles = [
   {
     slug: 'sovmestimost-dvigatelya',
     topic: 'Подбор ДВС',
+    question: 'Подойдёт ли двигатель к моей машине?',
     title: 'Как проверить совместимость двигателя',
     description: 'Почему одной маркировки недостаточно и что отправить для проверки по VIN или номеру кузова.',
-    photo: 'assets/lfve/mazda-lfve-vpusk.webp',
-    alt: 'Двигатель Mazda LF-VE со стороны впуска и маховика',
-    example: ['Mazda LF-VE', 'dvigateli/mazda-lf-ve.html#fit-title'],
+    photo: 'assets/276dt/land-rover-276dt-2-7.webp',
+    alt: 'Двигатель Land Rover 276DT Euro 4 со стороны ременного привода',
+    example: ['Land Rover 276DT Euro 4', 'dvigateli/land-rover-276dt-euro-4.html#fit-title'],
     intro: 'Вы нашли двигатель с той же маркировкой, что и у вашего автомобиля. Перед оплатой стоит проверить, совпадают ли крепления, датчики и разъёмы у двух моторов.',
     sections: [
       ['Сначала определите модификацию автомобиля',
         'Запишите марку, модель, год выпуска и тип коробки передач. Подготовьте VIN или номер кузова. Если двигатель уже меняли, сообщите об этом и приложите фото маркировки установленного мотора. Сведения о заводской комплектации могут отличаться от того, что сейчас стоит под капотом.'],
       ['Сверьте данные в карточке',
-        'Откройте раздел «Применяемость» и найдите своё поколение автомобиля. Например, в каталоге Mazda 3 и Axela могут вести к одной карточке LF-VE. Для Mazda 3 ещё нужно уточнить совместимость по VIN или номеру кузова.',
+        'Откройте раздел «Применяемость» и найдите своё поколение автомобиля. Например, в карточке 276DT Euro 4 указаны и Land Rover Discovery, и Range Rover Sport. Чтобы проверить, подойдёт ли конкретный двигатель, сообщите продавцу VIN автомобиля.',
         'Если нужной модификации в списке нет, отправьте менеджеру ссылку на товар и данные машины. Не выбирайте ближайший по году вариант наугад.'],
       ['Сравните два двигателя по фото',
         'Попросите автосервис сфотографировать места крепления, разъёмы и навесное оборудование старого мотора. Запросите те же ракурсы у продавца. До оплаты выясните, что подойдёт без изменений и какие детали нужно будет переставить.']
     ],
-    request: 'Подбираю LF-VE для Mazda 3. Пришлю номер кузова и фото старого двигателя. Проверьте, пожалуйста, крепления и разъёмы. Что нужно будет переставить с моего мотора?',
+    request: 'Подбираю 276DT Euro 4 для Land Rover Discovery. Пришлю VIN и фото старого двигателя. Проверьте, пожалуйста, крепления и разъёмы. Что нужно будет переставить с моего мотора?',
     action: 'Проверить двигатель по VIN'
   },
   {
     slug: 'komplektaciya-dvs',
     topic: 'Комплектация',
+    question: 'Что входит в комплект ДВС с навесным?',
     title: 'ДВС с навесным и без него. В чём разница?',
     description: 'Какие детали уточнить у продавца и как сравнить стоимость двух двигателей с разной комплектацией.',
     photo: 'assets/mr20de/nissan-mr20de-generator.webp',
@@ -45,6 +49,7 @@ const articles = [
   {
     slug: 'podbor-kpp',
     topic: 'Подбор КПП',
+    question: 'Как подобрать КПП по маркировке?',
     title: 'Как выбрать коробку передач по маркировке и приводу',
     description: 'Как сверить маркировку КПП, двигатель и тип привода на примере вариатора Nissan JF011E.',
     photo: 'assets/jf011e/nissan-jf011e-gidrotransformator.webp',
@@ -62,67 +67,124 @@ const articles = [
     ],
     request: 'Нужен вариатор JF011E на Nissan Qashqai J10, двигатель MR20DE, полный привод. Пришлю VIN и фото таблички. Подойдёт ли эта коробка и что входит в цену?',
     action: 'Проверить КПП по VIN'
+  },
+  {
+    slug: 'proverka-dvigatelya',
+    topic: 'Проверка ДВС',
+    question: 'Как проверить состояние двигателя?',
+    title: 'Как проверить состояние двигателя перед покупкой',
+    description: 'Где найти замеры компрессии, какие снимки цилиндров запросить и как сверить их с выбранным двигателем.',
+    photo: 'assets/qqdb/ford-qqdb-1-8.webp',
+    alt: 'Двигатель Ford QQDB 1,8 л со стороны приводных шкивов',
+    example: ['Ford QQDB', 'dvigateli/ford-qqdb.html'],
+    intro: 'У двух двигателей одной маркировки могут отличаться пробег и состояние. Сначала сохраните ссылку на выбранный мотор и его артикул. Так проще запросить результаты проверки именно этого экземпляра.',
+    sections: [
+      ['Найдите замеры компрессии',
+        'В карточке Ford QQDB откройте «Характеристики и проверка». В строке «Компрессия» приведены значения по цилиндрам. Спросите, при какой температуре двигателя проводили замер и в каком порядке записаны результаты.',
+        'Покажите цифры мастеру, который будет устанавливать двигатель. Он сможет сопоставить их с требованиями для этой модификации и уточнить, есть ли смысл повторить замер.'],
+      ['Запросите снимки каждого цилиндра',
+        'Эндоскопия позволяет рассмотреть стенки цилиндров и днища поршней. Попросите пронумеровать снимки по цилиндрам. Если на одном из них видна тёмная полоса, запросите второй ракурс и обсудите оба кадра с мастером.'],
+      ['Сверьте материалы перед оплатой',
+        'Уточните, к какому двигателю относятся фотографии и замеры. Попросите общий вид мотора и крупный план маркировки. Если части материалов нет, выясните, что ещё можно проверить до отправки.']
+    ],
+    request: 'Рассматриваю Ford QQDB. Пришлите, пожалуйста, замеры компрессии и снимки эндоскопии по каждому цилиндру. Есть ли фото маркировки этого двигателя?',
+    action: 'Запросить результаты проверки'
   }
-].map(item => ({ ...item, path: 'baza-znaniy/' + item.slug + '.html' }))
+].map(item => ({
+  ...item,
+  path: directory + item.slug + '.html',
+  image: media[item.photo] || media['small:' + item.photo]
+}))
+
+// Only articles with a short question appear on the home page.
+const featured = articles.filter(item => item.question)
 
 const questions = [
   ['Можно ли подобрать двигатель или КПП без VIN?',
     'Да, для проверки можно указать номер кузова. Если его нет под рукой, начните с марки, модели, года выпуска и фото маркировки агрегата. Перед оплатой уточните совместимость.',
-    'Как проверить совместимость', articles[0].path],
+    'Как проверить совместимость', 'sovmestimost-dvigatelya.html'],
   ['Что входит в стоимость двигателя?',
     'Состав поставки указан в поле «Комплектация». Если перечислено несколько вариантов, уточните цену каждого и попросите список деталей по выбранному артикулу. Доставка рассчитывается отдельно.',
-    'Что уточнить по комплектации', articles[1].path],
+    'Что уточнить по комплектации', 'komplektaciya-dvs.html'],
   ['Что означает «Цена по запросу»?',
     'Цена этой позиции пока не опубликована. Нажмите «Запросить цену» в карточке или сообщите менеджеру артикул. Для расчёта с доставкой укажите город получения.'],
   ['Можно ли получить замеры компрессии и фото цилиндров?',
     'Откройте «Характеристики и проверка» в карточке двигателя. Если данных нет, назовите менеджеру артикул. Он уточнит, какие замеры и снимки доступны для этого экземпляра.',
-    'Как проверяют двигатели', '#diagnostics'],
+    'Как проверить состояние двигателя', 'proverka-dvigatelya.html'],
   ['Какие документы и гарантию я получу?',
     'Для двигателя проверьте строку «Документы и гарантия», для коробки передач — «Гарантия». До оплаты согласуйте перечень документов, срок гарантии, условия установки и возврата по выбранному агрегату.'],
   ['Как узнать стоимость и срок доставки?',
     'Выберите город, вес груза и транспортную компанию в калькуляторе. Расчёт ориентировочный. Точную стоимость и срок уточните у менеджера с учётом склада отправления и упаковки.',
-    'Рассчитать доставку', '#delivery']
+    'Рассчитать доставку', '../#delivery']
 ]
 
-function picture(item, prefix, preview, esc) {
-  const { width, height } = require('./media.json')[item.photo]
-  return `<img src="${prefix + item.photo}" width="${width}" height="${height}" alt="${preview ? '' : esc(item.alt)}" ${preview ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async">`
+function picture(item, prefix, lazy, esc) {
+  const { width, height } = item.image
+  return `<span class="kb-photo"><img src="${prefix + item.photo}" width="${width}" height="${height}" alt="${esc(item.alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>`
 }
 
 function contact(label, esc) {
   return `<button class="kb-action" type="button" onclick="openCallbackModal(this.textContent)">${esc(label)}</button>`
 }
 
+function cards(items, home, esc) {
+  return '<div class="kb-cards">' + items.map((item, index) => {
+    const href = home ? item.path : item.slug + '.html'
+    const title = esc(home ? item.question : item.title)
+    const caption = home
+      ? `<h3>${title}</h3>`
+      : `<span class="kb-topic">${esc(item.topic)}</span><h2>${title}</h2><span class="kb-read">Читать статью</span>`
+    return `<article class="kb-card"><a href="${href}">
+${picture(item, home ? '' : '../', home || index > 0, esc)}
+<div class="kb-caption">${caption}<span class="kb-arrow" aria-hidden="true">→</span></div>
+</a></article>`
+  }).join('') + '</div>'
+}
+
 function home(esc) {
-  const cards = articles.map(item => `<article class="kb-card">
-<a href="${item.path}">${picture(item, '', true, esc)}
-<div class="kb-caption"><span class="kb-topic">${esc(item.topic)}</span>
-<h3>${esc(item.title)}</h3><span class="kb-read">Читать статью →</span></div></a></article>`).join('')
+  return `<section id="knowledge" aria-labelledby="knowledge-title">
+<h2 id="knowledge-title"><a href="${directory}">База знаний →</a></h2>
+${cards(featured, true, esc)}
+</section>
+<script>
+  // Keep the former home-page FAQ bookmark working.
+  (() => {
+    function openQuestions() {
+      if (location.hash === '#questions') location.replace('${directory}' + (location.protocol === 'file:' ? 'index.html' : '') + '#questions');
+    }
+    openQuestions();
+    window.addEventListener('hashchange', openQuestions);
+  })();
+</script>`
+}
+
+function indexPage(esc) {
   const answers = questions.map(([question, answer, label, href]) =>
     `<details><summary>${esc(question)}</summary><div class="kb-answer"><p>${esc(answer)}</p>${href ? `<a href="${href}">${esc(label)} →</a>` : ''}</div></details>`).join('')
-  return `<section class="buy-guide" id="knowledge" aria-labelledby="knowledge-title">
-<div class="kb-heading"><h2 id="knowledge-title">База знаний</h2><a href="#questions">Вопросы и ответы <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-<div class="kb-cards">${cards}</div>
+  return `<main class="kb-index">
+<nav aria-label="Хлебные крошки"><a href="../">Главная</a> / <span aria-current="page">База знаний</span></nav>
+<div class="kb-heading"><h1>База знаний</h1><a href="#questions">Вопросы и ответы <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true"><path d="M10 3v14m-6-6 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+${cards(articles, false, esc)}
 <section id="questions" aria-labelledby="questions-title">
-<h3 id="questions-title">Вопросы и ответы</h3>
+<h2 id="questions-title">Вопросы и ответы</h2>
 <div class="kb-questions">${answers}</div>
 <div class="kb-help"><p>Нужна помощь с подбором? Укажите VIN или номер кузова, чтобы мы проверили совместимость.</p>${contact('Подобрать по VIN', esc)}</div>
-</section></section>`
+</section></main>`
 }
 
 function articlePage(item, esc) {
   const [label, target] = item.example
   const rest = articles.filter(a => a !== item).map(a => `<a href="${a.slug}.html">${esc(a.title)} →</a>`).join('')
   return `<main><article class="kb-article">
-<nav aria-label="Хлебные крошки"><a href="../">Главная</a> / <a href="../#knowledge">База знаний</a> / <span aria-current="page">${esc(item.topic)}</span></nav>
+<nav aria-label="Хлебные крошки"><a href="../">Главная</a> / <a href="./">База знаний</a> / <span aria-current="page">${esc(item.topic)}</span></nav>
 <h1>${esc(item.title)}</h1>
 <div class="kb-layout"><div class="kb-copy">
 <p class="kb-intro">${esc(item.intro)}</p>
 ${item.sections.map(([head, ...paragraphs]) => `<h2>${esc(head)}</h2>` + paragraphs.map(text => `<p>${esc(text)}</p>`).join('')).join('')}
 <div class="kb-example"><h2>Пример запроса продавцу</h2><p>«${esc(item.request)}»</p>${contact(item.action, esc)}</div>
 </div><aside aria-label="Пример из каталога"><a class="kb-product" href="../${target}">${picture(item, '../', false, esc)}<span>${esc(label)} в каталоге →</span></a>
-<div class="kb-related"><h2>Читайте также</h2>${rest}<a href="../#questions">Вопросы и ответы →</a></div></aside></div>
+<div class="kb-related"><h2>Читайте также</h2>${rest}<a href="./#questions">Вопросы и ответы →</a></div></aside></div>
 </article></main>`
 }
 
-module.exports = { articles, questions, home, articlePage }
+module.exports = { directory, articles, featured, questions, home, indexPage, articlePage }

@@ -9,7 +9,7 @@ assert.equal(urls.length,new Set(urls).size)
  assert(guide.startsWith('# Agregatka\n\n> '))
  const links=[...guide.matchAll(/^- \[.+\]\((https:\/\/[^\s)]+)\)$/gm)].map(m=>m[1])
  const root='https://agregatka77.ru/'
- const expected=['','dvigateli/','kpp/','spravochnik/index.html','dostavka.html','#diagnostics','sitemap.xml'].map(p=>root+p)
+ const expected=['','dvigateli/','kpp/','spravochnik/index.html','dostavka.html','kontakty.html','#diagnostics','sitemap.xml'].map(p=>root+p)
  assert(read('index.html').includes('id="diagnostics"'))
  for(const [,url,tags] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)){
   if(url.includes('/marka-')||url.includes('/baza-znaniy/')||tags.includes('<image:image>'))expected.push(url)
@@ -54,6 +54,34 @@ function checkMerchant(path,html){
  return merchant
 }
 assert.deepEqual(checkMerchant('index.html',read('index.html')),checkMerchant('dostavka.html',read('dostavka.html')))
+{
+ const path='kontakty.html',html=read(path)
+ const {phone,phoneLabel,channels}=require('./contacts.cjs')
+ assert(urls.includes(site+path))
+ const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
+ const company=graph.find(n=>n['@type']==='Organization')
+ assert.equal(company['@id'],merchantId)
+ assert.equal(company.telephone,phone)
+ assert.deepEqual(company.sameAs,[channels.vk.url,channels.rutube.url])
+ assert.deepEqual(company.location,checkMerchant('index.html',read('index.html')).location)
+ assert(!company.hasShippingService)
+ const page=graph.find(n=>n['@type']==='ContactPage')
+ assert.equal(page.url,site+path)
+ assert.equal(page.mainEntity['@id'],merchantId)
+ assert(html.includes('aria-current="page" href="kontakty.html"'))
+ const main=html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)[1]
+ assert(main.includes('href="tel:'+phone+'">'+phoneLabel+'</a>'))
+ assert.equal(phoneLabel.replace(/\D/g,''),phone.slice(1))
+ const hosts={max:['max.ru'],telegram:['t.me'],whatsapp:['wa.me'],vk:['vk.com','vk.ru'],rutube:['rutube.ru']}
+ for(const [id,domains] of Object.entries(hosts)){
+  const channel=channels[id]
+  const url=new URL(channel.url)
+  assert(url.protocol==='https:'&&domains.includes(url.hostname)&&url.pathname!=='/',id)
+  const href='href="'+channel.url.replaceAll('&','&amp;')+'"'
+  assert(main.includes(href)&&main.includes('icons/'+id+'.svg')&&main.includes(channel.name),id)
+  if(['max','telegram','whatsapp'].includes(id))assert(read('index.html').includes(href),id)
+ }
+}
 const {warranty}=require('./merchant.cjs')
 assert.equal(warranty({type:'engine',docs:'Гарантия до 180 дней'}),undefined)
 assert.equal(warranty({type:'engine',fuel:'Электричество',hasOffer:true}),undefined)
@@ -84,24 +112,43 @@ for(const href of ['/','/dvigateli/index.html#catalog','/kpp/index.html#catalog'
  assert(missing.includes('href="'+href+'"')&&fs.existsSync(href==='/'?'index.html':href.slice(1).split('#')[0]),href)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 {
- const {articles,questions}=require('./knowledge.cjs')
- const home=read('index.html'),start=home.indexOf('id="knowledge"')
+ const {directory,articles,featured,questions}=require('./knowledge.cjs')
+ const home=read('index.html'),start=home.indexOf('id="knowledge"'),reviews=home.indexOf('id="reviews"')
  assert(!home.includes('Перед заказом двигателя'))
- const questionsStart=home.indexOf('id="questions"'),reviews=home.indexOf('id="reviews"')
- assert(start>=0&&start<questionsStart&&questionsStart<reviews)
+ assert(start>=0&&start<reviews)
  assert.equal(home.lastIndexOf('id="reviews"'),reviews)
  assert(home.includes('href="#reviews"'))
  assert.match(home.slice(home.indexOf('</section>',reviews)),/^<\/section>\s*<\/main>\s*(?:<!--[\s\S]*?-->\s*)?<footer\b/)
- assert.equal(new Set(articles.map(a=>a.path)).size,articles.length)
- for(const [question,answer,,target] of questions){
-  assert(home.includes('<summary>'+esc(question)+'</summary>')&&home.includes('<p>'+esc(answer)+'</p>'),question)
-  if(target?.startsWith('#'))assert(home.includes('id="'+target.slice(1)+'"'),target)
+ const preview=home.slice(start,reviews),hub=read(directory+'index.html')
+ assert(preview.includes('<h2 id="knowledge-title"><a href="'+directory+'">База знаний'))
+ assert(!home.includes('id="questions"')&&!preview.includes('<details')&&!preview.includes('kb-help'))
+ assert.equal(featured.length,4)
+ assert.equal((preview.match(/<article class="kb-card">/g)||[]).length,4)
+ assert.equal((preview.match(/<img /g)||[]).length,4)
+ for(const a of featured){
+  assert(preview.includes('<h3>'+esc(a.question)+'</h3>')&&a.question.endsWith('?'))
+  assert(preview.split('href="'+a.path+'"').length===2&&preview.includes('src="'+a.photo+'"'),a.path)
  }
- const cards=home.slice(start,questionsStart)
+ assert.equal(new Set(articles.map(a=>a.path)).size,articles.length)
+ assert(urls.includes(site+directory)&&hub.includes('id="questions"')&&hub.includes('href="#questions"'))
+ const schema=html=>JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
+ const list=schema(hub).find(x=>x['@type']==='CollectionPage')
+ assert.equal(list.url,site+directory)
+ assert.deepEqual(list.mainEntity.itemListElement.map(i=>i.url),articles.map(a=>site+a.path))
+ for(const [question,answer,,target] of questions){
+  assert(!home.includes('<summary>'+esc(question)+'</summary>'))
+  assert(hub.includes('<summary>'+esc(question)+'</summary>')&&hub.includes('<p>'+esc(answer)+'</p>'),question)
+  if(target){
+   const u=new URL(target,site+directory)
+   assert(hub.includes('href="'+target+'"')&&urls.includes(u.origin+u.pathname),target)
+   if(u.hash)assert(read(u.pathname.slice(1)||'index.html').includes('id="'+u.hash.slice(1)+'"'),target)
+  }
+ }
  for(const a of articles){
   const html=read(a.path)
-  assert(urls.includes(site+a.path)&&cards.split('href="'+a.path+'"').length===2,a.path)
-  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
+  assert(urls.includes(site+a.path)&&hub.includes('href="'+a.slug+'.html"')&&hub.includes('src="../'+a.photo+'"'),a.path)
+  const graph=schema(html)
+  assert.equal(graph.find(node=>node['@type']==='BreadcrumbList').itemListElement[1].item,site+directory)
   const entry=graph.find(n=>n['@type']==='Article')
   assert.equal(entry.headline,a.title)
   assert.equal(entry.url,site+a.path)
@@ -110,7 +157,8 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
   const [example,anchor]=a.example[1].split('#')
   assert(urls.includes(site+example)&&html.includes('href="../'+a.example[1]+'"'),example)
   if(anchor)assert(read(example).includes('id="'+anchor+'"'),example)
-  assert(html.includes('href="../#knowledge"')&&html.includes('href="../#questions"'),a.path)
+  assert(read(example).includes('src="../'+a.photo+'"'),a.photo)
+  assert(html.includes('href="./">База знаний</a>')&&html.includes('href="./#questions"'),a.path)
  }
 }
 function checkProduct(path,url,html,product,trail){
@@ -192,6 +240,11 @@ for(const url of urls){
  const p=new URL(url).pathname.slice(1)+(url.endsWith('/')?'index.html':'')
  const html=read(p)
  checkLayout(html,p)
+ const contactLink='href="'+(p.includes('/')?'../':'')+'kontakty.html"'
+ for(const section of ['header','footer']){
+  const block=html.slice(html.indexOf('<'+section),html.indexOf('</'+section+'>'))
+  assert.equal(block.split(contactLink).length,2,p+' '+section+' contact link')
+ }
  assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),[url],p)
  for(const re of [/<title>[^<]+<\/title>/g,/<h1\b/g,/<meta name="description" content="[^"]+"/g])assert.equal((html.match(re)||[]).length,1,p)
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){

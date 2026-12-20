@@ -2,7 +2,9 @@ const fs=require('fs')
 process.chdir(__dirname+'/..')
 const read=p=>fs.readFileSync(p,'utf8').replace(/^\uFEFF/,'')
 const save=(p,s)=>fs.writeFileSync(p,s)
-const sections=read('scripts/home-template.txt').replaceAll('\r\n','\n').split(/^<!-- section (\w+) -->\n/gm)
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const contacts=require('./contacts.cjs')
+const sections=contacts.template(read('scripts/home-template.txt'),esc).replaceAll('\r\n','\n').split(/^<!-- section (\w+) -->\n/gm)
 const layout={}
 for(let i=1;i<sections.length;i+=2){
  if(Object.hasOwn(layout,sections[i]))throw Error('Repeated section '+sections[i])
@@ -25,7 +27,6 @@ const applications=items.flatMap(e=>e.fitments).sort((a,b)=>a.index-b.index)
 const rows=applications.map(r=>[r.brand,r.model,r.code,r.spec,r.url])
 if(new Set(db.products.map(e=>e.id.toLowerCase())).size!==db.products.length)throw Error('Duplicate product')
 
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const groups=new Map(),brands=new Map()
 for(const r of rows){
  const [b,m,c]=r
@@ -125,7 +126,7 @@ const gearStore=require('./storefront.cjs')({brands:gears.brands,groups:gears.gr
 function page(path,title,desc,body,{search=false,product,article}={}){
  const gear=path.startsWith(kppDir)
  const home=!path,delivery=path==="dostavka.html"
- const adjust=s=>home?s:delivery?s.replace(/href="#/g,'href="index.html#'):s.replace(/href="#/g,'href="../index.html#').replace(/(href|src)="(?=assets\/|dvigateli\/|kpp\/|[\w-]+\.html)/g,'$1="../')
+ const adjust=s=>home?s:!path.includes('/')?s.replace(/href="#/g,'href="index.html#'):s.replace(/href="#/g,'href="../index.html#').replace(/(href|src)="(?=assets\/|dvigateli\/|kpp\/|[\w-]+\.html)/g,'$1="../')
  const ogTitle=home?layout.title.match(/<title>(.*?)<\/title>/)[1]:esc(title)+' | Agregatka'
  const electric=product?.item?.fuel==='Электричество'||product?.item?.fuelCell
  const headerLayout=fill(fill(layout.header,'engineGroup',electric?'агрегаты':'ДВС'),'engineNav',
@@ -133,7 +134,8 @@ function page(path,title,desc,body,{search=false,product,article}={}){
  const head=layout.head+(home?layout.title:'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="${product?'product':article?'article':'website'}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+headerLayout
  const section=gear?kppDir:home||path.startsWith(dir)?dir:''
  if(section && head.split('<a href="'+section+'index.html#catalog"').length!==2)throw Error('Missing or repeated navigation link '+path)
- const header=section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
+ const header=path==='kontakty.html'?head.replace('<a href="kontakty.html"','<a aria-current="page" href="kontakty.html"'):
+   section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
  const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+(home||delivery?deliveryScripts:commonScripts)
  if(home){
   body=fill(body,'searchHint','Марка, модель, год, маркировка')
@@ -144,8 +146,10 @@ function page(path,title,desc,body,{search=false,product,article}={}){
  if(/{{\w+}}/.test(result))throw Error('Incomplete template '+path)
  save(home||path.endsWith('/')?path+'index.html':path,require('./presentation.cjs')(result,path,product?.item?.sku||product?.item?.id))
 }
-fs.mkdirSync('baza-znaniy',{recursive:true})
+fs.mkdirSync(knowledge.directory,{recursive:true})
+page(knowledge.directory,'База знаний','Статьи о выборе и проверке контрактных двигателей и коробок передач. Ответы на вопросы о комплектации, гарантии и доставке.',knowledge.indexPage(esc))
 for(const article of knowledge.articles)page(article.path,article.title,article.description,knowledge.articlePage(article,esc),{article})
+page('kontakty.html','Контакты','Телефон и мессенджеры Agregatka. Узнайте цену и наличие двигателя или КПП, уточните совместимость по VIN и условия доставки.',contacts.render(esc))
 page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',fill(read('scripts/delivery-template.html'),'calculator',calculator))
 const links=(a,brand,gear)=>a.map(([file,c])=>{
  const href=gear?gearStore.brandHref(brand,file):brandHref(brand,file)
@@ -198,8 +202,8 @@ view.renderProducts({products:gears.products,models:indexModels(gears.rows),opti
 view.renderProducts({products,models:indexModels(engineRows,new Set(searchData.dvsReviewRows)),options:Map.groupBy(engineRows,fileOf),fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse})
 require('./pages.cjs')({db,vehicleIndex,engineRows,gearRows:gears.rows,byUrl,page,box,esc,save,catalog})
 renderBrands(page,catalog)
-const urls=['',dir,'dostavka.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]
-urls.push(...knowledge.articles.map(a=>a.path))
+const urls=['',dir,'dostavka.html','kontakty.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]
+urls.push(knowledge.directory,...knowledge.articles.map(a=>a.path))
 urls.push(kppDir,...[...gears.brands.keys()].map(b=>kppDir+brandFile(b)),...gears.products.map(p=>kppDir+p.url))
 const pagesByPath=new Map([...products.map(p=>[dir+p.url,p]),...gears.products.map(p=>[kppDir+p.url,p])])
 save('sitemap.xml', require('./sitemap.cjs')({site,urls,pagesByPath,esc}))
@@ -214,7 +218,7 @@ console.log(rows.length,groups.size)
 for(const [retired,make] of [['audi-cjek.html','Audi'],['hyundai-hyundai-fcev.html','Hyundai'],['nissan-yd22ddt.html','Nissan']]){
  if(!byUrl.has(retired)&&!redirects.has(retired))redirects.set(retired,brandFile(make))
 }
-const rules=['/','/dvigateli/','/kpp/'].map(path=>path+'index.html '+path+' 301')
+const rules=['/','/dvigateli/','/kpp/','/'+knowledge.directory].map(path=>path+'index.html '+path+' 301')
 for(const [old,to] of redirects){
  const catalogLink=to.startsWith('marka-')
  const label=catalogLink?'Каталог двигателей':'Карточка двигателя'

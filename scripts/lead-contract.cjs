@@ -11,7 +11,7 @@ async function check(published=false){
  assert.match(endpoint,/^https:\/\/functions\.yandexcloud\.net\/[a-z0-9]+$/)
  assert.equal(contract.schema,3)
  for(const hash of [contract.archive,...Object.values(contract.files)])assert.match(hash,/^[a-f0-9]{64}$/)
- for(const page of ['index.html','dvigateli/index.html','kpp/index.html','dostavka.html']){
+ for(const page of ['index.html','dvigateli/index.html','kpp/index.html','dostavka.html','kontakty.html']){
   const forms=read(page).match(/<form[^>]*data-lead-form[\s\S]*?<\/form>/g)||[]
   assert.equal(forms.length,page==='index.html'?2:1,page)
   for(const form of forms){

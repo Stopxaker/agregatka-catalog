@@ -101,13 +101,14 @@
                     <a href="#diagnostics" class="hover:text-[#1D4ED8] transition">Проверка и гарантия</a>
                     <a href="dostavka.html" class="hover:text-[#1D4ED8] transition"><span>Калькулятор доставки</span><span class="short-shipping">Доставка</span></a>
                     <a href="#reviews" class="hover:text-[#1D4ED8] transition">Отзывы</a>
+                    <a href="kontakty.html" class="hover:text-[#1D4ED8] transition">Контакты</a>
                 </nav>
 
                 <!-- Contact & CTA -->
                 <div class="flex items-center gap-4">
                     <div class="store-phone text-right">
-                        <a href="tel:+79850461219" class="text-base font-bold text-[#142338] hover:text-[#1D4ED8] transition">+7 (985) 046-12-19</a>
-                        <div class="flex items-center justify-end gap-3 text-xs mt-1"><a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900">WhatsApp</a><a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900">Telegram</a><a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="text-[#1D4ED8] hover:text-[#142338]">MAX</a></div>
+                        <a href="tel:{{contact.phone}}" class="text-base font-bold text-[#142338] hover:text-[#1D4ED8] transition">{{contact.phoneLabel}}</a>
+                        <div class="flex items-center justify-end gap-3 text-xs mt-1"><a href="{{contact.whatsapp}}" target="_blank" rel="noopener" class="text-emerald-700 hover:text-emerald-900">WhatsApp</a><a href="{{contact.telegram}}" target="_blank" rel="noopener" class="text-sky-700 hover:text-sky-900">Telegram</a><a href="{{contact.max}}" target="_blank" rel="noopener" class="text-[#1D4ED8] hover:text-[#142338]">MAX</a></div>
                     </div>
                     <button type="button" data-vk-click-goal="vin_pick_click" onclick="openCallbackModal('Подбор по VIN')" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold text-sm px-5 py-2.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
                         Подбор по VIN
@@ -115,13 +116,13 @@
                 </div>
             </div>
             <div class="grid grid-cols-3 gap-2 pb-3 lg:hidden" aria-label="Связаться в мессенджере">
-                <a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#25D366] px-2 py-2 text-xs font-bold text-[#073B1E] shadow-sm transition hover:bg-[#20BD5A]">WhatsApp</a>
-                <a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg telegram-action px-2 py-2 text-xs font-bold text-white shadow-sm transition">Telegram</a>
-                <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#2563EB] px-2 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]">MAX</a>
+                <a href="{{contact.whatsapp}}" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#25D366] px-2 py-2 text-xs font-bold text-[#073B1E] shadow-sm transition hover:bg-[#20BD5A]">WhatsApp</a>
+                <a href="{{contact.telegram}}" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg telegram-action px-2 py-2 text-xs font-bold text-white shadow-sm transition">Telegram</a>
+                <a href="{{contact.max}}" target="_blank" rel="noopener" class="flex items-center justify-center rounded-lg bg-[#2563EB] px-2 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]">MAX</a>
             </div>
         </div>
         <div class="compact-contact">
-            <a href="tel:+79850461219">+7 (985) 046-12-19</a>
+            <a href="tel:{{contact.phone}}">{{contact.phoneLabel}}</a>
             <button type="button" onclick="openCallbackModal('Подбор по VIN')" data-vk-click-goal="vin_pick_click">Подбор по VIN</button>
         </div>
     </header>
@@ -219,7 +220,7 @@
                 <p data-form-success role="status" aria-atomic="true" class="lead-confirmation" hidden></p>
                 <button type="button" class="copy-request" data-copy-request hidden>Скопировать номер заявки</button>
                 <div data-review-request hidden>
-                    <p class="my-3 text-sm">Возможно, заявка уже принята. Для проверки назовите её номер по телефону <a class="underline" href="tel:+79850461219">+7 (985) 046-12-19</a>.</p>
+                    <p class="my-3 text-sm">Возможно, заявка уже принята. Для проверки назовите её номер по телефону <a class="underline" href="tel:{{contact.phone}}">{{contact.phoneLabel}}</a>.</p>
                     <button class="copy-request" type="button" data-new-request>Начать новую заявку</button>
                 </div>
                 <noscript><p class="lead-captcha__status">Для отправки заявки включите JavaScript в браузере или свяжитесь с нами по телефону.</p></noscript>
@@ -363,12 +364,13 @@
                     <a href="kpp/index.html#catalog" class="hover:text-[#142338] transition">Каталог КПП</a>
                     <a href="#diagnostics" class="hover:text-[#142338] transition">Условия гарантии</a>
                     <a href="dostavka.html" class="hover:text-[#142338] transition">Доставка и оплата</a>
+                    <a href="kontakty.html" class="hover:text-[#142338] transition">Контакты</a>
                 </nav>
                 <div class="grid w-full grid-cols-3 gap-2 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
-                    <a href="tel:+79850461219" class="col-span-3 text-[#1D4ED8] font-bold sm:col-span-1">+7 (985) 046-12-19</a>
-                    <a href="https://wa.me/79850461219" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-2 py-2 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-xs sm:text-sm text-[#073B1E] font-bold transition shadow-sm sm:px-4">WhatsApp</a>
-                    <a href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-2 py-2 rounded-xl bg-[#0875B9] hover:bg-[#08649E] text-xs sm:text-sm text-white font-bold transition shadow-sm sm:px-4">Telegram</a>
-                    <a href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-2 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm text-white font-bold transition shadow-sm sm:px-4">MAX</a>
+                    <a href="tel:{{contact.phone}}" class="col-span-3 text-[#1D4ED8] font-bold sm:col-span-1">{{contact.phoneLabel}}</a>
+                    <a href="{{contact.whatsapp}}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-2 py-2 rounded-xl bg-[#25D366] hover:bg-[#20BD5A] text-xs sm:text-sm text-[#073B1E] font-bold transition shadow-sm sm:px-4">WhatsApp</a>
+                    <a href="{{contact.telegram}}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-2 py-2 rounded-xl bg-[#0875B9] hover:bg-[#08649E] text-xs sm:text-sm text-white font-bold transition shadow-sm sm:px-4">Telegram</a>
+                    <a href="{{contact.max}}" target="_blank" rel="noopener" class="inline-flex items-center justify-center px-2 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-xs sm:text-sm text-white font-bold transition shadow-sm sm:px-4">MAX</a>
                 </div>
             </div>
         </div>
@@ -385,13 +387,13 @@
             <span>Связь</span>
         </button>
         <div id="contactDockItems" class="contact-dock__items" inert>
-            <a class="contact-dock__item" href="https://wa.me/79850461219" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp">
+            <a class="contact-dock__item" href="{{contact.whatsapp}}" target="_blank" rel="noopener" aria-label="Написать в WhatsApp" title="Написать в WhatsApp">
                 <img src="assets/icons/whatsapp.svg" alt="" width="28" height="28">
             </a>
-            <a class="contact-dock__item" href="https://t.me/AGREGATKA77" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Написать в Telegram">
+            <a class="contact-dock__item" href="{{contact.telegram}}" target="_blank" rel="noopener" aria-label="Написать в Telegram" title="Написать в Telegram">
                 <img src="assets/icons/telegram.svg" alt="" width="28" height="28">
             </a>
-            <a class="contact-dock__item" href="https://max.ru/u/f9LHodD0cOJEl6RnWPaShawSyHVWtSO88gAXvHh8uDx7Wh9wIU1kG_mqrGw" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX">
+            <a class="contact-dock__item" href="{{contact.max}}" target="_blank" rel="noopener" aria-label="Написать в MAX" title="Написать в MAX">
                 <img src="assets/icons/max.svg" alt="" width="28" height="28">
             </a>
             <button type="button" class="contact-dock__item contact-dock__item--callback" data-callback-subject="Запрос обратного звонка" aria-label="Заказать обратный звонок" title="Заказать обратный звонок" aria-haspopup="dialog" aria-controls="callbackModal">
@@ -447,7 +449,7 @@
                 <p data-form-success role="status" aria-atomic="true" class="lead-confirmation" hidden></p>
                 <button type="button" class="copy-request" data-copy-request hidden>Скопировать номер заявки</button>
                 <div data-review-request hidden>
-                    <p class="my-3 text-sm">Возможно, заявка уже принята. Для проверки назовите её номер по телефону <a class="underline" href="tel:+79850461219">+7 (985) 046-12-19</a>.</p>
+                    <p class="my-3 text-sm">Возможно, заявка уже принята. Для проверки назовите её номер по телефону <a class="underline" href="tel:{{contact.phone}}">{{contact.phoneLabel}}</a>.</p>
                     <button class="copy-request" type="button" data-new-request>Начать новую заявку</button>
                 </div>
                 <noscript><p class="lead-captcha__status">Для отправки заявки включите JavaScript в браузере или свяжитесь с нами по телефону.</p></noscript>

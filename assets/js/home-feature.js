@@ -1,4 +1,60 @@
 (() => {
+  const disclosure = document.querySelector('.home-vin')
+  if (disclosure) enableVinPreview(disclosure)
+
+  function enableVinPreview(details) {
+    const summary = details.querySelector('summary')
+    const body = details.querySelector('.home-vin-body')
+    const form = body.querySelector('form')
+    const canHover = matchMedia('(any-hover: hover)')
+    let preview = false
+    let timer
+
+    function close() {
+      clearTimeout(timer)
+      preview = false
+      details.open = false
+    }
+    function scheduleClose() {
+      clearTimeout(timer)
+      if (!preview) return
+      timer = setTimeout(() => {
+        if (!preview || details.matches(':hover') || body.contains(document.activeElement)) return
+        if (form.elements.vinInput.value || form.elements.vinPhone.value || form.elements.vinConsent.checked) return
+        close()
+      }, 180)
+    }
+    details.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse' || !canHover.matches) return
+      clearTimeout(timer)
+      if (details.open) return
+      timer = setTimeout(() => {
+        if (!summary.matches(':hover') || details.open) return
+        preview = true
+        details.open = true
+      }, 110)
+    })
+    details.addEventListener('pointerleave', event => {
+      if (event.pointerType === 'mouse') scheduleClose()
+    })
+    details.addEventListener('focusout', scheduleClose)
+    // Click pins a hover preview. Taps and keyboard activation toggle natively.
+    summary.addEventListener('click', event => {
+      clearTimeout(timer)
+      if (preview && event.pointerType === 'mouse') event.preventDefault()
+      preview = false
+    })
+    body.addEventListener('input', () => { preview = false })
+    document.addEventListener('keydown', event => {
+      if (event.key !== 'Escape' || event.defaultPrevented) return
+      clearTimeout(timer)
+      if (!details.open) return
+      if (details.contains(document.activeElement)) summary.focus({preventScroll:true})
+      else if (!preview) return
+      close()
+    })
+  }
+
   const panel = document.getElementById('homeVehicle')
   if (!panel) return
   const make = document.getElementById('homeMake')

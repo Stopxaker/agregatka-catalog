@@ -23,7 +23,7 @@ const catalog=new Map(require('./consolidate.cjs')(source).products.map(p=>['dvi
 require('../assets/js/kpp-data.js')
 for(const p of require('./catalog.json').products.filter(p=>p.type==='transmission'))catalog.set('kpp/'+p.url,p)
 const indexed=new Map([...window.dvsProducts.map(p=>['dvigateli/'+p.url,p]),...window.kppProducts.map(p=>['kpp/'+p.url,p])])
-const titles=new Set(),descriptions=new Set()
+const titles=new Set(),descriptions=new Set(),productTexts=new Set()
 const site='https://agregatka77.ru/'
 const merchantId=site+'#organization'
 function checkMerchant(path,html){
@@ -135,12 +135,13 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
  const list=schema(hub).find(x=>x['@type']==='CollectionPage')
  assert.equal(list.url,site+directory)
  assert.deepEqual(list.mainEntity.itemListElement.map(i=>i.url),articles.map(a=>site+a.path))
- for(const [question,answer,,target] of questions){
+ for(const [question,answer,...links] of questions){
   assert(!home.includes('<summary>'+esc(question)+'</summary>'))
-  assert(hub.includes('<summary>'+esc(question)+'</summary>')&&hub.includes('<p>'+esc(answer)+'</p>'),question)
-  if(target){
+  const block=hub.split('<summary>'+esc(question)+'</summary>')[1]?.split('</details>')[0]
+  assert(block?.includes('<p>'+esc(answer)+'</p>'),question)
+  for(const [label,target] of links){
    const u=new URL(target,site+directory)
-   assert(hub.includes('href="'+target+'"')&&urls.includes(u.origin+u.pathname),target)
+   assert(block.includes('href="'+esc(target)+'">'+esc(label))&&urls.includes(u.origin+u.pathname),target)
    if(u.hash)assert(read(u.pathname.slice(1)||'index.html').includes('id="'+u.hash.slice(1)+'"'),target)
   }
  }
@@ -164,6 +165,16 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 function checkProduct(path,url,html,product,trail){
  const item=catalog.get(path)
  assert(item && trail,path)
+ const hint=html.match(/<div class="fit-foot"><p>([^<]+)<\/p>/)?.[1]
+ const quote=html.match(/<section class="vin-box">.*?<p>([^<]+)<\/p>/)?.[1]
+ assert(hint?.includes('VIN или номер кузова')&&quote?.includes('город доставки')&&!quote.includes('VIN'),path)
+ if(item.fuel==='Электричество')assert(!hint.includes('навесное оборудование'),path)
+ if(item.description){
+  const text=item.description.trim().toLowerCase().replaceAll('ё','е').replace(/\s+/g,' ')
+  assert(!productTexts.has(text),'Повтор описания товара '+path)
+  productTexts.add(text)
+  assert(!text.includes('для подбора укажите год выпуска, vin или номер кузова.'),path)
+ }
  assert(!html.includes('<dt>Модели в предложении</dt>'),path)
  if(item.type==='engine'){
   const specs=html.match(/<h2>Характеристики и проверка<\/h2><dl>([\s\S]*?)<\/dl>/)?.[1]

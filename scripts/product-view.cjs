@@ -49,6 +49,14 @@ function specs(e, esc) {
   return `<section class="product-spec"><h2>Характеристики и проверка</h2><dl>${details}</dl></section>`
 }
 
+function fitHint(item) {
+  if (item.fuelCell) return 'Укажите VIN или номер кузова. Сверим исполнение и маркировку блока.'
+  const checks = item.type === 'transmission' ? 'маркировку КПП, двигатель и привод'
+    : item.fuel === 'Электричество' ? 'тип привода, крепления и разъёмы'
+    : 'крепления, разъёмы и навесное оборудование'
+  return 'Укажите VIN или номер кузова и год выпуска автомобиля. Сверим ' + checks + '.'
+}
+
 function fitPanel(item, listed, subject, esc) {
   // A stock record can have only the seller's model list and no reference rows.
   const rows = item.fitments.length ? item.fitments :
@@ -66,8 +74,8 @@ function fitPanel(item, listed, subject, esc) {
   return `<section class="fit-panel" aria-labelledby="fit-title">
     <h2 id="fit-title">Применяемость ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}</h2>
     <p class="fit-note">${gear
-      ? (item.hasOffer ? `Цена и наличие указаны для ${esc(item.offerDrive)} с ${item.offerEngine.includes(',') ? 'двигателями' : 'двигателем'} ${esc(item.offerEngine)}. ` : '') + 'В таблице приведены варианты семейства. Сверьте исполнение по VIN и маркировке КПП.'
-      : item.fuelCell ? 'Сверьте маркировку блока и исполнение автомобиля по VIN.'
+      ? (item.hasOffer ? `Цена и наличие указаны для ${esc(item.offerDrive)} с ${item.offerEngine.includes(',') ? 'двигателями' : 'двигателем'} ${esc(item.offerEngine)}. ` : '') + 'В таблице приведены варианты семейства. Выберите строку с вашим двигателем и приводом.'
+      : item.fuelCell ? 'В таблице указаны модели с этим блоком.'
       : item.hasOffer && item.showOfferForFitments && item.offerModels
       ? 'В таблице перечислены модели, на которые устанавливали ' + esc(item.code) + '. Цена и наличие относятся к двигателю в этой карточке. Совместимость зависит от года выпуска и типа привода.'
       : item.hasOffer && item.offerMake
@@ -76,7 +84,7 @@ function fitPanel(item, listed, subject, esc) {
       ? 'В таблице указаны модели с этой маркировкой двигателя. Комплектация может отличаться.'
       : 'Модели из описания товара. Точную модификацию уточним при подборе.'}</p>
     ${warning}${table}
-    <div class="fit-foot"><p>Сверим совместимость по VIN или номеру кузова.</p>
+    <div class="fit-foot"><p>${fitHint(item)}</p>
     <button type="button" data-item="${esc(subject)}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item, productSelection())">Проверить по VIN</button></div>
   </section>`
 }
@@ -199,7 +207,7 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
       ${layout(item, fit, esc, comparison)}
       ${pairs ? `<section class="product-related"><h2>Коробки передач для ${esc(item.code)}</h2><p class="fit-note">Выберите модель и проверьте привод и исполнение КПП в таблице применяемости.</p><div>${pairs}</div></section>` : ''}
       ${alternatives ? `<section class="product-related"><h2>Другие ${gear ? 'КПП' : 'двигатели'} для этих моделей</h2>${gear ? '<p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p>' : ''}<div>${alternatives}</div></section>` : ''}
-      <section class="vin-box"><div><h2>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите VIN или номер кузова и город доставки. ${gear ? 'Уточним комплектацию КПП, цену и стоимость доставки до вашего города.' : 'Уточним наличие, комплектацию и цену '+(item.fuelCell?'блока ':'двигателя ')+esc(subject)+'.'}</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}</div><button type="button" data-quote="${esc(subject)}" onclick="openCallbackModal(${gear ? "'Расчёт доставки КПП '+":''}this.dataset.quote)">Запросить расчёт</button></section>
+      <section class="vin-box"><div><h2>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}, рассчитаем стоимость отправки.</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}</div><button type="button" data-quote="${esc(subject)}" onclick="openCallbackModal(${gear ? "'Расчёт доставки КПП '+":''}this.dataset.quote)">Запросить расчёт</button></section>
     </main>`
     page(dir + item.url, title, info.description, body, { product: info })
   }

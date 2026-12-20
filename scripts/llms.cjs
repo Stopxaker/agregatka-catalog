@@ -1,5 +1,5 @@
 // Use the same public brand directories and canonical products as the sitemap.
-module.exports = ({ site, brandFile, pagesByPath, sections }) => {
+module.exports = ({ site, brandFile, pagesByPath, articles, sections }) => {
   const lines = [
     '# Agregatka',
     '',
@@ -20,6 +20,9 @@ module.exports = ({ site, brandFile, pagesByPath, sections }) => {
   link('Проверка агрегатов и гарантия', '#diagnostics')
   link('Доставка', 'dostavka.html')
   link('Карта сайта со всеми карточками ДВС и КПП', 'sitemap.xml')
+
+  lines.push('', '## База знаний', '')
+  for (const { title, path } of articles) link(title, path)
 
   for (const { title, dir, brands } of sections) {
     lines.push('', '## ' + title + ' по маркам', '')

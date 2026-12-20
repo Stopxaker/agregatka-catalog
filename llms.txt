@@ -14,6 +14,12 @@
 - [Доставка](https://agregatka77.ru/dostavka.html)
 - [Карта сайта со всеми карточками ДВС и КПП](https://agregatka77.ru/sitemap.xml)
 
+## База знаний
+
+- [Как проверить совместимость двигателя](https://agregatka77.ru/baza-znaniy/sovmestimost-dvigatelya.html)
+- [ДВС с навесным и без него. В чём разница?](https://agregatka77.ru/baza-znaniy/komplektaciya-dvs.html)
+- [Как выбрать коробку передач по маркировке и приводу](https://agregatka77.ru/baza-znaniy/podbor-kpp.html)
+
 ## Двигатели по маркам
 
 - [Alfa Romeo (56)](https://agregatka77.ru/dvigateli/marka-alfa-romeo.html)

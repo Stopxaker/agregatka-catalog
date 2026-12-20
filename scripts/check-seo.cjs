@@ -12,9 +12,9 @@ assert.equal(urls.length,new Set(urls).size)
  const expected=['','dvigateli/','kpp/','spravochnik/index.html','dostavka.html','#diagnostics','sitemap.xml'].map(p=>root+p)
  assert(read('index.html').includes('id="diagnostics"'))
  for(const [,url,tags] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)){
-  if(url.includes('/marka-')||tags.includes('<image:image>'))expected.push(url)
+  if(url.includes('/marka-')||url.includes('/baza-znaniy/')||tags.includes('<image:image>'))expected.push(url)
  }
- assert.deepEqual(links.sort(),expected.sort(),'llms.txt must list canonical brands and products with photos once')
+ assert.deepEqual(links.sort(),expected.sort(),'llms.txt must list articles, canonical brands and products with photos once')
 }
 global.window={}
 require('../assets/js/dvs-data.js')
@@ -83,6 +83,33 @@ assert(missing.includes('noindex,follow')&&!urls.some(u=>u.endsWith('/404.html')
 for(const href of ['/','/dvigateli/index.html#catalog','/kpp/index.html#catalog','/spravochnik/index.html'])
  assert(missing.includes('href="'+href+'"')&&fs.existsSync(href==='/'?'index.html':href.slice(1).split('#')[0]),href)
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+{
+ const {articles,questions}=require('./knowledge.cjs')
+ const home=read('index.html'),start=home.indexOf('id="knowledge"')
+ assert(!home.includes('Перед заказом двигателя'))
+ assert(home.includes('id="reviews"')&&start>home.indexOf('id="reviews"')&&start<home.indexOf('</main>'))
+ assert(home.includes('id="questions"'))
+ assert.equal(new Set(articles.map(a=>a.path)).size,articles.length)
+ for(const [question,answer,,target] of questions){
+  assert(home.includes('<summary>'+esc(question)+'</summary>')&&home.includes('<p>'+esc(answer)+'</p>'),question)
+  if(target?.startsWith('#'))assert(home.includes('id="'+target.slice(1)+'"'),target)
+ }
+ const cards=home.slice(start,home.indexOf('id="questions"'))
+ for(const a of articles){
+  const html=read(a.path)
+  assert(urls.includes(site+a.path)&&cards.split('href="'+a.path+'"').length===2,a.path)
+  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
+  const entry=graph.find(n=>n['@type']==='Article')
+  assert.equal(entry.headline,a.title)
+  assert.equal(entry.url,site+a.path)
+  assert.equal(entry.image,site+a.photo)
+  assert.equal(entry.publisher['@id'],merchantId)
+  const [example,anchor]=a.example[1].split('#')
+  assert(urls.includes(site+example)&&html.includes('href="../'+a.example[1]+'"'),example)
+  if(anchor)assert(read(example).includes('id="'+anchor+'"'),example)
+  assert(html.includes('href="../#knowledge"')&&html.includes('href="../#questions"'),a.path)
+ }
+}
 function checkProduct(path,url,html,product,trail){
  const item=catalog.get(path)
  assert(item && trail,path)

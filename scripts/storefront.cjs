@@ -5,8 +5,7 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  const noun=gear?'КПП':'двигателя'
 
  const cta=`<section class="vin-box"><div><h2>Не знаете маркировку ${noun}?</h2><p>Укажите VIN или номер кузова. Сверим модификацию, комплектацию и наличие, уточним цену и доставку.</p></div><button onclick="openCallbackModal('Подбор ${noun} по VIN')">Подобрать по VIN</button></section>`
- const faq=`<section class="buy-guide"><h2>Перед заказом двигателя</h2><details><summary>Как проверить совместимость?</summary>Сверьте модель и поколение, затем отправьте VIN или номер кузова. У моторов с одной маркировкой могут отличаться навесное оборудование, датчики и крепления.</details><details><summary>Что входит в стоимость?</summary>Комплектация зависит от конкретного двигателя. Спросите, входят ли впуск, выпуск, генератор и стартер. Стоимость доставки рассчитывается отдельно.</details><details><summary>Какой срок гарантии?</summary>Срок зависит от агрегата. Проверьте строку «Документы и гарантия» в карточке и согласуйте условия проверки, установки и возврата до оплаты.</details><details><summary>Что означает «Цена по запросу»?</summary>Для этой позиции цена не опубликована. Запросите расчёт по артикулу, чтобы получить актуальную стоимость и фотографии.</details>${cta}</section>`
- function decorate(html,path,title,productPage){
+ function decorate(html,path,title,productPage,article){
  const home=!path
  const item=productPage?.item
  const schema=[]
@@ -59,8 +58,15 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
    if(product.offers&&item.status==='Под заказ'&&item.preorderConfirmed===true)product.offers.availability='https://schema.org/PreOrder'
    schema.push(product)
  }
- html=html.replace('{{faq}}','')
- if(home)html=html.replace('</main>',faq+'</main>')
+ if(article){
+  schema.push({'@type':'Article',headline:title,description:article.description,url:site+path,
+   inLanguage:'ru-RU',image:site+article.photo,mainEntityOfPage:site+path,
+   author:seller(site),publisher:seller(site)})
+  schema.push({'@type':'BreadcrumbList',itemListElement:[['Главная',''],['База знаний','#knowledge'],[title,path]]
+   .map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
+  const {width,height}=require('./media.json')[article.photo]
+  html=html.replace('</head>',`<meta property="og:image" content="${site+article.photo}"><meta property="og:image:alt" content="${esc(article.alt)}"><meta property="og:image:width" content="${width}"><meta property="og:image:height" content="${height}"></head>`)
+ }
  if(path==='dostavka.html')schema.push({'@type':'BreadcrumbList',itemListElement:[['Главная',''],[title,path]].map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
  if(!html.includes('property="og:image"')){
   const section=gear?'kpp':path.startsWith(dir)?'dvs':'home'

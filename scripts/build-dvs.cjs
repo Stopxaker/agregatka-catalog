@@ -17,6 +17,7 @@ function fill(text, key, value) {
 layout.intro=fill(layout.intro,'searchForm',layout.searchForm)
 const calculator=read('scripts/calculator.html')
 layout.content=fill(layout.content,'calculator',calculator)
+const knowledge=require('./knowledge.cjs')
 const view=require('./product-view.cjs')
 const db=require('./catalog.json')
 const {products:items,redirects}=require('./consolidate.cjs')(db.products.filter(p=>p.type==='engine'))
@@ -121,7 +122,7 @@ function productSwitch(gear){
 }
 const {decorate,renderBrands,brandFile,brandHref}=require('./storefront.cjs')({brands:directory,groups,searchRows,fitments,byUrl,site,esc,dir})
 const gearStore=require('./storefront.cjs')({brands:gears.brands,groups:gears.groups,fitments:[],byUrl:gears.byUrl,site,esc,dir:kppDir,gear:true})
-function page(path,title,desc,body,{search=false,product}={}){
+function page(path,title,desc,body,{search=false,product,article}={}){
  const gear=path.startsWith(kppDir)
  const home=!path,delivery=path==="dostavka.html"
  const adjust=s=>home?s:delivery?s.replace(/href="#/g,'href="index.html#'):s.replace(/href="#/g,'href="../index.html#').replace(/(href|src)="(?=assets\/|dvigateli\/|kpp\/|[\w-]+\.html)/g,'$1="../')
@@ -129,17 +130,19 @@ function page(path,title,desc,body,{search=false,product}={}){
  const electric=product?.item?.fuel==='Электричество'||product?.item?.fuelCell
  const headerLayout=fill(fill(layout.header,'engineGroup',electric?'агрегаты':'ДВС'),'engineNav',
    electric?'Двигатели':'<span class="catalog-label">Каталог&nbsp;</span>ДВС')
- const head=layout.head+(home?layout.title:'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="${product?'product':'website'}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+headerLayout
+ const head=layout.head+(home?layout.title:'<title>'+esc(title)+' | Agregatka</title>')+`<meta name="description" content="${esc(desc)}"><link rel="canonical" href="${site+path}"><meta property="og:type" content="${product?'product':article?'article':'website'}"><meta property="og:locale" content="ru_RU"><meta property="og:site_name" content="Agregatka"><meta property="og:title" content="${ogTitle}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${site+path}">`+headerLayout
  const section=gear?kppDir:home||path.startsWith(dir)?dir:''
  if(section && head.split('<a href="'+section+'index.html#catalog"').length!==2)throw Error('Missing or repeated navigation link '+path)
  const header=section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
  const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+(home||delivery?deliveryScripts:commonScripts)
- if(home)body=fill(body,'searchHint','Марка, модель, год, маркировка')
+ if(home)body=fill(body,'searchHint','Марка, модель, год, маркировка')+knowledge.home(esc)
  if(home||path===dir||path===kppDir)body='<main>'+body+'</main>'
- const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product)
+ const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product,article)
  if(/{{\w+}}/.test(result))throw Error('Incomplete template '+path)
  save(home||path.endsWith('/')?path+'index.html':path,require('./presentation.cjs')(result,path,product?.item?.sku||product?.item?.id))
 }
+fs.mkdirSync('baza-znaniy',{recursive:true})
+for(const article of knowledge.articles)page(article.path,article.title,article.description,knowledge.articlePage(article,esc),{article})
 page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',fill(read('scripts/delivery-template.html'),'calculator',calculator))
 const links=(a,brand,gear)=>a.map(([file,c])=>{
  const href=gear?gearStore.brandHref(brand,file):brandHref(brand,file)
@@ -193,10 +196,11 @@ view.renderProducts({products,models:indexModels(engineRows,new Set(searchData.d
 require('./pages.cjs')({db,vehicleIndex,engineRows,gearRows:gears.rows,byUrl,page,box,esc,save,catalog})
 renderBrands(page,catalog)
 const urls=['',dir,'dostavka.html',...names.map(b=>dir+brandFile(b)),'spravochnik/index.html',...db.vehicles.map(b=>'spravochnik/'+b.file.replace('.json','.html')),...products.map(e=>dir+e.url)]
+urls.push(...knowledge.articles.map(a=>a.path))
 urls.push(kppDir,...[...gears.brands.keys()].map(b=>kppDir+brandFile(b)),...gears.products.map(p=>kppDir+p.url))
 const pagesByPath=new Map([...products.map(p=>[dir+p.url,p]),...gears.products.map(p=>[kppDir+p.url,p])])
 save('sitemap.xml', require('./sitemap.cjs')({site,urls,pagesByPath,esc}))
-save('llms.txt', require('./llms.cjs')({site,brandFile,pagesByPath,sections:[
+save('llms.txt', require('./llms.cjs')({site,brandFile,pagesByPath,articles:knowledge.articles,sections:[
  {title:'Двигатели',dir,brands:directory},
  {title:'Коробки передач',dir:kppDir,brands:gears.brands}
 ]}))

@@ -17,7 +17,7 @@ for(const e of window.dvsStock)assert(lookup(e.id).some(r=>r[4]===e.url))
 const start=performance.now()
 for(let i=0;i<50;i++)for(const q of ['n','ni','nis','niss','nissa','nissan'])lookup(q)
 console.log('300 lookups ms',Math.round(performance.now()-start),'index gzip bytes',z.gzipSync(read('assets/js/dvs-data.js')).length)
-const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','kpp','spravochnik'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
+const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','kpp','spravochnik','baza-znaniy'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
 const paths=new Set(),bad=new Set()
 const legacyPhotos=require('./legacy-photos.json')
 const searchAssets=['assets/js/dvs-data.js','assets/js/kpp-data.js','assets/js/dvs-search.js'].map(file=>
@@ -37,7 +37,10 @@ for(const file of files){
   assert(s.includes('Verification: '+verification[1]),file)
   continue
  }
- assert.equal((s.match(/rel="stylesheet"/g)||[]).length,1,file)
+ const knowledge=file==='index.html'||file.startsWith('baza-znaniy/')
+ assert.equal((s.match(/rel="stylesheet"/g)||[]).length,knowledge?2:1,file)
+ assert.equal(s.includes('assets/css/knowledge.min.css?v='),knowledge,file)
+ assert(s.includes('assets/css/site.min.css?v='),file)
  assert(!/fonts\.googleapis|cdn\.tailwindcss|search-index\.js|engine-catalog\.js|catalog-search\.js|<style>/.test(s),file)
  assert(s.includes('inter-cyrillic-wght-normal.woff2'),file)
  for(const [,attribute,raw] of s.matchAll(/\b(href|src|srcset)="([^"]+)"/g)){

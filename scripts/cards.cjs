@@ -20,7 +20,9 @@ function build(esc,items){
  const byUrl=new Map(products.map(e=>[e.url,e]))
  function picture(e,p){
  const a=e.gallery[0],root=p&&!p.startsWith('../')?'':'../'
- return '<picture>'+(a.avif?'<source type="image/avif" srcset="'+root+a.avif+'">':'')+'<img width="'+a.width+'" height="'+a.height+'" src="'+root+a.webp+'" alt="'+esc(a.alt)+'" loading="lazy" class="h-52 w-full object-contain object-center sm:h-60"></picture>'
+ // The gallery only generates small selectors for products with multiple frames.
+ const hint=e.gallery.length>1?' data-thumb':''
+ return '<picture>'+(a.avif?'<source type="image/avif" srcset="'+root+a.avif+'">':'')+'<img width="'+a.width+'" height="'+a.height+'" src="'+root+a.webp+'" alt="'+esc(a.alt)+'"'+hint+' loading="lazy" class="h-52 w-full object-contain object-center sm:h-60"></picture>'
  }
  function card(e,p=''){
  const href=e?p+e.url:'#',status=e?.status||'Уточнить наличие'

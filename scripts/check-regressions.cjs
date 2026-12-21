@@ -11,9 +11,18 @@ const create=require('../assets/js/dvs-search.js')
  const ready={status:'В наличии',price:100,photo:true}
  const cases=[{...ready,status:'В пути'},{...ready,price:null},{...ready,photo:false},
   {...ready,reference:true},{...ready,price:0},{...ready,price:250},ready]
- const order=mode=>create.prioritizeOffers(cases,mode,item=>item.photo).map(item=>cases.indexOf(item))
+ const order=mode=>{
+  const {offers,others}=create.prioritizeOffers(cases,mode,item=>item.photo)
+  assert.deepEqual(offers,[cases[5],ready])
+  return offers.concat(others).map(item=>cases.indexOf(item))
+ }
  assert.deepEqual(order(''),[5,6,0,1,2,3,4])
  assert.deepEqual(order('available'),[5,6,1,2,4,0,3])
+ const chassis={...ready,code:'1KR-FE'}
+ const pair=[{...ready,code:'276DT Euro 4',id:'first'},{...ready,code:'276DT Euro 4',id:'second'}]
+ const hints=create.prioritizeOffers([chassis,...cases.slice(0,5),...pair],'',item=>item.photo,'276')
+ assert.deepEqual(hints.offers,[...pair,chassis])
+ assert.deepEqual(hints.others,cases.slice(0,5))
 }
 // The comparison uses full model lists, even when only the first two are expanded.
 const same=(key,...values)=>create.sameSpec(key,values.map(value=>({[key]:value})))

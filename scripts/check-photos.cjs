@@ -110,6 +110,8 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
       for (const catalog of gear ? gearTemplates : templates) {
         const card = catalog.split('id="item-'+p.id+'">')[1]?.split('</template>')[0]
         assert(card?.includes(cover+'" alt="'+alt+'"'),page)
+        const preview = card.includes(' data-thumb ')?cover.replace(/^assets\//,'assets/thumbs/'):undefined
+        assert.equal(preview, thumbs[0], page)
       }
     }
   }

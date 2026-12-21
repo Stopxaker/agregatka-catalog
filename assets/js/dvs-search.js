@@ -358,7 +358,7 @@ function prioritizeOffers(items,mode,hasPhoto,query=''){
   }else if(ready&&mode==='available')available.push(item)
   else rest.push(item)
  }
- return direct.concat(complete,available,rest)
+ return {offers:direct.concat(complete),others:available.concat(rest)}
 }
 if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName,mazdaFamily,mazdaQuery,pickerOrder,engineSpec,sharedModels,sameSpec,prioritizeOffers})
 else {
@@ -655,18 +655,36 @@ function appendCard(grid,card,r){
 function cardContent(template){
  return document.importNode(template.content,true)
 }
+// Share the exact product and fitment destination between tiles and suggestions.
+function productHref(href,r){
+ const context=r.context
+ if(!context?.selection||!(context.generation||r.familySelection))return href
+ const url=new URL(href,location.href)
+ url.searchParams.set('fit',context.selection)
+ if(r.reviewSelection)url.hash='fit-title'
+ if(r.kind&&context.variant)url.searchParams.set('version',context.variant)
+ return url.href
+}
+function offerHint(item){
+ const card=$('item-'+item.id).content
+ const image=card.querySelector('.motor-photo img')
+ const src=image.getAttribute('src')
+ const summary=card.querySelector('[data-summary]')?.dataset.summary
+ const make=summary?JSON.parse(summary)[0]:card.querySelector('.make').textContent
+ return {
+  href:productHref(card.querySelector('h3 a').getAttribute('href'),item),
+  photo:image.hasAttribute('data-thumb')?src.replace('assets/','assets/thumbs/'):src,
+  title:item.kind?item.code+' '+card.querySelector('.gear-drive').textContent:item.code,
+  make:item.kind?make+' · '+item.kind:make,
+  mileage:item.mileage,price:card.querySelector('strong').textContent,status:item.status
+ }
+}
 function bindRequest(card,r,subject){
  const button=card.querySelector('button')
  const context=r.context||{}
  button.onclick=()=>openCallbackModal(subject,context,'catalog')
- if(!context.selection)return
- // Carry only a catalog selection, never the visitor's raw query.
- if(context.generation||r.familySelection)for(const link of card.querySelectorAll?.('a[href]')||[]){
-  const url=new URL(link.href,location.href)
-  url.searchParams.set('fit',context.selection)
-  if(r.reviewSelection)url.hash='fit-title'
-  if(r.kind&&context.variant)url.searchParams.set('version',context.variant)
-  link.href=url.href
+ if(context.selection)for(const link of card.querySelectorAll?.('a[href]')||[]){
+  link.href=productHref(link.href,r)
  }
 }
 function renderCards(grid,index,cards=list.slice(index*pageSize,(index+1)*pageSize)){
@@ -858,6 +876,7 @@ function search(historyMode='replace',start=0){
  page=0
  const matched=rawMatches(q.value,brand.value,model.value)
  list=groupCards(matched)
+ let vehicleHints=[]
  updateMakeList()
  if(vehicle){
   const restricted=!!(kind?.value||drive?.value||engine?.value)
@@ -868,13 +887,29 @@ function search(historyMode='replace',start=0){
   // With a make selected the picker already offers the model shortcuts.
   // Keep the generation panel for a single result and suggestions for free search.
   displayVehicles(state.make&&cars.length>1?[]:cars,state)
-  window.vehicleHints=cars.slice(0,2).map(c=>c.name)
+  vehicleHints=cars.slice(0,2).map(c=>c.name)
  }
  updateHeading()
  const mode=sort.value
+ const ranked=prioritizeOffers(list,mode,item=>$('item-'+item.id)?.content.querySelector('.motor-photo img'),q.value)
+ // Build only the visible hints, from this search's filtered variants.
+ window.catalogHints=limit=>{
+  const top=ranked.offers.slice(0,limit)
+  const slots=limit-top.length
+  const labels=new Set(vehicleHints.slice(0,slots))
+  const shown=new Set(top.map(item=>item.url)),checked=new Set()
+  for(const [b,m,c,,file] of matched){
+   if(labels.size>=slots)break
+   if(shown.has(file.split('#')[0]))continue
+   const label=b+' '+m+' '+c
+   if(checked.has(label))continue
+   checked.add(label)
+   if(rawMatches(label,brand.value,model.value).length)labels.add(label)
+  }
+  return {offers:top.map(offerHint),labels}
+ }
  if(!mode||mode==='available'){
-  // Only a real cover in the rendered variant counts, never a placeholder.
-  list=prioritizeOffers(list,mode,item=>$('item-'+item.id)?.content.querySelector('.motor-photo img'),q.value)
+  list=ranked.offers.concat(ranked.others)
  }else{
   const value=e=>mode==='mileage'?Number(e.mileage?.replace(/\D/g,'')||0):e.price
   list.sort((a,b)=>{

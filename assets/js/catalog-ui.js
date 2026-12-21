@@ -25,7 +25,7 @@
  if(!a)return
  if(a.matches('[data-quote]'))metric('quote_click')
  if(a.matches('a[href$="dostavka.html"]'))metric('delivery_click')
- if(a.matches('#dvsGrid a,.product-gallery a'))metric('catalog_open',{...window.contactStats?.(),kind:a.closest('.product-gallery')?'photo':a.hash==='#fit-title'?'fitment':'detail'})
+ if(a.matches('#dvsGrid a,.product-gallery a,.suggest-offer'))metric('catalog_open',{...window.contactStats?.(),kind:a.closest('.product-gallery')?'photo':a.hash==='#fit-title'?'fitment':'detail'})
  if(a.matches('a[href^="tel:"]'))metric('contact_phone',window.contactStats?.())
  if(a.matches('a[href^="https://wa.me"],a[href^="https://t.me"],a[href^="https://max.ru"]'))metric('contact_chat',{channel:a.hostname,...window.contactStats?.()})
  if(a.matches('#dvsGrid .motor-actions button[data-item]'))metric('catalog_order',window.contactStats?.())
@@ -74,7 +74,32 @@
  }
  window.onCatalogResult=log
  if(window.lastCatalogResult)log(window.lastCatalogResult)
- for(const field of [$('heroSearchInput'),$('filterSearch')].filter(Boolean)){
+ function productOption(offer){
+ const link=document.createElement('a')
+ link.href=offer.href;link.tabIndex=-1;link.className='suggest-offer'
+ const image=document.createElement('img')
+ image.alt='';image.width=image.height=56;image.src=offer.photo
+ const body=document.createElement('span')
+ link.append(image,body)
+ function line(left,right){
+  const row=document.createElement('span')
+  const text=document.createElement('b')
+  text.textContent=left
+  row.append(text)
+  if(right){
+   const detail=document.createElement('span')
+   detail.textContent=right
+   row.append(detail)
+  }
+  body.append(row)
+ }
+ line(offer.title,offer.mileage)
+ const make=document.createElement('small')
+ make.textContent=offer.make;body.append(make)
+ line(offer.price,offer.status)
+ return link
+ }
+ for(const field of [$('heroSearchInput'),$('filterSearch')].filter(el=>el&&el.type!=='hidden')){
  const box=document.createElement('div')
  box.className='search-suggest';box.hidden=true;box.id=field.id+'-hints'
  box.setAttribute('role','listbox');box.setAttribute('aria-label','Варианты поиска')
@@ -84,41 +109,51 @@
  let active=-1
  function close(){box.hidden=true;field.setAttribute('aria-expanded','false');field.removeAttribute('aria-activedescendant');active=-1}
  close()
- function pick(v){
+ function selected(){
  source=field.id==='heroSearchInput'?'hero_hint':'filter_hint'
- close();field.value=v
+ close()
+ metric('catalog_suggestion',{source})
+ }
+ function pick(v){
+ selected()
+ field.value=v
  if(field.id==='heroSearchInput')window.jumpToCatalogSearch()
  else {field.oninput();window.showCatalogResults()}
- metric('catalog_suggestion',{source})
  }
  function position(){
  if(box.hidden)return
- const r=field.getBoundingClientRect()
- box.style.left=r.left+'px';box.style.top=(r.bottom+5)+'px'
- box.style.width=Math.min(Math.max(r.width,275),innerWidth-r.left-12)+'px'
- box.style.maxHeight=Math.min(300,innerHeight-r.bottom-10)+'px'
+ const r=(field.form||field).getBoundingClientRect()
+ const viewport=window.visualViewport
+ const top=viewport?.offsetTop||0,bottom=top+(viewport?.height||innerHeight)
+ const below=bottom-r.bottom-10,above=r.top-top-10
+ const up=below<160&&above>below
+ box.style.left=r.left+'px'
+ box.style.width=Math.min(field.form?r.width:Math.max(r.width,320),innerWidth-r.left-12)+'px'
+ box.style.maxHeight=Math.max(0,Math.min(320,up?above:below))+'px'
+ box.style.top=(up?r.top-5-box.offsetHeight:r.bottom+5)+'px'
+ }
+ function append(el){
+ el.id=box.id+box.childElementCount
+ el.setAttribute('role','option')
+ el.onmousedown=e=>e.preventDefault()
+ box.append(el)
  }
  field.addEventListener('input',()=>{
  close();box.replaceChildren()
  const val=field.value.trim().split(/\s+/).map(key).join('')
- if(val.length<2)return
- const pool=window.lookupDvs(field.value,$('filterBrand').value,$('filterModel').value)
- const options=new Set(window.vehicleHints),checked=new Set()
- for(const [b,m,c] of pool){
- const label=b+' '+m+' '+c
- if(checked.has(label))continue
- checked.add(label)
- if(!window.lookupDvs(label,$('filterBrand').value,$('filterModel').value).length)continue
- options.add(label)
- if(options.size===6)break
+ if(val.length<2||window.privateTerm?.(field.value))return
+ const {offers,labels}=window.catalogHints(6)
+ for(const offer of offers){
+ const el=productOption(offer)
+ el.onclick=selected
+ append(el)
  }
- for(const label of options){
+ for(const label of labels){
  const el=document.createElement('div')
- el.textContent=label;el.id=box.id+box.childElementCount;el.setAttribute('role','option')
- el.onmousedown=e=>e.preventDefault();el.onclick=()=>pick(label)
- box.append(el)
+ el.textContent=label;el.onclick=()=>pick(label)
+ append(el)
  }
- if(options.size){box.hidden=false;position();field.setAttribute('aria-expanded','true')}
+ if(box.childElementCount){box.hidden=false;box.scrollTop=0;position();field.setAttribute('aria-expanded','true')}
  })
  field.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==field)close()},150))
  field.addEventListener('keydown',e=>{
@@ -133,7 +168,7 @@
  if(box.hidden)return
  const nodes=[...box.children]
  if(e.key==='Escape'){e.preventDefault();close();return}
- if(e.key==='Enter'&&active>=0){e.stopImmediatePropagation();e.preventDefault();pick(nodes[active].textContent);return}
+ if(e.key==='Enter'&&active>=0){e.stopImmediatePropagation();e.preventDefault();nodes[active].click();return}
  if(e.key==='Enter'){close();return}
  if(!['ArrowDown','ArrowUp'].includes(e.key))return
  e.preventDefault()
@@ -142,5 +177,7 @@
  field.setAttribute('aria-activedescendant',nodes[active].id);nodes[active].scrollIntoView({block:'nearest'})
  },true)
  window.addEventListener('resize',position);window.addEventListener('scroll',position,{passive:true})
+ window.visualViewport?.addEventListener('resize',position)
+ window.visualViewport?.addEventListener('scroll',position)
  }
 })()

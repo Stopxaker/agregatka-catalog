@@ -37,6 +37,9 @@ for(const [dir,label,products,selected] of [['dvigateli','ДВС',window.dvsProd
  assert.deepEqual(options.filter(x=>x[2]).map(x=>x[1]),[selected])
  const expected=Map.groupBy(dir==='kpp'?gears.kppRows:rows,r=>r[0]==='VW'?'Volkswagen':r[0])
  assert.equal(links(html).length,1+expected.size)
+ const rendered=[...nav(html).matchAll(/<a [^>]+>([^<]+)<\/a>/g)].slice(1).map(m=>m[1])
+ assert.deepEqual(rendered,require('../assets/js/dvs-search.js').pickerOrder([...expected.keys()]),dir+' initial picker order')
+ assert(html.includes('id="compareDiff" type="button" aria-pressed="false" aria-controls="compareTable"'),dir)
  // The expanded directory is already in the HTML, including links for shared products.
  const directory=html.split('id="brands">')[1].split('</section>')[0]
  assert.equal(directory.includes('<div class="brand-directory" data-hover>'),dir==='dvigateli',dir)

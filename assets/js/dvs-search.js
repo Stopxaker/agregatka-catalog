@@ -317,7 +317,23 @@ function engineTitle(item,code=item.code){
  if(item.fuelCell||item.fuel==='Электричество')return productTitle(item.displayName||'Электродвигатель '+code)
  return 'ДВС '+code
 }
-if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName,mazdaFamily,mazdaQuery})
+// Render the same links in the initial HTML and after the picker is bound.
+function pickerOrder(names){
+ const popular=['Nissan','Toyota','Ford','Opel','Kia','BMW'].filter(v=>names.includes(v))
+ return [...popular,...names.filter(v=>!popular.includes(v)).sort((a,b)=>labelMake(a).localeCompare(labelMake(b),'en'))]
+}
+function sameSpec(key,items){
+ if(['photo','price','sku'].includes(key))return false
+ const normalize=value=>String(value??'').trim().replace(/\s+/g,' ')
+ const values=items.map(item=>{
+  const value=item[key]
+  if(key==='models')return JSON.stringify(value.map(normalize).sort())
+  if(key==='drive'&&value)return JSON.stringify(value.split(',').map(normalize).sort())
+  return normalize(value)||'По запросу'
+ })
+ return values.every(value=>value===values[0])
+}
+if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName,mazdaFamily,mazdaQuery,pickerOrder,sameSpec})
 else {
 const $=id=>document.getElementById(id),q=$('filterSearch'),hero=$('heroSearchInput')||q,brand=$('filterBrand'),model=$('filterModel')
 const kind=$('gearType'),engine=$('gearEngine'),drive=$('gearDrive')
@@ -518,8 +534,7 @@ function renderChoices(make,name,gear,names,catalog){
   $('modelHeading').className=make?'hidden sm:flex':'hidden'
   document.querySelector('.make-picker').setAttribute('aria-label',heading)
   // Keep the most popular makes first and the dropdown alphabetical.
-  const quickMakes=['Nissan','Toyota','Ford','Opel','Kia','BMW'].filter(v=>names.includes(v))
-  const values=make?quickModels(make,gear):[...quickMakes,...names.filter(v=>!quickMakes.includes(v))]
+  const values=make?quickModels(make,gear):pickerOrder(names)
   choices.clear()
   for(const value of ['',...values]){
    const a=make
@@ -1011,6 +1026,13 @@ function setupComparison(){
  wrap.append(carousel,document.importNode(tools.content,true))
  const bar=wrap.querySelector('.compare-bar'),dialog=$('compareDialog'),open=$('compareOpen'),clear=$('compareClear')
  const table=dialog.querySelector('table'),scroller=dialog.querySelector('.compare-scroll')
+ const differences=$('compareDiff')
+ function showDifferences(active){
+  differences.setAttribute('aria-pressed',String(active))
+  for(const row of table.querySelectorAll('.compare-same'))row.hidden=active
+  scroller.scrollTop=0
+ }
+ differences.onclick=()=>showDifferences(differences.getAttribute('aria-pressed')!=='true')
  const buckets={engine:new Map(),gear:new Map()}
  const extras={}
  const bucket=()=>buckets[productKind.value]
@@ -1107,11 +1129,12 @@ function setupComparison(){
    ['Наличие','status'],['Склад','warehouse'],['Гарантия','warranty'],
    ['Страна вывоза','origin'],['Компрессия','compression'],['Артикул','sku']
   ]
-  if([...selected.values()].some(p=>p.photo))rows.unshift(['Фото','photo'])
+  const items=[...selected.values()]
+  if(items.some(p=>p.photo))rows.unshift(['Фото','photo'])
   for(const [name,key] of rows){
-   if(key==='compression'&&![...selected.values()].some(p=>p[key]))continue
+   if(key==='compression'&&!items.some(p=>p[key]))continue
    const tr=element(body,'tr')
-   tr.className='compare-'+key
+   tr.className='compare-'+key+(sameSpec(key,items)?' compare-same':'')
    element(tr,'th',name).scope='row'
    for(const p of selected.values()){
     const td=element(tr,'td')
@@ -1129,7 +1152,7 @@ function setupComparison(){
     }else td.textContent=p[key]&&key!=='models'?p[key]:unknown
    }
   }
-  scroller.scrollTop=0
+  showDifferences(dialog.open&&differences.getAttribute('aria-pressed')==='true')
  }
  clear.onclick=()=>{
   bucket().clear()
@@ -1141,7 +1164,7 @@ function setupComparison(){
   render()
   dialog.showModal()
  }
- dialog.querySelector('.compare-top button').onclick=()=>dialog.close()
+ dialog.querySelector('.compare-close').onclick=()=>dialog.close()
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
  return {pick,refresh}
 }

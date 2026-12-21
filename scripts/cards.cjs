@@ -97,10 +97,14 @@ function build(esc,items){
    <button id="compareClear" type="button" aria-label="Очистить сравнение">Очистить</button>
   </div>
   <dialog id="compareDialog" aria-labelledby="compareTitle" aria-describedby="compareNote">
-   <div class="compare-top"><h2 id="compareTitle"></h2><button type="button" autofocus aria-label="Закрыть сравнение">×</button></div>
+   <div class="compare-top">
+    <h2 id="compareTitle"></h2>
+    <button id="compareDiff" type="button" aria-pressed="false" aria-controls="compareTable">Только различия</button>
+    <button class="compare-close" type="button" autofocus aria-label="Закрыть сравнение">×</button>
+   </div>
    <div class="compare-scroll" role="region" aria-label="Характеристики товаров" tabindex="0">
     <p id="compareNote">Совместимость с автомобилем проверьте отдельно по VIN или номеру кузова.</p>
-    <table aria-labelledby="compareTitle"></table>
+    <table id="compareTable" aria-labelledby="compareTitle"></table>
    </div>
   </dialog>
  </template>`

@@ -70,7 +70,7 @@ layout.header=fill(layout.header,'sensitive',privacy.toString().replaceAll('\r\n
 const numbers=[...new Set([...products,...gears.products].flatMap(p=>[p.id,p.sku]).filter(Boolean).map(n=>n.toUpperCase()))]
 layout.header=fill(layout.header,'publicNumbers',JSON.stringify(numbers.filter(n=>privacy(n)||privacy('Арт. '+n))).replaceAll('<','\\u003c'))
 const engineRows=searchRows.concat(fitments)
-const {indexModels}=require('../assets/js/dvs-search.js')
+const {indexModels,pickerOrder}=require('../assets/js/dvs-search.js')
 const fileOf=r=>r[4].split('#')[0]
 function scope(rows,make){return make?new Set(rows.filter(r=>r[0]===make).map(fileOf)):null}
 save('assets/js/kpp-data.js','window.kppProducts='+JSON.stringify(gears.index)+';window.kppRows='+JSON.stringify(gears.rows)+';')
@@ -115,7 +115,7 @@ const names=[...directory.keys()].sort((a,b)=>a.localeCompare(b,'en'))
 function makeNav(prefix,current,names){
  const item=(b,label,href)=>'<a href="'+prefix+href+'"'+(current===b?' aria-current="page"':'')+'>'+esc(label)+'</a>'
  const label=b=>b==='VW'?'Volkswagen':b
- const ordered=[...names].sort((a,b)=>label(a).localeCompare(label(b),'en'))
+ const ordered=pickerOrder(names)
  return `<nav class="make-picker" aria-label="Марки автомобилей">
  <div class="make-tools"><span id="makeHeading">Марки<span> автомобилей</span></span>
  <a id="backToMakes" href="${prefix}index.html#catalog" class="text-blue-700 font-semibold hover:underline py-2" hidden>← Все марки</a>

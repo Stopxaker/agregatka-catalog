@@ -6,6 +6,19 @@ global.window={}
 require('../assets/js/dvs-data.js')
 require('../assets/js/kpp-data.js')
 const create=require('../assets/js/dvs-search.js')
+// The comparison uses full model lists, even when only the first two are expanded.
+const same=(key,...values)=>create.sameSpec(key,values.map(value=>({[key]:value})))
+assert(same('models',['A','B','C'],['C','B','A']))
+assert(!same('models',['A','B','C'],['A','B','D']))
+assert(same('drive','AWD, FWD','FWD, AWD'))
+assert(same('mileage','59 000 км','59\u00a0000 км'))
+assert(!same('mileage','59 000 км','59 000 км',undefined))
+assert(same('warehouse',undefined,''))
+assert(!same('origin','Япония','Япония','Корея'))
+for(const key of ['price','photo','sku'])assert(!same(key,'x','x'))
+const bundledCss=read('assets/css/site.min.css')
+assert(bundledCss.includes('#dvsGrid:empty{min-height:'),'Reserve space before loading the catalog')
+assert(bundledCss.includes('#compareDialog tr[hidden]{display:none}'),'Hidden rows must stay hidden on mobile')
 let n=0
 for(const [folder,items,rows] of [['dvigateli',window.dvsProducts,window.dvsRows.concat(window.dvsFitments)],['kpp',window.kppProducts,window.kppRows]]){
  const find=create(rows)

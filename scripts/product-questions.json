@@ -583,7 +583,6 @@
   "DVS-BMW-N20B20A": {
     "code": "N20B20A",
     "group": "BMW N20 2,0 Turbo",
-    "inspectionLabel": "Проверка цилиндров и цепей",
     "rows": [
       [
         "На N20B20A заменили цепь ГРМ. Что ещё проверить по документам?",
@@ -852,7 +851,6 @@
   "DVS-FORD-QQDB": {
     "code": "QQDB",
     "group": "Ford Duratec HE 1,8",
-    "inspectionLabel": "Проверка ГБЦ и цилиндров",
     "rows": [
       [
         "Почему у Focus II 1.8 с QQDB плавают обороты на холостом ходу?",
@@ -1028,7 +1026,6 @@
   "DVS-HYUNDAI-D4HB": {
     "code": "D4HB",
     "group": "Hyundai и Kia R 2,2 CRDi",
-    "inspectionLabel": "Проверка валов, насоса и турбины",
     "rows": [
       [
         "Что уточнить, если на D4HB меняли топливный насос высокого давления?",
@@ -1360,7 +1357,6 @@
   "DVS-LAND-ROVER-276DT-EURO-4": {
     "code": "276DT Euro 4",
     "group": "Ford Lion · 2,7 TDV6, Euro 4",
-    "inspectionLabel": "Проверка коленвала и турбины",
     "rows": [
       [
         "Как проверить коленвал и вкладыши 276DT до покупки?",
@@ -2203,7 +2199,6 @@
   "DVS-OPEL-Z18XER": {
     "code": "Z18XER",
     "group": "GM Family 1 · 1,8 ECOTEC, поколение III",
-    "inspectionLabel": "Проверка цилиндров и резьбы",
     "rows": [
       [
         "Почему Z18XER гремит в первые секунды после запуска?",
@@ -2564,7 +2559,6 @@
   "DVS-TOYOTA-2AZ-FE": {
     "code": "2AZ-FE",
     "group": "Toyota AZ 2,4",
-    "inspectionLabel": "Проверка цилиндров и резьбы",
     "rows": [
       [
         "Почему для 2AZ-FE важно знать год выпуска двигателя?",
@@ -2994,7 +2988,6 @@
   "DVS-VW-CAWA": {
     "code": "CAWA",
     "group": "Volkswagen EA888 I · 2,0 TSI",
-    "inspectionLabel": "Поршневая группа",
     "rows": [
       [
         "Как проверить историю замены цепи на Tiguan 2.0 TSI с CAWA?",

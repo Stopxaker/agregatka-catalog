@@ -47,7 +47,7 @@ function specifications(e) {
     'Пробег': e.mileage,
     'Страна вывоза': e.origin, 'Склад': e.warehouse || (e.hasOffer ? 'Уточните склад перед заказом' : ''),
     'Компрессия': electric ? '' : e.compression?.length ? e.compression.join(' / ') + ' бар' : e.hasOffer ? 'Уточняется' : '',
-    [require('./product-questions.json')[e.sku]?.inspectionLabel || 'Эндоскопия']: electric ? '' : e.endoscopy,
+    'Эндоскопия': electric ? '' : e.endoscopy,
     'Проверка ГБЦ': electric ? '' : e.headTest,
     'Комплектация': electric ? '' : e.completeness?.trim() || 'ДВС с навесным оборудованием / ДВС без навесного оборудования',
     'Документы и гарантия': warrantyText(e)

@@ -261,12 +261,16 @@ function checkProduct(path,url,html,product,trail){
    assert.equal(faq.code,item.code,path)
    assert(faq.sources.length>=2 && faq.sources.every(s=>new URL(s.url).protocol==='https:' && s.name && s.note),path)
    assert(faq.group && questions.includes(esc(faq.group)),path)
-   assert.equal(faq.rows.length,item.type==='engine'?4:5,path)
+   // Engines can include two extra technical questions before the four standard ones.
+   if(item.type==='engine')assert([4,6].includes(faq.rows.length),path)
+   else assert.equal(faq.rows.length,5,path)
    for(const [q,a] of faq.rows)assert(summaries.includes(esc(q)) && questions.includes('<p>'+esc(a)+'</p>'),path+' '+q)
    if(faq.related){
     assert(urls.includes(site+'dvigateli/'+faq.related.url) && questions.includes('href="'+faq.related.url+'"'),path)
    }
-   if(item.type==='transmission'||item.compression?.length>1) assert.equal(summaries.length,5,path)
+   const hasReadings=item.type==='engine'&&item.fuel!=='Электричество'&&!item.fuelCell&&item.compression?.length>1
+   assert.equal(summaries.length,faq.rows.length+Number(Boolean(hasReadings)),path)
+   assert.deepEqual(summaries.slice(0,faq.rows.length),faq.rows.map(([q])=>esc(q)),path)
   }
   if(item.headTest){
    assert(html.includes('<dt>Проверка ГБЦ</dt><dd>'+esc(item.headTest)+'</dd>'),path)

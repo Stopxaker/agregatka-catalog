@@ -32,12 +32,15 @@ jobs:
             export PREVIOUS_SITEMAP="$RUNNER_TEMP/previous.xml"
           fi
           node scripts/release.cjs --site-only
+      - name: Check page loading in mobile and desktop Chrome
+        run: npm run check:load -- "$RUNNER_TEMP/release"
       - uses: actions/upload-artifact@v4
         with:
           name: catalog-${{ github.sha }}
           path: |
             ${{ runner.temp }}/release/public
             ${{ runner.temp }}/release/manifest.json
+            ${{ runner.temp }}/release/performance.json
           if-no-files-found: error
 
       - name: Verify the deployed lead handler before publishing

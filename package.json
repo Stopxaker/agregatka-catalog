@@ -6,10 +6,14 @@
     "tailwindcss": "^3.4.17",
     "web-vitals": "5.3.0"
   },
+  "devDependencies": {
+    "playwright-core": "1.62.1"
+  },
   "private": true,
   "scripts": {
     "release": "node scripts/release.cjs",
     "build": "node scripts/build-catalog.cjs",
+    "check:load": "node scripts/check-load.cjs",
     "local": "node scripts/build-catalog.cjs && node scripts/prepare-local.cjs",
     "test": "node scripts/lead-contract.cjs && node scripts/check-dvs.cjs && node scripts/check-kpp.cjs && node scripts/test-sales.cjs && node scripts/verify.cjs && node scripts/check-seo.cjs && node scripts/check-photos.cjs && node scripts/check-brands.cjs && node scripts/check-regressions.cjs && node scripts/check-generations.cjs"
   }

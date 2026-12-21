@@ -122,6 +122,18 @@
  })
  field.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement!==field)close()},150))
  field.addEventListener('keydown',e=>{
+ if(e.isComposing||e.defaultPrevented)return
+ // A highlighted suggestion owns Enter. Otherwise confirm the current results.
+ if(e.key==='Enter'&&field.id==='filterSearch'&&active<0&&field.value.trim()){
+  e.preventDefault()
+  close()
+  const vehicles=$('vehicleResults')
+  const target=vehicles&&!vehicles.hidden&&!window.lastCatalogResult?.results?vehicles:$('catalog-results')
+  target.tabIndex=-1
+  target.focus({preventScroll:true})
+  target.scrollIntoView({block:'start',behavior:'instant'})
+  return
+ }
  if(box.hidden)return
  const nodes=[...box.children]
  if(e.key==='Escape'){e.preventDefault();close();return}

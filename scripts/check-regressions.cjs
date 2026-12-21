@@ -9,6 +9,11 @@ const create=require('../assets/js/dvs-search.js')
 // The comparison uses full model lists, even when only the first two are expanded.
 const same=(key,...values)=>create.sameSpec(key,values.map(value=>({[key]:value})))
 assert(same('models',['A','B','C'],['C','B','A']))
+assert.deepEqual(create.sharedModels([{models:['Discovery 3','Discovery 4']},{models:['Discovery 4','Discovery 3','Range Rover Sport']},{models:['Discovery 4','Range Rover Sport L320']}]),['Discovery 4'])
+assert.deepEqual(create.sharedModels([{models:['Sport']},{models:['Sport L320']}]),[])
+assert.deepEqual(create.sharedModels([{models:['A']},{models:[]}]),[])
+assert(same('volume','1.6L MPI (Gamma)','1,6 л MPI (Gamma)'))
+assert.equal(create.engineSpec('2.7L TDV6 (190 л. с.)'),'2,7\u00a0л TDV6 (190\u00a0л.с.)')
 assert(!same('models',['A','B','C'],['A','B','D']))
 assert(same('drive','AWD, FWD','FWD, AWD'))
 assert(same('mileage','59 000 км','59\u00a0000 км'))
@@ -569,6 +574,9 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
 {
  const rows=window.dvsRows.concat(window.dvsFitments)
  const motor=create(rows)
+ for(const vol of ['1.6L','1,6 л','1.6 L','1,6л']){
+  assert.deepEqual([...new Set(motor('G4FC '+vol).map(r=>r[4]))].sort(),['hyundai-g4fc-v2.html','hyundai-g4fc.html'])
+ }
  for(const unit of ['л.с.','л. с.','лс']){
   const found=motor('276DT 190 '+unit)
   assert.deepEqual([...new Set(found.map(r=>r[4]))].sort(),['land-rover-276dt-euro-4-v2.html','land-rover-276dt-euro-4.html'])

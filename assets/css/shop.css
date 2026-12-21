@@ -73,7 +73,7 @@
 .make-tools{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap;min-height:36px;margin-bottom:6px;color:#253752;font-size:14px;font-weight:650}
 #resetDvs{margin-left:auto;color:#1d4ed8;font-size:13px;font-weight:600;min-height:36px}
 #resetDvs:hover{text-decoration:underline}
-.make-skip{display:none}
+.make-skip,.make-expand{display:none}
 #makeLinks{display:flex;flex-wrap:wrap;gap:8px}
 #makeLinks a{display:inline-flex;align-items:center;justify-content:center;max-width:100%;min-height:40px;padding:8px 13px;border:1px solid #dce4ee;border-radius:9px;background:#fff;color:#334155;text-align:center;line-height:1.25;font-size:14px;font-weight:550;overflow-wrap:anywhere;transition:background .15s,border-color .15s}
 #makeLinks a[aria-current],#makeLinks a:hover{color:#1951d9;background:#eaf1ff;border-color:#bdd2ff}
@@ -91,6 +91,9 @@
 @media(max-width:639px){
  #makeLinks:not(:has([data-model])){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(92px,100%),1fr))}
  #makeLinks a{padding-inline:6px}
+ .make-expand:not([hidden]){display:block;width:100%;min-height:44px;margin-top:6px;border:1px solid var(--site-border);border-radius:10px;background:white;color:var(--site-blue);font-size:14px;font-weight:600}
+ .make-picker:has(.make-expand:not([hidden])[aria-expanded=false]) #makeLinks a:nth-child(n+7){display:none}
+ .make-picker:has(.make-expand:not([hidden])[aria-expanded=false]) #makeLinks[data-search]{display:none}
  #makeLinks [data-model]{padding-inline:10px}
  #resetDvs span,.make-tools:has(#resetDvs:not([hidden])) #makeHeading span{display:none}
 }

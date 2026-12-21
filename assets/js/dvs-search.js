@@ -73,6 +73,7 @@ function withoutBuy(q=''){
 }
 function terms(q){
  return q.toLowerCase()
+ .replace(/(\d[.,]\d{1,2})\s+[лl](?=\s|$)/gu,'$1')
  // The retired combined model is an alias for Axela, including old suggestions.
  .replace(/(^|\s)(?:mazda|мазда)[\s-]*(?=3(?:\s|\/|$)|axela|акс[еэ]лл?а)/gu,'$1mazda ')
  .replace(/(^|\s)3\s*\/?\s*(?:axela|акс[еэ]лл?а)(?=\s|$)/gu,'$1axela')
@@ -322,19 +323,29 @@ function pickerOrder(names){
  const popular=['Nissan','Toyota','Ford','Opel','Kia','BMW'].filter(v=>names.includes(v))
  return [...popular,...names.filter(v=>!popular.includes(v)).sort((a,b)=>labelMake(a).localeCompare(labelMake(b),'en'))]
 }
+// Keep units with the number in narrow columns. The search index keeps the source notation.
+function engineSpec(value) {
+  return value.replace(/(\d+)[.,](\d+)\s*(?:L\b|л(?![а-я.]))/gi, '$1,$2\u00a0л')
+    .replace(/(\d)\s*л\.\s*с\./gi, '$1\u00a0л.с.')
+    .replace(/(\d)\s+кВт/g, '$1\u00a0кВт')
+}
+// Compare complete make + model/generation labels, never substrings or family names.
+function sharedModels(items){
+ return items[0].models.filter(model=>items.every(item=>item.models.includes(model)))
+}
 function sameSpec(key,items){
  if(['photo','price','sku'].includes(key))return false
  const normalize=value=>String(value??'').trim().replace(/\s+/g,' ')
  const values=items.map(item=>{
   const value=item[key]
   if(key==='models')return JSON.stringify(value.map(normalize).sort())
-  if(key==='volume'&&value)return normalize(value).replace(/(\d)[.,](\d)/g,'$1,$2').replace(/л\.\s*с\./gi,'л.с.')
+  if(key==='volume'&&value)return normalize(engineSpec(value)).replace(/(\d)[.,](\d)/g,'$1,$2').replace(/л\.\s*с\./gi,'л.с.')
   if(key==='drive'&&value)return JSON.stringify(value.split(',').map(normalize).sort())
   return normalize(value)||'По запросу'
  })
  return values.every(value=>value===values[0])
 }
-if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName,mazdaFamily,mazdaQuery,pickerOrder,sameSpec})
+if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName,mazdaFamily,mazdaQuery,pickerOrder,engineSpec,sharedModels,sameSpec})
 else {
 const $=id=>document.getElementById(id),q=$('filterSearch'),hero=$('heroSearchInput')||q,brand=$('filterBrand'),model=$('filterModel')
 const kind=$('gearType'),engine=$('gearEngine'),drive=$('gearDrive')
@@ -495,6 +506,25 @@ function select(make,name='',gen=''){
 const backToMakes=$('backToMakes')
 let renderedKind,pickerMake,activeChoice
 const choices=new Map()
+const toggleMakes=$('toggleMakes')
+function expandMakes(expanded){
+ toggleMakes.setAttribute('aria-expanded',String(expanded))
+ toggleMakes.textContent=expanded?'Свернуть марки':'Все марки ('+(choices.size-1)+')'
+}
+if(toggleMakes)toggleMakes.onclick=()=>{
+ const expand=toggleMakes.getAttribute('aria-expanded')!=='true'
+ expandMakes(expand)
+ if(expand)makeLinks.children[makeLinks.hasAttribute('data-search')?0:6]?.focus()
+ else toggleMakes.scrollIntoView({block:'nearest',behavior:'instant'})
+}
+function updateMakeList(){
+ if(!toggleMakes)return
+ const typing=!!q.value.trim()
+ if(makeLinks.hasAttribute('data-search')!==typing){
+  makeLinks.toggleAttribute('data-search',typing)
+  expandMakes(false)
+ }
+}
 function chooseMake(make){
  select(make)
  // A choice near the end of a long list can leave the first models above the header.
@@ -545,6 +575,10 @@ function renderChoices(make,name,gear,names,catalog){
    choices.set(value,a)
   }
   makeLinks.replaceChildren(...choices.values())
+  if(toggleMakes){
+   toggleMakes.hidden=!!make||choices.size<=6
+   expandMakes(!make&&hadFocus&&choices.has(previous)&&values.indexOf(previous)>=5)
+  }
   activeChoice=null
  }
  const next=choices.get(make?name:'')
@@ -620,8 +654,8 @@ function bindRequest(card,r,subject){
   link.href=url.href
  }
 }
-function renderCards(grid,index){
- for(const r of list.slice(index*pageSize,(index+1)*pageSize)){
+function renderCards(grid,index,cards=list.slice(index*pageSize,(index+1)*pageSize)){
+ for(const r of cards){
  if(r.kind){
   // A gearbox may have photos before stock is confirmed. Never reuse another variant's offer.
   const template=!r.reference&&$('item-'+r.id)
@@ -689,6 +723,8 @@ function renderCards(grid,index){
  card.querySelector('.make').textContent=[...r.makes].map(labelMake).join(' / ')
  card.querySelector('.volume').textContent=r.summarySpec||[...r.specs].join(' · ')||'По запросу'
  }
+ const volume=card.querySelector('.volume')
+ if(volume?.textContent)volume.textContent=engineSpec(volume.textContent)
  // Apply the same rules to reference, compact and photo tiles.
  const engine=r
  if(engine.fuel==='Электричество'||engine.fuelCell){
@@ -740,7 +776,7 @@ function updateHeading(){
   cross.href=landing(deck.dataset.kppPrefix)+(params.toString()?'?'+params:'')+'#catalog'
  }
 }
-function groupCards(rows){
+function groupCards(rows,restoring=false){
  const results=new Map()
  const direct=new Set()
  const selected=new Map()
@@ -783,7 +819,7 @@ function groupCards(rows){
   const broad=!model.value&&!generation.value&&!engine?.value&&!drive?.value&&(
     generic ||
     [item.code,item.id,item.sku].some(code=>code?.toLowerCase()===raw))
-  if(filterActive && !broad && labels.length){
+  if(!restoring && filterActive && !broad && labels.length){
    const one=labels.length===1
    // A family link is safe only when every matched row belongs to that
    // family. Never pass the customer's text or guess a generation.
@@ -807,6 +843,7 @@ function search(historyMode='replace',start=0){
  page=0
  const matched=rawMatches(q.value,brand.value,model.value)
  list=groupCards(matched)
+ updateMakeList()
  if(vehicle){
   const restricted=!!(kind?.value||drive?.value||engine?.value)
   const shown=restricted?new Set(list.map(p=>p.url)):null
@@ -1029,15 +1066,77 @@ function setupComparison(){
  const bar=wrap.querySelector('.compare-bar'),dialog=$('compareDialog'),open=$('compareOpen'),clear=$('compareClear')
  const table=dialog.querySelector('table'),scroller=dialog.querySelector('.compare-scroll')
  const differences=$('compareDiff')
+ function addMore(td,label,values){
+  const more=element(td,'details')
+  element(more,'summary',label)
+  element(more,'p',values.join(', '))
+ }
+ function showModels(active){
+  const cells=table.querySelectorAll('.compare-models td')
+  const items=[...bucket().values()]
+  const common=active?sharedModels(items):[]
+  const shared=new Set(common)
+  cells.forEach((td,i)=>{
+   const models=items[i].models
+   if(!models.length){td.textContent=unknown;return}
+   const shown=models.filter(name=>!shared.has(name))
+   td.textContent=shown.length?shown.slice(0,2).join(', '):'Только общие модели'
+   if(shown.length>2)addMore(td,'Ещё '+(shown.length-2),shown.slice(2))
+   if(common.length)addMore(td,'Общие ('+common.length+')',common)
+  })
+ }
  function showDifferences(active){
   differences.setAttribute('aria-pressed',String(active))
   for(const row of table.querySelectorAll('.compare-same'))row.hidden=active
+  showModels(active)
   scroller.scrollTop=0
  }
  differences.onclick=()=>showDifferences(differences.getAttribute('aria-pressed')!=='true')
  const buckets={engine:new Map(),gear:new Map()}
  const extras={}
  const bucket=()=>buckets[productKind.value]
+ // Persist only catalog IDs and row numbers for the exact fitment selection.
+ // A different index version must never reinterpret a row as a different offer.
+ const loaded=new Set()
+ const selectionKey=()=> 'agregatka.compare.'+productKind.value+'.'+currentMake
+ const rowIndex=()=>productKind.value==='gear'?gearRows:allRows
+ const keyOf=r=>r.id+(r.reference?'#variant':'')
+ function version(){
+  const file=productKind.value==='gear'?'kpp-data.js':'dvs-data.js'
+  return document.querySelector('script[src*="/'+file+'?v="]')?.src.split('?v=')[1]
+ }
+ function saveSelection(){
+  try{
+   if(!bucket().size)return sessionStorage.removeItem(selectionKey())
+   const ids=[...bucket()].map(([id,item])=>[id,item.rows])
+   sessionStorage.setItem(selectionKey(),JSON.stringify({version:version(),ids}))
+  }catch{ /* Storage disabled. The in-memory selection still works. */ }
+ }
+ function restoreSelection(){
+  if(loaded.has(productKind.value))return
+  loaded.add(productKind.value)
+  let data
+  try{data=JSON.parse(sessionStorage.getItem(selectionKey()))}catch{return}
+  if(!data)return
+  const rows=rowIndex(),selected=bucket()
+  if(data.version&&data.version===version()&&Array.isArray(data.ids)){
+   for(const entry of data.ids.slice(0,3)){
+    if(!Array.isArray(entry))continue
+    const [id,indices]=entry
+    if(typeof id!=='string'||!Array.isArray(indices)||!indices.length||indices.length>rows.length)continue
+    const matches=indices.map(i=>Number.isInteger(i)?rows[i]:null)
+    if(matches.some(row=>!row||currentMake&&row[0]!==currentMake))continue
+    const [item,other]=groupCards(matches,true)
+    if(!item||other||keyOf(item)!==id)continue
+    // Reuse the catalog renderer for current price, photo, mileage and stock.
+    const host=deck.cloneNode(false)
+    renderCards(host,0,[item])
+    const tile=host.firstElementChild
+    if(tile)selected.set(id,snapshot(item,tile))
+   }
+  }
+  saveSelection()
+ }
  const unknown='По запросу'
  const element=(parent,tag,text)=>{
   const el=document.createElement(tag)
@@ -1055,7 +1154,8 @@ function setupComparison(){
   const warehouse=read('.motor-location')
   const knownDrives=applications.flatMap(row=>drives[r.id]?.[row[0]+'|'+row[1]]||[])
   return {
-   url:card.querySelector('.more').href,sku:r.sku||r.id,
+   rows:r.compareRows.map(row=>rowIndex().indexOf(row)),
+   code:r.code||r[2],url:card.querySelector('.more').href,sku:r.sku||r.id,
    name:read('h3'),photo:card.querySelector('.motor-photo img')?.src,
    models,drive:read('.gear-drive')||[...new Set(knownDrives)].join(', '),
    price:read('strong'),status:read('.motor-state'),
@@ -1073,9 +1173,17 @@ function setupComparison(){
   button.textContent=active?'В сравнении':'Сравнить'
  }
  function refresh(){
+  restoreSelection()
   const selected=bucket(),n=selected.size
   bar.hidden=n===0
-  bar.querySelector('span').textContent=n===1?'Выберите ещё товар':n===2?'Можно добавить ещё один':'Выбрано 3 из 3'
+  const summary=bar.querySelector('.compare-selection')
+  summary.replaceChildren()
+  for(const item of selected.values()){
+   const title=productKind.value==='gear'&&item.drive ? item.code+' '+item.drive : item.code||item.name
+   const label=element(summary,'span',title)
+   if(item.mileage)element(label,'small',' · '+item.mileage)
+  }
+  if(n===1)element(summary,'small','Выберите ещё товар')
   open.hidden=n<2
   open.textContent='Сравнить ('+n+')'
   deck.querySelectorAll('.compare-pick').forEach(paint)
@@ -1084,13 +1192,14 @@ function setupComparison(){
   const button=document.createElement('button')
   button.type='button'
   button.className='compare-pick'
-  const id=r.id+(r.reference?'#variant':'')
+  const id=keyOf(r)
   button.dataset.compareKey=id
   button.setAttribute('aria-label','Сравнить '+tile.querySelector('h3').textContent+' · '+(r.sku||r.id))
   button.onclick=()=>{
    const selected=bucket()
    if(selected.has(id))selected.delete(id)
    else if(selected.size<3)selected.set(id,snapshot(r,tile))
+   saveSelection()
    refresh()
   }
   tile.querySelector('.motor-footer').append(button)
@@ -1119,6 +1228,7 @@ function setupComparison(){
    remove.setAttribute('aria-label','Убрать из сравнения '+title)
    remove.onclick=()=>{
     selected.delete(id)
+    saveSelection()
     refresh()
     if(selected.size<2){
      dialog.close()
@@ -1144,14 +1254,8 @@ function setupComparison(){
    element(tr,'th',name).scope='row'
    for(const p of selected.values()){
     const td=element(tr,'td')
-    if(key==='models'&&p.models.length){
-     td.textContent=p.models.slice(0,2).join(', ')
-     if(p.models.length>2){
-      const more=element(td,'details')
-      element(more,'summary','Ещё '+(p.models.length-2))
-      element(more,'p',p.models.slice(2).join(', '))
-     }
-    }else if(key==='photo'&&p.photo){
+    if(key==='models')continue
+    if(key==='photo'&&p.photo){
      const img=element(td,'img')
      img.alt=p.name
      img.src=p.photo
@@ -1162,6 +1266,7 @@ function setupComparison(){
  }
  clear.onclick=()=>{
   bucket().clear()
+  saveSelection()
   refresh()
   deck.querySelector('.compare-pick')?.focus()
  }
@@ -1172,6 +1277,17 @@ function setupComparison(){
  }
  dialog.querySelector('.compare-close').onclick=()=>dialog.close()
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()})
+ window.addEventListener('pageshow',e=>{
+  if(!e.persisted)return
+  loaded.clear()
+  buckets.engine.clear()
+  buckets.gear.clear()
+  refresh()
+  if(dialog.open){
+   if(bucket().size<2)dialog.close()
+   else render()
+  }
+ })
  return {pick,refresh}
 }
 const comparison=setupComparison()
@@ -1205,7 +1321,7 @@ function preview(d){
 function settle(d){
  const distance=carousel.clientWidth
  const shift=d*distance
- const duration=d?Math.max(160,360*(1-Math.abs(offset)/distance)):220
+ const duration=d?Math.max(160,220*(1-Math.abs(offset)/distance)):180
  function slide(el,from,to){
   animations.push(el.animate([{transform:translate(from)},{transform:translate(to)}],
    {duration,easing:'cubic-bezier(.22,.68,.26,1)',fill:'both'}))
@@ -1222,10 +1338,10 @@ function settle(d){
  const active=animations[0]
  active.onfinish=()=>{if(animations[0]===active)clearSlide()}
 }
-function flip(d){
+function flip(d,animate=true){
  if(animations.length)clearSlide()
  if(!canFlip(d))return
- if(motion()){
+ if(animate&&motion()){
   preview(d)
   const outgoing=Array.from(deck.childNodes)
   deck.replaceChildren(...neighbor.childNodes)
@@ -1240,8 +1356,9 @@ function flip(d){
  saveState('push')
  if(pageSize===12)deck.scrollIntoView?.({block:'start',behavior:'instant'})
 }
-$('prevDvs').onclick=()=>flip(-1)
-$('nextDvs').onclick=()=>flip(1)
+// Keyboard and assistive activation have detail 0. Keep them instant.
+$('prevDvs').onclick=event=>flip(-1,!!event?.detail)
+$('nextDvs').onclick=event=>flip(1,!!event?.detail)
 window.addEventListener('resize',()=>{
  const size=cardsPerPage()
  if(size===pageSize)return

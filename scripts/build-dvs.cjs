@@ -125,6 +125,7 @@ function makeNav(prefix,current,names){
  <button type="button" id="resetDvs" aria-label="Сбросить фильтры" hidden>Сбросить<span> фильтры</span></button>
  </div>
  <div id="makeLinks">${item('','Все марки','index.html#catalog')+ordered.map(b=>item(b,label(b),brandFile(b))).join('')}</div>
+ <button type="button" class="make-expand" id="toggleMakes" aria-controls="makeLinks" aria-expanded="false" hidden>Все марки</button>
  </nav>`
 }
 function productSwitch(gear){

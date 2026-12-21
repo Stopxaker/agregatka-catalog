@@ -2,7 +2,14 @@
 const assert=require('node:assert/strict')
 module.exports=(els,window)=>{
  els.heroSearchInput??=els.filterSearch
- const node=()=>({dataset:{},style:{},classList:{add(){}},replaceChildren(){},append(){},setAttribute(){},removeAttribute(){}})
+ const node=()=>{
+  const attrs=new Map()
+  return {dataset:{},style:{},classList:{add(){}},replaceChildren(){},append(){},
+   setAttribute(k,v){attrs.set(k,String(v))},getAttribute(k){return attrs.get(k)??null},
+   hasAttribute(k){return attrs.has(k)},removeAttribute(k){attrs.delete(k)},
+   toggleAttribute(k,on){if(on)attrs.set(k,'');else attrs.delete(k)}}
+ }
+ if(els.toggleMakes)Object.assign(els.toggleMakes,node())
  const document={importNode:(source,deep)=>source.cloneNode(deep),getElementById:id=>els[id],createElement:node,querySelector:node}
  for(const id of ['makeLinks','activeSelection','catalogTrail'])Object.assign(els[id],node())
  Object.assign(els.makeLinks,{

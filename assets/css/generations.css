@@ -20,9 +20,10 @@
 .gen-siblings b,.gen-filters button[aria-pressed=true]{background:var(--site-blue-bright);color:white;border-color:transparent}
 .gen-intro{font-size:1.025rem;margin:14px 0 23px;max-width:92ch}
 .gen-comparison,.gen-faq,.gen-details,.gen-make{background:white;border:1px solid var(--site-border);border-radius:22px}
-.gen-comparison{padding:24px}
+.gen-comparison{padding:24px;container-type:inline-size}
+@supports not (container-type:inline-size){.gen-comparison{overflow-x:auto}}
 .gen-top{gap:15px;margin-bottom:20px}
-.gen-top h2{flex:none}
+.gen-top h2{min-width:0;max-width:100%;overflow-wrap:anywhere}
 .gen-table{width:100%;text-align:left;border-collapse:collapse;font-size:.9375rem}
 .gen-table th{text-align:left}
 .gen-table thead th{padding:11px 8px;color:#475569;font-size:.8125rem;font-weight:600;background:#f4f7fb}
@@ -89,14 +90,15 @@
  .gen-table tbody :is(th,td){padding-inline:5px}
  .gen-ver{width:auto}
 }
-@media(max-width:1099px){
- .gen-makes{columns:2}
+@media(max-width:1099px){.gen-makes{columns:2}}
+/* Respond to the width available for text, including a larger root font. */
+@container (max-width:64rem){
  .gen-table,.gen-table tbody{display:block}
  .gen-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .gen-table tbody tr{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:4px 16px;padding:16px 0}
- .gen-table tbody :is(td,th){padding:0;white-space:normal}
+ .gen-table tbody tr{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto;align-items:center;gap:4px 16px;padding:16px 0}
+ .gen-table tbody :is(td,th){padding:0;white-space:normal;min-width:0;overflow-wrap:anywhere}
  .gen-table tbody th{grid-row:1/3;grid-column:1}
- .gen-table .gen-product{white-space:normal}
+ .gen-table .gen-product{white-space:normal;flex-wrap:wrap;overflow-wrap:anywhere}
  .gen-type{grid-column:2;grid-row:1;font-weight:600}
  .gen-ver{grid-column:2;grid-row:2}
  .gen-stock{grid-row:1;grid-column:3;text-align:right}
@@ -104,8 +106,8 @@
  .gen-open{grid-row:3;grid-column:3}
  .gen-top{margin:0 0 5px}
 }
-@media(max-width:840px){
- .gen-lower{grid-template-columns:1fr}
+@media(max-width:840px){.gen-lower{grid-template-columns:1fr}}
+@container (max-width:47rem){
  .gen-table tbody tr{grid-template-columns:1fr auto}
  .gen-table tbody th{grid-column:1;grid-row:1/3}
  .gen-stock{grid-column:2;grid-row:1}
@@ -121,23 +123,27 @@
  .gen-intro{font-size:.95rem;margin-bottom:16px}
  .gen-comparison,.gen-faq,.gen-details,.gen-make,.gen-search{padding:16px;border-radius:17px}
  .gen-makes{columns:1}
- .gen-filters{display:grid;width:100%;grid-template-columns:1fr 1fr;gap:6px}
- .gen-filters button{font-size:.82rem;padding:8px 3px;min-height:44px}
- .gen-table tbody tr{grid-template-columns:1fr auto;gap:6px 8px;padding:20px 0 12px}
- .gen-table tbody th{grid-column:1/3;grid-row:1}
- .gen-table .gen-product{font-size:1.1rem;gap:12px}
- .gen-photo{width:100px;height:76px}
- .gen-stock{grid-column:1/3;grid-row:2;text-align:left}
- .gen-type{grid-column:1/3;grid-row:3}
- .gen-ver{grid-column:1/3;grid-row:4}
- .gen-price{grid-column:1;grid-row:5;text-align:left}
- .gen-open{grid-column:2;grid-row:5;font-size:.875rem}
  .gen-request{margin:0 -4px -4px;padding:15px;gap:12px}
  .gen-request p{font-size:.9rem}
  .gen-vin{width:100%;font-size:.94rem;padding:13px 7px;gap:6px}
  .gen-lower{gap:14px;margin-top:14px;font-size:.95rem}
  .gen-related strong{width:100%;margin:4px 0}
  .gen-related a{min-height:44px;padding:7px 10px}
+}
+@container (max-width:39rem){
+ .gen-filters{display:grid;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,7rem),1fr));gap:6px}
+ .gen-filters button,.gen-ready,.gen-check,.gen-vin{max-width:100%;overflow-wrap:anywhere}
+ .gen-filters button{font-size:.82rem;padding:8px 3px;min-height:44px}
+ /* Allow the stock label and price to find their own lines at larger text sizes. */
+ .gen-table tbody tr{display:flex;flex-wrap:wrap;gap:6px 8px;padding:20px 0 12px}
+ .gen-table tbody tr>:not(.gen-price,.gen-open){flex:0 0 100%}
+ .gen-table tbody th{order:-2}
+ .gen-table .gen-product{font-size:1.1rem;gap:12px}
+ .gen-product span+span{flex:1 1 7rem;line-height:1.25}
+ .gen-photo{width:100px;height:82px}
+ .gen-stock{order:-1;text-align:left;margin-block:2px}
+ .gen-price{text-align:left;max-width:100%}
+ .gen-open{margin-left:auto;font-size:.875rem}
 }
 @media(max-width:380px){
  .gen-price{font-size:.94rem}
@@ -151,13 +157,6 @@
 .gen-unassigned span{align-self:start}
 .gen-unassigned img{grid-row:1/3;grid-column:1;height:66px;object-fit:contain;background:#f8fafc;border-radius:10px}
 .gen-unassigned .ui-icon{grid-column:3;align-self:center}
-@media(max-width:680px){
- .gen-table tbody th{grid-row:1/3}
- .gen-table .gen-product{align-items:flex-start}
- .gen-product span+span{line-height:1.25;padding:4px 0 42px}
- .gen-table .gen-stock{grid-row:1/3;align-self:end;margin:0 0 5px 112px;pointer-events:none}
- .gen-table .gen-photo{height:82px}
-}
 
 .gen-page h1{text-wrap:balance}
 @media(max-width:680px){

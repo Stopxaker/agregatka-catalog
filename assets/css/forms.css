@@ -1,3 +1,5 @@
+/* Shared contact and VIN fields use the same legible hint contrast. */
+form :is(input,textarea)::placeholder { color: var(--site-muted); opacity: 1; }
 .lead-consent { font-size: 11px; line-height: 1.625; color: #475569; }
 .lead-consent a { color: var(--site-blue); text-decoration: underline; }
 .lead-consent a:hover { color: var(--site-heading); }

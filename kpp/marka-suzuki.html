@@ -50,7 +50,7 @@
     <!-- /Yandex.Metrika counter -->
 
 
-<meta property="og:image" content="https://agregatka77.ru/assets/images/share-kpp.jpg"><meta property="og:image:alt" content="Agregatka — каталог КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог КПП","item":"https://agregatka77.ru/kpp/"},{"@type":"ListItem","position":3,"name":"Suzuki","item":"https://agregatka77.ru/kpp/marka-suzuki.html"}]},{"@type":"CollectionPage","name":"КПП Suzuki — подбор по модели и двигателю","url":"https://agregatka77.ru/kpp/marka-suzuki.html","inLanguage":"ru-RU","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"AW80-40LS","url":"https://agregatka77.ru/kpp/aw80-40ls.html"}]}}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=c06e88bd57"></head>
+<meta property="og:image" content="https://agregatka77.ru/assets/images/share-kpp.jpg"><meta property="og:image:alt" content="Agregatka — каталог КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Главная","item":"https://agregatka77.ru/"},{"@type":"ListItem","position":2,"name":"Каталог КПП","item":"https://agregatka77.ru/kpp/"},{"@type":"ListItem","position":3,"name":"Suzuki","item":"https://agregatka77.ru/kpp/marka-suzuki.html"}]},{"@type":"CollectionPage","name":"КПП Suzuki — подбор по модели и двигателю","url":"https://agregatka77.ru/kpp/marka-suzuki.html","inLanguage":"ru-RU","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"AW80-40LS","url":"https://agregatka77.ru/kpp/aw80-40ls.html"}]}}]}</script><link rel="preload" as="font" href="../assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="../assets/css/site.min.css?v=902afba5ec"></head>
 <body data-page="catalog" class="antialiased selection:bg-[#2563EB] selection:text-white"><a class="skip-main" href="#main-content">К содержимому</a>
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
 
@@ -118,6 +118,7 @@
  <button type="button" id="resetDvs" aria-label="Сбросить фильтры" hidden>Сбросить<span> фильтры</span></button>
  </div>
  <div id="makeLinks"><a href="./#catalog">Все марки</a><a href="marka-nissan.html">Nissan</a><a href="marka-toyota.html">Toyota</a><a href="marka-ford.html">Ford</a><a href="marka-opel.html">Opel</a><a href="marka-kia.html">Kia</a><a href="marka-audi.html">Audi</a><a href="marka-citroen.html">Citroën</a><a href="marka-honda.html">Honda</a><a href="marka-hyundai.html">Hyundai</a><a href="marka-mazda.html">Mazda</a><a href="marka-mitsubishi.html">Mitsubishi</a><a href="marka-renault.html">Renault</a><a href="marka-renault-samsung.html">Renault Samsung</a><a href="marka-skoda.html">Skoda</a><a href="marka-suzuki.html" aria-current="page">Suzuki</a><a href="marka-vw.html">Volkswagen</a></div>
+ <button type="button" class="make-expand" id="toggleMakes" aria-controls="makeLinks" aria-expanded="false" hidden>Все марки</button>
  </nav>
 </div>
 <noscript><a href="../spravochnik/index.html" class="text-[#1D4ED8] font-semibold hover:underline">Все модели автомобилей</a></noscript>
@@ -130,15 +131,15 @@
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
 <p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button type="button" id="catalogRequest" class="bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-bold px-5 py-3 rounded-xl">Запросить подбор по VIN</button></div><template id="compare-gear">{&quot;warranty&quot;:&quot;30 дней&quot;,&quot;extra&quot;:{},&quot;labels&quot;:[&quot;&quot;],&quot;drives&quot;:{}}</template><template id="compareTools">
   <div class="compare-bar" hidden>
-   <span role="status" aria-live="polite"></span>
+   <div class="compare-selection" role="status" aria-live="polite" aria-atomic="true"></div>
    <button id="compareOpen" type="button" aria-haspopup="dialog" aria-controls="compareDialog"></button>
    <button id="compareClear" type="button" aria-label="Очистить сравнение">Очистить</button>
   </div>
   <dialog id="compareDialog" aria-labelledby="compareTitle" aria-describedby="compareNote">
    <div class="compare-top">
     <h2 id="compareTitle"></h2>
-    <button id="compareDiff" type="button" aria-pressed="false" aria-controls="compareTable">Только различия</button>
-    <button class="compare-close" type="button" autofocus aria-label="Закрыть сравнение">×</button>
+    <button id="compareDiff" type="button" aria-pressed="false" aria-controls="compareTable" autofocus>Только различия</button>
+    <button class="compare-close" type="button" aria-label="Закрыть сравнение">×</button>
    </div>
    <div class="compare-scroll" role="region" aria-label="Характеристики товаров" tabindex="0">
     <p id="compareNote">Совместимость с автомобилем проверьте отдельно по VIN или номеру кузова.</p>
@@ -272,6 +273,6 @@
         </div>
     </div>
 
-<script src="../assets/js/kpp-data.js?v=f631de4c46"></script><script src="../assets/js/vehicle-data.js?v=c8e972c388"></script><script src="../assets/js/vehicle-search.js?v=cb7177ed22"></script><script src="../assets/js/dvs-search.js?v=b11ffc448e"></script>    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=6bc092269a"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=993798317f"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=bc041c87e1"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
+<script src="../assets/js/kpp-data.js?v=f631de4c46"></script><script src="../assets/js/vehicle-data.js?v=c8e972c388"></script><script src="../assets/js/vehicle-search.js?v=cb7177ed22"></script><script src="../assets/js/dvs-search.js?v=3f85b845fc"></script>    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=6bc092269a"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=993798317f"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=85aeb51729"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
 </body>
 </html>

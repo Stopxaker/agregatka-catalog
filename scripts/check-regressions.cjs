@@ -80,6 +80,8 @@ require('../assets/js/vehicle-data.js')
   families.get(make).set(create.familyName(variant),new Set())
  }
  const picker=require('../assets/js/vehicle-search.js')({index,engines,gears,families,...create})
+ assert.equal(picker.resolve('Mercedes-Benz','MERCEDES BENZ C-Class'),'C-Class')
+ assert.equal(picker.resolve('Mercedes-Benz','MERCEDES BENZ C-Klasse'),'C-Klasse')
  const grouped=Map.groupBy(rows,r=>r[0])
  let total=0
  for(const [make,file,models] of index){

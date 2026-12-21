@@ -11,6 +11,9 @@ module.exports=(els,window)=>{
  }
  if(els.toggleMakes)Object.assign(els.toggleMakes,node())
  const document={importNode:(source,deep)=>source.cloneNode(deep),getElementById:id=>els[id],createElement:node,querySelector:node}
+ for(const id of ['catalog-results','vehicleResults']){
+  Object.assign(els[id],{id,hidden:id==='vehicleResults',focus(){document.activeElement=this}})
+ }
  for(const id of ['makeLinks','activeSelection','catalogTrail'])Object.assign(els[id],node())
  Object.assign(els.makeLinks,{
   contains(child){return this.children?.includes(child)||false},
@@ -22,6 +25,7 @@ module.exports=(els,window)=>{
   Object.assign(els[id],{replaceChildren(first){this.options=[first];this.value=''},add(opt){this.options.push(opt)}})
  }
  window.addEventListener=()=>{}
+ window.requestAnimationFrame=fn=>fn()
  return {document,window,URL,URLSearchParams,location:new URL('https://example.org/'),history:{replaceState(){},pushState(){}},Option:function(text,value){this.value=value}}
 }
 

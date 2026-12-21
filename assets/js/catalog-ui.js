@@ -88,7 +88,7 @@
  source=field.id==='heroSearchInput'?'hero_hint':'filter_hint'
  close();field.value=v
  if(field.id==='heroSearchInput')window.jumpToCatalogSearch()
- else field.oninput()
+ else {field.oninput();window.showCatalogResults()}
  metric('catalog_suggestion',{source})
  }
  function position(){
@@ -127,11 +127,7 @@
  if(e.key==='Enter'&&field.id==='filterSearch'&&active<0&&field.value.trim()){
   e.preventDefault()
   close()
-  const vehicles=$('vehicleResults')
-  const target=vehicles&&!vehicles.hidden&&!window.lastCatalogResult?.results?vehicles:$('catalog-results')
-  target.tabIndex=-1
-  target.focus({preventScroll:true})
-  target.scrollIntoView({block:'start',behavior:'instant'})
+  window.showCatalogResults()
   return
  }
  if(box.hidden)return

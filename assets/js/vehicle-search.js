@@ -16,7 +16,9 @@ function createVehicleSearch({index,engines,gears,families,currentMake,gearOnly,
   if(!families.has(make))families.set(make,new Map())
   const group=families.get(make)
   for(const [raw,gens,engineIds,gearIds] of models){
-   const clean=normal(raw).startsWith(normal(make)+' ')?raw.slice(make.length+1):raw
+   // The guide spells Mercedes-Benz as MERCEDES BENZ. Keep raw for old links.
+   const prefix=raw.slice(0,make.length)
+   const clean=raw[make.length]===' '&&normal(prefix).replaceAll('-',' ')===normal(make).replaceAll('-',' ')?raw.slice(make.length+1):raw
    const model=labels.get(make+'|'+normal(clean))||clean
    const inputs=(gearOnly?[]:engineIds.map(i=>engines[i])).concat(gearIds.map(i=>gears[i]))
    // A body code can cover several versions (Golf VIII and Golf R).

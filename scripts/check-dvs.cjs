@@ -142,6 +142,17 @@ for(const html of [cat,read('index.html')]){
  assert.deepEqual(quickMakes(),makes)
  if(html!==cat){
   const picker=window.homeCatalog
+  // Home free-text submissions should skip model suggestions and close the keyboard.
+  for(const [term,expected] of [['276',4],['276DT',2]]){
+   els.heroSearchInput.value=term
+   ctx.document.activeElement=els.heroSearchInput
+   window.jumpToCatalogSearch()
+   count(expected)
+   assert.equal(ctx.document.activeElement,els['catalog-results'])
+   assert.equal(ctx.location.hash,'#catalog-results')
+   assert.equal(ctx.location.searchParams.get('q'),term)
+  }
+  els.resetDvs.onclick()
   assert.deepEqual(new Set(picker.makes),makes)
   let scrolled
   els.makeLinks.parentElement={scrollIntoView(){scrolled=true}}
@@ -150,12 +161,16 @@ for(const html of [cat,read('index.html')]){
    assert(names.length>1&&names.includes(model),brand)
    els.heroSearchInput.value=term
    scrolled=false
+   ctx.document.activeElement=els.heroSearchInput
    window.jumpToCatalogSearch()
-   assert(scrolled,term)
+   assert.equal(ctx.document.activeElement,els['catalog-results'],term)
+   assert(!scrolled,term)
    assert.equal(els.filterBrand.value,brand)
    assert.equal(ctx.location.searchParams.get('make'),brand)
    for(const key of ['model','gen','q','page','size'])assert(!ctx.location.searchParams.has(key),key)
    assert.equal(els.backToMakes.hidden,false)
+   picker.open(brand)
+   assert(scrolled,brand)
    assert.deepEqual(els.makeLinks.children.slice(1).map(a=>a.dataset.model),[...names])
    click(els.makeLinks.children.find(a=>a.dataset.model===model))
    assert.equal(els.filterModel.value,model)

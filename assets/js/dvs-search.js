@@ -962,9 +962,33 @@ function reset(){
  hero.value=''
  select(currentMake)
 }
-function resultStart(){
- return displayVehicles&&!$('vehicleResults').hidden?$('vehicleResults'):$('dvsGrid')
+// A submitted search should reach the offers even if there are also model hints.
+// Keep the vehicle guide reachable when it is the only result.
+function showSearchResults(focus){
+ const vehicles=$('vehicleResults')
+ const target=!list.length&&displayVehicles&&!vehicles.hidden?vehicles:$('catalog-results')
+ if(location.hash==='#catalog'&&target.id==='catalog-results'){
+  const url=new URL(location.href)
+  url.hash=target.id
+  history.replaceState(history.state,'',url)
+ }
+ const align=()=>target.scrollIntoView({block:'start',behavior:'instant'})
+ if(!focus)return align()
+ target.tabIndex=-1
+ target.focus({preventScroll:true})
+ // Let the browser finish moving focus out of the search input first.
+ window.requestAnimationFrame(align)
+ // On some mobile browsers closing the keyboard changes the layout height.
+ // Recheck the sticky header during that transition only.
+ if(window.visualViewport){
+  const resize=()=>{
+   if(document.activeElement===target)window.requestAnimationFrame(align)
+  }
+  window.addEventListener('resize',resize)
+  window.setTimeout(()=>window.removeEventListener('resize',resize),800)
+ }
 }
+window.showCatalogResults=()=>showSearchResults(true)
 function searchInput(mode){
  const detected=detectProduct(q.value)
  if(detected&&productKind.value!==detected){
@@ -979,8 +1003,9 @@ function openHomeCatalog(make,name='',gear=productKind.value==='gear'){
  productKind.value=gear?'gear':'engine'
  hero.value=labelMake(make)
  select(make,name)
- if(make&&!name)backToMakes.focus?.({preventScroll:true})
- const target=name?resultStart():makeLinks.parentElement||makeLinks
+ if(name)return window.showCatalogResults()
+ if(make)backToMakes.focus?.({preventScroll:true})
+ const target=makeLinks.parentElement||makeLinks
  target.scrollIntoView({block:'start'})
 }
 if(hero!==q)window.homeCatalog={
@@ -998,18 +1023,18 @@ window.jumpToCatalogSearch=()=>{
   const exact=key(term)
   const make=window.homeCatalog.makes.find(m=>key(m)===exact||key(labelMake(m))===exact||
     (m==='Mercedes-Benz'&&exact==='mercedes'))
-  if(make)return openHomeCatalog(make)
   // A new top-level search starts in the complete inventory.
-  const product=detectProduct(term)||productKind.value
+  const product=(!make&&detectProduct(term))||productKind.value
   for(const field of Object.values(fields))field.value=''
   productKind.value=product
-  q.value=hero.value=term
-  select('')
+  hero.value=make?labelMake(make):term
+  q.value=make?'':term
+  select(make||'')
  }else{
   q.value=term
   searchInput('push')
  }
- resultStart().scrollIntoView({block:'start'})
+ window.showCatalogResults()
 }
 brand.onchange=()=>select(brand.value,vehicle?.makesFor.get(model.value)?.has(brand.value)?model.value:'')
 model.onchange=()=>{
@@ -1425,8 +1450,11 @@ if(currentMake){
  brand.disabled=true
  hero.placeholder='Модель или маркировка агрегата '+labelMake(currentMake)
 }
+// Earlier free-text search links pointed to the filters, above the results.
+const initialParams=new URL(location.href).searchParams
+const searchLink=location.hash==='#catalog'&&initialParams.has('q')&&!initialParams.has('code')&&!initialParams.has('scope')
 restore()
 window.addEventListener('popstate',restore)
 window.addEventListener('pageshow',e=>{if(e.persisted)restore()})
-if(q.value&&!location.hash)resultStart().scrollIntoView({block:'start'})
+if(q.value&&(!location.hash||(searchLink&&!model.value&&!generation.value&&brand.value===currentMake)))showSearchResults(false)
 }

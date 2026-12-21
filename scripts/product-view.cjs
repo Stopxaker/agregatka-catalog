@@ -81,7 +81,7 @@ function fitPanel(item, listed, subject, esc, models) {
     listed.map(([brand, model]) => ({ brand, model, spec: item.volume }))
   const gear = item.type === 'transmission'
   const details = r => gear
-    ? `<a class="text-[#1D4ED8] font-semibold hover:underline" href="../dvigateli/${r.engineUrl}">${esc(r.engine)}</a> · ${r.drive === '4WD' ? 'Полный привод' : r.axis === 'FWD' ? 'Передний привод' : r.axis === 'RWD' ? 'Задний привод' : 'Одна ведущая ось'} (${r.drive}) <button type="button" class="text-[#1D4ED8] font-semibold hover:underline" data-fitment="${esc([item.code,r.brand,r.model,r.engine,r.drive].join(' · '))}" onclick="openCallbackModal('Подбор КПП по VIN',{selection:this.dataset.fitment})">Уточнить это исполнение</button>`
+    ? `${r.engineLinks.map(({link,label})=>`<a class="text-[#1D4ED8] font-semibold hover:underline" href="../dvigateli/${link}">${esc(label)}</a>`).join(' / ')} · ${r.drive === '4WD' ? 'Полный привод' : r.axis === 'FWD' ? 'Передний привод' : r.axis === 'RWD' ? 'Задний привод' : 'Одна ведущая ось'} (${r.drive}) <button type="button" class="text-[#1D4ED8] font-semibold hover:underline" data-fitment="${esc([item.code,r.brand,r.model,r.engine,r.drive].join(' · '))}" onclick="openCallbackModal('Подбор КПП по VIN',{selection:this.dataset.fitment})">Уточнить это исполнение</button>`
     : esc(engineSpec(r.spec || item.volume))
   const pending = rows.filter(r=>r.sourceScope==='review').map(r=>r.brand+' '+r.model)
   const warning = pending.length ? '<p class="fit-note">Требуют проверки по VIN или номеру кузова — '+esc(pending.join(', '))+'. Совместимость с этими версиями пока не подтверждена.</p>' : ''
@@ -231,7 +231,11 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
       : ''
     const alternatives = related(item).filter(p => p !== other).map(p =>
       `<a class="${link}" href="${p.url}">${esc(p.code)}</a>`).join('')
-    const versions = item.versions?.map(v=>`<a class="${link}" href="${v.url}">${esc(v.brand)} · ${esc(v.sku)}</a>`).join(' ')
+    const versions = item.versions?.map(v=>{
+      const peer = byId.get(v.id)
+      const label = [v.brand,peer.mileage,peer.origin,v.sku].filter(Boolean).join(' · ')
+      return `<a class="${link}" href="${v.url}">${esc(label)}</a>`
+    }).join(' ')
     const choices = new Map(), makes = new Set()
     const addChoice = (label, model, variant) => {
       if (!choices.has(label)) choices.set(label, [label,model,[]])
@@ -258,7 +262,7 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
     const body = `<main class="product-page ${box}">
       <nav class="product-trail" aria-label="Путь по каталогу"><ol>${trail}</ol></nav>
       ${overview({item,h1,price,jump,choices,makes,facts,request,subject,esc})}
-      ${versions ? `<section class="product-related"><h2>Другие исполнения ${esc(item.code)}</h2><div>${versions}</div></section>` : ''}
+      ${versions ? `<section class="product-related"><h2>Другие предложения ${esc(item.code)}</h2><div>${versions}</div></section>` : ''}
       ${layout(item, facts, fit, esc, comparison)}${questions}
       ${pairs ? `<section class="product-related"><h2>Коробки передач для ${esc(item.code)}</h2><p class="fit-note">Выберите модель и проверьте привод и исполнение КПП в таблице применяемости.</p><div>${pairs}</div></section>` : ''}
       ${alternatives ? `<section class="product-related"><h2>Другие ${gear ? 'КПП' : 'двигатели'} для этих моделей</h2>${gear ? '<p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p>' : ''}<div>${alternatives}</div></section>` : ''}

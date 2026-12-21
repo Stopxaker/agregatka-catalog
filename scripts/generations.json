@@ -83,9 +83,10 @@
     "slug": "nissan-juke-f15",
     "rows": ["Juke F15", "Juke F15-FL"],
     "engines": [
-      ["HR16DE", "1.6", "Бензин", "Атмосферный мотор, встречается с механикой и вариатором"]
+      ["HR16DE", "1.6", "Бензин", "Атмосферный мотор, встречается с механикой и вариатором"],
+      ["MR16DDT", "1.6", "Бензин", "DIG-T с турбонаддувом и непосредственным впрыском"]
     ],
-    "intro": "У Nissan Juke первого поколения есть две бензиновые версии 1,6 л. В подборке показан атмосферный HR16DE. Если в документах есть пометка DIG-T, проверьте маркировку турбомотора по VIN.",
+    "intro": "У Nissan Juke F15 два варианта бензинового двигателя 1,6 л. Для атмосферной версии проверьте HR16DE, для турбированной DIG-T — MR16DDT. При подборе для Nismo укажите мощность и привод.",
     "tip": "Уточните, с какой коробкой работал HR16DE. Если ваш Juke с вариатором, сравните детали со стороны коробки передач. Попросите показать впускной коллектор и дроссельный узел, когда они нужны в комплекте.",
     "question": "Как убедиться, что у моего Juke именно HR16DE?",
     "answer": "Проверьте обозначение в ПТС и на блоке. Для привезённого из Японии Juke пришлите номер кузова целиком. Внешне похожие машины могли комплектоваться и мотором 1,5 л.",
@@ -93,7 +94,9 @@
       "https://history.nissan.co.jp/JUKE/F15/1006/PDF/juke_spec_specification.pdf",
       "https://www.nissan-cdn.net/content/dam/Nissan/croatia/Pricelist/Juke_price_list.pdf#page=6",
       "https://www.kfz-handbuch.de/nissan/juke/f15-facelift/68a70dcdcddaa158429089?p=333",
-      "https://assets.denso-am.eu/production/attachments/Engine-Cooling-Catalogue-Multilingual.pdf#page=123"
+      "https://assets.denso-am.eu/production/attachments/Engine-Cooling-Catalogue-Multilingual.pdf#page=123",
+      "https://otoba.ru/dvigatel/nissan/mr16ddt.html",
+      "https://www.drom.ru/catalog/nissan/engine/mr16ddt/"
     ]
   },
   {
@@ -104,15 +107,18 @@
     "rows": ["Almera N16", "Almera N16-FL"],
     "engines": [
       ["QG18DE", "1.8", "Бензин", "Седан N16, рабочий объём 1 769 см³, версии на 114 и 116 л. с."],
-      ["YD22DDTi", "2.2", "Дизель", "Версия 2.2 dCi мощностью 100 кВт (136 л. с.)"]
+      ["YD22DDTi", "2.2", "Дизель", "Версия 2.2 dCi мощностью 100 кВт (136 л. с.)"],
+      ["QG15DE", "1.5", "Бензин", "Бензиновая версия 1,5 л. Уточните год и тип дросселя"]
     ],
-    "intro": "У Almera N16 бензиновому мотору 1,8 л соответствует QG18DE. Если у вас дизель 2,2 л, проверьте мощность и полный индекс двигателя. У разных версий N16 обозначение на крышке бывает похожим.",
+    "intro": "Для бензиновой Almera N16 объёмом 1,5 л проверьте QG15DE, для 1,8 л — QG18DE. Если в документах стоит 2.2 dCi, сверьте мощность и полный индекс дизеля.",
     "tip": "Для бензиновой Almera сообщите мощность по документам и месяц выпуска. Если донор другого года, попросите снять крупным планом дроссельный узел и разъёмы датчиков, чтобы сравнить их со штатной проводкой.",
     "question": "Подойдёт ли двигатель из карточки 2.2 dCi на Almera мощностью 112 л. с.?",
     "answer": "В этой карточке указано исполнение на 136 л. с. У седана N16 встречался и дизель на 112 л. с. До заказа сверьте по VIN систему впрыска и номера топливного насоса и форсунок.",
     "sources": [
       "https://www.kmotorshop.com/en/device/car-list/4651",
-      "https://www.dtmauto.pl/marki/nissan/almera-ii-n16-4651"
+      "https://www.dtmauto.pl/marki/nissan/almera-ii-n16-4651",
+      "https://otoba.ru/dvigatel/nissan/qg15de.html",
+      "https://www.drom.ru/catalog/nissan/engine/qg15de/"
     ]
   },
   {
@@ -705,16 +711,19 @@
     "model": "Range Rover Sport",
     "generation": "L320",
     "slug": "land-rover-range-rover-sport-l320",
-    "rows": ["Range Rover Sport L320"],
+    "rows": ["Range Rover Sport L320", "Range Rover Sport"],
     "engines": [
-      ["508PS", "5.0", "Бензин", "V8 Supercharged, механический нагнетатель"]
+      ["508PS", "5.0", "Бензин", "V8 Supercharged, механический нагнетатель"],
+      ["276DT Euro 4", "2.7", "Дизель", "TDV6, 190 л. с. Сверьте экологическое исполнение и выпуск"]
     ],
-    "intro": "Для Range Rover Sport L320 с бензиновым V8 объёмом 5,0 л проверьте, есть ли механический нагнетатель. Маркировка 508PS относится к версии Supercharged, которая встречается на L320 после обновления.",
+    "intro": "На ранних Range Rover Sport L320 с дизелем 2,7 л встречается 276DT. Для бензиновой версии 5,0 л с механическим нагнетателем проверьте 508PS. Перед заказом сверяйте объём и год выпуска по VIN.",
     "tip": "Пришлите VIN и фото верхней части старого V8. Если хотите заменить двигатель вместе с нагнетателем, согласуйте наличие самого узла, шкива и деталей привода. Уточните, что именно снято перед отправкой.",
     "question": "Как понять, подходит ли 508PS от обычного Range Rover?",
     "answer": "Этот мотор встречается и на Range Rover L322. Для вашего Sport L320 сравните по VIN номера деталей впуска и привода нагнетателя. Попросите продавца указать модель и год выпуска донора.",
     "sources": [
-      "https://otoba.ru/dvigatel/land-rover/508ps.html"
+      "https://otoba.ru/dvigatel/land-rover/508ps.html",
+      "https://otoba.ru/dvigatel/land-rover/276dt.html",
+      "https://blog.lr-west.ru/%D0%BC%D0%B0%D1%81%D0%BB%D1%8F%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D1%81%D0%BE%D1%81-%D0%BD%D0%B0-discovery-3-4-%D0%B8-range-rover-sport-2-7-td/"
     ]
   },
   {
@@ -1271,9 +1280,10 @@
     "slug": "skoda-octavia-5e",
     "rows": ["Octavia 5E"],
     "engines": [
-      ["CJSA", "1.8", "Бензин", "1.8 TSI, 180 л. с., встречается на переднеприводных Octavia A7"]
+      ["CJSA", "1.8", "Бензин", "1.8 TSI, 180 л. с., встречается на переднеприводных Octavia A7"],
+      ["CWVA", "1.6", "Бензин", "MPI, 110 л. с., семейство EA211"]
     ],
-    "intro": "Шкоду Октавию третьего поколения часто называют A7. В каталогах лифтбек встречается под индексом 5E3, а универсал Combi — 5E5. Для обеих версий с мотором 1.8 TSI на 180 л. с. при подборе важен привод.",
+    "intro": "У Skoda Octavia A7 (5E) с атмосферным мотором 1.6 MPI на 110 л. с. встречается CWVA. Для 1.8 TSI на 180 л. с. проверьте привод и последнюю букву кода двигателя.",
     "tip": "Для Octavia с коробкой DSG укажите, есть ли полный привод. Если заказываете CJSA в сборе, попросите показать поддон и места подключения патрубков охлаждения. Так мастер сможет заранее составить список деталей для перестановки.",
     "question": "Для Octavia Combi 4×4 на 180 л. с. тоже искать CJSA?",
     "answer": "У полноприводного универсала встречается CJSB. На переднеприводной машине той же мощности ставили CJSA. Проверьте последнюю букву по заводской наклейке и пришлите VIN для сверки с вашей коробкой.",
@@ -1281,7 +1291,9 @@
       "https://www.drom.ru/catalog/skoda/octavia/2014/",
       "https://www.drom.ru/catalog/skoda/octavia/2015/",
       "https://otoba.ru/dvigatel/vw/cjsa.html",
-      "https://otoba.ru/dvigatel/audi/cjsb.html"
+      "https://otoba.ru/dvigatel/audi/cjsb.html",
+      "https://otoba.ru/dvigatel/vw/cwva.html",
+      "https://otoba.ru/dvigatel/vw/cwvb.html"
     ]
   },
   {
@@ -1374,9 +1386,11 @@
     "rows": ["Jetta VI (1B)"],
     "engines": [
       ["CFNA", "1.6", "Бензин", "1.6 MPI на 105 л. с., встречается с механикой и автоматом"],
-      ["CFNB", "1.6", "Бензин", "1.6 MPI на 85 л. с., встречается с пятиступенчатой механикой"]
+      ["CFNB", "1.6", "Бензин", "1.6 MPI на 85 л. с., встречается с пятиступенчатой механикой"],
+      ["CWVA", "1.6", "Бензин", "MPI, 110 л. с., семейство EA211"],
+      ["CWVB", "1.6", "Бензин", "MPI, 90 л. с., семейство EA211"]
     ],
-    "intro": "У Фольксваген Джетта VI с бензиновым двигателем 1.6 MPI в документах может стоять одинаковый объём 1 598 см³ при разной мощности. Для версии на 85 л. с. проверьте CFNB, а на 105 л. с. — CFNA.",
+    "intro": "У Volkswagen Jetta VI 1.6 MPI есть несколько версий. Для 85 и 105 л. с. проверьте CFNB и CFNA, для 90 и 110 л. с. — CWVB и CWVA соответственно. Начните с буквенного кода на заводской наклейке.",
     "tip": "Если вам предлагают мотор от Polo Sedan, попросите сфотографировать впускной и выпускной коллекторы. Сравните их со штатными деталями Джетты и уточните, какие из них остаются на двигателе при отгрузке.",
     "question": "Достаточно ли указать Jetta 1.6 с автоматом на 105 л. с.?",
     "answer": "Для такой комплектации в каталогах встречаются и CFNA, и CLRA. Посмотрите маркировку двигателя в сервисной книжке и пришлите фотографию наклейки вместе с VIN. Так можно проверить конкретное исполнение до заказа.",
@@ -1384,7 +1398,265 @@
       "https://otoba.ru/auto/vw/jetta-6.html",
       "https://www.drom.ru/catalog/volkswagen/jetta/76420/",
       "https://otoba.ru/dvigatel/vw/cfna.html",
-      "https://otoba.ru/dvigatel/vw/cfnb.html"
+      "https://otoba.ru/dvigatel/vw/cfnb.html",
+      "https://otoba.ru/dvigatel/vw/cwva.html",
+      "https://otoba.ru/dvigatel/vw/cwvb.html"
+    ]
+  },
+  {
+    "brand": "VW",
+    "model": "Polo Sedan",
+    "generation": "I (6C)",
+    "slug": "vw-polo-sedan-1",
+    "rows": ["Polo Sedan I"],
+    "engines": [
+      ["CWVA", "1.6", "Бензин", "MPI, 110 л. с., семейство EA211"],
+      ["CWVB", "1.6", "Бензин", "MPI, 90 л. с., семейство EA211"]
+    ],
+    "intro": "На обновлённом седане Volkswagen Polo с 2015 года встречаются два атмосферных 1.6 MPI семейства EA211. У 90-сильной версии код CWVB, у 110-сильной — CWVA.",
+    "tip": "Посмотрите буквенный код в сервисной книжке. Если на машине сохранился старый двигатель, приложите фото узлов со стороны ремня и коробки.",
+    "question": "Как быть, если в документах 105 л. с.?",
+    "answer": "Для этой мощности проверьте маркировку CFNA. У раннего Polo Sedan другая линейка двигателей. Подбор стоит начать с VIN.",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cwva.html",
+      "https://otoba.ru/dvigatel/vw/cwvb.html"
+    ]
+  },
+  {
+    "brand": "VW",
+    "model": "Polo Liftback",
+    "generation": "I (CK)",
+    "slug": "vw-polo-liftback-1",
+    "rows": ["Polo Liftback I"],
+    "engines": [
+      ["CWVA", "1.6", "Бензин", "MPI, 110 л. с., семейство EA211"],
+      ["CWVB", "1.6", "Бензин", "MPI, 90 л. с., семейство EA211"]
+    ],
+    "intro": "У лифтбека Polo с мотором 1.6 MPI исполнение на 90 л. с. обозначается CWVB, на 110 л. с. — CWVA. Уточните тип кузова, особенно для машины 2020 года.",
+    "tip": "Для сравнения с донором от седана проверьте опоры, впуск и соединения системы охлаждения. Укажите тип коробки.",
+    "question": "Как выбрать двигатель для Polo 1.4 TSI?",
+    "answer": "Обе версии в таблице относятся к атмосферным 1,6 л. Для турбированного 1,4 л пришлите VIN и код штатного двигателя.",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cwva.html",
+      "https://otoba.ru/dvigatel/vw/cwvb.html"
+    ]
+  },
+  {
+    "brand": "Skoda",
+    "model": "Rapid",
+    "generation": "I (NH)",
+    "slug": "skoda-rapid-nh",
+    "rows": ["Rapid NH"],
+    "engines": [
+      ["CWVA", "1.6", "Бензин", "MPI, 110 л. с., семейство EA211"],
+      ["CWVB", "1.6", "Бензин", "MPI, 90 л. с., семейство EA211"]
+    ],
+    "intro": "У Skoda Rapid NH с 2015 года встречаются 1.6 MPI на 90 и 110 л. с. У более ранних машин могли стоять другие двигатели того же объёма.",
+    "tip": "Сопоставьте дату производства с данными по VIN и проверьте код двигателя на наклейке в багажнике или сервисной книжке.",
+    "question": "Можно ли подбирать двигатель от Polo Sedan?",
+    "answer": "При одинаковой маркировке сравните опоры, поддон и выпускной коллектор. Обсудите перенос навесных узлов со своего Rapid.",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cwva.html",
+      "https://otoba.ru/dvigatel/vw/cwvb.html"
+    ]
+  },
+  {
+    "brand": "Skoda",
+    "model": "Rapid",
+    "generation": "II (NK)",
+    "slug": "skoda-rapid-nk",
+    "rows": ["Rapid NK"],
+    "engines": [
+      ["CWVA", "1.6", "Бензин", "MPI, 110 л. с., семейство EA211"],
+      ["CWVB", "1.6", "Бензин", "MPI, 90 л. с., семейство EA211"]
+    ],
+    "intro": "Для Rapid NK 1.6 MPI на 110 л. с. ищите CWVA, для 90 л. с. — CWVB. Для машины переходного года уточните поколение по VIN.",
+    "tip": "Если нужен мотор в сборе, уточните у продавца наличие генератора, кронштейнов и датчиков. У двух предложений в таблице может различаться комплектность.",
+    "question": "Что указать для подбора на Rapid с автоматом?",
+    "answer": "Пришлите VIN, мощность по документам и код коробки. Сравните фланец со стороны трансмиссии и комплект приводного диска.",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cwva.html",
+      "https://otoba.ru/dvigatel/vw/cwvb.html"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "Auris",
+    "generation": "E150",
+    "slug": "toyota-auris-e150",
+    "rows": ["Auris E150"],
+    "engines": [
+      ["2ZR-FAE", "1.8", "Бензин", "Бензиновый Valvematic"],
+      ["2ZR-FXE", "1.8", "Бензин", "Бензиновая часть гибридной установки Hybrid"]
+    ],
+    "intro": "Для Toyota Auris первого поколения с мотором 1,8 л важен тип силовой установки. На бензиновой версии с Valvematic встречается 2ZR-FAE, на гибридной — 2ZR-FXE.",
+    "tip": "Уточните рынок поставки Auris. На японской машине пришлите номер кузова, на европейской — VIN.",
+    "question": "Подойдёт ли любой двигатель серии 2ZR?",
+    "answer": "Последние три буквы определяют исполнение. Для гибрида сравните патрубки, впуск и подключение к гибридной трансмиссии.",
+    "sources": [
+      "https://otoba.ru/dvigatel/toyota/2zr-fae.html",
+      "https://www.drom.ru/catalog/toyota/engine/2zr-fae/",
+      "https://otoba.ru/dvigatel/toyota/2zr-fxe.html",
+      "https://www.drom.ru/catalog/toyota/engine/2zr-fxe/"
+    ]
+  },
+  {
+    "brand": "Toyota",
+    "model": "Auris",
+    "generation": "E180",
+    "slug": "toyota-auris-e180",
+    "rows": ["Auris E180"],
+    "engines": [
+      ["2ZR-FAE", "1.8", "Бензин", "Бензиновый Valvematic"],
+      ["2ZR-FXE", "1.8", "Бензин", "Бензиновая часть гибридной установки Hybrid"]
+    ],
+    "intro": "У Toyota Auris E180 с обозначением Hybrid и объёмом 1,8 л проверяйте 2ZR-FXE. Для версии 1,8 л Valvematic проверьте 2ZR-FAE по номеру кузова.",
+    "tip": "При покупке двигателя от другой Toyota сравните расположение датчиков, коллекторов и кронштейнов. Уточните, что останется от вашей машины.",
+    "question": "Включает ли цена 2ZR-FXE гибридную трансмиссию?",
+    "answer": "В карточке указана цена двигателя. Уточните состав навесного оборудования и отдельно согласуйте поставку остальных агрегатов.",
+    "sources": [
+      "https://otoba.ru/dvigatel/toyota/2zr-fae.html",
+      "https://www.drom.ru/catalog/toyota/engine/2zr-fae/",
+      "https://otoba.ru/dvigatel/toyota/2zr-fxe.html",
+      "https://www.drom.ru/catalog/toyota/engine/2zr-fxe/"
+    ]
+  },
+  {
+    "brand": "Mitsubishi",
+    "model": "eK Wagon",
+    "generation": "B11W",
+    "slug": "mitsubishi-ek-wagon-b11w",
+    "rows": ["eK Wagon B11W"],
+    "engines": [
+      ["3B20", "0.66", "Бензин", "Три цилиндра, 659 см³. Проверьте наддув и привод"]
+    ],
+    "intro": "На Mitsubishi eK Wagon B11W встречается трёхцилиндровый 3B20. Для выбора исполнения понадобится полный номер кузова японского автомобиля.",
+    "tip": "Сравните соединение с коробкой и опоры. В карточке есть фото одометра донора.",
+    "question": "Можно ли подобрать мотор от Nissan Dayz?",
+    "answer": "Для Dayz B21W тоже применялся 3B20. Сравните навесные узлы и наличие наддува на конкретных машинах.",
+    "sources": [
+      "https://otoba.ru/dvigatel/mitsubishi/3b20.html",
+      "https://www.drom.ru/catalog/mitsubishi/engine/3b20/"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "Micra",
+    "generation": "K12",
+    "slug": "nissan-micra-k12",
+    "rows": ["Micra K12"],
+    "engines": [
+      ["CR10DE", "1.0", "Бензин", "Базовая литровая версия"],
+      ["CR12DE", "1.2", "Бензин", "Четыре цилиндра, 1 240 см³"],
+      ["CR14DE", "1.4", "Бензин", "Бензиновая версия 1,4 л"]
+    ],
+    "intro": "На Nissan Micra K12 ставили несколько двигателей серии CR. Цифры 10, 12 и 14 соответствуют объёмам 1,0, 1,2 и 1,4 л.",
+    "tip": "По VIN сверьте рынок поставки, год и тип коробки. Для двигателя с японского March сравните крепления и датчики.",
+    "question": "Подойдёт ли двигатель 1,2 л от Micra K13?",
+    "answer": "На K13 встречается трёхцилиндровый HR12DE. Для четырёхцилиндрового 1,2 л поколения K12 ищите CR12DE.",
+    "sources": [
+      "https://otoba.ru/dvigatel/nissan/cr10de.html",
+      "https://www.drom.ru/catalog/nissan/engine/cr10de/",
+      "https://otoba.ru/dvigatel/nissan/cr12de.html",
+      "https://www.drom.ru/catalog/nissan/engine/cr12de/",
+      "https://otoba.ru/dvigatel/nissan/cr14de.html",
+      "https://www.drom.ru/catalog/nissan/engine/cr14de/"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "Note",
+    "generation": "E12",
+    "slug": "nissan-note-e12",
+    "rows": ["Note E12"],
+    "engines": [
+      ["HR12DE", "1.2", "Бензин", "Атмосферный мотор. Уточните обычную версию или e-POWER"],
+      ["HR12DDR", "1.2", "Бензин", "DIG-S с механическим нагнетателем"]
+    ],
+    "intro": "У Note E12 объём 1,2 л встречается с разными системами питания. Для исполнения DIG-S проверьте HR12DDR, для атмосферной версии — HR12DE.",
+    "tip": "Укажите номер кузова, наличие e-POWER и пришлите снимок привода навесных агрегатов. Для DIG-S уточните комплектность нагнетателя.",
+    "question": "Как подобрать мотор для e-POWER?",
+    "answer": "На этой машине ДВС приводит генератор. Сверьте исполнение двигателя и его связь с генератором по номеру кузова.",
+    "sources": [
+      "https://otoba.ru/dvigatel/nissan/hr12de.html",
+      "https://www.drom.ru/catalog/nissan/engine/hr12de/",
+      "https://otoba.ru/dvigatel/nissan/hr12ddr.html",
+      "https://www.drom.ru/catalog/nissan/engine/hr12ddr/"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "Primera",
+    "generation": "P12",
+    "slug": "nissan-primera-p12",
+    "rows": ["Primera P12"],
+    "engines": [
+      ["QG16DE", "1.6", "Бензин", "Бензиновая версия 1,6 л"],
+      ["QR25DD", "2.5", "Бензин", "Непосредственный впрыск, японский рынок"]
+    ],
+    "intro": "У Primera P12 для версии 1,6 л проверьте QG16DE. На машинах японского рынка объёмом 2,5 л встречается QR25DD с непосредственным впрыском.",
+    "tip": "Пришлите VIN или номер кузова и код коробки. Для 2,5 л проверьте маркировку насоса высокого давления.",
+    "question": "Можно ли заменить QR25DD на QR25DE?",
+    "answer": "У них разные системы впрыска. Сначала сравните топливную аппаратуру и управление двигателем с исходной комплектацией.",
+    "sources": [
+      "https://otoba.ru/dvigatel/nissan/qg16de.html",
+      "https://www.drom.ru/catalog/nissan/engine/qg16de/",
+      "https://otoba.ru/dvigatel/nissan/qr25dd.html",
+      "https://www.drom.ru/catalog/nissan/engine/qr25dd/"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "Navara",
+    "generation": "D40",
+    "slug": "nissan-navara-d40",
+    "rows": ["Navara D40", "Navara D40-FL"],
+    "engines": [
+      ["YD25DDTi", "2.5", "Дизель", "2.5 dCi. Сверьте мощность, турбину и тип впрыска"]
+    ],
+    "intro": "Дизель YD25DDTi на Nissan Navara D40 встречается в разных исполнениях. Для заказа укажите год, мощность и рынок поставки пикапа.",
+    "tip": "Попросите сравнить номера насоса и форсунок. В галерее двигателя есть снимки топливной системы и турбины.",
+    "question": "Подойдёт ли двигатель с Pathfinder?",
+    "answer": "У R51 тоже применяли YD25DDTi. Сравните турбину, поддон, выпуск и крепления со стороны коробки передач.",
+    "sources": [
+      "https://otoba.ru/dvigatel/nissan/yd25ddti.html",
+      "https://www.drom.ru/catalog/nissan/engine/yd25ddti/"
+    ]
+  },
+  {
+    "brand": "Nissan",
+    "model": "Pathfinder",
+    "generation": "R51",
+    "slug": "nissan-pathfinder-r51",
+    "rows": ["Pathfinder R51", "Pathfinder R51-FL"],
+    "engines": [
+      ["YD25DDTi", "2.5", "Дизель", "2.5 dCi. Сверьте мощность, турбину и тип впрыска"]
+    ],
+    "intro": "Для Pathfinder R51 с дизелем 2.5 dCi проверьте маркировку YD25DDTi. После обновления встречаются машины с другой мощностью и комплектацией.",
+    "tip": "Сообщите мощность и экологический класс по документам. Сверьте номера топливной аппаратуры и управление наддувом.",
+    "question": "Достаточно ли совпадения кода YD25DDTi?",
+    "answer": "Нужна также проверка компоновки. Для двигателя с другой модели сравните расположение поддона, впуска и выпуска.",
+    "sources": [
+      "https://otoba.ru/dvigatel/nissan/yd25ddti.html",
+      "https://www.drom.ru/catalog/nissan/engine/yd25ddti/"
+    ]
+  },
+  {
+    "brand": "Land Rover",
+    "model": "Discovery",
+    "generation": "4",
+    "slug": "land-rover-discovery-4",
+    "rows": ["Discovery 4"],
+    "engines": [
+      ["276DT Euro 4", "2.7", "Дизель", "TDV6, 190 л. с. Сверьте экологическое исполнение и выпуск"]
+    ],
+    "intro": "На ранних Discovery 4 встречается V6 2,7 TDV6 с маркировкой 276DT. Для трёхлитровой версии потребуется отдельный подбор.",
+    "tip": "Перед заказом проверьте дату выпуска и экологический класс по VIN. Сопоставьте навесные агрегаты и состояние привода ГРМ.",
+    "question": "Как сравнить два экземпляра с одним кодом?",
+    "answer": "Ориентируйтесь на артикул, пробег и страну вывоза. В каждой карточке приведены собственные фотографии и показания компрессии.",
+    "sources": [
+      "https://otoba.ru/dvigatel/land-rover/276dt.html",
+      "https://blog.lr-west.ru/%D0%BC%D0%B0%D1%81%D0%BB%D1%8F%D0%BD%D1%8B%D0%B9-%D0%BD%D0%B0%D1%81%D0%BE%D1%81-%D0%BD%D0%B0-discovery-3-4-%D0%B8-range-rover-sport-2-7-td/"
     ]
   }
 ]

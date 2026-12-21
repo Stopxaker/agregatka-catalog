@@ -14,6 +14,8 @@ assert(same('drive','AWD, FWD','FWD, AWD'))
 assert(same('mileage','59 000 км','59\u00a0000 км'))
 assert(!same('mileage','59 000 км','59 000 км',undefined))
 assert(same('warehouse',undefined,''))
+assert(same('volume','2.7 л TDV6 (190 л.с.)','2,7 л TDV6 (190 л. с.)'))
+assert(!same('volume','1,6 л MPI (110 л. с.)','1,6 л MPI (90 л. с.)'))
 assert(!same('origin','Япония','Япония','Корея'))
 for(const key of ['price','photo','sku'])assert(!same(key,'x','x'))
 const bundledCss=read('assets/css/site.min.css')
@@ -471,8 +473,8 @@ for(const item of pool){
  assert.deepEqual(identity(undo),identity(base))
  assert.equal(publishedPath(undo,item.url),url)
  const rows=result.products.flatMap(p=>p.fitments.map(f=>[f.brand,f.model,f.code,f.spec,f.url]))
- const {stock}=require('./cards.cjs')(String,result.products)
- require('./transmissions.cjs')(db.products.filter(p=>p.type==='transmission'),rows.concat(require('./fitments.cjs')(rows,stock)),String)
+ const {stock,byUrl}=require('./cards.cjs')(String,result.products)
+ require('./transmissions.cjs')(db.products.filter(p=>p.type==='transmission'),rows.concat(require('./fitments.cjs')(rows,stock)),String,byUrl)
 }
 let links=0
 for(const v of db.vehicles){

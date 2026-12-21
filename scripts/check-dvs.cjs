@@ -61,11 +61,13 @@ for(const html of [cat,read('index.html')]){
   assert(block.includes('class="motor-state '+(item.status==='В наличии'?'ready':'')+'">'+escaped(item.status)+'</span>'),e.id)
   const src=block.match(/<img [^>]*src="([^"]+)"/)?.[1]
   const template=els['item-'+e.id].content,clone=template.cloneNode
-  const summary=JSON.parse(block.match(/data-summary="([^"]+)"/)[1].replaceAll('&quot;','"').replaceAll('&amp;','&'))
-  assert.deepEqual(summary.slice(0,6),[item.sku,item.brand,item.models,item.volume,item.mileage,item.origin],e.id)
+  const summary=JSON.parse(block.match(/data-summary='([^']+)'/)[1].replaceAll('&#39;',"'").replaceAll('&lt;','<').replaceAll('&gt;','>').replaceAll('&amp;','&'))
+  assert.deepEqual(summary,[item.brand,item.volume,item.origin,item.compression?.length?item.compression.join(' / ')+' бар':''],e.id)
+  assert.equal(e.sku,item.sku)
+  assert.equal(e.mileage,item.mileage)
   const templateHref=block.match(/<h3><a href="([^"]+)"/)?.[1]
   template.cloneNode=()=>Object.assign(clone(),{
-   templateHref,preview:src,'.motor-models':{textContent:summary[2],style:{}},
+   templateHref,preview:src,'.motor-models':{textContent:'',style:{}},
    link:{href:templateHref},querySelectorAll(k){return k==='a[href]'?[this.link]:[]}
   })
   els['item-'+e.id].content.querySelector=k=>k==='.motor-location'?{textContent:block.match(/class="motor-location">([^<]+)/)?.[1]}:src?{cloneNode:()=>src}:null

@@ -9,6 +9,7 @@ const group = p => brandName(p.brand)+' '+p.model
 const label = p => group(p)+' '+p.generation
 const file = p => p.slug+'.html'
 const aliases = {
+  Rapid:'Рапид', 'Polo Sedan':'Поло Седан', 'Polo Liftback':'Поло Лифтбек', Auris:'Аурис', 'eK Wagon':'еК Вагон', Micra:'Микра', Note:'Ноут', Primera:'Примера', Navara:'Навара', Pathfinder:'Патфайндер',
   VW:'Volkswagen Фольксваген Фольцваген Ваг', Honda:'Хонда', Ford:'Форд', Suzuki:'Сузуки', Audi:'Ауди', Skoda:'Шкода', BMW:'БМВ', 'Land Rover':'Ленд Ровер Лэнд Ровер', Chevrolet:'Шевроле', 'Alfa Romeo':'Альфа Ромео', Volvo:'Вольво', Subaru:'Субару', SsangYong:'СсангЙонг Санг Енг', Opel:'Опель',
   Focus:'Фокус', Astra:'Астра', Cruze:'Круз', Polo:'Поло', Jetta:'Джетта', Tiguan:'Тигуан 5N', Passat:'Пассат', Golf:'Гольф', Octavia:'Октавия A7', Forester:'Форестер', Discovery:'Дискавери', 'Freelander 2':'Фрилендер 2', 'Range Rover Sport':'Рендж Ровер Спорт', Rexton:'Рекстон', Accord:'Аккорд', 'CR-V':'СРВ ЦРВ', Tiida:'Тиида Тида', Carisma:'Каризма', Accent:'Акцент', Spectra:'Спектра', Cerato:'Церато Серато', 'Grand Starex':'Гранд Старекс', Yaris:'Ярис', Soarer:'Соарер', Progres:'Прогрес', 'Corolla Fielder':'Королла Филдер', Supra:'Супра', Noah:'Ноах Ноа', SX4:'СХ4',
   Nissan:'Ниссан', Toyota:'Тойота', Mitsubishi:'Мицубиси Митсубиси', Mazda:'Мазда', Kia:'Киа Кия', Hyundai:'Хёндай Хендай Хендэ Хундай',
@@ -24,11 +25,13 @@ const eligible = item => item.hasOffer && item.price>0 && item.gallery[0]?.webp
 function resolve(p, code, engineRows, byUrl) {
   const links = engineRows.filter(([brand,model,key])=>brand===p.brand && p.rows.includes(model) && key===code)
   const files = new Set(links.map(r=>r[4].split('#')[0]))
-  const item = files.size===1 && byUrl.get([...files][0])
-  if(!item || item.code!==code) throw Error('Missing or ambiguous fitment '+p.slug+' '+code)
+  const items = [...files].map(url=>byUrl.get(url))
+  if(!items.length || items.some(item=>!item || item.code!==code ||
+    items.some(other=>other!==item && !item.versions?.some(v=>v.url===other?.url))))
+    throw Error('Missing or unrelated fitment '+p.slug+' '+code)
   // Direct commercial associations include explicit offerModels with no legacy rows.
   // Reference-only matches contain #fit-title and cannot qualify.
-  return links.some(r=>r[4]===item.url) && eligible(item) ? item : null
+  return items.filter(item=>links.some(r=>r[4]===item.url) && eligible(item))
 }
 
 module.exports = function generations({esc,byUrl,engineRows,brandFile,redirects}){
@@ -36,9 +39,9 @@ module.exports = function generations({esc,byUrl,engineRows,brandFile,redirects}
   const pages=reviewed.map(p=>{
     const offers=[]
     const engines=p.engines.filter(([code])=>{
-      const item=resolve(p,code,engineRows,byUrl)
-      if(item){ covered.add(item.url); offers.push(item) }
-      return !!item
+      const items=resolve(p,code,engineRows,byUrl)
+      for (const item of items) { covered.add(item.url); offers.push(item) }
+      return items.length>0
     })
     return {...p,engines,offers}
   }).filter(p=>p.engines.length)
@@ -109,8 +112,10 @@ module.exports = function generations({esc,byUrl,engineRows,brandFile,redirects}
       const models=pages.filter(o=>group(o)===group(p)).sort((a,b)=>a.slug.localeCompare(b.slug,'en',{numeric:true}))
       if(!p.engines.length||!p.sources.length||new Set(p.engines.map(e=>e[0])).size!==p.engines.length)
         throw Error('Empty or repeated engines '+car)
-      const variants=p.engines.map(([code,volume,fuel,tip],i)=>{
-        const item=p.offers[i]
+      const variants=p.offers.map(item=>{
+        const [code,volume,fuel,detail]=p.engines.find(e=>e[0]===item.code)
+        const tip=p.offers.some(o=>o!==item && o.code===code)
+          ? [detail,item.mileage,item.origin,'Арт. '+item.sku].filter(Boolean).join(' · ') : detail
         if(item.fuel && item.fuel!==fuel)throw Error('Fuel mismatch '+car+' '+code)
         return {item,kind:liters(volume)+' · '+fuel,tip}
       })

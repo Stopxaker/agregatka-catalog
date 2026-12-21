@@ -77,12 +77,10 @@ const pages=reviewed.map(p=>({...p,engines:p.engines.filter(([code])=>rows.some(
 })).filter(p=>p.engines.length)
 const covered=new Set()
 let direct=0, photos=0
-function checkRow(p, [code, volume, fuel], html) {
+function checkRow(p, [code, volume, fuel], html, target) {
   const key = p.slug + ' ' + code
   const refs = rows.filter(r => r[0] === p.brand && p.rows.includes(r[1]) && r[2] === code).map(r => r[4])
-  const targets = new Set(refs.map(ref => ref.split('#')[0]))
-  assert.equal(targets.size, 1, key + ' ambiguous or missing fitment')
-  const [target] = targets
+  assert(refs.includes(target), key + ' missing offer')
   const product = products.get(target)
   assert.equal(product?.code, code, key + ' product')
   const offer = refs.includes(target) && product.hasOffer
@@ -125,8 +123,15 @@ for (const p of pages) {
   const codes = p.engines.map(e => e[0])
   assert(codes.length > 0, name)
   unique(codes, name + ' duplicate engine')
-  assert.deepEqual(trs.map(m => m[1]), codes, name + ' comparison')
-  const targets = p.engines.map((engine, i) => checkRow(p, engine, trs[i][2]))
+  const offers=p.engines.flatMap(engine=>[...new Set(rows.filter(r=>r[0]===p.brand &&
+    p.rows.includes(r[1]) && r[2]===engine[0] && qualified.has(r[4])).map(r=>r[4]))]
+    .map(url=>({engine,url})))
+  unique(offers.map(o=>o.url),name+' duplicate offer')
+  assert.deepEqual(trs.map(m => m[1]), offers.map(o=>o.engine[0]), name + ' comparison')
+  const targets = offers.map(({engine,url}, i) => {
+    if(offers.some(o=>o.url!==url && o.engine[0]===engine[0]))assert(trs[i][2].includes(products.get(url).sku),url)
+    return checkRow(p, engine, trs[i][2],url)
+  })
   const result = page(name, targets)
   const car = [p.brand==='VW'?'Volkswagen':p.brand, p.model, p.generation].join(' ')
   assert.equal(result.h1, 'Контрактные двигатели ' + car)

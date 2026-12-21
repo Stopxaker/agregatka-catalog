@@ -22,9 +22,9 @@ function pending(item) {
 }
 
 function productQuestions(item, esc) {
-  if (!(item.price > 0 && item.gallery?.length)) return ''
   const sku = item.sku || item.code
   const profile = profiles[sku]
+  if (!profile && !(item.price > 0 && item.gallery?.length)) return ''
   if (profile && profile.code !== item.code) throw Error('Review question profile for ' + sku)
   if (!profile) console.warn('Нет технической подборки для ' + sku)
   const rows = (profile?.rows || pending(item)).map(row => row.slice())

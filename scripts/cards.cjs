@@ -30,8 +30,10 @@ function build(esc,items){
  const photo=e?.gallery?.length?picture(e,p):gear?`<span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 9v34m20-34v34M52 9v17H12"/><circle cx="32" cy="43" r="4" fill="currentColor"/></svg>Фото по запросу</span>`:`<span class="motor-placeholder"><svg viewBox="0 0 64 52" width="64" height="52" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="M9 20h9l6-8h29v26l-9 8H23l-6-7H9zM2 21v17M2 29h7M53 24h8m0-8v22M36 12V5M25 5h22"/><path d="M34 17l-7 13 7 1-2 10 8-14-7-1z" fill="currentColor" stroke="none"/></svg>Фото по запросу</span>`
  // The engine tile layout exists once per page. Store only its changing values here.
  if(e&&!gear){
-  const summary=[e.sku,e.brand,e.models,e.volume,e.mileage,e.origin,e.compression?.length?e.compression.join(' / ')+' бар':'']
-  return `<div data-summary="${esc(JSON.stringify(summary))}" data-item="${data}">
+  // SKU, model labels and mileage already come from the search index.
+  const summary=[e.brand,e.volume,e.origin,e.compression?.length?e.compression.join(' / ')+' бар':'']
+  const attr=esc(JSON.stringify(summary)).replaceAll('&quot;','"').replaceAll("'",'&#39;')
+  return `<div data-summary='${attr}' data-item="${data}">
 <span class="motor-state ${available?'ready':''}">${esc(status)}</span>
 <a class="motor-photo" href="${href}">${photo}</a>
 <h3><a href="${href}">${esc(engineTitle(e))}</a></h3>

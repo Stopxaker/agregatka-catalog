@@ -1,7 +1,9 @@
 // Use the offer's make for photos, even if the fitment list includes other makes.
 function photoIdentity(product) {
   const { id, code, volume, brand, photoBrand } = product
-  const folder = code.trim().split(/\s/)[0].toLowerCase().replace(/[-.]/g, '')
+  const marking = code.trim().split(/\s/)[0].toLowerCase().replace(/[-.]/g, '')
+  // Use separate directories for physical units with the same engine code.
+  const folder = marking + (product.skuSuffix || '').toLowerCase()
   const make = photoBrand || brand.replace(/^VAG \(/, '').split(' / ')[0]
   const name = make === 'VW' ? 'Volkswagen' : make
   const slug = name.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/ +/g, '-')
@@ -11,7 +13,7 @@ function photoIdentity(product) {
   const litres = volume?.match(/^\d+[.,]\d+/)?.[0]
   const label = name + ' ' + code + (litres ? ' ' + litres.replace('.', ',') + ' л' : '')
   const dir = 'assets/' + folder + '/'
-  const stem = slug + '-' + folder + '-'
+  const stem = slug + '-' + marking + '-'
   const prefix = dir + stem
   const coverPrefix = dir + (product.type === 'transmission' ? 'kpp-' : 'dvigatel-') + stem
   return { folder, label, prefix, coverPrefix, litres }

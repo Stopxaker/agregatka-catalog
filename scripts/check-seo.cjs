@@ -248,9 +248,9 @@ function checkProduct(path,url,html,product,trail){
  assert.equal(product.sku,sku,path)
  const questions=html.match(/<section id="questions"[^>]*>([\s\S]*?)<\/section>/)?.[1]
  const hasPhoto=Boolean(item.photos?.length||item.thumbnail)
- assert.equal(Boolean(questions),item.price>0 && hasPhoto,path)
+ const faq=require('./product-questions.json')[sku]
+ assert.equal(Boolean(questions),Boolean(faq) || item.price>0 && hasPhoto,path)
  if(questions){
-  const faq=require('./product-questions.json')[sku]
   const summaries=[...questions.matchAll(/<summary>(.*?)<\/summary>/g)].map(m=>m[1])
   assert(html.includes('assets/css/knowledge.min.css?v='),path)
   assert(questions.includes('href="../baza-znaniy/#questions"') && questions.includes('href="#fit-title"'),path)

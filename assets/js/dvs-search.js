@@ -328,6 +328,7 @@ function sameSpec(key,items){
  const values=items.map(item=>{
   const value=item[key]
   if(key==='models')return JSON.stringify(value.map(normalize).sort())
+  if(key==='volume'&&value)return normalize(value).replace(/(\d)[.,](\d)/g,'$1,$2').replace(/л\.\s*с\./gi,'л. с.')
   if(key==='drive'&&value)return JSON.stringify(value.split(',').map(normalize).sort())
   return normalize(value)||'По запросу'
  })
@@ -648,13 +649,14 @@ function renderCards(grid,index){
  const summary=template&&card.querySelector('[data-summary]')?.dataset
  if(summary?.summary){
   const tile=cardContent($('dvsCard'))
-  const [id,make,,...specs]=JSON.parse(summary.summary)
+  const [make,volume,origin,compression]=JSON.parse(summary.summary)
+  const specs=[volume,r.mileage,origin,compression]
   const href=card.querySelector('.motor-photo').getAttribute('href')
   for(const key of ['.motor-state','.motor-photo','h3','.motor-location','strong']){
    tile.querySelector(key).replaceWith(card.querySelector(key))
   }
   tile.querySelector('.more').href=href
-  tile.querySelector('.motor-id').textContent='Арт. '+id
+  tile.querySelector('.motor-id').textContent='Арт. '+sku
   tile.querySelector('.make').textContent=make||''
   tile.querySelectorAll('.motor-specs dd').forEach((el,i)=>el.textContent=specs[i]||'По запросу')
   const button=tile.querySelector('button')
@@ -1084,7 +1086,7 @@ function setupComparison(){
   button.className='compare-pick'
   const id=r.id+(r.reference?'#variant':'')
   button.dataset.compareKey=id
-  button.setAttribute('aria-label','Сравнить '+tile.querySelector('h3').textContent)
+  button.setAttribute('aria-label','Сравнить '+tile.querySelector('h3').textContent+' · '+(r.sku||r.id))
   button.onclick=()=>{
    const selected=bucket()
    if(selected.has(id))selected.delete(id)
@@ -1101,15 +1103,20 @@ function setupComparison(){
   table.style.setProperty('--count',selected.size)
   const head=element(element(table,'thead'),'tr')
   element(head,'th','Характеристики').scope='col'
+  const items=[...selected.values()]
   for(const [id,p] of selected){
    const th=element(head,'th')
    th.scope='col'
-   const link=element(th,'a',p.name)
+   const others=items.filter(other=>other!==p&&other.name===p.name)
+   const distinctMileage=p.mileage&&others.every(other=>other.mileage!==p.mileage)
+   const detail=distinctMileage?p.mileage.replace(/\s+/g,'\u00a0'):p.sku
+   const title=others.length?p.name+' · '+detail:p.name
+   const link=element(th,'a',title)
    link.href=p.url
    const remove=element(th,'button','Убрать')
    remove.type='button'
    remove.className='compare-remove'
-   remove.setAttribute('aria-label','Убрать из сравнения '+p.name)
+   remove.setAttribute('aria-label','Убрать из сравнения '+title)
    remove.onclick=()=>{
     selected.delete(id)
     refresh()
@@ -1129,7 +1136,6 @@ function setupComparison(){
    ['Наличие','status'],['Склад','warehouse'],['Гарантия','warranty'],
    ['Страна вывоза','origin'],['Компрессия','compression'],['Артикул','sku']
   ]
-  const items=[...selected.values()]
   if(items.some(p=>p.photo))rows.unshift(['Фото','photo'])
   for(const [name,key] of rows){
    if(key==='compression'&&!items.some(p=>p[key]))continue

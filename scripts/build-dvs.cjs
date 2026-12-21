@@ -60,7 +60,7 @@ const fitments=require('./fitments.cjs')(rows,stock)
 const kppDir='kpp/'
 fs.mkdirSync(kppDir,{recursive:true})
 const gearItems=db.products.filter(p=>p.type==='transmission').map(p=>({...p,warranty:db.transmissionWarranty}))
-const gears=require('./transmissions.cjs')(gearItems,searchRows.concat(fitments),esc)
+const gears=require('./transmissions.cjs')(gearItems,searchRows.concat(fitments),esc,byUrl)
 // Count distinct published offers in the same post-consolidation data as the catalog.
 const availableCount=products.concat(gears.products).filter(p=>p.status==='В наличии').length
 layout.intro=fill(layout.intro,'availableCount',availableCount.toLocaleString('ru-RU'))
@@ -79,11 +79,12 @@ const searchData={
  // Unverified applications remain searchable, but are omitted from tile subtitles.
  dvsReviewRows:applications.flatMap((r,i)=>r.sourceScope==='review'?[i]:[]),
  dvsProducts:products.map(({id,sku,url,price,status,mileage,hasOffer,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,code,files,brand,fuel,fuelCell,tile,offerMake})=>
-   ({id,sku,url,price,status,mileage,tile,offerMake,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,fuelCell,fuel:fuel||undefined,searchTitle:brand.includes(" / ") ? (displayName||"Двигатель "+brand+" "+code) : undefined,...(hasOffer?{hasOffer,code,files}:{})})),
+   ({id,sku,url,price,status,mileage,tile,offerMake,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,fuelCell,fuel:fuel||undefined,searchTitle:brand.includes(" / ") ? (displayName||"Двигатель "+brand+" "+code) : undefined,...(hasOffer?{hasOffer,code,files:files.length===1&&files[0]===url?undefined:files}:{})})),
  dvsFitments:fitments
 }
 save('assets/js/dvs-data.js',Object.entries(searchData).map(([name,value])=>'window.'+name+'='+JSON.stringify(value)+';').join('')+
- 'window.dvsStock=window.dvsProducts.filter(p=>p.hasOffer);')
+ // Each consolidated offer usually has one canonical URL. Keep empty lists explicit.
+ 'window.dvsStock=window.dvsProducts.filter(p=>p.hasOffer);for(const p of window.dvsStock)p.files??=[p.url];')
 function script(file){
  const version=require('node:crypto').hash('sha256',read(file).replaceAll('\r\n','\n')).slice(0,10)
  // Footer scripts run in dependency order. Only field monitoring waits for the full document.

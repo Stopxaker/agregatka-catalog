@@ -39,12 +39,15 @@ for(const item of items){
   const {brand,model,engine,drive}=r
   const targets=engines.filter(x=>x[0]===brand&&x[1]===model&&x[2].toUpperCase()===engine.toUpperCase()).map(x=>x[4])
   const files = new Set(targets.map(url=>url.split('#')[0]))
-  assert.equal(files.size,1,JSON.stringify(r))
-  const [file]=files
-  const target=targets.includes(file)?file:file+'#fit-title'
-  const reference=item.stockItem&&!item.fitments.some(row=>row.engine===engine&&row.offer)
-  assert(html.includes('href="../dvigateli/'+target+'">'+engine+'</a>'),item.id+' '+engine)
-  assert(read('dvigateli/'+file).includes('href="../kpp/'+item.url+(reference?'#fit-title':'')+'"'),file+' '+item.id)
+  assert(files.size>0,JSON.stringify(r))
+  for(const file of files){
+   const target=targets.includes(file)?file:file+'#fit-title'
+   const reference=item.stockItem&&!item.fitments.some(row=>row.engine===engine&&row.offer)
+   const motor=data.dvsProducts.find(p=>p.url===file)
+   const label=files.size===1?engine:engine+' · '+(motor.mileage||motor.sku)
+   assert(html.includes('href="../dvigateli/'+target+'">'+label+'</a>'),item.id+' '+engine)
+   assert(read('dvigateli/'+file).includes('href="../kpp/'+item.url+(reference?'#fit-title':'')+'"'),file+' '+item.id)
+  }
   assert(search(engine+' '+drive,brand,model,item.code).some(x=>x[4]===item.url&&x[8]===!!r.offer),JSON.stringify(r))
  }
 }

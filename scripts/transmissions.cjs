@@ -4,7 +4,7 @@ const { transmissionTitle } = require('../assets/js/dvs-search.js')
 const key = (brand, model, engine) => [brand, model, engine.toUpperCase()].join('|')
 const unique = values => [...new Set(values)].join(', ')
 
-module.exports = function transmissions(source, engineRows, esc) {
+module.exports = function transmissions(source, engineRows, esc, byUrl) {
   const engines = new Map()
   for (const [brand, model, engine, , file] of engineRows) {
     const id = key(brand, model, engine)
@@ -23,23 +23,28 @@ module.exports = function transmissions(source, engineRows, esc) {
       const {brand, model, engine, drive, source} = r
       const id = key(brand, model, engine)
       const targets = engines.get(id)
-      if (targets?.size !== 1 || seen.has(id+drive) || !['2WD','4WD'].includes(drive) || !source?.startsWith('https://'))
+      if (!targets?.size || seen.has(id+drive) || !['2WD','4WD'].includes(drive) || !source?.startsWith('https://'))
         throw Error('Check transmission fitment ' + [p.code, id, drive].join(' '))
       seen.add(id+drive)
       if (r.offer && (!hasOffer(p) || p.offerDrive !== drive || !offerEngines.has(engine)))
         throw Error('Invalid transmission offer ' + p.id)
-      const [[enginePage,engineUrl]] = targets
-      if (!reverse.has(enginePage)) reverse.set(enginePage, new Map())
-      const matches = reverse.get(enginePage)
-      if (!matches.has(p.url)) matches.set(p.url, { code:p.code, kind:p.kind, models:new Set(), reference:hasOffer(p) })
-      const match = matches.get(p.url)
-      if (r.offer) match.reference = false
-      match.models.add(brand+' '+model)
+      const engineLinks = [...targets].map(([page,link]) => {
+        const item = byUrl.get(page)
+        if ([...targets.keys()].some(other => other!==page && !item?.versions?.some(v=>v.url===other)))
+          throw Error('Unrelated engines for '+id)
+        if (!reverse.has(page)) reverse.set(page, new Map())
+        const matches = reverse.get(page)
+        if (!matches.has(p.url)) matches.set(p.url, { code:p.code, kind:p.kind, models:new Set(), reference:hasOffer(p) })
+        const match = matches.get(p.url)
+        if (r.offer) match.reference = false
+        match.models.add(brand+' '+model)
+        return {link,label:targets.size===1 ? engine : engine+' · '+(item.mileage || item.sku)}
+      })
       if (!brands.has(brand)) brands.set(brand, [])
       const entries = brands.get(brand)
       if (!entries.some(([url]) => url === p.url)) entries.push([p.url, p.code])
       rows.push([brand, model, p.code, p.aliases.join(' '), p.url, engine, drive, p.kind, !!r.offer, r.axis || null])
-      return {...r, engineUrl, url:p.url}
+      return {...r, engineLinks, url:p.url}
     })
     const confirmed = new Set(fitments.filter(r => r.offer).map(r => r.engine))
     if (!fitments.length || !p.description || hasOffer(p) && (!confirmed.size || confirmed.size !== offerEngines.size))

@@ -1427,8 +1427,13 @@
    "volume": "2.0 л Turbo (184–211 л.с.)",
    "price": 325500,
    "status": "В наличии",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/m274920/mercedes-benz-m274920-2-0.webp",
+   "photos": [
+    "assets/m274920/mercedes-benz-m274920-privod.webp",
+    "assets/m274920/mercedes-benz-m274920-sverhu.webp",
+    "assets/m274920/mercedes-benz-m274920-turbina.webp",
+    "assets/m274920/mercedes-benz-m274920-markirovka-detali.webp"
+   ],
    "fuel": "Бензин",
    "origin": "Япония",
    "warehouse": "Склад уточняется",

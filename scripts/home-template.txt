@@ -183,7 +183,7 @@
                             Ответ за 10 минут
                         </div>
                         <h2 class="text-xl font-bold text-[#142338] mb-2">Быстрый подбор по VIN или номеру кузова</h2>
-                        <p class="text-sm text-slate-600 mb-6">Подберем двигатель по VIN или номеру кузова и пришлем фото в WhatsApp, Telegram или MAX.</p>
+                        <p class="text-sm text-slate-600 mb-6">Сверим совместимость по VIN или номеру кузова и пришлём фото в WhatsApp, Telegram или MAX.</p>
                         
                         <form id="vinRequestForm" aria-describedby="vinRequestError" data-lead-form data-lead-subject="Подбор двигателя по VIN" method="post" action="https://functions.yandexcloud.net/d4eqj7e15cr3li9t5r7r" class="ym-disable-keys ym-hide-content space-y-4">
                             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">

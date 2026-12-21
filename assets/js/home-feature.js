@@ -61,12 +61,11 @@
   const model = document.getElementById('homeModel')
   const link = document.getElementById('homeVehicleLink')
   const hub = link.getAttribute('href')
-  const catalog = window.homeEngineCatalog
+  const catalog = window.homeCatalog
   const groups = new Map()
   for (const group of model.querySelectorAll('optgroup')) {
     groups.set(group.label,group)
   }
-  for (const brand of catalog.makes) make.add(new Option(labelMake(brand),brand))
   // The full catalog still handles codes, ambiguous names, years and free text.
   // Match exact generation names with the catalog's own Russian alias dictionary.
   const input = document.getElementById('heroSearchInput')
@@ -82,29 +81,40 @@
   }
   input.form.onsubmit = event => {
     event.preventDefault()
-    const url = destinations.get(compact(input.value))
+    const url = !catalog.gear && destinations.get(compact(input.value))
     if (url) location.assign(url)
     else window.jumpToCatalogSearch()
   }
   const vin = document.getElementById('vinRequestForm')
+  const modelLabel = document.getElementById('homeModelLabel')
+  const engineLink = document.querySelector('#catalog .gen-catalog-link')
+  const engineSubject = vin.dataset.leadSubject
+  let renderedGear
+
   function changeModel() {
-    link.href = model.value || (make.value ? catalog.href(make.value,'') : hub)
-    link.textContent = make.value ? 'Показать двигатели' : 'Все модели'
+    const gear = catalog.gear
     const selected = model.selectedOptions[0]
+    const generation = !!model.value && !selected.dataset.model
     const car = [labelMake(make.value),model.value && selected.text].filter(Boolean).join(' ')
-    vin.leadDetails = car ? {selection:car, generation:model.value && !selected.dataset.model ? car : ''} : {}
+    link.href = model.value || (make.value || gear ? catalog.href(make.value,'') : hub)
+    link.textContent = gear ? (make.value ? 'Показать КПП' : 'Все КПП')
+                            : (make.value ? 'Показать двигатели' : 'Все модели')
+    vin.dataset.leadSubject = gear ? 'Подбор КПП по VIN' : engineSubject
+    vin.leadDetails = car ? {selection:car, generation:generation ? car : ''} : {}
   }
-  function changeMake() {
+
+  function changeMake(name='') {
     const brand = make.value
+    const pages = !catalog.gear && groups.get(labelMake(brand))
+    modelLabel.textContent = catalog.gear || (brand && !pages) ? 'Модель' : 'Модель и поколение'
     model.replaceChildren(new Option(brand ? 'Все модели' : 'Сначала выберите марку',''))
     model.disabled = !brand
     if (brand) {
-      const pages = groups.get(labelMake(brand))
       const list = document.createElement('optgroup')
       list.label = 'По модели'
-      for (const name of catalog.models(brand)) {
-        const option = new Option(name,catalog.href(brand,name))
-        option.dataset.model = name
+      for (const item of catalog.models(brand)) {
+        const option = new Option(item,catalog.href(brand,item))
+        option.dataset.model = item
         list.append(option)
       }
       model.append(list)
@@ -113,18 +123,33 @@
         model.append(pages)
       }
     }
-    model.value = ''
+    model.value = name ? catalog.href(brand,name) : ''
+    if (model.selectedIndex < 0) model.value = ''
     changeModel()
   }
+
+  // Restore selection after catalog shortcuts, browser navigation and code searches.
+  catalog.pending = () => ({make:make.value,model:model.selectedOptions[0]?.dataset.model})
+  catalog.sync = () => {
+    if (renderedGear !== catalog.gear) {
+      renderedGear = catalog.gear
+      make.replaceChildren(new Option('Выберите марку',''))
+      for (const brand of catalog.makes) make.add(new Option(labelMake(brand),brand))
+      if (engineLink) engineLink.hidden = renderedGear
+    }
+    make.value = catalog.make
+    if (make.selectedIndex < 0) make.value = ''
+    changeMake(catalog.model)
+  }
   link.addEventListener('click', event => {
-    if (!make.value || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-    const name = model.selectedOptions[0].dataset.model
-    if (model.value && !name) return
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    const choice = catalog.pending()
+    if ((!choice.make && !catalog.gear) || (model.value && !choice.model)) return
     event.preventDefault()
-    catalog.open(make.value,name)
+    catalog.open(choice.make,choice.model)
   })
-  make.addEventListener('change',changeMake)
+  make.addEventListener('change',() => changeMake())
   model.addEventListener('change',changeModel)
-  changeMake()
+  catalog.sync()
   panel.hidden = false
 })()

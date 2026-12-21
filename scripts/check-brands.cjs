@@ -15,7 +15,13 @@ for(const path of ['index.html','dvigateli/index.html','kpp/index.html','spravoc
  assert(!/id="(filterCode|scope|vehicleFilters|priceFields|priceMin|priceMax|readyOnly|pricedOnly|moreFilters|moreMakes|prevMakes|nextMakes)"/.test(html),path)
  const picker=html.slice(html.indexOf('<div class="vehicle-picker">'),html.indexOf('<div id="makeLinks">'))
  const controls=[...picker.matchAll(/id="(filterSearch|filterBrand|filterModel|productKind)"/g)]
- assert.deepEqual(controls.map(m=>m[1]),['filterSearch','filterBrand','filterModel','productKind'],path)
+ if(path==='index.html'){
+  assert.deepEqual(controls,[])
+  assert(!picker.includes('catalog-search'))
+  const home=html.slice(html.indexOf('class="home-picker"'),html.indexOf('id="catalog"'))
+  assert.deepEqual([...home.matchAll(/id="(productKind|homeMake|homeModel|homeVehicleLink)"/g)].map(m=>m[1]),['productKind','homeMake','homeModel','homeVehicleLink'])
+  for(const id of ['productKind','productEngine','productGear','heroSearchInput'])assert.equal(html.split('id="'+id+'"').length,2,id)
+ }else assert.deepEqual(controls.map(m=>m[1]),['filterSearch','filterBrand','filterModel','productKind'],path)
  assert(!/aria-controls="makeLinks"|class="make-arrows"|class="lb-filter-buttons"/.test(picker),path)
 }
 // All make links must be available before the scripts run, including mobile.

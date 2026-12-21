@@ -186,14 +186,17 @@ function catalog(home,current='',gear=false,guide=false){
  const generation=`<label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>`
  const modelLinks=gear||guide?'':current?generations.nav(current):'<a class="gen-catalog-link" href="'+prefix+generations.hub+'">Двигатели по моделям и поколениям →</a>'
  const fields=picker('Марка','filterBrand')+picker('Модель','filterModel')+generation+productSwitch(gear)
+ // On the homepage the quick links and the upper picker share the same state
+ // with URL restoration and analytics. Only the dedicated catalogs need a filter row.
+ const state=home?'<div hidden><input type="hidden" id="filterSearch"><select id="filterBrand"></select><select id="filterModel"></select></div>':''
  return `<section id="catalog" class="${box}">
 ${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?(gear?'КПП ':'Двигатели ')+esc(current):heading)+'</h1>'}
 <nav id="catalogTrail" aria-label="Путь по каталогу">${trail}</nav>${modelLinks?'\n'+modelLinks:''}
-<div class="vehicle-picker">
-<label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Марка, модель или маркировка"></span></label>
-${fields}
+${state}<div class="vehicle-picker">
+${home?'':`<label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Марка, модель или маркировка"></span></label>
+${fields}`}
 ${gearFields?'<div class="gear-fields">'+gearFields+'</div>':''}
-${makeNav(prefix,current,gear?[...makes.keys()]:names)}
+${makeNav(prefix,current,gear?[...makes.keys()]:names)}${home?generation:''}
 </div>
 <noscript><a href="${home?'':'../'}spravochnik/index.html" class="${link}">Все модели автомобилей</a></noscript>
 <div id="vehicleResults" aria-label="Модели и поколения" role="region" hidden></div>
@@ -208,7 +211,7 @@ ${gear?'':`<a id="openGearCatalog" hidden class="${link}" href="${gearPrefix}ind
 ${current||guide?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и маркировки двигателей →</a>':'{{catalogCTA}}'+require('./brand-directory.cjs')({makes,gear,links,esc})}
 </section>`
 }
-const homeFeature=require('./home-feature.cjs')(generations.pages,esc)
+const homeFeature=require('./home-feature.cjs')(generations.pages,esc,productSwitch(false))
 layout.intro=fill(layout.intro,'homePicker',homeFeature.picker)
 page('','','Контрактные двигатели и КПП Agregatka. Поиск по марке, модели и маркировке агрегата, проверка по VIN и доставка по России.',
  layout.intro+catalog(true)+homeFeature.models+layout.content,{search:true})

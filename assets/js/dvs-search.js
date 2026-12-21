@@ -544,6 +544,7 @@ function renderPicker(){
  const make=brand.value,name=model.value,gen=generation.value,gear=productKind.value==='gear'
  const catalog=catalogHref(),names=gear?gearMakes:makeNames
  renderChoices(make,name,gear,names,catalog)
+ window.homeCatalog?.sync?.()
  const chips=$('activeSelection'),trail=$('catalogTrail')
  chips.replaceChildren()
  trail.replaceChildren()
@@ -918,29 +919,36 @@ function searchInput(mode){
  }
  search(mode)
 }
-// Both homepage controls use the same model list and selection as the catalog.
-function openEngineCatalog(make,name=''){
+// The header search and the vehicle picker share the catalog's actual fitments.
+function openHomeCatalog(make,name='',gear=productKind.value==='gear'){
  for(const field of Object.values(fields))field.value=''
- productKind.value='engine'
+ productKind.value=gear?'gear':'engine'
  hero.value=labelMake(make)
  select(make,name)
- if(!name)backToMakes.focus?.({preventScroll:true})
+ if(make&&!name)backToMakes.focus?.({preventScroll:true})
  const target=name?resultStart():makeLinks.parentElement||makeLinks
  target.scrollIntoView({block:'start'})
 }
-if(hero!==q)window.homeEngineCatalog={
- makes:makeNames,models:make=>quickModels(make,false),href:modelHref,open:openEngineCatalog
+if(hero!==q)window.homeCatalog={
+ get gear(){return productKind.value==='gear'},
+ get makes(){return this.gear?gearMakes:makeNames},
+ get make(){return brand.value},
+ get model(){return model.value},
+ models(make){return quickModels(make,this.gear)},
+ href(make,name){return modelHref(make,name,this.gear)},
+ open:openHomeCatalog
 }
 window.jumpToCatalogSearch=()=>{
  const term=hero.value
  if(hero!==q && term.trim()){
   const exact=key(term)
-  const make=makeNames.find(m=>key(m)===exact||key(labelMake(m))===exact||
+  const make=window.homeCatalog.makes.find(m=>key(m)===exact||key(labelMake(m))===exact||
     (m==='Mercedes-Benz'&&exact==='mercedes'))
-  if(make)return openEngineCatalog(make)
+  if(make)return openHomeCatalog(make)
   // A new top-level search starts in the complete inventory.
+  const product=detectProduct(term)||productKind.value
   for(const field of Object.values(fields))field.value=''
-  productKind.value=detectProduct(term)||'engine'
+  productKind.value=product
   q.value=hero.value=term
   select('')
  }else{
@@ -956,6 +964,14 @@ model.onchange=()=>{
  select(make,model.value)
 }
 engineRadio.onchange=gearRadio.onchange=()=>{
+ if(window.homeCatalog){
+  const catalog=window.homeCatalog
+  const {make,model}=catalog.pending?.()||catalog
+  const keep=catalog.makes.includes(make)
+  q.value=hero.value=''
+  select(keep?make:'',keep&&model&&catalog.models(make).includes(model)?model:'')
+  return
+ }
  if(!kind){
   renderPicker()
   search('push')

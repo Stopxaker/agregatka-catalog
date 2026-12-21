@@ -139,7 +139,7 @@ for(const html of [cat,read('index.html')]){
  const click=a=>a.onclick({preventDefault(){}})
  assert.deepEqual(quickMakes(),makes)
  if(html!==cat){
-  const picker=window.homeEngineCatalog
+  const picker=window.homeCatalog
   assert.deepEqual(new Set(picker.makes),makes)
   let scrolled
   els.makeLinks.parentElement={scrollIntoView(){scrolled=true}}

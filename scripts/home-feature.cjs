@@ -8,8 +8,7 @@ const makeName = p => p.brand === 'VW' ? 'Volkswagen' : p.brand
 const modelName = p => p.model + ' ' + p.generation
 const url = p => 'dvigateli/' + p.slug + '.html'
 
-module.exports = function homeFeature(pages, esc) {
-  if (!pages.length) return {picker:'', models:''}
+module.exports = function homeFeature(pages, esc, productSwitch) {
   const sorted = [...pages].sort((a,b) => makeName(a).localeCompare(makeName(b),'en') ||
     modelName(a).localeCompare(modelName(b),'en',{numeric:true}))
   const groups = Map.groupBy(sorted, makeName)
@@ -19,11 +18,12 @@ module.exports = function homeFeature(pages, esc) {
     ).join('')+'</optgroup>'
   ).join('')
   const picker = `<div class="home-picker">
-      <h2>Двигатель по автомобилю</h2>
+      <h2>Подбор по автомобилю</h2>
       <div id="homeVehicle" hidden>
+        ${productSwitch}
         <label for="homeMake">Марка</label>
         <select id="homeMake" autocomplete="off"><option value="">Выберите марку</option></select>
-        <label for="homeModel">Модель и поколение</label>
+        <label for="homeModel" id="homeModelLabel">Модель и поколение</label>
         <select id="homeModel" autocomplete="off" disabled>${choices}</select>
       </div>
       <a class="home-picker-go" id="homeVehicleLink" href="${hub}">Все модели</a>

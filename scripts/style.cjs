@@ -48,7 +48,7 @@ async function run(){
  }
  const knowledge=pageStyle('knowledge'),contacts=pageStyle('contacts'),warehouse=pageStyle('warehouse')
  const generations=pageStyle('generations'),homeFeature=pageStyle('home-feature')
- const calculator=pageStyle('calculator'),directory=pageStyle('brand-directory')
+ const calculator=pageStyle('calculator'),directory=pageStyle('brand-directory'),guide=pageStyle('guide')
  for(const file of files){
  const root=file==='404.html'?'/':file.includes('/')?'../':''
  let head='<link rel="preload" as="font" href="'+root+dir+'inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="'+root+'assets/css/site.min.css?v='+hash+'">'
@@ -59,6 +59,7 @@ async function run(){
  if(file==='index.html'||file==='dostavka.html')head+='<link rel="stylesheet" href="'+calculator+'">'
  if(file==='dvigateli/index.html'||file==='kpp/index.html')head+='<link rel="stylesheet" href="'+root+directory+'">'
  if(/class="gen-(?:catalog-link|related|page)\b/.test(source))head+='<link rel="stylesheet" href="'+root+generations+'">'
+ if(file.startsWith('spravochnik/'))head+='<link rel="stylesheet" href="'+root+guide+'">'
  if(file==='index.html')head+='<link rel="stylesheet" href="'+homeFeature+'">'
  const s=source.replace(/<link [^>]*(?:fonts\.(?:googleapis|gstatic)\.com|assets\/css\/|assets\/fonts\/)[^>]*>/g,'').replace(/<script src="https:\/\/cdn\.tailwindcss\.com[^"]*"><\/script>/g,'').replace(/<style>[\s\S]*?<\/style>/g,'').replace('</head>',head+'</head>')
  if(/cdn\.tailwindcss|fonts\.googleapis/.test(s))throw Error(file)

@@ -328,7 +328,7 @@ function sameSpec(key,items){
  const values=items.map(item=>{
   const value=item[key]
   if(key==='models')return JSON.stringify(value.map(normalize).sort())
-  if(key==='volume'&&value)return normalize(value).replace(/(\d)[.,](\d)/g,'$1,$2').replace(/л\.\s*с\./gi,'л. с.')
+  if(key==='volume'&&value)return normalize(value).replace(/(\d)[.,](\d)/g,'$1,$2').replace(/л\.\s*с\./gi,'л.с.')
   if(key==='drive'&&value)return JSON.stringify(value.split(',').map(normalize).sort())
   return normalize(value)||'По запросу'
  })

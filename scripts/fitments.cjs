@@ -24,6 +24,8 @@ const fitments=stock.flatMap(e=>{
  const row=[b,name,e.code,e.id,e.url]
  // Keep power and injection type searchable for this exact offer and model.
  if(match)row.push(match.spec)
+ // A donor's output may only apply to one of the makes sharing its engine code.
+ else if(e.searchOfferSpecFor?.includes(b))row.push(e.volume)
  return row
  })
  })

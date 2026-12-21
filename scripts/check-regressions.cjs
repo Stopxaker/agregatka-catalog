@@ -122,6 +122,10 @@ for(const [make,label,model,other] of [
  assert(!inModel(make,label,other),other)
 }
 const db=require('./catalog.json'),join=require('./consolidate.cjs')
+// The same fields feed tiles, comparison, vehicle selection and detailed pages.
+for(const name of ['catalog','product-questions','generations','photo-captions']){
+ assert.doesNotMatch(read('scripts/'+name+'.json'),/л\.\s+с\./iu,'Use «л.с.» consistently in '+name)
+}
 const engines=db.products.filter(p=>p.type==='engine')
 const base=join(engines)
 for(const p of base.products){
@@ -565,6 +569,11 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
 {
  const rows=window.dvsRows.concat(window.dvsFitments)
  const motor=create(rows)
+ for(const unit of ['л.с.','л. с.','лс']){
+  const found=motor('276DT 190 '+unit)
+  assert.deepEqual([...new Set(found.map(r=>r[4]))].sort(),['land-rover-276dt-euro-4-v2.html','land-rover-276dt-euro-4.html'])
+  assert(found.every(r=>r[0]==='Land Rover'))
+ }
  assert(motor('BMW MINI/MINI Countryman F60 B38A15').some(r=>r[4].split('#')[0]==='bmw-b38a15.html'))
  let paths=0
  for(const [data,find] of [[rows,motor],[window.kppRows,create(window.kppRows)]]){

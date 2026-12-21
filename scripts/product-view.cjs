@@ -5,7 +5,7 @@ const status = (e, esc) => `<span class="${e.status === 'В наличии' ? 'p
 // Keep units with the number in narrow columns. The search index keeps the source notation.
 function engineSpec(value) {
   return value.replace(/(\d+)[.,](\d+)\s*(?:L\b|л(?![а-я.]))/gi, '$1,$2\u00a0л')
-    .replace(/(\d)\s*л\.\s*с\./gi, '$1\u00a0л.\u00a0с.')
+    .replace(/(\d)\s*л\.\s*с\./gi, '$1\u00a0л.с.')
     .replace(/(\d)\s+кВт/g, '$1\u00a0кВт')
 }
 

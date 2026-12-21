@@ -77,5 +77,11 @@ for(const f of files(work).sort()){
 require('node:assert/strict').deepEqual(builtThumbs,thumbs,'Rebuild and review gallery thumbnails')
 for(const f of main)if(!hashes[f])throw Error('Missing '+f)
 for(const f of Object.keys(hashes))copy(f,work,out)
+// Temporary JPG copies for the VK import, generated only from verified public assets.
+run(root,['scripts/vk-images.cjs',out])
+for(const name of require('./vk-images.json')){
+ const f='assets/vk/'+name+'.jpg'
+ hashes[f]=digest(path.join(out,f))
+}
 fs.writeFileSync(path.join(release,'manifest.json'),JSON.stringify({...identity,hashes},null,2))
 console.log('Verified',Object.keys(hashes).length,'public files in',out)

@@ -170,8 +170,8 @@
                 </div>
             </div>
             <picture class="lb-cover">
-                <source type="image/avif" srcset="assets/276dt/land-rover-276dt-2-7.avif">
-                <img src="assets/276dt/land-rover-276dt-2-7.webp" width="800" height="596" alt="Контрактный двигатель Land Rover 276DT Euro 4, 2,7 л" fetchpriority="high">
+                <source type="image/avif" srcset="assets/276dt/dvigatel-land-rover-276dt-2-7.avif">
+                <img src="assets/276dt/dvigatel-land-rover-276dt-2-7.webp" width="800" height="596" alt="Контрактный двигатель Land Rover 276DT Euro 4, 2,7 л" fetchpriority="high">
             </picture>
         </div>
         <div class="lb-vehicle glass-card relative">

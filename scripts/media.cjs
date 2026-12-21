@@ -3,6 +3,7 @@ const crypto = require('node:crypto')
 const sharp = require('sharp')
 const path = require('node:path')
 const captions = require('./photo-captions.json')
+const legacy = require('./legacy-photos.json')
 
 // Keep tiny selectors separate from the original photos and the image sitemap.
 async function makeThumbnail(file) {
@@ -54,6 +55,16 @@ async function buildMedia() {
       }
       map[(i ? '' : 'small:') + file] = item
     }
+  }
+  // Cached pages may still request a gallery selector by its former name.
+  for (const [old, target] of Object.entries(legacy)) {
+    if (!old.startsWith('assets/thumbs/')) continue
+    if (!/^assets\/thumbs\/[a-z0-9]+\/[a-z0-9-]+\.webp$/.test(old) ||
+        !Object.hasOwn(thumbs, target) || Object.hasOwn(legacy, target) || Object.hasOwn(thumbs, old)) {
+      throw Error('Invalid thumbnail alias ' + old)
+    }
+    fs.copyFileSync(target, old)
+    thumbs[old] = thumbs[target]
   }
   fs.writeFileSync('scripts/media.json', JSON.stringify(map))
   fs.writeFileSync('scripts/thumbnail-hashes.json', JSON.stringify(thumbs, null, 2) + '\n')

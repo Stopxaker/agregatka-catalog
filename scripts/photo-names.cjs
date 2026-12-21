@@ -10,20 +10,27 @@ function photoIdentity(product) {
   }
   const litres = volume?.match(/^\d+[.,]\d+/)?.[0]
   const label = name + ' ' + code + (litres ? ' ' + litres.replace('.', ',') + ' л' : '')
-  const prefix = 'assets/' + folder + '/' + slug + '-' + folder + '-'
-  return { folder, label, prefix }
+  const dir = 'assets/' + folder + '/'
+  const stem = slug + '-' + folder + '-'
+  const prefix = dir + stem
+  const coverPrefix = dir + (product.type === 'transmission' ? 'kpp-' : 'dvigatel-') + stem
+  return { folder, label, prefix, coverPrefix, litres }
 }
 
 function photoFiles(product) {
-  const { folder, prefix } = photoIdentity(product)
+  const { folder, prefix, coverPrefix, litres } = photoIdentity(product)
   // Keep old photo URLs available, even after a frame leaves the public gallery.
   const files = [product.thumbnail, ...product.photos, ...(product.archivedPhotos || [])]
   const seen = new Set()
   for (const [i, file] of files.entries()) {
     if (!i && !file) continue
-    const suffix = file.startsWith(prefix) ? file.slice(prefix.length) : ''
+    const start = i ? prefix : coverPrefix
+    const suffix = file.startsWith(start) ? file.slice(start.length) : ''
+    if (!i && product.type === 'engine' && (!litres || suffix !== litres.replace(/[.,]/, '-') + '.webp')) {
+      throw Error(product.id + ' invalid engine cover ' + file + ' (expected ' + coverPrefix + ' and displacement)')
+    }
     if (!/^[a-z0-9]+(-[a-z0-9]+)*\.webp$/.test(suffix) || /^\d+\.webp$/.test(suffix) || seen.has(file)) {
-      throw Error(product.id + ' invalid or duplicate photo ' + file + ' (expected ' + prefix + '...)')
+      throw Error(product.id + ' invalid or duplicate photo ' + file + ' (expected ' + start + '...)')
     }
     seen.add(file)
   }

@@ -14,7 +14,7 @@
    "volume": "2.0 л (141 л.с.)",
    "price": 102000,
    "status": "В наличии",
-   "thumbnail": "assets/mr20de/nissan-mr20de-2-0.webp",
+   "thumbnail": "assets/mr20de/dvigatel-nissan-mr20de-2-0.webp",
    "photos": [
     "assets/mr20de/nissan-mr20de-privod.webp",
     "assets/mr20de/nissan-mr20de-blok.webp",
@@ -264,7 +264,7 @@
    "volume": "",
    "price": 90000,
    "status": "В наличии",
-   "thumbnail": "assets/jf011e/nissan-jf011e-4wd.webp",
+   "thumbnail": "assets/jf011e/kpp-nissan-jf011e-4wd.webp",
    "photos": [
     "assets/jf011e/nissan-jf011e-korpus.webp",
     "assets/jf011e/nissan-jf011e-sverhu.webp",
@@ -417,7 +417,7 @@
    "volume": "2.0 л Duratec HE (145 л.с.)",
    "price": 74000,
    "status": "В наличии",
-   "thumbnail": "assets/aoda/ford-aoda-2-0.webp",
+   "thumbnail": "assets/aoda/dvigatel-ford-aoda-2-0.webp",
    "photos": [
     "assets/aoda/ford-aoda-rebra-bloka.webp",
     "assets/aoda/ford-aoda-mahovik.webp",
@@ -492,7 +492,7 @@
    "volume": "1.8 л Duratec-HE (125 л.с.)",
    "price": 86000,
    "status": "В наличии",
-   "thumbnail": "assets/qqdb/ford-qqdb-1-8.webp",
+   "thumbnail": "assets/qqdb/dvigatel-ford-qqdb-1-8.webp",
    "photos": [
     "assets/qqdb/ford-qqdb-shkivy.webp",
     "assets/qqdb/ford-qqdb-raspredval.webp",
@@ -560,7 +560,7 @@
    "volume": "2.7 л TDV6 (190 л.с.)",
    "price": 229000,
    "status": "В наличии",
-   "thumbnail": "assets/276dt/land-rover-276dt-2-7.webp",
+   "thumbnail": "assets/276dt/dvigatel-land-rover-276dt-2-7.webp",
    "photos": [
     "assets/276dt/land-rover-276dt-privod-sverhu.webp",
     "assets/276dt/land-rover-276dt-navesnoe.webp",
@@ -622,7 +622,7 @@
    "volume": "1.8 л ECOTEC (140 л.с.)",
    "price": 98000,
    "status": "В наличии",
-   "thumbnail": "assets/z18xer/opel-z18xer-1-8.webp",
+   "thumbnail": "assets/z18xer/dvigatel-opel-z18xer-1-8.webp",
    "photos": [
     "assets/z18xer/opel-z18xer-kryshka-i-shchup.webp",
     "assets/z18xer/opel-z18xer-gbts-sverhu.webp",
@@ -787,7 +787,7 @@
    "volume": "2.4 л (167 л.с.)",
    "price": 121000,
    "status": "В наличии",
-   "thumbnail": "assets/2azfe/toyota-2azfe-2-4.webp",
+   "thumbnail": "assets/2azfe/dvigatel-toyota-2azfe-2-4.webp",
    "photos": [
     "assets/2azfe/toyota-2azfe-generator.webp",
     "assets/2azfe/toyota-2azfe-klapannaya-kryshka.webp",
@@ -1072,7 +1072,7 @@
    "volume": "1,6 л (98 л. с.)",
    "price": 79000,
    "status": "В наличии",
-   "thumbnail": "assets/4g18/mitsubishi-4g18-1-6.webp",
+   "thumbnail": "assets/4g18/dvigatel-mitsubishi-4g18-1-6.webp",
    "photos": [
     "assets/4g18/mitsubishi-4g18-maslozalivnaya-gorlovina.webp",
     "assets/4g18/mitsubishi-4g18-bez-kollektora.webp",
@@ -1141,7 +1141,7 @@
    "volume": "2.0 л TSI (170 л.с.)",
    "price": 150000,
    "status": "В наличии",
-   "thumbnail": "assets/cawa/volkswagen-cawa-2-0.webp",
+   "thumbnail": "assets/cawa/dvigatel-volkswagen-cawa-2-0.webp",
    "photos": [
     "assets/cawa/volkswagen-cawa-shkivy.webp",
     "assets/cawa/volkswagen-cawa-blok-i-disk.webp",
@@ -1193,7 +1193,7 @@
    "volume": "2.2 л CRDi (197 л.с.)",
    "price": 394000,
    "status": "В наличии",
-   "thumbnail": "assets/d4hb/hyundai-d4hb-2-2.webp",
+   "thumbnail": "assets/d4hb/dvigatel-hyundai-d4hb-2-2.webp",
    "photos": [
     "assets/d4hb/hyundai-d4hb-shkivy.webp",
     "assets/d4hb/hyundai-d4hb-maslozalivnaya-gorlovina.webp",
@@ -1427,7 +1427,7 @@
    "volume": "2.0 л Turbo (184–211 л.с.)",
    "price": 325500,
    "status": "В наличии",
-   "thumbnail": "assets/m274920/mercedes-benz-m274920-2-0.webp",
+   "thumbnail": "assets/m274920/dvigatel-mercedes-benz-m274920-2-0.webp",
    "photos": [
     "assets/m274920/mercedes-benz-m274920-privod.webp",
     "assets/m274920/mercedes-benz-m274920-sverhu.webp",
@@ -1462,7 +1462,7 @@
    "volume": "2,0 л, турбо (184–245 л. с.)",
    "price": 235000,
    "status": "В наличии",
-   "thumbnail": "assets/n20b20a/bmw-n20b20a-2-0.webp",
+   "thumbnail": "assets/n20b20a/dvigatel-bmw-n20b20a-2-0.webp",
    "photos": [
     "assets/n20b20a/bmw-n20b20a-privod.webp",
     "assets/n20b20a/bmw-n20b20a-vpusk.webp",
@@ -1690,7 +1690,7 @@
    "volume": "1.6 л",
    "price": 98000,
    "status": "В наличии",
-   "thumbnail": "assets/1zrfe/toyota-1zrfe-1-6.webp",
+   "thumbnail": "assets/1zrfe/dvigatel-toyota-1zrfe-1-6.webp",
    "photos": [
     "assets/1zrfe/toyota-1zrfe-s-korobkoy.webp",
     "assets/1zrfe/toyota-1zrfe-privod.webp",
@@ -1778,7 +1778,7 @@
    "volume": "2.0 л",
    "price": 99000,
    "status": "В наличии",
-   "thumbnail": "assets/1azfe/toyota-1azfe-2-0.webp",
+   "thumbnail": "assets/1azfe/dvigatel-toyota-1azfe-2-0.webp",
    "photos": [
     "assets/1azfe/toyota-1azfe-privod.webp",
     "assets/1azfe/toyota-1azfe-klapannaya-kryshka.webp",
@@ -1884,7 +1884,7 @@
    "volume": "1,8 л MIVEC, 1 798 см³",
    "price": 139000,
    "status": "В наличии",
-   "thumbnail": "assets/4b10/mitsubishi-4b10-1-8.webp",
+   "thumbnail": "assets/4b10/dvigatel-mitsubishi-4b10-1-8.webp",
    "photos": [
     "assets/4b10/mitsubishi-4b10-shkivy.webp",
     "assets/4b10/mitsubishi-4b10-privod-sboku.webp",
@@ -1977,7 +1977,7 @@
    "volume": "2,0 л MIVEC, 1 998 см³",
    "price": 143000,
    "status": "В наличии",
-   "thumbnail": "assets/4b11/mitsubishi-4b11-2-0.webp",
+   "thumbnail": "assets/4b11/dvigatel-mitsubishi-4b11-2-0.webp",
    "photos": [
     "assets/4b11/mitsubishi-4b11-privod.webp",
     "assets/4b11/mitsubishi-4b11-vpusknoy-kollektor.webp",
@@ -2130,7 +2130,7 @@
    "volume": "2,4 л MIVEC, 2 359 см³",
    "price": 120000,
    "status": "В наличии",
-   "thumbnail": "assets/4b12/mitsubishi-4b12-2-4.webp",
+   "thumbnail": "assets/4b12/dvigatel-mitsubishi-4b12-2-4.webp",
    "photos": [
     "assets/4b12/mitsubishi-4b12-generator.webp",
     "assets/4b12/mitsubishi-4b12-vpusknoy-kollektor.webp",
@@ -2254,7 +2254,7 @@
    "volume": "2,0 л GTDi (EcoBoost), 1 999 см³",
    "price": 170000,
    "status": "В наличии",
-   "thumbnail": "assets/204pt/land-rover-204pt-2-0.webp",
+   "thumbnail": "assets/204pt/dvigatel-land-rover-204pt-2-0.webp",
    "photos": [
     "assets/204pt/land-rover-204pt-shkivy.webp",
     "assets/204pt/land-rover-204pt-maslozalivnaya-gorlovina.webp",
@@ -2365,7 +2365,7 @@
    "volume": "5.0 л V8 с компрессором",
    "price": 712000,
    "status": "В наличии",
-   "thumbnail": "assets/508ps/land-rover-508ps-5-0.webp",
+   "thumbnail": "assets/508ps/dvigatel-land-rover-508ps-5-0.webp",
    "photos": [
     "assets/508ps/land-rover-508ps-privod-nagnetatelya.webp",
     "assets/508ps/land-rover-508ps-v8-speredi.webp",
@@ -2457,7 +2457,7 @@
    "volume": "1.5 л",
    "price": 90000,
    "status": "В наличии",
-   "thumbnail": "assets/a5d/kia-a5d-1-5.webp",
+   "thumbnail": "assets/a5d/dvigatel-kia-a5d-1-5.webp",
    "photos": [
     "assets/a5d/kia-a5d-grm.webp",
     "assets/a5d/kia-a5d-privod.webp",
@@ -2494,7 +2494,7 @@
    "volume": "1.6 л (101 л.с.)",
    "price": 94000,
    "status": "В наличии",
-   "thumbnail": "assets/s6d/kia-s6d-1-6.webp",
+   "thumbnail": "assets/s6d/dvigatel-kia-s6d-1-6.webp",
    "photos": [
     "assets/s6d/kia-s6d-privod.webp",
     "assets/s6d/kia-s6d-kompressor.webp",
@@ -2572,7 +2572,7 @@
    "volume": "1.8 л Turbo",
    "price": 90000,
    "status": "В наличии",
-   "thumbnail": "assets/awt/volkswagen-awt-1-8.webp",
+   "thumbnail": "assets/awt/dvigatel-volkswagen-awt-1-8.webp",
    "photos": [
     "assets/awt/volkswagen-awt-generator.webp",
     "assets/awt/volkswagen-awt-navesnoe.webp",
@@ -2650,7 +2650,7 @@
    "volume": "1.8 л Turbo",
    "price": 90000,
    "status": "В наличии",
-   "thumbnail": "assets/awm/volkswagen-awm-1-8.webp",
+   "thumbnail": "assets/awm/dvigatel-volkswagen-awm-1-8.webp",
    "photos": [
     "assets/awm/volkswagen-awm-grm.webp",
     "assets/awm/volkswagen-awm-poddon.webp",
@@ -2712,7 +2712,7 @@
    "volume": "1.6 л",
    "price": 78000,
    "status": "В наличии",
-   "thumbnail": "assets/bse/volkswagen-bse-1-6.webp",
+   "thumbnail": "assets/bse/dvigatel-volkswagen-bse-1-6.webp",
    "photos": [
     "assets/bse/volkswagen-bse-grm.webp",
     "assets/bse/volkswagen-bse-shesternya-raspredvala.webp",
@@ -2881,7 +2881,7 @@
    "volume": "1.8 л TSI",
    "price": 148000,
    "status": "В наличии",
-   "thumbnail": "assets/bzb/volkswagen-bzb-1-8.webp",
+   "thumbnail": "assets/bzb/dvigatel-volkswagen-bzb-1-8.webp",
    "photos": [
     "assets/bzb/volkswagen-bzb-torets-i-disk.webp",
     "assets/bzb/volkswagen-bzb-blok.webp",
@@ -2932,7 +2932,7 @@
    "volume": "1.8 л TSI (160 л.с.)",
    "price": 150000,
    "status": "В наличии",
-   "thumbnail": "assets/cdaa/volkswagen-cdaa-1-8.webp",
+   "thumbnail": "assets/cdaa/dvigatel-volkswagen-cdaa-1-8.webp",
    "photos": [
     "assets/cdaa/volkswagen-cdaa-storona-generatora.webp",
     "assets/cdaa/volkswagen-cdaa-perednyaya-kryshka.webp",
@@ -3066,7 +3066,7 @@
    "volume": "1.8 л TSI (152 л.с.)",
    "price": 150000,
    "status": "В наличии",
-   "thumbnail": "assets/cdab/volkswagen-cdab-1-8.webp",
+   "thumbnail": "assets/cdab/dvigatel-volkswagen-cdab-1-8.webp",
    "photos": [
     "assets/cdab/volkswagen-cdab-vpusk.webp",
     "assets/cdab/volkswagen-cdab-vpusknoy-kollektor.webp",
@@ -3105,7 +3105,7 @@
    "volume": "2.5 л Turbo",
    "price": 147000,
    "status": "В наличии",
-   "thumbnail": "assets/ej255/subaru-ej255-2-5.webp",
+   "thumbnail": "assets/ej255/dvigatel-subaru-ej255-2-5.webp",
    "photos": [
     "assets/ej255/subaru-ej255-privod.webp",
     "assets/ej255/subaru-ej255-hvostovik-kpp.webp",
@@ -3143,7 +3143,7 @@
    "volume": "1.6 л",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/f16d4/chevrolet-f16d4-1-6.webp",
+   "thumbnail": "assets/f16d4/dvigatel-chevrolet-f16d4-1-6.webp",
    "photos": [
     "assets/f16d4/chevrolet-f16d4-navesnoe.webp",
     "assets/f16d4/chevrolet-f16d4-blok.webp",
@@ -3182,7 +3182,7 @@
    "volume": "1,5 л, 1 498 см³",
    "price": 64000,
    "status": "В наличии",
-   "thumbnail": "assets/hr15de/nissan-hr15de-1-5.webp",
+   "thumbnail": "assets/hr15de/dvigatel-nissan-hr15de-1-5.webp",
    "photos": [
     "assets/hr15de/nissan-hr15de-vypusk.webp",
     "assets/hr15de/nissan-hr15de-vpusk-i-generator.webp",
@@ -3373,7 +3373,7 @@
    "volume": "1,6 л, 1 598 см³",
    "price": 70000,
    "status": "В наличии",
-   "thumbnail": "assets/hr16de/nissan-hr16de-1-6.webp",
+   "thumbnail": "assets/hr16de/dvigatel-nissan-hr16de-1-6.webp",
    "photos": [
     "assets/hr16de/nissan-hr16de-klapannaya-kryshka.webp",
     "assets/hr16de/nissan-hr16de-privod-sverhu.webp",
@@ -3703,7 +3703,7 @@
    "volume": "2.5 л",
    "price": 80000,
    "status": "В наличии",
-   "thumbnail": "assets/qr25de/nissan-qr25de-2-5.webp",
+   "thumbnail": "assets/qr25de/dvigatel-nissan-qr25de-2-5.webp",
    "photos": [
     "assets/qr25de/nissan-qr25de-markirovka-ebu.webp",
     "assets/qr25de/nissan-qr25de-generator.webp",
@@ -4078,7 +4078,7 @@
    "volume": "3,5 л V6, 3 498 см³",
    "price": 132000,
    "status": "В наличии",
-   "thumbnail": "assets/vq35de/nissan-vq35de-3-5.webp",
+   "thumbnail": "assets/vq35de/dvigatel-nissan-vq35de-3-5.webp",
    "photos": [
     "assets/vq35de/nissan-vq35de-vpusknoy-kollektor.webp",
     "assets/vq35de/nissan-vq35de-vypusk-i-patrubki.webp",
@@ -4483,7 +4483,7 @@
    "volume": "1.6 л",
    "price": 78000,
    "status": "В наличии",
-   "thumbnail": "assets/z6/mazda-z6-1-6.webp",
+   "thumbnail": "assets/z6/dvigatel-mazda-z6-1-6.webp",
    "photos": [
     "assets/z6/mazda-z6-vpusk.webp",
     "assets/z6/mazda-z6-privodnoy-disk.webp",
@@ -4541,7 +4541,7 @@
    "volume": "1.6 л",
    "price": 121000,
    "status": "В наличии",
-   "thumbnail": "assets/3zzfe/toyota-3zzfe-1-6.webp",
+   "thumbnail": "assets/3zzfe/dvigatel-toyota-3zzfe-1-6.webp",
    "photos": [
     "assets/3zzfe/toyota-3zzfe-kryshka-grm.webp",
     "assets/3zzfe/toyota-3zzfe-shkiv-kolenvala.webp",
@@ -7133,7 +7133,7 @@
    "volume": "1,4 л TFSI (122 л. с.)",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/caxa/volkswagen-caxa-1-4.webp",
+   "thumbnail": "assets/caxa/dvigatel-volkswagen-caxa-1-4.webp",
    "photos": [
     "assets/caxa/volkswagen-caxa-vpusk.webp",
     "assets/caxa/volkswagen-caxa-flanets-kolenvala.webp",
@@ -7501,7 +7501,7 @@
    "volume": "1,2 л TFSI (86 л. с.)",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/cbza/volkswagen-cbza-1-2.webp",
+   "thumbnail": "assets/cbza/dvigatel-volkswagen-cbza-1-2.webp",
    "photos": [
     "assets/cbza/volkswagen-cbza-forsunki.webp",
     "assets/cbza/volkswagen-cbza-blok.webp",
@@ -7575,7 +7575,7 @@
    "volume": "1,2 л TFSI (105 л. с.)",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/cbzb/volkswagen-cbzb-privod-preview.webp",
+   "thumbnail": "assets/cbzb/dvigatel-volkswagen-cbzb-1-2.webp",
    "photos": [
     "assets/cbzb/volkswagen-cbzb-privod.webp",
     "assets/cbzb/volkswagen-cbzb-kanaly-vypuska.webp",
@@ -10261,7 +10261,7 @@
    "volume": "1,8 л TFSI (180 л. с.)",
    "price": 201000,
    "status": "В наличии",
-   "thumbnail": "assets/cjsa/audi-cjsa-1-8.webp",
+   "thumbnail": "assets/cjsa/dvigatel-audi-cjsa-1-8.webp",
    "photos": [
     "assets/cjsa/audi-cjsa-sverhu.webp",
     "assets/cjsa/audi-cjsa-korpus-sboku.webp"
@@ -13687,7 +13687,7 @@
    "volume": "1,8 л TFSI (170 л. с.)",
    "price": 201000,
    "status": "В наличии",
-   "thumbnail": "assets/cjeb/audi-cjeb-markirovka-cje-preview.webp",
+   "thumbnail": "assets/cjeb/dvigatel-audi-cjeb-1-8.webp",
    "photos": [
     "assets/cjeb/audi-cjeb-markirovka-cje.webp"
    ],
@@ -13837,7 +13837,7 @@
    "volume": "2,0 л TFSI (225 л. с.)",
    "price": 299000,
    "status": "В наличии",
-   "thumbnail": "assets/cncd/audi-cncd-klapannaya-kryshka-preview.webp",
+   "thumbnail": "assets/cncd/dvigatel-audi-cncd-2-0.webp",
    "photos": [
     "assets/cncd/audi-cncd-klapannaya-kryshka.webp"
    ],
@@ -27955,7 +27955,7 @@
    "volume": "1,0 л, 998 см³, VVT-i",
    "price": 93000,
    "status": "В наличии",
-   "thumbnail": "assets/1krfe/toyota-1krfe-1-0.webp",
+   "thumbnail": "assets/1krfe/dvigatel-toyota-1krfe-1-0.webp",
    "photos": [
     "assets/1krfe/toyota-1krfe-privod.webp",
     "assets/1krfe/toyota-1krfe-vypusk.webp",
@@ -36915,7 +36915,7 @@
    "volume": "1,5 л EcoBoost (150 л. с.)",
    "price": 188000,
    "status": "В наличии",
-   "thumbnail": "assets/m8da/ford-m8da-shchup-preview.webp",
+   "thumbnail": "assets/m8da/dvigatel-ford-m8da-1-5.webp",
    "photos": [
     "assets/m8da/ford-m8da-shchup.webp",
     "assets/m8da/ford-m8da-1-5.webp",
@@ -37090,7 +37090,7 @@
    "volume": "1,6 л Ti-VCT (125 л. с.)",
    "price": 110000,
    "status": "В наличии",
-   "thumbnail": "assets/pnda/ford-pnda-1-6.webp",
+   "thumbnail": "assets/pnda/dvigatel-ford-pnda-1-6.webp",
    "photos": [
     "assets/pnda/ford-pnda-blok.webp",
     "assets/pnda/ford-pnda-krepleniya.webp",
@@ -44674,7 +44674,7 @@
    "volume": "2.0L i-VTEC",
    "price": 102000,
    "status": "В наличии",
-   "thumbnail": "assets/k20a/honda-k20a-2-0.webp",
+   "thumbnail": "assets/k20a/dvigatel-honda-k20a-2-0.webp",
    "photos": [
     "assets/k20a/honda-k20a-privod.webp",
     "assets/k20a/honda-k20a-vpusk.webp",
@@ -44750,7 +44750,7 @@
    "volume": "2.4L i-VTEC",
    "price": 124000,
    "status": "В наличии",
-   "thumbnail": "assets/k24a/honda-k24a-2-4.webp",
+   "thumbnail": "assets/k24a/dvigatel-honda-k24a-2-4.webp",
    "photos": [
     "assets/k24a/honda-k24a-privod.webp",
     "assets/k24a/honda-k24a-vpusk.webp",
@@ -44989,7 +44989,7 @@
    "volume": "2,0 л i-VTEC, 1 997 см³",
    "price": 86000,
    "status": "В наличии",
-   "thumbnail": "assets/r20a/honda-r20a-2-0.webp",
+   "thumbnail": "assets/r20a/dvigatel-honda-r20a-2-0.webp",
    "photos": [
     "assets/r20a/honda-r20a-privod.webp",
     "assets/r20a/honda-r20a-vypusk.webp",
@@ -46531,7 +46531,7 @@
    "volume": "1.5L MPI (Alpha II)",
    "price": 64000,
    "status": "В наличии",
-   "thumbnail": "assets/g4ec/hyundai-g4ec-1-5.webp",
+   "thumbnail": "assets/g4ec/dvigatel-hyundai-g4ec-1-5.webp",
    "photos": [
     "assets/g4ec/hyundai-g4ec-shkiv.webp",
     "assets/g4ec/hyundai-g4ec-gbts.webp",
@@ -46802,7 +46802,7 @@
    "volume": "1.6L MPI (Gamma)",
    "price": 82000,
    "status": "В наличии",
-   "thumbnail": "assets/g4fc/hyundai-g4fc-1-6.webp",
+   "thumbnail": "assets/g4fc/dvigatel-hyundai-g4fc-1-6.webp",
    "photos": [
     "assets/g4fc/hyundai-g4fc-perednyaya-kryshka.webp",
     "assets/g4fc/hyundai-g4fc-generator.webp",
@@ -47208,7 +47208,7 @@
    "volume": "2.7L V6 (Delta)",
    "price": 98000,
    "status": "В наличии",
-   "thumbnail": "assets/g6ba/hyundai-g6ba-2-7.webp",
+   "thumbnail": "assets/g6ba/dvigatel-hyundai-g6ba-2-7.webp",
    "photos": [
     "assets/g6ba/hyundai-g6ba-kryshka.webp",
     "assets/g6ba/hyundai-g6ba-vpusknoy-kollektor.webp",
@@ -47939,7 +47939,7 @@
    "volume": "2.5L CRDi",
    "price": 231000,
    "status": "В наличии",
-   "thumbnail": "assets/d4cb/hyundai-d4cb-2-5.webp",
+   "thumbnail": "assets/d4cb/dvigatel-hyundai-d4cb-2-5.webp",
    "photos": [
     "assets/d4cb/hyundai-d4cb-ventilyator.webp",
     "assets/d4cb/hyundai-d4cb-toplivnye-trubki.webp",
@@ -49418,7 +49418,7 @@
    "volume": "2.0L MPI (Nu)",
    "price": 120000,
    "status": "В наличии",
-   "thumbnail": "assets/g4na/hyundai-g4na-2-0.webp",
+   "thumbnail": "assets/g4na/dvigatel-hyundai-g4na-2-0.webp",
    "photos": [
     "assets/g4na/hyundai-g4na-s-korobkoy.webp",
     "assets/g4na/hyundai-g4na-storona-kpp.webp",
@@ -50571,7 +50571,7 @@
    "volume": "2.0L MPI (Theta II)",
    "price": 141000,
    "status": "В наличии",
-   "thumbnail": "assets/g4kd/hyundai-g4kd-2-0.webp",
+   "thumbnail": "assets/g4kd/dvigatel-hyundai-g4kd-2-0.webp",
    "photos": [
     "assets/g4kd/hyundai-g4kd-vypusk.webp",
     "assets/g4kd/hyundai-g4kd-vpusk-i-kpp.webp",
@@ -57060,7 +57060,7 @@
    "volume": "1,5 л, 1 498 см³, 4 цилиндра, DOHC",
    "price": 82000,
    "status": "В наличии",
-   "thumbnail": "assets/zyve/mazda-zyve-1-5.webp",
+   "thumbnail": "assets/zyve/dvigatel-mazda-zyve-1-5.webp",
    "photos": [
     "assets/zyve/mazda-zyve-privod.webp",
     "assets/zyve/mazda-zyve-vpusk.webp",
@@ -58663,7 +58663,7 @@
    "volume": "2.0L MZR (щуп в голову)",
    "price": 74000,
    "status": "В наличии",
-   "thumbnail": "assets/lfve/mazda-lfve-2-0.webp",
+   "thumbnail": "assets/lfve/dvigatel-mazda-lfve-2-0.webp",
    "photos": [
     "assets/lfve/mazda-lfve-vpusk.webp",
     "assets/lfve/mazda-lfve-shkivy.webp",
@@ -64595,7 +64595,7 @@
    "volume": "1,6 л MIVEC, 1 590 см³",
    "price": 99000,
    "status": "В наличии",
-   "thumbnail": "assets/4a92/mitsubishi-4a92-1-6.webp",
+   "thumbnail": "assets/4a92/dvigatel-mitsubishi-4a92-1-6.webp",
    "photos": [
     "assets/4a92/mitsubishi-4a92-krepleniya-bloka.webp",
     "assets/4a92/mitsubishi-4a92-privodnoy-disk.webp",
@@ -65074,7 +65074,7 @@
    "volume": "1,8 л, 1 834 см³",
    "price": 99000,
    "status": "В наличии",
-   "thumbnail": "assets/4g93/mitsubishi-4g93-1-8.webp",
+   "thumbnail": "assets/4g93/dvigatel-mitsubishi-4g93-1-8.webp",
    "photos": [
     "assets/4g93/mitsubishi-4g93-vypusk.webp",
     "assets/4g93/mitsubishi-4g93-vpusk.webp",
@@ -65398,7 +65398,7 @@
    "volume": "1,5 л MIVEC, 1 499 см³",
    "price": 92000,
    "status": "В наличии",
-   "thumbnail": "assets/4a91/mitsubishi-4a91-1-5.webp",
+   "thumbnail": "assets/4a91/dvigatel-mitsubishi-4a91-1-5.webp",
    "photos": [
     "assets/4a91/mitsubishi-4a91-markirovka.webp",
     "assets/4a91/mitsubishi-4a91-vpusk.webp",
@@ -68676,7 +68676,7 @@
    "volume": "1.8L",
    "price": 121000,
    "status": "В наличии",
-   "thumbnail": "assets/qg18de/nissan-qg18de-1-8.webp",
+   "thumbnail": "assets/qg18de/dvigatel-nissan-qg18de-1-8.webp",
    "photos": [
     "assets/qg18de/nissan-qg18de-klapannaya-kryshka.webp",
     "assets/qg18de/nissan-qg18de-maslozalivnaya-gorlovina.webp",
@@ -68861,7 +68861,7 @@
    "volume": "2.2 л dCi, 136 л.с. (100 кВт)",
    "price": 156000,
    "status": "В наличии",
-   "thumbnail": "assets/yd22ddti/nissan-yd22ddti-2-2.webp",
+   "thumbnail": "assets/yd22ddti/dvigatel-nissan-yd22ddti-2-2.webp",
    "photos": [
     "assets/yd22ddti/nissan-yd22ddti-storona-stsepleniya.webp",
     "assets/yd22ddti/nissan-yd22ddti-turbina.webp",
@@ -70248,7 +70248,7 @@
    "volume": "2,5 л V6, 2 495 см³, DOHC",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/vq25de/nissan-vq25de-2-5.webp",
+   "thumbnail": "assets/vq25de/dvigatel-nissan-vq25de-2-5.webp",
    "photos": [
     "assets/vq25de/nissan-vq25de-privod.webp"
    ],
@@ -70786,7 +70786,7 @@
    "volume": "2.0L",
    "price": 121000,
    "status": "В наличии",
-   "thumbnail": "assets/qr20de/nissan-qr20de-2-0.webp",
+   "thumbnail": "assets/qr20de/dvigatel-nissan-qr20de-2-0.webp",
    "photos": [
     "assets/qr20de/nissan-qr20de-vpusk.webp",
     "assets/qr20de/nissan-qr20de-vypusk.webp",
@@ -71492,7 +71492,7 @@
    "volume": "2,0 л (1997 см³)",
    "price": 98000,
    "status": "В наличии",
-   "thumbnail": "assets/mr20dd/nissan-mr20dd-2-0.webp",
+   "thumbnail": "assets/mr20dd/dvigatel-nissan-mr20dd-2-0.webp",
    "photos": [
     "assets/mr20dd/nissan-mr20dd-privod.webp",
     "assets/mr20dd/nissan-mr20dd-generator.webp",
@@ -86758,7 +86758,7 @@
    "volume": "1,4 л TFSI (125 л. с.)",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/caxc/audi-caxc-1-4.webp",
+   "thumbnail": "assets/caxc/dvigatel-audi-caxc-1-4.webp",
    "photos": [
     "assets/caxc/audi-caxc-privod.webp",
     "assets/caxc/audi-caxc-vpusk.webp",
@@ -95275,7 +95275,7 @@
    "volume": "1.6L",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/m16a/suzuki-m16a-1-6.webp",
+   "thumbnail": "assets/m16a/dvigatel-suzuki-m16a-1-6.webp",
    "photos": [
     "assets/m16a/suzuki-m16a-kryshka-i-poddon.webp",
     "assets/m16a/suzuki-m16a-svechnye-kolodtsy.webp",
@@ -97235,7 +97235,7 @@
    "volume": "1,8 л, VVT-i",
    "price": 121000,
    "status": "В наличии",
-   "thumbnail": "assets/1zzfe/toyota-1zzfe-1-8.webp",
+   "thumbnail": "assets/1zzfe/dvigatel-toyota-1zzfe-1-8.webp",
    "photos": [
     "assets/1zzfe/toyota-1zzfe-shkiv-kolenvala.webp",
     "assets/1zzfe/toyota-1zzfe-kanaly-gbts.webp",
@@ -98707,7 +98707,7 @@
    "volume": "1,4 л, VVT-i",
    "price": 121000,
    "status": "В наличии",
-   "thumbnail": "assets/4zzfe/toyota-4zzfe-1-4.webp",
+   "thumbnail": "assets/4zzfe/dvigatel-toyota-4zzfe-1-4.webp",
    "photos": [
     "assets/4zzfe/toyota-4zzfe-blok.webp",
     "assets/4zzfe/toyota-4zzfe-shkivy.webp",
@@ -99153,7 +99153,7 @@
    "volume": "4,0 л V8 (3968 см³)",
    "price": 278000,
    "status": "В наличии",
-   "thumbnail": "assets/1uzfe/toyota-1uzfe-4-0.webp",
+   "thumbnail": "assets/1uzfe/dvigatel-toyota-1uzfe-4-0.webp",
    "photos": [
     "assets/1uzfe/toyota-1uzfe-privod.webp",
     "assets/1uzfe/toyota-1uzfe-kollektor.webp",
@@ -101145,7 +101145,7 @@
    "volume": "2,5 л VVT-i (200 л. с.)",
    "price": 124000,
    "status": "В наличии",
-   "thumbnail": "assets/1jzge/toyota-1jzge-2-5.webp",
+   "thumbnail": "assets/1jzge/dvigatel-toyota-1jzge-2-5.webp",
    "photos": [
     "assets/1jzge/toyota-1jzge-privod.webp",
     "assets/1jzge/toyota-1jzge-vpusk.webp",
@@ -103192,7 +103192,7 @@
    "volume": "1.6 л (1596 см³), R4 GTDi Turbo, 180 л. с., 240 Н·м",
    "price": 101000,
    "status": "В наличии",
-   "thumbnail": "assets/b4164t/volvo-b4164t-1-6.webp",
+   "thumbnail": "assets/b4164t/dvigatel-volvo-b4164t-1-6.webp",
    "photos": [
     "assets/b4164t/volvo-b4164t-provodka.webp",
     "assets/b4164t/volvo-b4164t-vypusk.webp",
@@ -113055,7 +113055,7 @@
    "volume": "1.2L TSI",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/cbzc/volkswagen-cbzc-privod-preview.webp",
+   "thumbnail": "assets/cbzc/dvigatel-volkswagen-cbzc-1-2.webp",
    "photos": [
     "assets/cbzc/volkswagen-cbzc-privod.webp",
     "assets/cbzc/volkswagen-cbzc-forsunki.webp",
@@ -117346,7 +117346,7 @@
    "volume": "1.8 л (1797 см³), R4 DOHC 16V, Dual VVT-i",
    "price": 121000,
    "status": "В наличии",
-   "thumbnail": "assets/2zrfe/toyota-2zrfe-1-8.webp",
+   "thumbnail": "assets/2zrfe/dvigatel-toyota-2zrfe-1-8.webp",
    "photos": [
     "assets/2zrfe/toyota-2zrfe-vpusk.webp",
     "assets/2zrfe/toyota-2zrfe-svechnye-kolodtsy.webp",
@@ -117551,7 +117551,7 @@
    "volume": "1.6L MPI 105 л.с.",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/cfna/volkswagen-cfna-1-6.webp",
+   "thumbnail": "assets/cfna/dvigatel-volkswagen-cfna-1-6.webp",
    "photos": [
     "assets/cfna/volkswagen-cfna-klapannaya-kryshka.webp",
     "assets/cfna/volkswagen-cfna-blok-i-gbts.webp"
@@ -117720,7 +117720,7 @@
    "volume": "1.6L MPI 85 л.с.",
    "price": 84000,
    "status": "В наличии",
-   "thumbnail": "assets/cfnb/volkswagen-cfnb-privod-preview.webp",
+   "thumbnail": "assets/cfnb/dvigatel-volkswagen-cfnb-1-6.webp",
    "photos": [
     "assets/cfnb/volkswagen-cfnb-privod.webp",
     "assets/cfnb/volkswagen-cfnb-maslyanyy-filtr.webp"
@@ -117779,7 +117779,7 @@
    "volume": "1,8 л TFSI (144 л. с.)",
    "price": 201000,
    "status": "В наличии",
-   "thumbnail": "assets/cjed/audi-cjed-sverhu-preview.webp",
+   "thumbnail": "assets/cjed/dvigatel-audi-cjed-1-8.webp",
    "photos": [
     "assets/cjed/audi-cjed-sverhu.webp"
    ],
@@ -117828,7 +117828,7 @@
    "volume": "1,8 л TFSI (177 л. с.)",
    "price": 201000,
    "status": "В наличии",
-   "thumbnail": "assets/cjee/audi-cjee-shkivy-preview.webp",
+   "thumbnail": "assets/cjee/dvigatel-audi-cjee-1-8.webp",
    "photos": [
     "assets/cjee/audi-cjee-shkivy.webp"
    ],
@@ -117877,7 +117877,7 @@
    "volume": "1,8 л TFSI",
    "price": 201000,
    "status": "В наличии",
-   "thumbnail": "assets/cjea/audi-cjea-1-8.webp",
+   "thumbnail": "assets/cjea/dvigatel-audi-cjea-1-8.webp",
    "photos": [],
    "fuel": "Бензин",
    "origin": "Австралия",
@@ -117942,7 +117942,7 @@
    "volume": "2,0 л TFSI (180 л. с.)",
    "price": 299000,
    "status": "В наличии",
-   "thumbnail": "assets/cncb/audi-cncb-2-0.webp",
+   "thumbnail": "assets/cncb/dvigatel-audi-cncb-2-0.webp",
    "photos": [
     "assets/cncb/audi-cncb-kanaly-gbts.webp"
    ],
@@ -117990,7 +117990,7 @@
    "volume": "2,0 л TFSI (230 л. с.)",
    "price": 299000,
    "status": "В наличии",
-   "thumbnail": "assets/cnce/audi-cnce-provodka-sverhu-preview.webp",
+   "thumbnail": "assets/cnce/dvigatel-audi-cnce-2-0.webp",
    "photos": [
     "assets/cnce/audi-cnce-provodka-sverhu.webp"
    ],
@@ -118057,7 +118057,7 @@
    "volume": "1.8 л ECOTEC 16V",
    "price": 89500,
    "status": "В наличии",
-   "thumbnail": "assets/f18d4/chevrolet-f18d4-1-8.webp",
+   "thumbnail": "assets/f18d4/dvigatel-chevrolet-f18d4-1-8.webp",
    "photos": [
     "assets/f18d4/chevrolet-f18d4-shkivy.webp",
     "assets/f18d4/chevrolet-f18d4-vypusk.webp",
@@ -120060,7 +120060,7 @@
    "url": "4f27e.html",
    "price": 44000,
    "status": "В наличии",
-   "thumbnail": "assets/4f27e/ford-4f27e-akpp.webp",
+   "thumbnail": "assets/4f27e/kpp-ford-4f27e-akpp.webp",
    "photos": [
     "assets/4f27e/ford-4f27e-korpus.webp",
     "assets/4f27e/ford-4f27e-gidrotransformator.webp",
@@ -121346,7 +121346,7 @@
    "volume": "3,0 л, 2 997 см³",
    "price": 163000,
    "status": "В наличии",
-   "thumbnail": "assets/2jzge/toyota-2jzge-3-0.webp",
+   "thumbnail": "assets/2jzge/dvigatel-toyota-2jzge-3-0.webp",
    "photos": [
     "assets/2jzge/toyota-2jzge-ventilyator.webp",
     "assets/2jzge/toyota-2jzge-vpusknoy-kollektor.webp",
@@ -121431,7 +121431,7 @@
    "volume": "2,0 л, 1 986 см³",
    "price": 168000,
    "status": "В наличии",
-   "thumbnail": "assets/3zrfe/toyota-3zrfe-2-0.webp",
+   "thumbnail": "assets/3zrfe/dvigatel-toyota-3zrfe-2-0.webp",
    "photos": [
     "assets/3zrfe/toyota-3zrfe-privod.webp",
     "assets/3zrfe/toyota-3zrfe-klapannaya-kryshka.webp",
@@ -121565,7 +121565,7 @@
    "volume": "2,2 л, 2 157 см³",
    "price": 248000,
    "status": "В наличии",
-   "thumbnail": "assets/d22dtr/ssangyong-d22dtr-2-2.webp",
+   "thumbnail": "assets/d22dtr/dvigatel-ssangyong-d22dtr-2-2.webp",
    "photos": [
     "assets/d22dtr/ssangyong-d22dtr-privod.webp",
     "assets/d22dtr/ssangyong-d22dtr-vpusk.webp",
@@ -121655,7 +121655,7 @@
    "volume": "1,4 л Turbo MultiAir, 1 368 см³",
    "price": 93000,
    "status": "В наличии",
-   "thumbnail": "assets/955a2000/fiat-955a2000-1-4.webp",
+   "thumbnail": "assets/955a2000/dvigatel-fiat-955a2000-1-4.webp",
    "photos": [
     "assets/955a2000/fiat-955a2000-privod.webp",
     "assets/955a2000/fiat-955a2000-teploekran.webp",

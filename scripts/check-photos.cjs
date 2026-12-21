@@ -19,6 +19,9 @@ const entries = new Map([...map.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g
   .map(([,url,tags]) => [url, Array.from(tags.matchAll(/<image:image><image:loc>([^<]+)<\/image:loc><\/image:image>/g), m => m[1])]))
 // Existing image links must still load on a plain static host without redirect support.
 const current = new Set(Object.values(media).flatMap(m => [m.webp, m.avif].filter(Boolean)))
+for (const file of Object.keys(require('./thumbnail-hashes.json'))) {
+  if (!Object.hasOwn(legacy, file)) current.add(file)
+}
 for (const [old, target] of Object.entries(legacy)) {
   assert(!current.has(old) && current.has(target), old)
   assert(fs.readFileSync(old).equals(fs.readFileSync(target)), old + ' differs from ' + target)
@@ -48,6 +51,7 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   }
   const cover = p.thumbnail || p.photos[0]
   const { label } = photoIdentity(p)
+  if (p.thumbnail) assert(p.thumbnail.split('/').pop().startsWith(gear ? 'kpp-' : 'dvigatel-'), page)
   const expected = photosFor(p)
   assert(gear ? p.kind?.trim() : p.fuel?.trim(), page)
   if (captions[cover].full) {
@@ -133,6 +137,8 @@ assert.equal(photosFor({...single,thumbnail:''})[0].webp, single.photos[0])
 const mixed = {...single, photos: [...single.photos].reverse()}
 assert.deepEqual(photoFiles(mixed).files, [single.thumbnail, ...mixed.photos])
 const { prefix } = photoIdentity(single)
+assert.throws(() => photoFiles({...single, thumbnail:single.thumbnail.replace('dvigatel-', '')}), /invalid engine cover/)
+assert.throws(() => photoFiles({...single, volume:'99,9 л'}), /invalid engine cover/)
 for (const path of [single.thumbnail, prefix+'1.webp', prefix+'../file.webp', prefix+'a b.webp', 'other.webp']) {
   assert.throws(() => photoFiles({...single, photos:[path]}), /invalid or duplicate photo/)
 }

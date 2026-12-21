@@ -438,6 +438,13 @@ for(const html of [cat,read('index.html')]){
  }
  }
  els.resetDvs.onclick()
+ // Prioritize both 276DT offers over the L276 chassis match and unpriced M276.
+ els.filterSearch.value='276';els.filterSearch.oninput()
+ const firstPair=els.dvsGrid.cards.slice(0,2)
+ assert.equal(firstPair.length,2)
+ assert(firstPair.every(c=>c.preview&&cardPrice(c)>0&&c.templateHref.includes('276dt')),html===cat?'catalog':'home')
+ assert.notEqual(firstPair[0].templateHref,firstPair[1].templateHref)
+ els.resetDvs.onclick()
  // Changing the order must keep the entire inventory, including unpriced cards.
  for(const [sort,direction] of [['cheap',1],['expensive',-1]]){
   els.sortDvs.value=sort;els.sortDvs.onchange();count(allCount)

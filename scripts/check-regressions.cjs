@@ -6,6 +6,15 @@ global.window={}
 require('../assets/js/dvs-data.js')
 require('../assets/js/kpp-data.js')
 const create=require('../assets/js/dvs-search.js')
+// A later offer with a cover must outrank partial offers, without losing ties.
+{
+ const ready={status:'В наличии',price:100,photo:true}
+ const cases=[{...ready,status:'В пути'},{...ready,price:null},{...ready,photo:false},
+  {...ready,reference:true},{...ready,price:0},{...ready,price:250},ready]
+ const order=mode=>create.prioritizeOffers(cases,mode,item=>item.photo).map(item=>cases.indexOf(item))
+ assert.deepEqual(order(''),[5,6,0,1,2,3,4])
+ assert.deepEqual(order('available'),[5,6,1,2,4,0,3])
+}
 // The comparison uses full model lists, even when only the first two are expanded.
 const same=(key,...values)=>create.sameSpec(key,values.map(value=>({[key]:value})))
 assert(same('models',['A','B','C'],['C','B','A']))

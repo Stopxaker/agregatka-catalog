@@ -345,7 +345,22 @@ function sameSpec(key,items){
  })
  return values.every(value=>value===values[0])
 }
-if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName,mazdaFamily,mazdaQuery,pickerOrder,engineSpec,sharedModels,sameSpec})
+// Preserve the original relevance order within each group, before pagination.
+function prioritizeOffers(items,mode,hasPhoto,query=''){
+ const code=key(withoutBuy(query))
+ const direct=[],complete=[],available=[],rest=[]
+ for(const item of items){
+  const ready=item.status==='В наличии'&&!item.reference
+  if(ready&&item.price>0&&hasPhoto(item)){
+   // A marking can also occur in an unrelated chassis code, e.g. 276DT and L276.
+   if(code&&key(item.code||'').includes(code))direct.push(item)
+   else complete.push(item)
+  }else if(ready&&mode==='available')available.push(item)
+  else rest.push(item)
+ }
+ return direct.concat(complete,available,rest)
+}
+if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName,mazdaFamily,mazdaQuery,pickerOrder,engineSpec,sharedModels,sameSpec,prioritizeOffers})
 else {
 const $=id=>document.getElementById(id),q=$('filterSearch'),hero=$('heroSearchInput')||q,brand=$('filterBrand'),model=$('filterModel')
 const kind=$('gearType'),engine=$('gearEngine'),drive=$('gearDrive')
@@ -857,8 +872,10 @@ function search(historyMode='replace',start=0){
  }
  updateHeading()
  const mode=sort.value
- if(mode==='available')list.sort((a,b)=>Number(b.status==='В наличии')-Number(a.status==='В наличии'))
- else if(mode){
+ if(!mode||mode==='available'){
+  // Only a real cover in the rendered variant counts, never a placeholder.
+  list=prioritizeOffers(list,mode,item=>$('item-'+item.id)?.content.querySelector('.motor-photo img'),q.value)
+ }else{
   const value=e=>mode==='mileage'?Number(e.mileage?.replace(/\D/g,'')||0):e.price
   list.sort((a,b)=>{
    const x=value(a),y=value(b)

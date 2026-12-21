@@ -10,7 +10,15 @@ function engineSpec(value) {
 }
 
 function gallery(product, esc) {
-  if (!product.gallery.length) return product.hasOffer ? '<p class="fit-note">Фото экземпляра пока нет в карточке. Чтобы уточнить состояние и комплектацию, запросите снимки по артикулу '+esc(product.sku||product.id)+'.</p>' : ''
+  if (!product.gallery.length) {
+    const sku = product.sku || product.id
+    const label = product.code === sku ? sku : product.code + ' (' + sku + ')'
+    return `<div class="lb-photo-request">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h2l2-3h6l2 3h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>
+      <span>Фото по запросу</span>
+      <button type="button" data-photo="${esc(label)}" data-sku="${esc(sku)}" onclick="openCallbackModal('Запрос фото — '+this.dataset.photo, {...productSelection(), sku:this.dataset.sku})">Запросить фото</button>
+    </div>`
+  }
   const frames = product.gallery.map(({ webp, width, height, original, alt, caption }, i) => {
     // When the preview is a scaled copy, keep one frame and link the full image.
     const responsive = original.webp !== webp && original.width > width
@@ -113,14 +121,10 @@ function summary(item, facts, esc) {
   }
 }
 
-function overview({item, h1, price, models, jump, choices, makes, facts, request, subject, esc}) {
+function overview({item, h1, price, jump, choices, makes, facts, request, subject, esc}) {
   const title = `<h1>${esc(h1)}</h1>`
   const cost = `<strong>${price}</strong><span class="product-sku">Арт. ${esc(item.sku||item.id)}</span>`
   const info = `<div class="product-info" data-options="${esc(JSON.stringify([...choices.values()]))}">`
-  if (!item.gallery.length) return `${title}
-      <p class="product-models">${models} ${jump}</p>
-      ${info}<div class="price-line">${cost}${status(item, esc)}</div>${request}</div>`
-
   const {subtitle, stats} = summary(item, facts, esc)
   return `<div class="lb-item">
       ${gallery(item, esc)}
@@ -137,12 +141,11 @@ function overview({item, h1, price, models, jump, choices, makes, facts, request
 }
 
 function layout(item, facts, fit, esc, comparison) {
-  const note = item.gallery.length ? '' : gallery(item, esc)
   const text = description(item, esc, comparison)
   const details = `<section class="product-spec" id="lb-details" tabindex="-1" data-native-scroll><h2>Характеристики и проверка</h2><dl>${rows(facts,esc)}</dl></section>`
   return `<div class="product-layout">
-    <div class="product-media">${note}${text}${note ? '' : details}</div>
-    <div class="product-details">${fit}${note ? details : ''}</div>
+    <div class="product-media">${text}${details}</div>
+    <div class="product-details">${fit}</div>
   </div>`
 }
 
@@ -246,15 +249,15 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
     }
     const modelList = esc(models.get(item.url) || 'Модели уточняются')
     const facts = specifications(item)
-    const fit = fitPanel(item, listed, subject, esc, item.gallery.length ? modelList : '')
+    const fit = fitPanel(item, listed, subject, esc, modelList)
     const questions = productQuestions(item, esc)
     const jump = questions
       ? '<a href="#questions" class="product-questions-link">Вопросы и ответы ↓</a>'
-      : item.gallery.length ? '<a href="#fit-title">Применяемость по моделям ↓</a>' : '<a href="#fit-title">Применяемость</a>'
+      : '<a href="#fit-title">Применяемость по моделям ↓</a>'
     const request = `<button type="button" class="${btn}" data-item="${esc(subject)}" onclick="openCallbackModal('Запрос ${gear?'КПП':item.fuelCell?'блока топливных элементов':item.fuel==='Электричество'?'электродвигателя':'ДВС'} '+this.dataset.item, productSelection())">${gear ? 'Запросить КПП' : item.price > 0 ? 'Запросить двигатель' : 'Запросить цену'}</button>`
     const body = `<main class="product-page ${box}">
       <nav class="product-trail" aria-label="Путь по каталогу"><ol>${trail}</ol></nav>
-      ${overview({item,h1,price,models:modelList,jump,choices,makes,facts,request,subject,esc})}
+      ${overview({item,h1,price,jump,choices,makes,facts,request,subject,esc})}
       ${versions ? `<section class="product-related"><h2>Другие исполнения ${esc(item.code)}</h2><div>${versions}</div></section>` : ''}
       ${layout(item, facts, fit, esc, comparison)}${questions}
       ${pairs ? `<section class="product-related"><h2>Коробки передач для ${esc(item.code)}</h2><p class="fit-note">Выберите модель и проверьте привод и исполнение КПП в таблице применяемости.</p><div>${pairs}</div></section>` : ''}

@@ -86,6 +86,15 @@
 .product-page .price-line strong{color:var(--lb-blue)}
 .product-page :is(.product-spec,.fit-panel,.product-related,#lb-delivery){scroll-margin-top:8px}
 .product-page .lb-item{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,42px);margin-top:20px;padding:clamp(20px,2vw,30px);color:#101f35;background:white;border:1px solid #dce5f1;border-radius:22px}
+.lb-photo-request{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px 12px;min-height:clamp(270px,32vw,420px);background:#f1f5fa;color:#526682;border-radius:16px;font-weight:600}
+.lb-photo-request svg{color:#7388a5}
+.lb-photo-request button{min-height:46px;padding:10px 24px;border:1px solid #b6ccf6;border-radius:12px;background:white;color:var(--site-blue);font-weight:700}
+.lb-photo-request button:hover{background:#e5efff;border-color:currentColor}
+@media(max-width:919px){
+ .lb-photo-request{flex-direction:row;flex-wrap:wrap;min-height:0;padding:14px;gap:10px}
+ .lb-photo-request svg{width:32px;height:32px}
+ .lb-photo-request button{padding-inline:16px}
+}
 .lb-photos{display:flex;flex-direction:row-reverse;align-items:stretch;gap:12px;padding:12px;min-width:0;background:#f1f5fa;border-radius:16px;--size:clamp(390px,39vw,510px)}
 .lb-item .product-gallery{display:flex;flex:1;min-width:0;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;margin:0;padding:0;scroll-padding:0}
 .lb-item .product-gallery figure{flex:0 0 100%;scroll-snap-align:start}

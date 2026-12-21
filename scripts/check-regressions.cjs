@@ -16,18 +16,16 @@ for(const [folder,items,rows] of [['dvigateli',window.dvsProducts,window.dvsRows
   const title=html.match(/<h1[^>]*>(.*?)<\/h1>/)[1].replaceAll('&amp;','&').replaceAll('&#39;',"'")
   assert(!/\d л(?=$|[\s,.)/])/.test(title),p.url)
   const faq=html.includes('<section id="questions"')
-  const gallery=html.includes('class="lb-item"')
-  const label=gallery
-   ? [null,html.match(/<p class="product-models">([^<]+)<\/p>/)?.[1],html.match(/<div class="lb-item-links">(<a href="#[^"]+"[^>]*>.*?<\/a>)/)?.[1]]
-   : html.match(/<\/h1>\s*<p class="product-models">([^<]+) (<a href="#[^"]+"[^>]*>.*?<\/a>)<\/p>/)
+  assert(html.includes('class="lb-item"') && html.includes('class="lb-vin"'),p.url)
+  assert.equal(html.includes('class="lb-photo-request"'), !html.includes('class="product-gallery"'),p.url)
+  const label=[null,html.match(/<p class="product-models">([^<]+)<\/p>/)?.[1],html.match(/<div class="lb-item-links">(<a href="#[^"]+"[^>]*>.*?<\/a>)/)?.[1]]
   assert(label?.[1] && label[2] && html.includes('id="fit-title"'),p.url)
-  if(gallery)assert(html.includes('href="#lb-details"')&&html.includes('href="#lb-delivery"'),p.url)
+  assert(html.includes('href="#lb-details"')&&html.includes('href="#lb-delivery"'),p.url)
   if(faq){
    assert.match(label[2],/^<a href="#questions" class="product-questions-link">Вопросы и ответы <svg .*aria-hidden="true">.*<\/svg><\/a>$/,p.url)
    assert.equal((html.match(/id="questions"/g)||[]).length,1,p.url)
    assert(html.includes('tabindex="-1" data-native-scroll'),p.url)
-  }else if(gallery)assert.match(label[2],/^<a href="#fit-title">Применяемость по моделям <svg .*aria-hidden="true">.*<\/svg><\/a>$/,p.url)
-  else assert.equal(label[2],'<a href="#fit-title">Применяемость</a>',p.url)
+  }else assert.match(label[2],/^<a href="#fit-title">Применяемость по моделям <svg .*aria-hidden="true">.*<\/svg><\/a>$/,p.url)
   assert.equal(label[1].replaceAll('&amp;','&').replaceAll('&#39;',"'"),models.get(p.url)||'Модели уточняются',p.url)
   if(folder==='dvigateli'){
    assert.match(p.sku,/^DVS-[A-Z0-9]+(?:-[A-Z0-9]+)+$/)

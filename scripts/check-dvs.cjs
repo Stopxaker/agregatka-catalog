@@ -138,6 +138,30 @@ for(const html of [cat,read('index.html')]){
  const quickMakes=()=>new Set(els.makeLinks.children.slice(1).map(a=>a.dataset.make))
  const click=a=>a.onclick({preventDefault(){}})
  assert.deepEqual(quickMakes(),makes)
+ if(html!==cat){
+  const picker=window.homeEngineCatalog
+  assert.deepEqual(new Set(picker.makes),makes)
+  let scrolled
+  els.makeLinks.parentElement={scrollIntoView(){scrolled=true}}
+  for(const [term,brand,model] of [[' Субару ','Subaru','BRZ'],['Шкода','Skoda','Fabia'],['Škoda','Skoda','Kodiaq'],['Фольксваген','VW','Golf']]){
+   const names=picker.models(brand)
+   assert(names.length>1&&names.includes(model),brand)
+   els.heroSearchInput.value=term
+   scrolled=false
+   window.jumpToCatalogSearch()
+   assert(scrolled,term)
+   assert.equal(els.filterBrand.value,brand)
+   assert.equal(ctx.location.searchParams.get('make'),brand)
+   for(const key of ['model','gen','q','page','size'])assert(!ctx.location.searchParams.has(key),key)
+   assert.equal(els.backToMakes.hidden,false)
+   assert.deepEqual(els.makeLinks.children.slice(1).map(a=>a.dataset.model),[...names])
+   click(els.makeLinks.children.find(a=>a.dataset.model===model))
+   assert.equal(els.filterModel.value,model)
+  }
+  delete els.makeLinks.parentElement
+  click(els.backToMakes)
+  assert.deepEqual(quickMakes(),makes)
+ }
  click(els.makeLinks.children.find(a=>a.dataset.make==='Nissan'))
  assert.equal(els.filterBrand.value,'Nissan')
  assert.equal(els.backToMakes.hidden,false)

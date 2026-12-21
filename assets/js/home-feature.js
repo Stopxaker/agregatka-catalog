@@ -61,11 +61,12 @@
   const model = document.getElementById('homeModel')
   const link = document.getElementById('homeVehicleLink')
   const hub = link.getAttribute('href')
+  const catalog = window.homeEngineCatalog
   const groups = new Map()
   for (const group of model.querySelectorAll('optgroup')) {
     groups.set(group.label,group)
-    make.add(new Option(group.label,group.label))
   }
+  for (const brand of catalog.makes) make.add(new Option(labelMake(brand),brand))
   // The full catalog still handles codes, ambiguous names, years and free text.
   // Match exact generation names with the catalog's own Russian alias dictionary.
   const input = document.getElementById('heroSearchInput')
@@ -87,26 +88,40 @@
   }
   const vin = document.getElementById('vinRequestForm')
   function changeModel() {
-    link.href = model.value || hub
+    link.href = model.value || (make.value ? catalog.href(make.value,'') : hub)
     link.textContent = make.value ? 'Показать двигатели' : 'Все модели'
-    const car = model.value ? make.value+' '+model.selectedOptions[0].text : make.value
-    vin.leadDetails = car ? {selection:car, generation:model.value ? car : ''} : {}
-    model.required = !!make.value
+    const selected = model.selectedOptions[0]
+    const car = [labelMake(make.value),model.value && selected.text].filter(Boolean).join(' ')
+    vin.leadDetails = car ? {selection:car, generation:model.value && !selected.dataset.model ? car : ''} : {}
   }
   function changeMake() {
-    const group = groups.get(make.value)
-    model.replaceChildren(new Option(group ? 'Выберите модель' : 'Сначала выберите марку',''))
-    if (group) model.append(group)
-    model.disabled = !group
-    model.value = group && group.children.length === 1 ? group.children[0].value : ''
+    const brand = make.value
+    model.replaceChildren(new Option(brand ? 'Все модели' : 'Сначала выберите марку',''))
+    model.disabled = !brand
+    if (brand) {
+      const pages = groups.get(labelMake(brand))
+      const list = document.createElement('optgroup')
+      list.label = 'По модели'
+      for (const name of catalog.models(brand)) {
+        const option = new Option(name,catalog.href(brand,name))
+        option.dataset.model = name
+        list.append(option)
+      }
+      model.append(list)
+      if (pages) {
+        pages.label = 'По поколению'
+        model.append(pages)
+      }
+    }
+    model.value = ''
     changeModel()
   }
   link.addEventListener('click', event => {
-    if (make.value && !model.value) {
-      event.preventDefault()
-      model.focus()
-      model.reportValidity()
-    }
+    if (!make.value || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    const name = model.selectedOptions[0].dataset.model
+    if (model.value && !name) return
+    event.preventDefault()
+    catalog.open(make.value,name)
   })
   make.addEventListener('change',changeMake)
   model.addEventListener('change',changeModel)

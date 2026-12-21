@@ -48,6 +48,7 @@ Object.assign(aliases,{
  лс400:'ls400',гс400:'gs400',сц400:'sc400',ск400:'sc400','1уз':'1uz','1узфе':'1uzfe'
 })
 Object.assign(aliases,{чери:'chery',черри:'chery',тигго:'tiggo',тиго:'tiggo',лада:'lada',нива:'niva',приора:'priora',тесла:'tesla',модел:'model',модель:'model',зеекр:'zeekr',зикр:'zeekr',джили:'geely',сяоми:'xiaomi',хавал:'haval',хавейл:'haval',омода:'omoda',акура:'acura',поло:'polo',астра:'astra',шкода:'skoda'})
+Object.assign(aliases,{хендэ:'hyundai',хенде:'hyundai',лэндровер:'landrover',ландровер:'landrover',ссангйонг:'ssangyong',сангйонг:'ssangyong'})
 const letters={а:'a',б:'b',в:'b',г:'g',д:'d',е:'e',ж:'zh',з:'z',и:'i',й:'y',к:'k',л:'l',м:'m',н:'h',о:'o',п:'p',р:'r',с:'c',т:'t',у:'y',ф:'f',х:'x',ц:'ts',ч:'ch',ш:'sh',щ:'sch',ъ:'',ы:'y',ь:'',э:'e',ю:'yu',я:'ya'}
 function key(s){
  const raw=s.toLowerCase().replace(/^(?:ka|ка)\+(?=\s|$)/,'kaplus').replace(/ё/g,'е').normalize('NFD').replace(/и\u0306/g,'й').replace(/\p{M}/gu,'').replace(/[^a-zа-я0-9]/g,'')
@@ -412,9 +413,10 @@ function cardsPerPage(){
 }
 let pageSize=cardsPerPage()
 let list=[],page=0
+const byModel=(a,b)=>a.localeCompare(b,'ru',{numeric:true})
 function options(el,arr,title){
  el.replaceChildren(new Option(title,''))
- for(const n of [...new Set(arr)].sort((a,b)=>a.localeCompare(b,'ru',{numeric:true})))el.add(new Option(n,n))
+ for(const n of [...new Set(arr)].sort(byModel))el.add(new Option(n,n))
 }
 let renderedMake
 function models(){
@@ -489,7 +491,7 @@ function quickModels(make,gear){
  // Use the same fitments as the results, independent of the query or
  // generation. A make found only in the guide still offers its model list.
  const rows=(gear?gearRows:filterRows).filter(row=>row[0]===make)
- const names=Array.from(model.options,opt=>opt.value).filter(Boolean)
+ const names=[...families.get(make).keys()].sort(byModel)
  return rows.length?names.filter(name=>rows.some(matches(make,name,''))):names
 }
 function modelHref(make,name,gear){
@@ -916,9 +918,26 @@ function searchInput(mode){
  }
  search(mode)
 }
+// Both homepage controls use the same model list and selection as the catalog.
+function openEngineCatalog(make,name=''){
+ for(const field of Object.values(fields))field.value=''
+ productKind.value='engine'
+ hero.value=labelMake(make)
+ select(make,name)
+ if(!name)backToMakes.focus?.({preventScroll:true})
+ const target=name?resultStart():makeLinks.parentElement||makeLinks
+ target.scrollIntoView({block:'start'})
+}
+if(hero!==q)window.homeEngineCatalog={
+ makes:makeNames,models:make=>quickModels(make,false),href:modelHref,open:openEngineCatalog
+}
 window.jumpToCatalogSearch=()=>{
  const term=hero.value
  if(hero!==q && term.trim()){
+  const exact=key(term)
+  const make=makeNames.find(m=>key(m)===exact||key(labelMake(m))===exact||
+    (m==='Mercedes-Benz'&&exact==='mercedes'))
+  if(make)return openEngineCatalog(make)
   // A new top-level search starts in the complete inventory.
   for(const field of Object.values(fields))field.value=''
   productKind.value=detectProduct(term)||'engine'

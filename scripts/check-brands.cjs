@@ -39,6 +39,10 @@ for(const [dir,label,products,selected] of [['dvigateli','ДВС',window.dvsProd
  assert.equal(links(html).length,1+expected.size)
  const rendered=[...nav(html).matchAll(/<a [^>]+>([^<]+)<\/a>/g)].slice(1).map(m=>m[1])
  assert.deepEqual(rendered,require('../assets/js/dvs-search.js').pickerOrder([...expected.keys()]),dir+' initial picker order')
+ for(const [i,file] of links(html).slice(1).entries()){
+  const trail='<a href="../">Главная</a> / <a href="./#catalog">Каталог '+label+'</a> / '+rendered[i]+'</nav>'
+  assert(read(dir+'/'+file).includes(trail),dir+'/'+file+' initial breadcrumb')
+ }
  assert(html.includes('id="compareDiff" type="button" aria-pressed="false" aria-controls="compareTable"'),dir)
  // The expanded directory is already in the HTML, including links for shared products.
  const directory=html.split('id="brands">')[1].split('</section>')[0]

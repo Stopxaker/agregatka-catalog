@@ -70,7 +70,7 @@ layout.header=fill(layout.header,'sensitive',privacy.toString().replaceAll('\r\n
 const numbers=[...new Set([...products,...gears.products].flatMap(p=>[p.id,p.sku]).filter(Boolean).map(n=>n.toUpperCase()))]
 layout.header=fill(layout.header,'publicNumbers',JSON.stringify(numbers.filter(n=>privacy(n)||privacy('Арт. '+n))).replaceAll('<','\\u003c'))
 const engineRows=searchRows.concat(fitments)
-const {indexModels,pickerOrder}=require('../assets/js/dvs-search.js')
+const {indexModels,pickerOrder,labelMake}=require('../assets/js/dvs-search.js')
 const fileOf=r=>r[4].split('#')[0]
 function scope(rows,make){return make?new Set(rows.filter(r=>r[0]===make).map(fileOf)):null}
 save('assets/js/kpp-data.js','window.kppProducts='+JSON.stringify(gears.index)+';window.kppRows='+JSON.stringify(gears.rows)+';')
@@ -172,9 +172,9 @@ const links=(a,brand,gear)=>a.map(([file,c])=>{
 }).join(' ')
 function catalog(home,current='',gear=false,guide=false){
  const makes=gear?gears.brands:directory
- const root=!home&&!current
- // Match the first render of the unfiltered catalog before the search index loads.
- const trail=root?'<a href="../index.html">Главная</a> / '+(gear?'Каталог КПП':'Каталог ДВС'):''
+ // Match the initial breadcrumb before the search index loads.
+ const category=gear?'Каталог КПП':'Каталог ДВС'
+ const trail=home?'':'<a href="../index.html">Главная</a> / '+(current?'<a href="index.html#catalog">'+category+'</a> / '+esc(labelMake(current)):category)
  const count=!current?(gear?gears.products.length:products.length).toLocaleString('ru'):''
  const gearPrefix=gear?'':home?kppDir:'../'+kppDir
  const heading=guide?'Поиск по автомобилю':gear?'Каталог КПП':'Каталог двигателей'

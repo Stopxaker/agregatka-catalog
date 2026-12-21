@@ -286,9 +286,22 @@ function checkProduct(path,url,html,product,trail){
  assert(nav && trail.itemListElement.every(c=>nav.includes(esc(c.name))),path)
  const title=html.match(/<title>(.*?)<\/title>/)[1]
  const meta=html.match(/<meta name="description" content="([^"]+)"/)[1]
- if(combustion){
-  assert(!/подбор/i.test(title),path)
-  if(!item.metaDescription)assert(meta.includes('Проверка по VIN'),path)
+ if(item.type==='engine'&&!item.fuelCell){
+  const kind=combustion?'двигатель':'электродвигатель'
+  assert(title.startsWith('Купить контрактный '+kind+' ')&&title.endsWith(' | Agregatka'),path)
+  assert(title.includes(esc(item.code))&&!/подбор/i.test(title),path)
+  assert(meta.startsWith('Контрактный '+kind+' ')&&meta.includes(esc(item.code))&&meta.endsWith('Подбор по VIN.'),path)
+  const km=item.mileage?.replace(/\s/g,'')||''
+  const mileage=/^\d+км$/i.test(km)?'Пробег'+km.toLowerCase()+'.':null
+  assert.deepEqual(meta.replace(/\s/g,'').match(/Пробег[^.]*\./g),mileage?[mileage]:null,path)
+  const days=warranty(item)?.durationOfWarranty.value
+  assert.equal(meta.match(/Гарантия (\d+) /)?.[1],days?String(days):undefined,path)
+  assert.equal(meta.includes('ГТД.'),!!item.docs?.includes('ГТД'),path)
+  assert(html.includes('<meta property="og:title" content="'+title+'">'),path)
+  if(item.sku==='DVS-NISSAN-MR20DE'){
+   assert.equal(title,'Купить контрактный двигатель Nissan MR20DE 2.0 л | Agregatka')
+   assert(meta.startsWith('Контрактный двигатель Nissan MR20DE 2.0 л для Qashqai J10, X-Trail T31 и Serena C25. '),path)
+  }
  }
  assert(!titles.has(title)&&!descriptions.has(meta),path)
  assert(item.price>0||!/цена/i.test(title),path)
@@ -372,11 +385,7 @@ for(const line of read('_redirects').trim().split('\n')){
 assert.deepEqual(Object.fromEntries(photoRedirects),require('./legacy-photos.json'))
 const expected=source.flatMap(p=>p.fitments).sort((a,b)=>a.index-b.index).map(r=>[r.brand,r.model,r.code,r.spec,redirects.get(r.url)||r.url])
 assert.deepEqual(window.dvsRows.map(r=>[...r.slice(0,4),r[4].split('#')[0]]),expected)
-for(const product of source.filter(p=>p.metaDescription)){
- const html=read('dvigateli/'+(redirects.get(product.url)||product.url))
- const meta=product.metaDescription.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
- assert(html.includes('<meta name="description" content="'+meta+'">')&&html.includes('<meta property="og:description" content="'+meta+'">'),product.url)
-}
+assert(!source.some(p=>p.metaDescription),'Use generated engine descriptions and optional metaModels')
 const original=require('./cards.cjs')(null,source).stock.map(p=>({...p,url:redirects.get(p.url)||p.url}))
 const extra=require('./fitments.cjs')(source.flatMap(p=>p.fitments.map(r=>[r.brand,r.model,r.code,r.spec,r.url])),original)
 for(const row of extra)assert(window.dvsFitments.some(r=>JSON.stringify(r)===JSON.stringify(row)),row.join(' '))

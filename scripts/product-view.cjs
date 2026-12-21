@@ -1,4 +1,5 @@
 const productQuestions = require('./engine-questions.cjs')
+const engineMeta = require('./engine-meta.cjs')
 const { warrantyText, warranty } = require('./merchant.cjs')
 const status = (e, esc) => `<span class="${e.status === 'В наличии' ? 'product-stock-ready' : ''}">${esc(e.status)}</span>`
 
@@ -173,16 +174,6 @@ function pageInfo(item, listed, dir, brandFile) {
   // Keep the full name for breadcrumbs, structured data and distinguishing variants in search.
   const name = item.displayName || 'Двигатель ' + item.brand + ' ' + item.code
   const h1 = combustion ? 'ДВС ' + item.code : productTitle(name)
-  const heading = name.startsWith('Двигатель ') && name.endsWith(' ' + item.code)
-    ? 'Двигатель ' + item.code + ' ' + item.brand
-    : name
-  const detail = combustion ? 'характеристики' : 'подбор по VIN'
-  const suffix = (item.price > 0 ? ' — цена и ' : ' — ') + detail
-  const budget = 70 - ' | Agregatka'.length
-  const short = heading.length > budget ? heading.replace(/^Электродвигатель /,'Электромотор ') : heading
-  const base = short.length > budget && short.includes(' / ') ? short.split(' / ')[0] : short
-  const title = base.length + suffix.length <= budget ? base + suffix
-    : item.price > 0 && base.length + 7 <= budget ? base + ' — цена' : base
   const crumbs = [['Главная', ''], [item.type === 'transmission' ? 'Каталог КПП' : 'Каталог двигателей', dir]]
   if (brands.size === 1) {
     const [make] = brands
@@ -190,13 +181,25 @@ function pageInfo(item, listed, dir, brandFile) {
   }
   crumbs.push([name, dir + item.url])
   const price = item.price > 0 ? item.price.toLocaleString('ru') + ' ₽' : 'Цена по запросу'
+  const info = { item, name, h1, price, crumbs }
+  if (item.type === 'engine' && !item.fuelCell) return { ...info, ...engineMeta(item, listed) }
+
+  const heading = name.startsWith('Двигатель ') && name.endsWith(' ' + item.code)
+    ? 'Двигатель ' + item.code + ' ' + item.brand
+    : name
+  const suffix = (item.price > 0 ? ' — цена и ' : ' — ') + 'подбор по VIN'
+  const budget = 70 - ' | Agregatka'.length
+  const short = heading.length > budget ? heading.replace(/^Электродвигатель /,'Электромотор ') : heading
+  const base = short.length > budget && short.includes(' / ') ? short.split(' / ')[0] : short
+  const title = base.length + suffix.length <= budget ? base + suffix
+    : item.price > 0 && base.length + 7 <= budget ? base + ' — цена' : base
   const models = [...new Set(item.fitments.map(r => r.model).filter(Boolean))]
   const summary = item.type === 'transmission'
     ? [item.aliases.join(', '), item.offerEngine || item.enginesLabel].filter(Boolean).join(' · ')
     : engineSpec(item.summarySpec || item.volume).replaceAll('\u00a0', ' ')
-  const meta = [name, summary, models.length ? models.slice(0, 3).join(', ') : item.models, price, combustion ? 'Проверка по VIN' : 'Подбор по VIN']
+  const meta = [name, summary, models.length ? models.slice(0, 3).join(', ') : item.models, price, 'Подбор по VIN']
   if (meta.join(' · ').length > 165) meta.splice(2, 1)
-  return { item, name, h1, title, price, crumbs, description: item.metaDescription || meta.filter(Boolean).join(' · ') }
+  return { ...info, title, description: item.metaDescription || meta.filter(Boolean).join(' · ') }
 }
 
 const { productTitle, mazdaFamily } = require('../assets/js/dvs-search.js')

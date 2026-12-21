@@ -9,7 +9,7 @@
    "brand": "Nissan / Suzuki",
    "code": "MR20DE",
    "displayName": "Двигатель Nissan MR20DE 2,0 л",
-   "metaDescription": "Контрактный двигатель Nissan MR20DE 2,0 л. Фото и таблица применяемости для Nissan Qashqai J10, X-Trail T31 и Serena C25. Подбор по VIN или номеру кузова.",
+   "metaModels": ["Qashqai J10", "X-Trail T31", "Serena C25"],
    "models": "Nissan Qashqai J10, X-Trail T31, Sentra B16",
    "volume": "2.0 л (141 л.с.)",
    "price": 102000,
@@ -481,7 +481,6 @@
    ],
    "skuSuffix": "V2",
    "displayName": "Двигатель Hyundai G4FC 1,6 л, 61 700 км",
-   "metaDescription": "Двигатель G4FC 1,6 MPI из Австралии для Hyundai Solaris, Kia Rio и Ceed. Пробег 61 700 км. Фотографии, компрессия и проверка совместимости по VIN.",
    "description": "Бензиновый G4FC семейства Gamma с распределённым впрыском и цепным приводом ГРМ ставили на Hyundai Solaris RB и Kia Rio QB. У этого двигателя из Австралии пробег 61 700 км. На фотографиях можно сравнить впуск, крепления и разъёмы со своим мотором. Перед заказом выберите комплектацию с навесным оборудованием или без него."
   },
   {
@@ -655,7 +654,6 @@
     }
    ],
    "displayName": "Двигатель Volkswagen CWVB 1,6 MPI, 90 л.с.",
-   "metaDescription": "Контрактный двигатель CWVB 1,6 MPI, 90 л.с. для Volkswagen Polo, Jetta и Skoda Rapid. Фото, замеры компрессии и комплектация. Проверка по VIN.",
    "compareWith": "DVS-SEAT-CWVA",
    "description": "CWVB — бензиновый двигатель Volkswagen 1,6 MPI семейства EA211 мощностью 90 л.с. Его устанавливали на Polo, Jetta и Skoda Rapid. Рядом в каталоге есть 110-сильный CWVA. Чтобы подобрать версию для своего автомобиля, проверьте буквенный код по заводской наклейке и VIN. Для экземпляра с пробегом 49 300 км уточните, какие узлы войдут в выбранную комплектацию."
   },
@@ -3181,7 +3179,6 @@
    "descriptionSource": "https://otoba.ru/dvigatel/bmw/n20.html",
    "descriptionCheckedOn": "2026-12-18",
    "displayName": "Двигатель BMW N20B20A 2,0 л Turbo",
-   "metaDescription": "Контрактный двигатель BMW N20B20A 2,0 л для 3 серии F30, 5 серии F10 и X3 F25. Фото маркировки, пробег, компрессия и проверка совместимости по VIN.",
    "showOfferForFitments": true,
    "searchAliases": [
     "Turbo"
@@ -3854,7 +3851,6 @@
    "displayName": "Двигатель 204PT GTDi 2,0 л",
    "summarySpec": "2,0 л GTDi (EcoBoost), 1 999 см³",
    "compareWith": "DVS-LAND-ROVER-PT204",
-   "metaDescription": "Контрактный двигатель 204PT 2,0 GTDi (EcoBoost), 1 999 см³. Фото, пробег и компрессия. Применяемость на Land Rover и Jaguar, подбор по VIN.",
    "descriptionSource": "https://otoba.ru/dvigatel/land-rover/204pt.html",
    "descriptionCheckedOn": "2026-12-17",
    "searchAliases": [
@@ -29514,7 +29510,6 @@
    "descriptionCheckedOn": "2026-12-17",
    "displayName": "Двигатель Toyota 1KR-FE 1,0 л",
    "offerMake": "Toyota",
-   "metaDescription": "Двигатель 1KR-FE 1,0 л для Toyota, Daihatsu, Subaru, Citroën и Peugeot. Фотографии и применяемость по кузову. Проверка по VIN.",
    "summarySpec": "1,0 л, 998 см³, VVT-i"
   },
   {
@@ -46244,8 +46239,7 @@
    ],
    "description": "K20A — двигатель 2,0 л i-VTEC для Honda Accord CL, Honda CR-V RD, Honda FR-V BE.",
    "descriptionBasis": "catalog-specs",
-   "displayName": "Двигатель Honda K20A 2,0 л",
-   "metaDescription": "Двигатель Honda K20A 2,0 л i-VTEC. Фотографии маркировки на блоке и ЭБУ, применяемость по поколениям автомобилей и подбор по VIN или номеру кузова."
+   "displayName": "Двигатель Honda K20A 2,0 л"
   },
   {
    "id": "DVS-HONDA-K24A",
@@ -46332,8 +46326,7 @@
    ],
    "description": "K24A — двигатель 2,4 л i-VTEC для Honda Accord CL, Honda Accord CU, Honda CR-V RE, Honda CR-V RM.",
    "descriptionBasis": "catalog-specs",
-   "displayName": "Двигатель Honda K24A 2,4 л",
-   "metaDescription": "Двигатель Honda K24A 2,4 л i-VTEC. Фотографии маркировки на блоке и ЭБУ, применяемость по поколениям автомобилей и подбор по VIN или номеру кузова."
+   "displayName": "Двигатель Honda K24A 2,4 л"
   },
   {
    "id": "DVS-HONDA-N22A",
@@ -46590,7 +46583,6 @@
    ],
    "displayName": "Двигатель Honda R20A 2,0 л i-VTEC",
    "description": "Honda R20A — бензиновый двигатель объёмом 1 997 см³. На крышке видны пометки R20A и CW1. Маркировка кузова CW1 соответствует универсалу Accord Tourer, а у седана Accord с двухлитровым двигателем — CU1. Перед заказом сверим по VIN или номеру кузова полную маркировку двигателя, крепления и разъёмы. На фото видна коробка передач. Её наличие в комплекте уточняйте отдельно.",
-   "metaDescription": "Двигатель Honda R20A 2,0 л i-VTEC для Accord, CR-V, Crossroad, Stepwgn и Stream. Фото навесного оборудования и маркировки, подбор по VIN или номеру кузова.",
    "descriptionSource": "https://www.drom.ru/catalog/honda/engine/r20a/",
    "descriptionCheckedOn": "2026-12-17"
   },
@@ -57570,7 +57562,6 @@
    "displayName": "Двигатель PT204 Ingenium 2,0 л",
    "summarySpec": "2,0 л Ingenium, 1 997 см³",
    "description": "PT204 (AJ200P, AJ20P4) — четырёхцилиндровый бензиновый турбомотор семейства Ingenium разработки Jaguar Land Rover. Рабочий объём — 1 997 см³, диаметр цилиндра — 83 мм, ход поршня — 92,29 мм. На Evoque L538 и Discovery Sport L550 встречаются разные двухлитровые моторы Si4. У Range Rover L405 и Range Rover Sport L494 двигатель PT204 также входит в состав гибридной установки P400e. Для подбора сверим по VIN год выпуска, модификацию и тип привода.",
-   "metaDescription": "Двигатель PT204 2,0 Ingenium (AJ200P, AJ20P4), 1 997 см³. Модели и поколения Land Rover и Jaguar, версии PHEV и подбор по VIN.",
    "descriptionSource": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/hu6024z_mann-filter.html",
    "descriptionCheckedOn": "2026-12-17",
    "compareWith": "DV-204PT",
@@ -58029,7 +58020,6 @@
    "displayName": "Двигатель Land Rover PT153 1,5 л PHEV",
    "summarySpec": "1,5 л, 3 цилиндра, бензин, PHEV",
    "description": "PT153 (AJ20P3) — трёхцилиндровый бензиновый турбомотор семейства Ingenium объёмом 1,5 л. На Discovery Sport L550 и Range Rover Evoque L551 с подключаемым гибридным приводом он приводит передние колёса через восьмиступенчатую АКПП. Задние колёса вращает отдельный электромотор. У версии P300e мощностью 309 л.с. на бензиновый двигатель приходится 200 л.с. Для подбора пришлите VIN и год выпуска автомобиля, чтобы сверить исполнение двигателя и навесное оборудование.",
-   "metaDescription": "Двигатель Land Rover PT153 (AJ20P3) 1,5 л для Discovery Sport L550 и Range Rover Evoque L551 в версиях P300e и P270e. Проверка применяемости по VIN.",
    "descriptionSource": "https://media.jlr.com/corporate/news/2020/04/bestselling-evoque-and-discovery-sport-suvs-now-available-plug-hybrids-all-electric",
    "descriptionCheckedOn": "2026-12-17"
   },
@@ -58665,7 +58655,6 @@
     "1498"
    ],
    "description": "Mazda ZY-VE — рядный четырёхцилиндровый бензиновый двигатель серии MZR объёмом 1 498 см³. На фотографиях видны пометки BK5P и BL5FW. Первая относится к Mazda Axela первого поколения, вторая — к хэтчбеку Axela Sport второго поколения. Для подбора двигателя по VIN или номеру кузова сверим тип коробки передач, впускной коллектор, разъёмы проводки и состав навесного оборудования.",
-   "metaDescription": "Двигатель Mazda ZY-VE 1,5 л для Mazda 2, Demio, Axela и Verisa. Фото обозначения на моторе и навесного оборудования, маркировки кузовов и проверка совместимости по VIN.",
    "descriptionSource": "https://www.drom.ru/catalog/mazda/engine/zy-ve/",
    "descriptionCheckedOn": "2026-12-17"
   },
@@ -72051,7 +72040,6 @@
     "2495"
    ],
    "description": "Nissan VQ25DE — бензиновый двигатель V6 объёмом 2 495 см³. У Teana J32 с мотором 2,5 л переднеприводная версия оснащалась VQ25DE, а полноприводная — рядным четырёхцилиндровым QR25DE. На Fuga Y50 после рестайлинга появился другой V6 с индексом VQ25HR. Перед заказом сверим по VIN или номеру кузова маркировку, крепления двигателя, поддон и навесное оборудование.",
-   "metaDescription": "Двигатель Nissan VQ25DE 2,5 л V6 для Teana J32, Cefiro, Elgrand и Fuga. Фото, маркировки кузовов, отличия от QR25DE и проверка совместимости по VIN.",
    "descriptionSource": "https://www.drom.ru/catalog/nissan/teana/specs/engine_capacity/",
    "descriptionCheckedOn": "2026-12-17",
    "compareWith": "DV-QR25DE"
@@ -73364,7 +73352,6 @@
    "displayName": "Двигатель Nissan MR20DD 2,0 л",
    "summarySpec": "Бензин, непосредственный впрыск",
    "description": "Nissan MR20DD — бензиновый четырёхцилиндровый двигатель объёмом 2,0 л (1997 см³) с непосредственным впрыском. У MR20DE с тем же объёмом впрыск распределённый. На впускном коллекторе на фото видна пометка FC26. Так обозначают Nissan Serena с двигателем на 147 л.с. Для российских Qashqai J11 и X-Trail T32 выпускали версию на 144 л.с. При подборе для Serena важно различать S-Hybrid с MR20DD и e-POWER с другим двигателем. Для проверки конкретного агрегата пришлите VIN или номер кузова. Сверим привод, крепления, разъёмы и навесное оборудование.",
-   "metaDescription": "Контрактный двигатель Nissan MR20DD 2,0 л. Фото и таблица применяемости для Nissan Serena, Qashqai, X-Trail и Suzuki Landy. Подбор по VIN или номеру кузова.",
    "descriptionSource": "https://www.drom.ru/catalog/nissan/engine/mr20dd/",
    "descriptionCheckedOn": "2026-12-17"
   },
@@ -77340,8 +77327,7 @@
    "description": "1KR-FE — трёхцилиндровый бензиновый двигатель объёмом 998 см³ с цепным приводом ГРМ и системой VVT-i. На фото видна наклейка с номером 2095750. Для Toyota Aygo X, Passo и Daihatsu Boon сверим по номеру кузова опоры, впуск, проводку и блок управления. У Roomy и Thor также встречается турбоверсия 1KR-VET, которая требует отдельного подбора.",
    "descriptionCheckedOn": "2026-12-17",
    "descriptionSource": "https://media.toyota.co.uk/the-all-new-toyota-aygo-x-a-new-generation-of-accessible-style-and-fun/",
-   "displayName": "Двигатель Toyota 1KR-FE 1,0 л",
-   "metaDescription": "Двигатель 1KR-FE 1,0 л для Toyota, Daihatsu, Subaru, Citroën и Peugeot. Фотографии и применяемость по кузову. Проверка по VIN."
+   "displayName": "Двигатель Toyota 1KR-FE 1,0 л"
   },
   {
    "id": "DVS-PEUGEOT-EB0",
@@ -88506,8 +88492,7 @@
    "description": "CAXC — четырёхцилиндровый бензиновый турбомотор объёмом 1,4 л с непосредственным впрыском топлива. Мощность составляет 125 л.с. (92 кВт), максимальный крутящий момент — 200 Н·м при 1 500–4 000 об/мин. На Audi A3 этот двигатель обозначается как 1.4 TFSI, на SEAT Altea, Altea XL, Leon, Toledo и Škoda Superb — как 1.4 TSI. Перед заказом сверим по VIN крепления, разъёмы и навесное оборудование.",
    "descriptionSource": "https://workshop-manuals.com/audi/a3_mk2/power_unit/4-cylinder_direct_petrol_injection_engine_%281.4_ltr._4-valve_turbo%29_mechanics/technical_data/engine_data/",
    "descriptionCheckedOn": "2026-12-18",
-   "showOfferForFitments": true,
-   "metaDescription": "Контрактный двигатель CAXC 1,4 л TFSI / TSI, 125 л.с. для Audi A3, SEAT и Škoda. Фотографии, характеристики и проверка совместимости по VIN. Склад в Москве."
+   "showOfferForFitments": true
   },
   {
    "id": "DVS-SEAT-CAYC",
@@ -90940,8 +90925,7 @@
    "description": "CWVA — атмосферный бензиновый двигатель семейства EA211 с распределённым впрыском и ремнём ГРМ. Версию 1,6 л мощностью 110 л.с. ставили на Volkswagen Polo, Jetta и Skoda Rapid. Этот экземпляр с пробегом 48 600 км продаётся без навесного оборудования. До покупки сверьте по VIN крепления и возможность переноса узлов со старого мотора.",
    "photoBrand": "Volkswagen",
    "compareWith": "DVS-VW-CWVB",
-   "displayName": "Двигатель Volkswagen CWVA 1,6 MPI, 110 л.с.",
-   "metaDescription": "Контрактный двигатель CWVA 1,6 MPI, 110 л.с. для Volkswagen Polo, Jetta и Skoda Rapid. Фото, замеры компрессии и комплектация. Проверка по VIN."
+   "displayName": "Двигатель Volkswagen CWVA 1,6 MPI, 110 л.с."
   },
   {
    "id": "DVS-SEAT-DBYA",
@@ -99991,8 +99975,7 @@
    "description": "1KR-FE — трёхцилиндровый бензиновый двигатель объёмом 998 см³ с цепным приводом ГРМ и системой VVT-i. На фото видна наклейка с номером 2095750. Для Toyota Aygo X, Passo и Daihatsu Boon сверим по номеру кузова опоры, впуск, проводку и блок управления. У Roomy и Thor также встречается турбоверсия 1KR-VET, которая требует отдельного подбора.",
    "descriptionCheckedOn": "2026-12-17",
    "descriptionSource": "https://media.toyota.co.uk/the-all-new-toyota-aygo-x-a-new-generation-of-accessible-style-and-fun/",
-   "displayName": "Двигатель Toyota 1KR-FE 1,0 л",
-   "metaDescription": "Двигатель 1KR-FE 1,0 л для Toyota, Daihatsu, Subaru, Citroën и Peugeot. Фотографии и применяемость по кузову. Проверка по VIN."
+   "displayName": "Двигатель Toyota 1KR-FE 1,0 л"
   },
   {
    "id": "DVS-TOYOTA-BZ4X-AWD",
@@ -100977,7 +100960,6 @@
    "brand": "Toyota / Lexus",
    "code": "1UZ-FE",
    "displayName": "Двигатель Toyota 1UZ-FE 4,0 л V8",
-   "metaDescription": "Контрактный двигатель Toyota 1UZ-FE 4,0 л V8 для Toyota Aristo, Celsior, Crown, Crown Majesta, Soarer и Lexus LS 400, GS 400, SC 400. Фото и проверка по VIN или кузову.",
    "models": "Toyota Aristo, Celsior, Crown, Crown Majesta, Soarer, Lexus LS 400, GS 400, SC 400",
    "volume": "4,0 л V8 (3968 см³)",
    "price": 278000,
@@ -102969,7 +102951,6 @@
    "brand": "Toyota",
    "code": "1JZ-GE",
    "displayName": "Двигатель Toyota 1JZ-GE 2,5 л VVT-i",
-   "metaDescription": "Контрактный двигатель Toyota 1JZ-GE 2,5 л VVT-i, 200 л.с. из Японии. Пробег 108 000 км. В наличии во Владивостоке. ГТД и гарантия 30 дней.",
    "models": "Toyota Progres JCG15",
    "volume": "2,5 л VVT-i (200 л.с.)",
    "price": 124000,
@@ -123170,7 +123151,6 @@
    "brand": "Toyota",
    "code": "2JZ-GE",
    "displayName": "Двигатель Toyota 2JZ-GE 3,0 л",
-   "metaDescription": "Двигатель Toyota 2JZ-GE 3,0 л для Aristo, Crown Majesta и Supra. Применяемость по кузовам и проверка версии двигателя перед заказом.",
    "models": "Aristo S140, Crown Majesta S140, Crown Majesta S150, Supra A80",
    "volume": "3,0 л, 2 997 см³",
    "price": 163000,
@@ -123255,7 +123235,6 @@
    "brand": "Toyota",
    "code": "3ZR-FE",
    "displayName": "Двигатель Toyota 3ZR-FE 2,0 л",
-   "metaDescription": "Двигатель Toyota 3ZR-FE 2,0 л для Noah и Voxy R70. Проверка применяемости по номеру кузова и маркировке двигателя.",
    "models": "Noah R70, Voxy R70",
    "volume": "2,0 л, 1 986 см³",
    "price": 168000,
@@ -123320,7 +123299,6 @@
    "brand": "VW / Skoda / Seat",
    "code": "BME",
    "displayName": "Двигатель Volkswagen BME 1,2 л",
-   "metaDescription": "Бензиновый двигатель BME 1,2 л для Volkswagen Polo IV, Skoda Fabia, Seat Ibiza и Cordoba. Сверка маркировки и применяемости по VIN.",
    "models": "Volkswagen Polo IV (9N), Skoda Fabia 6Y, Seat Ibiza 6L, Cordoba 6L",
    "volume": "1,2 л, 1 198 см³, 47 кВт",
    "price": null,
@@ -123389,7 +123367,6 @@
    "brand": "SsangYong",
    "code": "D22DTR",
    "displayName": "Двигатель SsangYong D22DTR 2,2 л",
-   "metaDescription": "Двигатель SsangYong D22DTR 2,2 л. Фотографии маркировки, турбокомпрессора и топливного насоса. Применяемость для Rexton и Rexton Sports, подбор по VIN.",
    "models": "Rexton Y400, Rexton Sports Q200",
    "volume": "2,2 л, 2 157 см³",
    "price": 248000,
@@ -123479,7 +123456,6 @@
     "955A2000",
     "ZFA 955A2.000"
    ],
-   "metaDescription": "Бензиновый двигатель 955A2.000 1,4 л Turbo MultiAir. Фото мотора и маркировки ЭБУ, применяемость для Fiat Punto 199 и Alfa Romeo MiTo 955, подбор по VIN.",
    "models": "Fiat Punto 199, Alfa Romeo MiTo 955",
    "volume": "1,4 л Turbo MultiAir, 1 368 см³",
    "price": 93000,

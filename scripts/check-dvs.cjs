@@ -33,7 +33,8 @@ for(const [file,g] of Object.entries(groups)){
  assert(cat.includes('href="'+href+'"')&&map.includes('<loc>'+url+'</loc>')&&html.includes('rel="canonical" href="'+url+'"'),file)
  assert.equal(html.match(/<h1\b/g).length,1)
  assert.equal(html.match(/<tr\b/g).length,g.length+1,file)
- const rendered=[...html.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)]
+ const table=html.replace(/(<th scope="row">)<a [^>]+>([^<]+)<\/a>(?=<\/th>)/g,'$1$2')
+ const rendered=[...table.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)]
  assert.equal(rendered.length,g.length,file)
  for(const [brand,model,code,spec] of g){
   assert(html.includes(escaped(code)),file)

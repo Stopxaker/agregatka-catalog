@@ -84,7 +84,7 @@ const pages=reviewed.map(p=>{
   }
   return {...p,engines}
 }).filter(p=>p.engines.length)
-const covered=new Set()
+const expectedGenerations=new Map()
 let direct=0, photos=0
 function checkRow(p, [code, volume, fuel], html, target) {
   const key = p.slug + ' ' + code
@@ -106,7 +106,8 @@ function checkRow(p, [code, volume, fuel], html, target) {
   const expected = offer && product.price > 0 ? text(product.price.toLocaleString('ru-RU') + ' ₽') : 'По запросу'
   assert.equal(price, expected, key)
   assert(offer && qualified.has(target),key+' must have a direct offer with cover and price')
-  covered.add(target)
+  if(!expectedGenerations.has(target))expectedGenerations.set(target,[])
+  expectedGenerations.get(target).push(base+file(p))
   {
     direct++
     assert.equal(status, product.status || 'Уточнить наличие', key)
@@ -155,11 +156,19 @@ for(const p of reviewed.filter(p=>!pages.some(active=>file(active)===file(p)))) 
   assert(!sitemap.includes(base+file(p)) && !index.links.includes(base+file(p)),file(p))
 }
 assert.equal(photos,direct)
+// Every direct offer must link back once, even when two SKUs share one code.
+// Reference-only rows, inactive generations and unpriced engines cannot add links.
+for(const url of products.keys()){
+  const html=read('dvigateli/'+url)
+  const panel=one(html, /<section class="fit-panel"[^>]*>(.*?)<\/section>/gs, url+' fitment panel')
+  const expected=expectedGenerations.get(url)||[]
+  assert.deepEqual(links(panel).sort(),expected.sort(),url+' generation links')
+}
 for(const [url,cover] of qualified){
-  if(covered.has(url)) continue
+  if(expectedGenerations.has(url)) continue
   assert(index.links.includes(base+url) && index.body.includes('src="'+cover+'"'),url)
 }
-console.log('Generation pages OK: %d + hub, %d links, %d distinct engines, %d by code only',pages.length,direct,covered.size,qualified.size-covered.size)
+console.log('Generation pages OK: %d + hub, %d two-way links, %d distinct engines, %d by code only',pages.length,direct,expectedGenerations.size,qualified.size-expectedGenerations.size)
 
 // Homepage navigation and teaser prices must stay in sync when offers change.
 const home = read('index.html')

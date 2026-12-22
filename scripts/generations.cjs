@@ -42,15 +42,19 @@ function catalogVariants(p, engineRows, byUrl) {
 }
 
 module.exports = function generations({esc,byUrl,engineRows,brandFile,redirects}){
-  const covered=new Set()
+  // Use the exact same offers for both directions, including distinct units of one code.
+  const byOffer=new Map()
   const pages=reviewed.map(p=>{
     const variants=catalogVariants(p,engineRows,byUrl)
     const engines=variants.map(e=>e.spec)
     const offers=variants.flatMap(e=>[...e.items])
-    for(const item of offers)covered.add(item.url)
+    for(const item of offers){
+      if(!byOffer.has(item.url))byOffer.set(item.url,[])
+      byOffer.get(item.url).push({href:file(p),label:label(p),brand:p.brand,rows:p.rows})
+    }
     return {...p,engines,offers}
   }).filter(p=>p.engines.length)
-  const unassigned=[...byUrl.values()].filter(item=>eligible(item)&&!covered.has(item.url))
+  const unassigned=[...byUrl.values()].filter(item=>eligible(item)&&!byOffer.has(item.url))
   const groups=Map.groupBy(pages,p=>p.brand)
   const paths = [hub,...pages.map(file)]
   if(new Set(paths).size!==paths.length)throw Error('Duplicate generation slug')
@@ -168,5 +172,5 @@ module.exports = function generations({esc,byUrl,engineRows,brandFile,redirects}
       page(path,title,desc,body,{generation:{name,trail,cover,links:variants.map(v=>['ДВС '+v.item.code,dir+v.item.url])}})
     }
   }
-  return {render,nav,hub,pages,paths:paths.map(f=>dir+f)}
+  return {render,nav,hub,pages,byOffer,paths:paths.map(f=>dir+f)}
 }

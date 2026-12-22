@@ -71,11 +71,26 @@ function fitHint(item) {
   return 'Укажите VIN или номер кузова и год выпуска автомобиля. Сверим ' + checks + '.'
 }
 
-function fitPanel(item, listed, subject, esc, models) {
+function fitPanel(item, listed, subject, esc, models, link, generations = []) {
   // A stock record can have only the seller's model list and no reference rows.
   const rows = item.fitments.length ? item.fitments :
     listed.map(([brand, model]) => ({ brand, model, spec: item.volume }))
   const gear = item.type === 'transmission'
+  // Link one matching row per generation. A seller's offer may have no matching
+  // table row (e.g. Discovery 3 and 4 share L319). Keep those links separate.
+  const remaining = new Set(generations)
+  const carLink = (page, name) => `<a class="${link}" href="${esc(page.href)}">${esc(name)}</a>`
+  const rowName = r => {
+    const name = r.brand + ' ' + r.model.replace(/ ---$/, '')
+    if (!r.referenceOnly && r.sourceScope !== 'review') {
+      for (const page of remaining) {
+        if (page.brand !== r.brand || !page.rows.includes(r.model)) continue
+        remaining.delete(page)
+        return carLink(page, name)
+      }
+    }
+    return esc(name)
+  }
   const details = r => gear
     ? `${r.engineLinks.map(({link,label})=>`<a class="text-[#1D4ED8] font-semibold hover:underline" href="../dvigateli/${link}">${esc(label)}</a>`).join(' / ')} · ${r.drive === '4WD' ? 'Полный привод' : r.axis === 'FWD' ? 'Передний привод' : r.axis === 'RWD' ? 'Задний привод' : 'Одна ведущая ось'} (${r.drive}) <button type="button" class="text-[#1D4ED8] font-semibold hover:underline" data-fitment="${esc([item.code,r.brand,r.model,r.engine,r.drive].join(' · '))}" onclick="openCallbackModal('Подбор КПП по VIN',{selection:this.dataset.fitment})">Уточнить это исполнение</button>`
     : esc(engineSpec(r.spec || item.volume))
@@ -84,7 +99,9 @@ function fitPanel(item, listed, subject, esc, models) {
   const table = rows.length ? `<table class="fit-table" aria-labelledby="fit-title">
     <thead><tr><th scope="col">Модель и поколение</th><th scope="col">${gear ? 'Двигатель и привод' : item.fuel === 'Электричество' || item.fuelCell ? 'Исполнение' : 'Характеристики ДВС'}</th></tr></thead>
     <tbody>${rows.map(r =>
-      `<tr><th scope="row">${esc(r.brand + ' ' + r.model.replace(/ ---$/, ''))}</th><td>${details(r)}</td></tr>`).join('')}</tbody></table>` : ''
+      `<tr><th scope="row">${rowName(r)}</th><td>${details(r)}</td></tr>`).join('')}</tbody></table>` : ''
+  const more = remaining.size
+    ? `<p class="fit-note">Двигатели по моделям — ${[...remaining].map(p => carLink(p, p.label)).join(' · ')}</p>` : ''
   return `<section class="fit-panel" aria-labelledby="fit-title">
     <h2 id="fit-title">Применяемость ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}</h2>
     ${models ? `<p class="product-models">${models}</p>` : ''}
@@ -98,7 +115,7 @@ function fitPanel(item, listed, subject, esc, models) {
       : item.fitments.length
       ? 'В таблице указаны модели с этой маркировкой двигателя. Комплектация может отличаться.'
       : 'Модели из описания товара. Точную модификацию уточним при подборе.'}</p>
-    ${warning}${table}
+    ${warning}${table}${more}
     <div class="fit-foot"><p>${fitHint(item)}</p>
     <button type="button" data-item="${esc(subject)}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.item, productSelection())">Проверить по VIN</button></div>
   </section>`
@@ -203,7 +220,7 @@ function pageInfo(item, listed, dir, brandFile) {
 }
 
 const { productTitle, mazdaFamily } = require('../assets/js/dvs-search.js')
-exports.renderProducts = ({ products, models, options, fitments, page, box, btn, link, dir, brandFile, esc, transmissions }) => {
+exports.renderProducts = ({ products, models, options, fitments, page, box, btn, link, dir, brandFile, esc, transmissions, generations }) => {
   const direct = Map.groupBy(fitments, r => r[4])
   const related = relatedIndex(products)
   const byId = new Map(products.map(p => [p.id, p]))
@@ -251,7 +268,7 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
     }
     const modelList = esc(models.get(item.url) || 'Модели уточняются')
     const facts = specifications(item)
-    const fit = fitPanel(item, listed, subject, esc, modelList)
+    const fit = fitPanel(item, listed, subject, esc, modelList, link, generations?.get(item.url))
     const questions = productQuestions(item, esc)
     const jump = questions
       ? '<a href="#questions" class="product-questions-link">Вопросы и ответы ↓</a>'

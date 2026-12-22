@@ -24387,334 +24387,498 @@
    "id": "DVS-BMW-N55B30",
    "type": "engine",
    "stockItem": false,
-   "url": "bmw-n55b30.html",
+   "url": "bmw-n55b30a.html",
    "brand": "BMW",
-   "code": "N55B30",
+   "code": "N55B30A",
    "models": "1er E82, 1er E88, 3er F30, 3er F31, 3er F34, 3er E93, 3er E92, 3er E90, 3er E91, 3er F35, 4er F32, 4er F33, 4er F36, 5er F10, 5er F11, 5er F07, 5er F18, X1 E84, X3 F25, X4 F26, X5 F15, X5 E70, X6 F16, X6 E71, 6er F06, 6er F12, 6er F13, 7er F01, 7er F02, 1er F20, 1er F21, 2er F22, 2er F23, M2 F87",
    "volume": "3,0 л, R6, турбо",
-   "price": null,
+   "price": 357000,
    "status": "В наличии",
-   "thumbnail": "",
-   "photos": [],
+   "thumbnail": "assets/n55b30a/dvigatel-bmw-n55b30a-3-0.webp",
+   "photos": [
+    "assets/n55b30a/bmw-n55b30a-privod.webp",
+    "assets/n55b30a/bmw-n55b30a-sverhu.webp",
+    "assets/n55b30a/bmw-n55b30a-turbina.webp",
+    "assets/n55b30a/bmw-n55b30a-drossel.webp",
+    "assets/n55b30a/bmw-n55b30a-privodnoy-disk.webp",
+    "assets/n55b30a/bmw-n55b30a-klapannaya-kryshka.webp",
+    "assets/n55b30a/bmw-n55b30a-maslozalivnaya-gorlovina.webp",
+    "assets/n55b30a/bmw-n55b30a-pod-kryshkoy.webp"
+   ],
    "fuel": "Бензин",
    "origin": "",
-   "warehouse": "",
-   "mileage": "68 300 км",
+   "warehouse": "Владивосток",
+   "mileage": "43 247 км",
    "compression": [],
    "endoscopy": "",
-   "completeness": "",
+   "completeness": "ДВС с навесным оборудованием",
    "docs": "ГТД, гарантия 30 дней",
    "fitments": [
     {
      "brand": "BMW",
      "model": "1er E82",
-     "code": "N55B30",
-     "spec": "3,0 л, R6, турбо · 135i / 135is",
-     "url": "bmw-n55b30.html",
+     "code": "N55B30A",
+     "spec": "3,0 л, R6, турбо · 135i / 135is (США)",
+     "url": "bmw-n55b30a.html",
      "index": 6055,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506",
+      "https://www.press.bmwgroup.com/usa/article/detail/T0126852EN_US/new-bmw-135is-continues-bmw%E2%80%99s-%E2%80%9Cs%E2%80%9D-model-tradition?language=en_US"
+     ]
     },
     {
      "brand": "BMW",
      "model": "1er E88",
-     "code": "N55B30",
-     "spec": "3,0 л, R6, турбо · 135i",
-     "url": "bmw-n55b30.html",
+     "code": "N55B30A",
+     "spec": "3,0 л, R6, турбо · 135i / 135is (США)",
+     "url": "bmw-n55b30a.html",
      "index": 6056,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506",
+      "https://www.press.bmwgroup.com/usa/article/detail/T0126852EN_US/new-bmw-135is-continues-bmw%E2%80%99s-%E2%80%9Cs%E2%80%9D-model-tradition?language=en_US"
+     ]
     },
     {
      "brand": "BMW",
      "model": "3er F30",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 335i / 335i xDrive / ActiveHybrid 3",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 584,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "3er F31",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 335i / 335i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6057,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "3er F34",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · Gran Turismo GT · 335i / 335i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6058,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "3er E93",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 335i",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6059,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "3er E92",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 335i / 335i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6060,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "3er E90",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 335i / 335i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6061,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "3er E91",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 335i / 335i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6062,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "3er F35",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 335Li",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6063,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "4er F32",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 435i / 435i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 589,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "4er F33",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 435i / 435i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6064,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "4er F36",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · Gran Coupé · 435i / 435i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6065,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "5er F10",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 535i / 535i xDrive / ActiveHybrid 5",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 613,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "5er F11",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 535i / 535i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6066,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "5er F07",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · Gran Turismo GT · 535i / 535i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6067,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "5er F18",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 535Li",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6068,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "X1 E84",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · xDrive35i",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6069,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.press.bmwgroup.com/usa/article/detail/T0126506EN_US/bmw-x1%3A-the-u-s-gets-its-first-sub-compact-premium-sav"
+     ]
     },
     {
      "brand": "BMW",
      "model": "X3 F25",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · xDrive35i",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6070,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "X4 F26",
-     "code": "N55B30",
-     "spec": "3,0 л, R6, турбо · xDrive35i",
-     "url": "bmw-n55b30.html",
+     "code": "N55B30A",
+     "spec": "3,0 л, R6, турбо · xDrive35i / M40i",
+     "url": "bmw-n55b30a.html",
      "index": 6071,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.bimmerarchiv.de/e-code/f26.html",
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "X5 F15",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · sDrive35i / xDrive35i",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6072,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "X5 E70",
-     "code": "N55B30",
-     "spec": "3,0 л, R6, турбо · xDrive35i",
-     "url": "bmw-n55b30.html",
+     "code": "N55B30A",
+     "spec": "3,0 л, R6, турбо · xDrive35i / xDrive40i",
+     "url": "bmw-n55b30a.html",
      "index": 6073,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "X6 F16",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · sDrive35i / xDrive35i",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6074,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "X6 E71",
-     "code": "N55B30",
-     "spec": "3,0 л, R6, турбо · xDrive35i",
-     "url": "bmw-n55b30.html",
+     "code": "N55B30A",
+     "spec": "3,0 л, R6, турбо · xDrive35i / xDrive40i",
+     "url": "bmw-n55b30a.html",
      "index": 6075,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30m0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "6er F06",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · Gran Coupé · 640i / 640i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6076,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "6er F12",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 640i / 640i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6077,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "6er F13",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 640i / 640i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6078,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "7er F01",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 740i / ActiveHybrid 7",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6079,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "7er F02",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · 740Li / 740Li xDrive / ActiveHybrid 7",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6080,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "1er F20",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · M135i / M135i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 535,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "1er F21",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · M135i / M135i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6081,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "2er F22",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · M235i / M235i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 542,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0-f22.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0-f22.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "2er F23",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · M235i / M235i xDrive",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6082,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0-f22.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30o0-f22.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     },
     {
      "brand": "BMW",
      "model": "M2 F87",
-     "code": "N55B30",
+     "code": "N55B30A",
      "spec": "3,0 л, R6, турбо · базовая версия",
-     "url": "bmw-n55b30.html",
+     "url": "bmw-n55b30a.html",
      "index": 6083,
-     "source": "https://www.bimmerarchiv.de/m-code/n55b30t0.html"
+     "source": "https://www.bimmerarchiv.de/m-code/n55b30t0.html",
+     "sourceCheckedOn": "2026-12-22",
+     "additionalSources": [
+      "https://www.elring.pt/CELUM/10008/10019/FINAL_Katalog_PKW_Vol-1_WEB.pdf#page=506"
+     ]
     }
    ],
-   "description": "BMW N55B30 · 3,0 л, R6, турбо. Одна двухпоточная турбина и Valvetronic. Подходит для подбора на ранний M2 F87. У M2 Competition и CS используется S55. Сверьте исполнение привода перепускного клапана.",
-   "descriptionSource": "https://otoba.ru/dvigatel/bmw/n55.html",
-   "descriptionCheckedOn": "2026-12-17"
+   "description": "BMW N55B30A — рядный шестицилиндровый бензиновый двигатель объёмом 2 979 см³ с непосредственным впрыском и системой Valvetronic. В одном турбокомпрессоре TwinScroll два канала подводят выхлопные газы от разных групп цилиндров. Двигатель продаётся с навесным оборудованием. На фотографиях видны генератор, турбина с тягой привода и разъёмы проводки. Перед заказом сверим по VIN тип привода перепускной заслонки турбины и исполнение масляного поддона.",
+   "descriptionSource": "https://bmwtechinfo.bmwgroup.com/tech_training_manual/ST916%20N55%20Engine.pdf",
+   "descriptionCheckedOn": "2026-12-22",
+   "legacyUrls": [
+    "bmw-n55b30.html"
+   ],
+   "engineAliases": [
+    "N55B30"
+   ],
+   "displayName": "Двигатель BMW N55B30A 3,0 л",
+   "metaModels": [
+    "3er F30",
+    "5er F10",
+    "X5 E70"
+   ],
+   "productBrand": "BMW",
+   "brandSource": "https://bmwtechinfo.bmwgroup.com/tech_training_manual/ST916%20N55%20Engine.pdf",
+   "manufacturer": "BMW",
+   "manufacturerSource": "https://bmwtechinfo.bmwgroup.com/tech_training_manual/ST916%20N55%20Engine.pdf"
   },
   {
    "id": "DVS-BMW-M40B18",

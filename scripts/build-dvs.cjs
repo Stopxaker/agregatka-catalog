@@ -53,7 +53,7 @@ const {stock,products,byUrl,templates}=require('./cards.cjs')(esc,items)
 const searchRows=rows.map((r,i)=>{
  const item=byUrl.get(r[4])
  const approved=item.offerMake===r[0]&&item.offerApplications?.includes(r[1])
- const reference=(item.hasOffer && applications[i].sourceScope==='review') || (item.offerModels&&!approved) || (item.hasOffer && item.offerMake && item.offerMake!==r[0] && !item.additionalOfferMakes?.includes(r[0]))
+ const reference=(item.hasOffer && (applications[i].sourceScope==='review'||applications[i].referenceOnly)) || (item.offerModels&&!approved) || (item.hasOffer && item.offerMake && item.offerMake!==r[0] && !item.additionalOfferMakes?.includes(r[0]))
  return reference ? [...r.slice(0,4),r[4]+'#fit-title'] : r
 })
 const fitments=require('./fitments.cjs')(rows,stock)
@@ -76,6 +76,7 @@ function scope(rows,make){return make?new Set(rows.filter(r=>r[0]===make).map(fi
 save('assets/js/kpp-data.js','window.kppProducts='+JSON.stringify(gears.index)+';window.kppRows='+JSON.stringify(gears.rows)+';')
 const searchData={
  dvsRows:searchRows,
+ dvsSpecs:require('./engine-specs.cjs')(engineRows,applications),
  // Unverified applications remain searchable, but are omitted from tile subtitles.
  dvsReviewRows:applications.flatMap((r,i)=>r.sourceScope==='review'?[i]:[]),
  dvsProducts:products.map(({id,sku,url,price,status,mileage,hasOffer,displayName,summarySpec,searchAliases,engineAliases,searchExclusions,code,files,brand,fuel,fuelCell,tile,offerMake})=>

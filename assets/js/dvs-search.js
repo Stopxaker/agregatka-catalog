@@ -54,6 +54,44 @@ function key(s){
  const raw=s.toLowerCase().replace(/^(?:ka|ка)\+(?=\s|$)/,'kaplus').replace(/ё/g,'е').normalize('NFD').replace(/и\u0306/g,'й').replace(/\p{M}/gu,'').replace(/[^a-zа-я0-9]/g,'')
  return Object.hasOwn(aliases,raw)?aliases[raw]:raw.replace(/[а-я]/g,c=>letters[c]??c)
 }
+// A Cyrillic marking can be typed by sound (Н55Б30А) or shape (Н22А).
+// Keep the usual spelling for makes and models. Alternatives only match codes.
+function codeKeys(token){
+ const t=token.toLowerCase(),keys=new Set([key(t)])
+ if(/[а-я]/.test(t)&&!Object.hasOwn(aliases,t)){
+  const phonetic={н:'n',в:'v',с:'s',х:'h',у:'u',й:'j',р:'r',ц:'c'}
+  const latin=t.replace(/[а-я]/g,c=>phonetic[c]||letters[c]||c)
+  keys.add(key(t.replaceAll('н','n')))
+  keys.add(key(latin))
+  keys.add(key(latin.replaceAll('v','b')))
+  if(t.length>=3){
+   // Common Russian spellings of VW and Nissan markings, e.g. СВВА, КР25ДЕ.
+   keys.add(key(latin.replace(/^s/,'c').replace('v','w')))
+   keys.add(key(latin.replace(/^([v]?)k(?:u)?(?=[grd])/,'$1q')))
+   keys.add(key(latin.replace(/^kk/,'qq')))
+   keys.add(key(latin.replace(/^sj/,'cj')))
+   keys.add(key(latin.replace(/^zu/,'zy')))
+  }
+ }
+ return [...keys].filter(Boolean)
+}
+function searchSpecs(q,brand){
+ const years=new Set(),powers=new Set()
+ let explicitYear=false
+ // 508PS is also a Land Rover engine code. Require whitespace before PS.
+ let text=q.toLowerCase().replace(/(^|\s)(\d{2,4})(?:\s*(?:л\.?\s*[сc]\.?|hp)|\s+ps)(?=\s|$)/gu,(_,space,n)=>{
+  powers.add(+n)
+  return space
+ })
+ text=text.replace(/(^|\s)((?:19|20)\d{2})(?:\s*(?:г\.?|года?|г\.?\s*в\.?))?(?=\s|$)/gu,(full,space,n)=>{
+  if(n==='2008'&&(brand==='Peugeot'||/(?:peugeot|пежо)/i.test(q)||q.trim()===n))return full
+  if(n==='2016'&&/(?:ka|ка)\+/i.test(q))return full
+  if(full.trim()!==n)explicitYear=true
+  years.add(+n)
+  return space
+ })
+ return {text,year:[...years][0],explicitYear,hp:[...powers][0],invalid:years.size>1||powers.size>1}
+}
 const prefixes=new Map()
 for(const [name,value] of Object.entries(aliases))for(let i=2;i<name.length;i++){
  const part=name.slice(0,i)
@@ -100,7 +138,12 @@ function terms(q){
  const volume=t.match(/^(\d)[.,](\d{1,2})(?:л|l)?$/)
  if(volume)return [volume[1]+'.'+volume[2]]
  const k=key(t)
- return !k?[]:[k,...(!Object.hasOwn(aliases,t)&&prefixes.has(t)?prefixes.get(t):[])]
+ const group=!k?[]:[k,...(!Object.hasOwn(aliases,t)&&prefixes.has(t)?prefixes.get(t):[])]
+ if(/[а-я]/.test(t)&&!Object.hasOwn(aliases,t)){
+  const other=codeKeys(t).filter(v=>v!==k)
+  if(other.length)group.codes=other
+ }
+ return group
  }).filter(a=>a.length)
 }
 // A numeric model must match the vehicle family, never a character in
@@ -163,6 +206,13 @@ function mitsubishiGeneration(words){
  }
 }
 function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
+ const specs=new Map()
+ for(const [index,values] of (catalog.dvsSpecs||[]).entries()){
+  if(!values)continue
+  const offset=index-(catalog.dvsRows?.length||0)
+  const row=offset<0?catalog.dvsRows[index]:catalog.dvsFitments[offset]
+  specs.set(row,values)
+ }
  // Expand only complete multi-brand or multiple Euro titles.
  // Free-text terms and filters must still match a single fitment.
  const gearIds=new Map()
@@ -240,7 +290,21 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  if(all.length<rows.length)prepare()
  const article=articleFor(q),byCode=articleFor(code)
  if((badge.test(q.trim())&&!article)||(badge.test(code.trim())&&!byCode))return []
- const words=terms(q),c=byCode?'':key(code),query=key(q)
+ const {text,year,explicitYear,hp,invalid}=searchSpecs(q,brand)
+ if(invalid)return []
+ const words=terms(text),c=byCode?'':key(code),query=key(q)
+ const alternatives=words.some(group=>group.codes)
+ const special=year||hp||alternatives
+ const trim=words.map(g=>g[0]).find(w=>/^(?:(?:[ms]|[xs]drive)?\d{2,3}l?i[s]?|(?:glc|c|e)\d{3}|activehybrid)$/.test(w))
+ function matchesSpecs(a){
+  // The catalog also has exact displacement aliases such as EcoBoost 1999.
+  if(year&&!explicitYear&&!hp&&meta.get(a.r[4].split('#')[0])?.searchAliases?.includes(String(year)))return true
+  const variants=specs.get(a.r)
+  if(!variants)return false
+  return variants.some(([from,to,power,version])=>
+   (!year||year>=from&&year<=to)&&(!hp||hp===power)&&
+   (!trim||!version||trim===version||trim.replace(/^[xs]drive/,'')===version))
+ }
  // Full SKUs identify a single listing even when another SKU starts with the same characters.
  const exact=article?new Set([article]):titles.get(query)
  const mazda=!exact&&mazdaQuery(words,brand)
@@ -248,10 +312,11 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  const ford=!exact && (!brand||brand==='Ford') && fordGeneration(words)
  const audi=!exact&&(!brand||brand==='Audi')&&words.some(group=>audiSeries.test(group[0]))
  const bmw=!exact&&(!brand||brand==='BMW')&&words.some(([t])=>bmwSeries.test(t))
- const narrow=!mazda&&!byCode&&!bmw&&!audi&&!exact&&!generation&&!ford&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
+ const narrow=!special&&!trim&&!mazda&&!byCode&&!bmw&&!audi&&!exact&&!generation&&!ford&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
  const pool=narrow?found:brand?byBrand.get(brand)||[]:all
  found=pool.filter(a=>(!byCode||a.r[4].split('#')[0]===byCode)&&(!model||a.r[1]===model)&&a.code.includes(c)&&
    (!mazda||mazdaFamily(a.r[0],a.r[1])===mazda)&&
+   (!(year||hp)||matchesSpecs(a))&&
    (!a.excluded || (!a.excluded.includes(c) && !words.some(group=>a.excluded.includes(group[0])))) &&
    (exact ? exact.has(a.r[4].split('#')[0]) : words.every((group,i)=>{
     if(bmw&&a.bmw&&bmwSeries.test(group[0]))return a.bmw===group[0]
@@ -267,10 +332,12 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
     }
     if(group[0]==='ka'&&a.r[0]==='Ford')return a.r[1].startsWith('Ka ')
     if(group[0].includes('.'))return a.text.endsWith(' '+group[0])||a.text.includes(' '+group[0]+' ')
+    if(group.codes?.some(w=>a.code.includes(w)))return true
+    if(group[0]===trim&&specs.get(a.r)?.some(v=>v[3]===trim))return true
     return group.some(w=>a.text.includes(w)||a.sku.startsWith(w))
    })))
  // Adding a letter can turn an excluded code into a valid one (YD22DDT → YD22DDTi).
- last=mazda||byCode||exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.')||toyotaSedan.test(t))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
+ last=special||trim||mazda||byCode||exact||generation||ford||audi||bmw||words.some(([t])=>t==='ka'||t.includes('.')||toyotaSedan.test(t))||exclusions.has(c)||words.some(group=>exclusions.has(group[0]))?null:{brand,model,c,words}
  // Keep the cache independent of the category word, which terms() strips.
  return (/(^|\s)двс(\s|$)/i.test(q)?found.filter(a=>!a.nonIce):found).map(a=>a.r)
  }
@@ -308,7 +375,8 @@ function indexModels(entries,review=new Set()){
   const names=[...makes].filter(([,models])=>models.size).map(([make,models])=>
    (gear||makes.size>1?labelMake(make)+' ':'')+[...models].join(', ')
   )
-  if(names.length)labels.set(url,names.join(' · '))
+  // Keep the make visible even when all candidate models still need verification.
+  labels.set(url,names.length?names.join(' · '):[...makes.keys()].map(labelMake).join(' / ')+' · требуется проверка совместимости')
  }
  return labels
 }
@@ -347,13 +415,13 @@ function sameSpec(key,items){
 }
 // Preserve the original relevance order within each group, before pagination.
 function prioritizeOffers(items,mode,hasPhoto,query=''){
- const code=key(withoutBuy(query))
+ const codes=codeKeys(withoutBuy(query))
  const direct=[],complete=[],available=[],rest=[]
  for(const item of items){
   const ready=item.status==='В наличии'&&!item.reference
   if(ready&&item.price>0&&hasPhoto(item)){
    // A marking can also occur in an unrelated chassis code, e.g. 276DT and L276.
-   if(code&&key(item.code||'').includes(code))direct.push(item)
+   if(codes.some(code=>key(item.code||'').includes(code)))direct.push(item)
    else complete.push(item)
   }else if(ready&&mode==='available')available.push(item)
   else rest.push(item)
@@ -381,7 +449,7 @@ function detectProduct(text){
  if(!query)return ''
  if(requestsTransmission(query))return 'gear'
  if(/(^|\s)(?:двс|двигатель|двигатели|моторы?|engine|dvs-\S+)(?=\s|$)/i.test(query))return 'engine'
- const tokens=[key(query),...query.split(/\s+/).map(key)]
+ const tokens=[key(query),...query.split(/\s+/).flatMap(codeKeys)]
  // Short gearbox codes can also denote a chassis, e.g. Passat B6.
  if(gearCodes.has(tokens[0])||tokens.some(t=>t.length>=4&&gearCodes.has(t)))return 'gear'
  if(tokens.some(t=>motorCodes.has(t)))return 'engine'

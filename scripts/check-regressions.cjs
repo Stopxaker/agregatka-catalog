@@ -597,6 +597,27 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
 {
  const rows=window.dvsRows.concat(window.dvsFitments)
  const motor=create(rows)
+ assert.equal(window.dvsSpecs.length,rows.length)
+ for(const [make,model,code,from,to,hp,trim] of require('./engine-specs.json')){
+  for(const year of new Set([from,to])){
+   const query=[make,model,code,trim,year,hp&&hp+' л.с.'].filter(Boolean).join(' ')
+   assert(motor(query).some(r=>r[0]===make&&r[1]===model&&r[2]===code&&!r[4].includes('#')),query)
+  }
+ }
+ for(const [q,code] of [
+  ['Н55В30А','N55B30A'],['Н55Б30А','N55B30A'],['БМВ Н55','N55B30A'],
+  ['Н55В30А 306 л. с.','N55B30A'],['BMW N55B30A F30 2013','N55B30A'],
+  ['BMW 335i 2013','N55B30A'],['BMW 328i 2013 245 лс','N20B20A'],
+  ['BMW X4 M40i 2017 360 лс','N55B30A'],['Г4ФЦ','G4FC'],['СВВА','CWVA'],['КР25ДЕ','QR25DE'],
+  ['МР20ДЕ','MR20DE'],['Фокус 2 2009 145 лс','AODA'],['Солярис 2014 123 лс','G4FC'],
+  ['М274.920 W205 2016 211 л.с.','M274.920'],['508PS','508PS']
+ ])assert(motor(q).some(r=>r[2]===code&&!r[4].includes('#')),q)
+ for(const q of ['BMW 320i 2013 245 л.с.','BMW 335i F30 2022','BMW X4 M40i 306 лс',
+  'BMW 335i 2013 184 лс','N55B30A 1306 лс','Solaris G4FC 2022','BMW 335i 2013 2021'])assert.deepEqual(motor(q),[],q)
+ assert(motor('Peugeot 2008').some(r=>r[1].startsWith('2008 ')))
+ assert.equal(new Set(motor('Рио 2013 123 л.с.').filter(r=>r[2]==='G4FC').map(r=>r[4])).size,2)
+ assert(motor('N55B30A 306 л.с.').length>0)
+ assert(motor('N55B30A').some(r=>r[1]==='M2 F87'),'removing a power filter restores all matching versions')
  for(const vol of ['1.6L','1,6 л','1.6 L','1,6л']){
   assert.deepEqual([...new Set(motor('G4FC '+vol).map(r=>r[4]))].sort(),['hyundai-g4fc-v2.html','hyundai-g4fc.html'])
  }

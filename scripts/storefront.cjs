@@ -69,8 +69,10 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
    const {name, crumbs, description} = productPage
    schema.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
    const product={'@type':'Product',name,sku:item.sku||item.id,model:item.code,description:item.description||description,url:site+path}
+   product.category={'@type':'CategoryCode',inCodeSet:'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
+     name:gear?'Коробки передач':item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели',
+     codeValue:gear?'2641':item.fuelCell?'8231':'8137'}
    if(gear){
-     product.category='Коробки передач'
      product.additionalProperty=[['Тип КПП',item.summarySpec],['Привод',item.offerDrive||item.drives],['Двигатель',item.offerEngine||item.enginesLabel]].map(([name,value])=>({'@type':'PropertyValue',name,value}))
    }
    if(item.manufacturerSource&&item.manufacturer){
@@ -78,7 +80,6 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
     if(item.brandSource&&item.productBrand)product.brand={'@type':'Brand',name:item.productBrand}
    }
    if(!gear){
-    product.category=item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели'
     product.additionalProperty=[['Маркировка',item.code],['Тип питания',item.fuel],['Исполнение',item.volume]].filter(([,v])=>v).map(([name,value])=>({'@type':'PropertyValue',name,value}))
    }
    if(item.mpnSource&&item.mpn)product.mpn=item.mpn

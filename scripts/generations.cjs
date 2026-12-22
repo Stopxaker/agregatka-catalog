@@ -1,6 +1,7 @@
-// Reviewed chassis labels are exact catalog keys. The allow-list limits coverage,
-// while product URLs, pictures, terms and stock all come from the normal build.
+// The editorial list defines exact chassis keys, ordering and descriptions.
+// The catalog determines which offers are actually available for those keys.
 const reviewed = require('./generations.json')
+const {engineSpec} = require('../assets/js/dvs-search.js')
 const {warrantyText} = require('./merchant.cjs')
 const hub = 'po-modelyam.html'
 const dir = 'dvigateli/'
@@ -10,7 +11,7 @@ const label = p => group(p)+' '+p.generation
 const file = p => p.slug+'.html'
 const aliases = {
   Rapid:'Рапид', 'Polo Sedan':'Поло Седан', 'Polo Liftback':'Поло Лифтбек', Auris:'Аурис', 'eK Wagon':'еК Вагон', Micra:'Микра', Note:'Ноут', Primera:'Примера', Navara:'Навара', Pathfinder:'Патфайндер',
-  VW:'Volkswagen Фольксваген Фольцваген Ваг', Honda:'Хонда', Ford:'Форд', Suzuki:'Сузуки', Audi:'Ауди', Skoda:'Шкода', BMW:'БМВ', 'Land Rover':'Ленд Ровер Лэнд Ровер', Chevrolet:'Шевроле', 'Alfa Romeo':'Альфа Ромео', Volvo:'Вольво', Subaru:'Субару', SsangYong:'СсангЙонг Санг Енг', Opel:'Опель',
+  VW:'Volkswagen Фольксваген Фольцваген Ваг', Honda:'Хонда', Ford:'Форд', Suzuki:'Сузуки', Audi:'Ауди', Skoda:'Шкода', BMW:'БМВ', 'Mercedes-Benz':'Мерседес Бенц Мерседес-Бенц', 'Land Rover':'Ленд Ровер Лэнд Ровер', Chevrolet:'Шевроле', 'Alfa Romeo':'Альфа Ромео', Volvo:'Вольво', Subaru:'Субару', SsangYong:'СсангЙонг Санг Енг', Opel:'Опель',
   Focus:'Фокус', Astra:'Астра', Cruze:'Круз', Polo:'Поло', Jetta:'Джетта', Tiguan:'Тигуан 5N', Passat:'Пассат', Golf:'Гольф', Octavia:'Октавия A7', Forester:'Форестер', Discovery:'Дискавери', 'Freelander 2':'Фрилендер 2', 'Range Rover Sport':'Рендж Ровер Спорт', Rexton:'Рекстон', Accord:'Аккорд', 'CR-V':'СРВ ЦРВ', Tiida:'Тиида Тида', Carisma:'Каризма', Accent:'Акцент', Spectra:'Спектра', Cerato:'Церато Серато', 'Grand Starex':'Гранд Старекс', Yaris:'Ярис', Soarer:'Соарер', Progres:'Прогрес', 'Corolla Fielder':'Королла Филдер', Supra:'Супра', Noah:'Ноах Ноа', SX4:'СХ4',
   Nissan:'Ниссан', Toyota:'Тойота', Mitsubishi:'Мицубиси Митсубиси', Mazda:'Мазда', Kia:'Киа Кия', Hyundai:'Хёндай Хендай Хендэ Хундай',
   'X-Trail':'Х-Трейл Икс Трейл Икстрейл Хтрейл', Qashqai:'Кашкай Кашкаи', Juke:'Жук Джук', Almera:'Альмера', Murano:'Мурано',
@@ -22,27 +23,31 @@ const liters = n => n.replace('.',',')+' л'
 const money = n => n.toLocaleString('ru-RU')+' ₽'
 const eligible = item => item.hasOffer && item.price>0 && item.gallery[0]?.webp
 
-function resolve(p, code, engineRows, byUrl) {
-  const links = engineRows.filter(([brand,model,key])=>brand===p.brand && p.rows.includes(model) && key===code)
-  const files = new Set(links.map(r=>r[4].split('#')[0]))
-  const items = [...files].map(url=>byUrl.get(url))
-  if(!items.length || items.some(item=>!item || item.code!==code ||
-    items.some(other=>other!==item && !item.versions?.some(v=>v.url===other?.url))))
-    throw Error('Missing or unrelated fitment '+p.slug+' '+code)
-  // Direct commercial associations include explicit offerModels with no legacy rows.
-  // Reference-only matches contain #fit-title and cannot qualify.
-  return items.filter(item=>links.some(r=>r[4]===item.url) && eligible(item))
+function catalogVariants(p, engineRows, byUrl) {
+  const entries=new Map(p.engines.map(e=>[e[0],{spec:e,items:new Set()}]))
+  for(const [brand,model,code,spec,url,offerSpec] of engineRows){
+    if(brand!==p.brand||!p.rows.includes(model)||url.includes('#'))continue
+    const item=byUrl.get(url)
+    if(!item||item.code!==code)throw Error('Missing or unrelated fitment '+p.slug+' '+code)
+    if(!eligible(item))continue
+    if(!entries.has(code)){
+      const description=offerSpec||(spec===item.id?'':spec)||item.volume
+      const volume=[description,item.volume].join(' ').match(/\b(\d[,.]\d{1,2})\s*(?:л|L|\s|$)/i)
+      if(!volume||!item.fuel)throw Error('Review volume and fuel for '+p.slug+' '+code)
+      entries.set(code,{spec:[code,volume[1].replace(',','.'),item.fuel,engineSpec(description)],items:new Set()})
+    }
+    entries.get(code).items.add(item)
+  }
+  return [...entries.values()].filter(e=>e.items.size)
 }
 
 module.exports = function generations({esc,byUrl,engineRows,brandFile,redirects}){
   const covered=new Set()
   const pages=reviewed.map(p=>{
-    const offers=[]
-    const engines=p.engines.filter(([code])=>{
-      const items=resolve(p,code,engineRows,byUrl)
-      for (const item of items) { covered.add(item.url); offers.push(item) }
-      return items.length>0
-    })
+    const variants=catalogVariants(p,engineRows,byUrl)
+    const engines=variants.map(e=>e.spec)
+    const offers=variants.flatMap(e=>[...e.items])
+    for(const item of offers)covered.add(item.url)
     return {...p,engines,offers}
   }).filter(p=>p.engines.length)
   const unassigned=[...byUrl.values()].filter(item=>eligible(item)&&!covered.has(item.url))

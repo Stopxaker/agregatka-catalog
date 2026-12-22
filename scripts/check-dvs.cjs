@@ -22,12 +22,15 @@ global.window={}
 require('../assets/js/dvs-data.js')
 const rows=window.dvsRows.map(r=>[...r.slice(0,4),r[4].split('#')[0]]),cat=read('dvigateli/index.html'),map=read('sitemap.xml'),titles=new Set()
 const groups=Object.groupBy(rows,r=>r[4])
+const directFiles=new Set([...window.dvsRows,...window.dvsFitments].map(r=>r[4]))
 const escaped=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 // Compare the values independently of decimal punctuation and non-breaking spaces.
 const normalized=s=>s.replace(/(\d)[.,](\d+)\s*(L\b|л(?![а-я.]))/gi,'$1,$2л').replace(/\s/g,'')
 for(const [file,g] of Object.entries(groups)){
  const html=read('dvigateli/'+file),url='https://agregatka77.ru/dvigateli/'+file
- assert(cat.includes('href="'+file+'"')&&map.includes('<loc>'+url+'</loc>')&&html.includes('rel="canonical" href="'+url+'"'),file)
+ const href=directFiles.has(file)?file:file+'#fit-title'
+ if(href!==file)assert(html.includes('id="fit-title"')&&directFiles.has(href),file+' reference target')
+ assert(cat.includes('href="'+href+'"')&&map.includes('<loc>'+url+'</loc>')&&html.includes('rel="canonical" href="'+url+'"'),file)
  assert.equal(html.match(/<h1\b/g).length,1)
  assert.equal(html.match(/<tr\b/g).length,g.length+1,file)
  const rendered=[...html.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><\/tr>/g)]

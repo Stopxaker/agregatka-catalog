@@ -13,7 +13,13 @@ assert.deepEqual(lookup('Ниссан Кашкай'),lookup('Nissan Qashqai'))
 assert(lookup('Ниссан Кашкай').length)
 assert.deepEqual(lookup('МР20ДЕ'),lookup('mr20de'))
 assert(!lookup('','Nissan','X-Trail T32','MR20DE').length)
-for(const e of window.dvsStock)assert(lookup(e.id).some(r=>r[4]===e.url))
+const direct=new Set(all.map(r=>r[4]))
+for(const e of window.dvsStock){
+ const expected=direct.has(e.url)?e.url:e.url+'#fit-title'
+ const hits=lookup(e.id)
+ assert(hits.some(r=>r[4]===expected),e.id)
+ assert(hits.every(r=>r[4].split('#')[0]===e.url),e.id+' ambiguous article')
+}
 const start=performance.now()
 for(let i=0;i<50;i++)for(const q of ['n','ni','nis','niss','nissa','nissan'])lookup(q)
 console.log('300 lookups ms',Math.round(performance.now()-start),'index gzip bytes',z.gzipSync(read('assets/js/dvs-data.js')).length)

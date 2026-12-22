@@ -119874,6 +119874,8 @@
      "spec": "1,8 л TFSI",
      "url": "audi-cjea.html",
      "index": 4126,
+     "sourceScope": "review",
+     "referenceOnly": true,
      "source": "https://arcore.com/wp-content/uploads/2024/11/Catalogo-Bujias-Champion-May24.pdf#page=25"
     },
     {
@@ -119883,6 +119885,8 @@
      "spec": "1,8 л TFSI",
      "url": "audi-cjea.html",
      "index": 4127,
+     "sourceScope": "review",
+     "referenceOnly": true,
      "source": "https://arcore.com/wp-content/uploads/2024/11/Catalogo-Bujias-Champion-May24.pdf#page=25"
     },
     {
@@ -119892,6 +119896,8 @@
      "spec": "1,8 л TFSI",
      "url": "audi-cjea.html",
      "index": 4128,
+     "sourceScope": "review",
+     "referenceOnly": true,
      "source": "https://arcore.com/wp-content/uploads/2024/11/Catalogo-Bujias-Champion-May24.pdf#page=25"
     }
    ],

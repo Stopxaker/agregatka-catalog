@@ -72,9 +72,18 @@ for(const [url,p] of products) {
   const photo=read('dvigateli/'+url).match(/<img\b[^>]*\bsrc="([^"]+\.webp)"/)?.[1]
   if(photo) qualified.set(url,photo)
 }
-const pages=reviewed.map(p=>({...p,engines:p.engines.filter(([code])=>rows.some(r=>
-  r[0]===p.brand && p.rows.includes(r[1]) && r[2]===code && qualified.has(r[4])))
-})).filter(p=>p.engines.length)
+const pages=reviewed.map(p=>{
+  const matching=rows.filter(r=>r[0]===p.brand&&p.rows.includes(r[1])&&qualified.has(r[4]))
+  const codes=new Set(matching.map(r=>r[2]))
+  const engines=p.engines.filter(([code])=>codes.delete(code))
+  for(const code of codes){
+    const row=matching.find(r=>r[2]===code)
+    const product=products.get(row[4])
+    const volume=(row[5]||row[3]).match(/\b(\d[.,]\d{1,2})/)?.[1]
+    engines.push([code,volume,product.fuel])
+  }
+  return {...p,engines}
+}).filter(p=>p.engines.length)
 const covered=new Set()
 let direct=0, photos=0
 function checkRow(p, [code, volume, fuel], html, target) {
@@ -90,7 +99,8 @@ function checkRow(p, [code, volume, fuel], html, target) {
   const detail = read('dvigateli/' + target)
   assert(detail.includes('rel="canonical" href="' + base + target + '"'), key + ' canonical target')
   assert(text(html).includes('ДВС ' + code), key)
-  assert(text(html).includes(volume.replace('.', ',') + ' л · ' + fuel), key + ' type')
+  if(volume)assert(text(html).includes(volume.replace('.', ',') + ' л · ' + fuel), key + ' type')
+  else assert.match(text(html),/\d,\d{1,2} л · \S+/,key+' type')
   const price = text(one(html, /<td class="gen-price">(.*?)<\/td>/gs, key + ' price'))
   const status = text(one(html, /<td class="gen-stock">(.*?)<\/td>/gs, key + ' stock'))
   const expected = offer && product.price > 0 ? text(product.price.toLocaleString('ru-RU') + ' ₽') : 'По запросу'
@@ -132,6 +142,8 @@ for (const p of pages) {
     if(offers.some(o=>o.url!==url && o.engine[0]===engine[0]))assert(trs[i][2].includes(products.get(url).sku),url)
     return checkRow(p, engine, trs[i][2],url)
   })
+  const current=new Set(rows.filter(r=>r[0]===p.brand&&p.rows.includes(r[1])&&qualified.has(r[4])).map(r=>r[4]))
+  assert.deepEqual(new Set(targets),current,name+' all direct offers, no reference links')
   const result = page(name, targets)
   const car = [p.brand==='VW'?'Volkswagen':p.brand, p.model, p.generation].join(' ')
   assert.equal(result.h1, 'Контрактные двигатели ' + car)

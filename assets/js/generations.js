@@ -9,13 +9,21 @@
         .replace(/[^a-zа-я0-9]/g, '');
     if (input) {
         const makes = [...page.querySelectorAll('.gen-make')];
-        const entries = [...page.querySelectorAll('[data-terms]')].map(a=>[a,normalize(a.dataset.terms)]);
+        const entries = [...page.querySelectorAll('[data-terms]')].map(a=>[a,a.dataset.terms.split(/\s+/).map(normalize)]);
+        function alternatives(word){
+            const raw=word.toLowerCase().replace(/б/g,'b').replace(/г/g,'g').replace(/д/g,'d').replace(/ф/g,'f').replace(/з/g,'z');
+            const n=raw.replace(/н/g,'n');
+            const spoken=n.replace(/с/g,'s').replace(/в/g,'v').replace(/х/g,'h').replace(/у/g,'u').replace(/р/g,'r').replace(/ц/g,'c').replace(/к/g,'k');
+            const variants=[word,raw,n,spoken];
+            if(/[а-я]/i.test(word))variants.push(spoken.replace(/^s/,'c').replace('v','w'),spoken.replace(/^([v]?)ku?(?=[grd])/,'$1q'));
+            return [...new Set(variants.map(normalize))].filter(Boolean);
+        }
         const status = page.querySelector('.gen-count');
         const search = () => {
-            const words = input.value.split(/\s+/).map(normalize).filter(Boolean);
+            const words = input.value.split(/\s+/).map(alternatives).filter(w=>w.length);
             let count = 0;
             for (const [a,key] of entries) {
-                a.hidden = !words.every(w=>key.includes(w));
+                a.hidden = !words.every(group=>group.some(w=>key.some(term=>term.includes(w))));
                 if (!a.hidden) count++;
             }
             for (const section of makes) section.hidden = !section.querySelector('a:not([hidden])');

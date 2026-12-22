@@ -280,6 +280,10 @@ function checkProduct(path,url,html,product,trail){
  }
  assert(html.includes('data-sku="'+sku+'"')&&html.includes('class="product-sku">Арт. '+sku+'</span>'),path)
  assert.equal(product.model,item.code,path)
+ assert.deepEqual(product.category,{'@type':'CategoryCode',
+  inCodeSet:'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
+  name:item.type==='transmission'?'Коробки передач':item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели',
+  codeValue:item.type==='transmission'?'2641':item.fuelCell?'8231':'8137'},path)
  assert.equal(product.mpn,item.mpnSource?item.mpn:undefined,path)
  assert.equal(product.url,url,path)
  assert.equal(product.name,trail.itemListElement.at(-1).name,path)

@@ -714,8 +714,13 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
  for(const [from,to] of redirects){
   assert(!redirects.has(to)&&map.includes('agregatka77.ru'+to+'</loc>'),from)
   const stub=read(from.slice(1)),target=to.split('/').pop()
-  assert(stub.includes('content="0;url='+target+'"'),from)
-  assert(stub.includes('location.replace('+JSON.stringify(target)+'+location.search+location.hash)'),from)
+  const head=stub.match(/<head>([\s\S]*?)<\/head>/)?.[1]
+  const refresh='<meta http-equiv="refresh" content="0;url='+target+'">'
+  const replace='<script>location.replace('+JSON.stringify(target)+'+location.search+location.hash)</script>'
+  assert(head&&!head.includes('<noscript'),from)
+  assert.deepEqual(head.match(/<meta http-equiv="refresh"[^>]*>/g),[refresh],from)
+  assert(head.includes(replace)&&head.indexOf(replace)<head.indexOf(refresh),from)
+  assert(stub.includes('<a href="'+target+'">'),from)
  }
  for(const key of ['min=1','max=2','size=12','sort=cheap']){
   const report=require('./measurements.cjs')({pages:[{url:'https://agregatka77.ru/dvigateli/?'+key,system:'google'}]})

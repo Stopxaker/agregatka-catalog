@@ -264,7 +264,10 @@ for(const [old,to] of redirects){
  const catalogLink=to.startsWith('marka-')
  const label=catalogLink?'Каталог двигателей':'Карточка двигателя'
  const action=catalogLink?'Перейти в каталог марки':'Перейти к карточке двигателя'
- save(dir+old,'<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>'+label+'</title><link rel="canonical" href="'+site+dir+to+'"><script>location.replace('+JSON.stringify(to)+'+location.search+location.hash)</script><noscript><meta http-equiv="refresh" content="0;url='+to+'"></noscript></head><body><a href="'+to+'">'+action+'</a></body></html>')
+ // Run replace first to retain the query and hash. Keep refresh directly in head.
+ const replace='<script>location.replace('+JSON.stringify(to)+'+location.search+location.hash)</script>'
+ const refresh='<meta http-equiv="refresh" content="0;url='+to+'">'
+ save(dir+old,'<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>'+label+'</title><link rel="canonical" href="'+site+dir+to+'">'+replace+refresh+'</head><body><a href="'+to+'">'+action+'</a></body></html>')
  rules.push('/'+dir+old+' /'+dir+to+' 301')
 }
 // Static hosts can serve the original files directly when rules are unsupported.

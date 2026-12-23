@@ -94,7 +94,6 @@
 /dvigateli/dvs-cusb.html /dvigateli/audi-cusb.html 301
 /dvigateli/seat-cusb.html /dvigateli/audi-cusb.html 301
 /dvigateli/vw-cusb.html /dvigateli/audi-cusb.html 301
-/dvigateli/audi-cxza.html /dvigateli/vw-cxxa.html 301
 /dvigateli/dvs-czca.html /dvigateli/audi-czca.html 301
 /dvigateli/seat-czca.html /dvigateli/audi-czca.html 301
 /dvigateli/vw-czca.html /dvigateli/audi-czca.html 301
@@ -188,7 +187,6 @@
 /dvigateli/vw-akn.html /dvigateli/audi-akn.html 301
 /dvigateli/dvs-alt.html /dvigateli/audi-alt.html 301
 /dvigateli/vw-alt.html /dvigateli/audi-alt.html 301
-/dvigateli/audi-awx-176.html /dvigateli/audi-awx.html 301
 /dvigateli/audi-bmp.html /dvigateli/vw-bmp.html 301
 /dvigateli/audi-bve.html /dvigateli/vw-bve.html 301
 /dvigateli/dvs-bwe.html /dvigateli/audi-bwe.html 301
@@ -218,7 +216,6 @@
 /dvigateli/vw-dfga.html /dvigateli/audi-dfga.html 301
 /dvigateli/dvs-dkza.html /dvigateli/audi-dkza.html 301
 /dvigateli/seat-dkza.html /dvigateli/audi-dkza.html 301
-/dvigateli/audi-dkzf-150.html /dvigateli/audi-dkza.html 301
 /dvigateli/audi-dkzf.html /dvigateli/audi-dkza.html 301
 /dvigateli/audi-dtpa-257.html /dvigateli/audi-dtpa.html 301
 /dvigateli/dvs-bdg.html /dvigateli/audi-bdg.html 301
@@ -227,16 +224,12 @@
 /dvigateli/vw-bmk.html /dvigateli/audi-bmk.html 301
 /dvigateli/audi-chva-140.html /dvigateli/audi-ccda.html 301
 /dvigateli/audi-cknb.html /dvigateli/audi-cpnb.html 301
-/dvigateli/audi-ctga-w12.html /dvigateli/audi-ctga.html 301
 /dvigateli/audi-daub.html /dvigateli/vw-daub.html 301
 /dvigateli/audi-dcsa.html /dvigateli/audi-dcue.html 301
-/dvigateli/audi-dctb.html /dvigateli/audi-decc.html 301
 /dvigateli/audi-djtb.html /dvigateli/audi-djpb.html 301
-/dvigateli/audi-dtha-220.html /dvigateli/audi-dtha.html 301
 /dvigateli/audi-audi-a6et-185.html /dvigateli/audi-a6-e-tron-210.html 301
 /dvigateli/audi-audi-a6et-270.html /dvigateli/audi-a6et-270.html 301
 /dvigateli/audi-btr-235.html /dvigateli/audi-bvn.html 301
-/dvigateli/audi-dhra.html /dvigateli/audi-dhva.html 301
 /dvigateli/audi-audi-em-230.html /dvigateli/audi-em-230.html 301
 /dvigateli/audi-audi-em-300.html /dvigateli/audi-em-300.html 301
 /dvigateli/audi-audi-em-370.html /dvigateli/audi-em-370.html 301
@@ -263,9 +256,7 @@
 /dvigateli/dvs-casa.html /dvigateli/audi-casa.html 301
 /dvigateli/vw-casa.html /dvigateli/audi-casa.html 301
 /dvigateli/audi-casa-etr.html /dvigateli/audi-cvza.html 301
-/dvigateli/audi-cdmd.html /dvigateli/audi-cvmd.html 301
 /dvigateli/audi-cgkd.html /dvigateli/audi-caua.html 301
-/dvigateli/audi-cmsa-449.html /dvigateli/audi-cmsa.html 301
 /dvigateli/dvs-cczb.html /dvigateli/vw-cczb.html 301
 /dvigateli/audi-cczb.html /dvigateli/vw-cczb.html 301
 /dvigateli/seat-cczb.html /dvigateli/vw-cczb.html 301
@@ -621,7 +612,6 @@
 /dvigateli/vw-ahu.html /dvigateli/audi-ahu.html 301
 /dvigateli/vw-dxdb.html /dvigateli/audi-dxdb.html 301
 /dvigateli/vw-dxnb.html /dvigateli/audi-dxnb.html 301
-/dvigateli/audi-dnxb.html /dvigateli/audi-dxnb.html 301
 /dvigateli/vw-cjma.html /dvigateli/audi-cjma.html 301
 /dvigateli/vw-crca.html /dvigateli/audi-crca.html 301
 /dvigateli/dv-2zr-fe.html /dvigateli/toyota-2zr-fe.html 301
@@ -629,6 +619,16 @@
 /dvigateli/skoda-cfna.html /dvigateli/vw-cfna.html 301
 /dvigateli/seat-cfna.html /dvigateli/vw-cfna.html 301
 /dvigateli/audi-cjek.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-awx-176.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-cdmd.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-cmsa-449.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-ctga-w12.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-cxza.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dctb.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dhra.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dkzf-150.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dnxb.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dtha-220.html /dvigateli/marka-audi.html 301
 /dvigateli/hyundai-hyundai-fcev.html /dvigateli/marka-hyundai.html 301
 /dvigateli/nissan-yd22ddt.html /dvigateli/marka-nissan.html 301
 /assets/1azfe/1azfe-1.webp /assets/1azfe/toyota-1azfe-privod.webp 301

@@ -151,7 +151,8 @@ function page(path,title,desc,body,{search=false,product,article,generation}={})
    section?head.replace('<a href="'+section+'index.html#catalog"', '<a aria-current="true" href="'+section+'index.html#catalog"'):head
  const warehouseScript=home||path===warehouse.path?script('assets/js/warehouse.js'):''
  const directoryScript=path===dir||path===kppDir?script('assets/js/brand-directory.js'):''
- const tail=fill(layout.footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+directoryScript+(home?script('assets/js/home-feature.js'):'')+(generation?script('assets/js/generations.js'):'')+(home||delivery?deliveryScripts:commonScripts)
+ const footer=fill(layout.footer,'deliveryCity',product || delivery ? layout.deliveryCity.trimEnd() : '')
+ const tail=fill(footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+directoryScript+(home?script('assets/js/home-feature.js'):'')+(generation?script('assets/js/generations.js'):'')+(home||delivery?deliveryScripts:commonScripts)
  if(home){
   body=fill(body,'searchHint','Марка или маркировка')
   body=fill(body,'knowledge',knowledge.home(esc))

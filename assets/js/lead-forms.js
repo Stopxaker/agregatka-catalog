@@ -65,6 +65,7 @@ async function sendLeadForm(form, subject, captchaToken) {
         const endpoint = window.AgregatkaLeadConfig?.endpoint;
         if (!endpoint || !endpoint.startsWith('https://')) throw new Error('Сервис заявок пока недоступен.');
         const fields = Object.fromEntries(new FormData(form).entries());
+        const city = fields['Город доставки']?.trim();
         if (fields['Согласие на обработку персональных данных'] !== 'Да') {
             throw new Error('Подтвердите согласие на обработку персональных данных.');
         }
@@ -78,6 +79,7 @@ async function sendLeadForm(form, subject, captchaToken) {
         const data = {
             form_type: form.id === 'vinRequestForm' ? 'vin' : 'callback',
             ...form.leadDetails,
+            ...(city ? {delivery: city} : {}),
             ...window.leadAttribution?.(form),
             ...shortTopic(subject),
             name: fields['Имя'] || '',

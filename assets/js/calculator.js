@@ -84,7 +84,7 @@
     });
     get('requestOtherCity')?.addEventListener('click', () => {
         // Never attach a quote for a different destination.
-        request('Доставка в другой город', {delivery: 'Укажите город и регион в комментарии'});
+        request('Расчёт доставки в другой город', {});
     });
     if (links.length) {
         // The global tracker only handles unparameterized links ending in dostavka.html.

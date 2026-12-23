@@ -26,8 +26,28 @@ async function run(){
  mock.ok=true;const [first,second]=await Promise.all([send('test'),send('test')]);assert(first&&!second&&form.didReset);assert.equal(cnt.post,prev+2)
  assert.equal(mock.payload.request_id,uuid)
  assert.equal(mock.payload.form_type,id==='vinRequestForm'?'vin':'callback')
+ assert(!('delivery' in mock.payload))
+ if(id==='callbackRequestForm'){
+  form.leadDetails={selection:'Nissan Qashqai'}
+  form.fields['Город доставки']='  Ростов-на-Дону  '
+  form.fields['Комментарий или VIN']='До терминала'
+  mock.ok=false
+  await send('test')
+  assert.equal(mock.payload.delivery,'Ростов-на-Дону')
+  assert.equal(mock.payload.comment,'До терминала')
+  assert.equal(mock.payload.selection,'Nissan Qashqai')
+  const firstCity=mock.payload.request_id
+  form.fields['Город доставки']='Нижний Новгород'
+  await send('test')
+  assert.notEqual(mock.payload.request_id,firstCity)
+  delete form.fields['Город доставки']
+  form.leadDetails={delivery:'Казань · ПЭК · 3 900 ₽'}
+  mock.ok=true
+  assert(await send('test'))
+  assert.equal(mock.payload.delivery,form.leadDetails.delivery)
  }
- assert.equal(cnt.success,2);assert.equal(cnt.errors,6)
+ }
+ assert.equal(cnt.success,3);assert.equal(cnt.errors,8)
  // Only an explicit new request may allocate a second ID after uncertain delivery.
  for(const code of ['status_unknown','pending','delivery_unknown','request_conflict','persistence_unknown','captcha_rejected','captcha_unavailable','validation']){
   const restart={},review={hidden:true,querySelector:()=>restart},feedback={},copy={},requests=[],events=[]

@@ -62,10 +62,9 @@ function shipping(products, calculator, esc) {
     const equipment = configs.length > 1 ? 'Уточните цену выбранной комплектации до оплаты.' :
       configs[0][1] === 'assembled' ? 'Перед отправкой согласуем состав навесного оборудования.' :
       'В расчёте учтён двигатель без навесного оборудования.'
-    cards.set(item.url, `<section class="vin-box"><div><h2 id="lb-delivery" tabindex="-1" data-native-scroll>Доставка двигателя ${esc(code)} по России</h2><p>${location}На цену и срок влияют город доставки, склад отправки и размер груза в обрешётке.</p>
+    cards.set(item.url, `<h2 id="lb-delivery" tabindex="-1" data-native-scroll>Доставка двигателя ${esc(code)} по России</h2><p>${location}На цену и срок влияют город доставки, склад отправки и размер груза в обрешётке.</p>
       <p>${equipment}</p>
-      <p>Выберите город для предварительного расчёта или укажите свой в комментарии к заявке.</p>${cityLinks}</div>
-      <button type="button" data-sku="${esc(sku)}" data-quote="${esc(code+' ('+sku+')')}" onclick="openCallbackModal('Доставка '+this.dataset.quote, {...productSelection(), sku:this.dataset.sku}, 'delivery')">Запросить расчёт</button></section>`)
+      <p>Выберите город для предварительного расчёта или нажмите «Запросить расчёт» и укажите свой город.</p>${cityLinks}`)
     offers.push(item)
   }
   // Serve static links in both directions. The calculator can only pick up

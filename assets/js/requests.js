@@ -4,6 +4,7 @@
     const modal = get('callbackModal');
     const form = get('callbackRequestForm');
     const details = get('requestDetails');
+    const city = get('callbackCity');
     window.productSelection = function() {
         const panel = document.querySelector?.('.product-info[data-options]');
         if (!panel) return;
@@ -28,9 +29,19 @@
             : document.body.dataset?.page || 'page');
         form.leadDetails = detailsForLead;
         get('callbackTitle').textContent = subject || 'Заказать звонок специалиста';
-        const requestKey = JSON.stringify([subject,context]);
-        if (form.currentRequestKey !== requestKey) get('callbackNote').value = '';
+        const requestKey = JSON.stringify([subject,context,source]);
+        if (form.currentRequestKey !== requestKey) {
+            get('callbackNote').value = '';
+            if (city) city.value = '';
+        }
         form.currentRequestKey = requestKey;
+        if (city) {
+            // A calculator estimate already contains the chosen destination.
+            const needsCity = source === 'delivery' && !context.delivery;
+            city.parentElement.hidden = !needsCity;
+            city.disabled = !needsCity;
+            city.required = needsCity;
+        }
         details.textContent = [context.selection,context.variant,context.delivery].filter(Boolean).join(' · ');
         details.hidden = !details.textContent;
         const error = form.querySelector('[data-form-error]');

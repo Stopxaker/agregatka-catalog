@@ -137,7 +137,9 @@
   </div>
 
       <section class="product-related"><h2>Другие КПП для этих моделей</h2><p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p><div><a class="text-[#1D4ED8] font-semibold hover:underline" href="f1cja.html">F1CJA</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="w5mbb.html">W5MBB</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="f5mbb.html">F5MBB</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="f1cjc.html">F1CJC</a><a class="text-[#1D4ED8] font-semibold hover:underline" href="w1cjc.html">W1CJC</a></div></section>
-      <section class="vin-box"><div><h2 id="lb-delivery" tabindex="-1" data-native-scroll>Стоимость и доставка КПП</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену КПП W1CJA, рассчитаем стоимость отправки.</p></div><button type="button" data-quote="W1CJA" onclick="openCallbackModal('Расчёт доставки КПП '+this.dataset.quote)">Запросить расчёт</button></section>
+      <section class="vin-box"><div><h2 id="lb-delivery" tabindex="-1" data-native-scroll>Стоимость и доставка КПП</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену КПП W1CJA, рассчитаем стоимость отправки.</p></div>
+        <button type="button" data-sku="W1CJA" data-quote="W1CJA" aria-haspopup="dialog" aria-controls="callbackModal" onclick="openCallbackModal('Расчёт доставки КПП — '+this.dataset.quote, {...productSelection(), sku:this.dataset.sku}, 'delivery')">Запросить расчёт</button>
+      </section>
     </main>
     <!-- Footer -->
     <footer class="border-t border-slate-200 py-12 bg-[#FFFFFF]">
@@ -212,6 +214,10 @@
                         <input type="tel" id="callbackPhone" name="Телефон" inputmode="tel" required pattern="(?:\(\d{3}\)|\d{3})[\s\-]?\d{3}[\s\-]?\d{2}[\s\-]?\d{2}" title="Введите 10 цифр, например (999) 123-45-67" placeholder="(999) 123-45-67" class="min-w-0 flex-1 bg-transparent pr-4 py-3 text-sm text-[#142338] placeholder:text-slate-500 focus:outline-none">
                     </div>
                 </div>
+                <div hidden>
+                    <label for="callbackCity" class="block text-xs text-slate-600 mb-1">Город доставки</label>
+                    <input type="text" id="callbackCity" name="Город доставки" autocomplete="shipping address-level2" disabled maxlength="120" pattern=".*\p{L}.*" title="Введите название города или населённого пункта" placeholder="Например, Казань" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
+                </div>
                 <div>
                     <label for="callbackNote" class="block text-xs text-slate-600 mb-1">Комментарий или VIN</label>
                     <input type="text" id="callbackNote" name="Комментарий или VIN" maxlength="1500" placeholder="Введите VIN или комментарий" class="w-full bg-white border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] focus:border-[#BFDBFE] focus:outline-none">
@@ -246,6 +252,6 @@
         </div>
     </div>
 
-    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=6bc092269a"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=fef114d34a"></script><script src="../assets/js/lead-captcha.js?v=993798317f"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=1dd9893012"></script><script src="../assets/js/requests.js?v=5c2f5224ce"></script>
+    <script defer src="../assets/js/vitals.js?v=a5e608cea0"></script><script src="../assets/js/site.js?v=6bc092269a"></script><script src="../assets/js/lead-config.js?v=b8cbd95861"></script><script src="../assets/js/lead-forms.js?v=64f3d5e4cd"></script><script src="../assets/js/lead-captcha.js?v=993798317f"></script><script src="../assets/js/contact-dock.js?v=074c53e270"></script><script src="../assets/js/catalog-ui.js?v=1dd9893012"></script><script src="../assets/js/requests.js?v=92387328de"></script>
 </body>
 </html>

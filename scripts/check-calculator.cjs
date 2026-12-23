@@ -53,7 +53,7 @@ module.exports = read => {
       '.carrier-btn':controls, 'body[data-page="home"] a[href="dostavka.html"]':links
     }[s] || [])}
     const narrow = {matches:html===section, addEventListener}
-    const window = {matchMedia:()=>narrow, addEventListener, openCallbackModal(subject,details) { fields.request = {subject,...details} }}
+    const window = {matchMedia:()=>narrow, addEventListener, openCallbackModal(subject,details,source) { fields.request = {subject,source,...details} }}
     const history = {state, replaceState(value) { this.state = value }}
     script.runInNewContext({window,document,history,URLSearchParams,location:{hash,pathname:html===section?'/':'/dostavka.html'}})
     return {fields,controls,link,narrow,history,amount:()=>Number(fields.deliveryPrice.textContent.replace(/\D/g,''))}
@@ -132,7 +132,8 @@ module.exports = read => {
       assert(fields.request.selection.includes(sku))
       fields.requestOtherCity.click()
       assert.equal(fields.request.sku, sku)
-      assert(!fields.request.delivery.includes('₽') && !fields.request.delivery.includes(calcCity.options[calcCity.selectedIndex].textContent))
+      assert.equal(fields.request.source,'delivery')
+      assert.equal(fields.request.delivery,undefined)
     }
     assert.equal(loads.has('engine'),configs.includes('без навесного'))
     assert.equal(loads.has('assembled'),configs.includes('с навесным'))

@@ -42,6 +42,10 @@ assert(!same('volume','1,6 л MPI (110 л. с.)','1,6 л MPI (90 л. с.)'))
 assert(!same('origin','Япония','Япония','Корея'))
 for(const key of ['price','photo','sku'])assert(!same(key,'x','x'))
 const bundledCss=read('assets/css/site.min.css')
+assert(read('dostavka.html').includes('id="callbackCity"'))
+for(const file of ['index.html','dvigateli/index.html','kpp/index.html','kontakty.html']){
+ assert(!read(file).includes('id="callbackCity"'),file)
+}
 assert(bundledCss.includes('#dvsGrid:empty{min-height:'),'Reserve space before loading the catalog')
 assert(bundledCss.includes('#compareDialog tr[hidden]{display:none}'),'Hidden rows must stay hidden on mobile')
 let n=0
@@ -59,6 +63,9 @@ for(const [folder,items,rows] of [['dvigateli',window.dvsProducts,window.dvsRows
   const label=[null,html.match(/<p class="product-models">([^<]+)<\/p>/)?.[1],html.match(/<div class="lb-item-links">(<a href="#[^"]+"[^>]*>.*?<\/a>)/)?.[1]]
   assert(label?.[1] && label[2] && html.includes('id="fit-title"'),p.url)
   assert(html.includes('href="#lb-details"')&&html.includes('href="#lb-delivery"'),p.url)
+  assert.match(html,/<button [^>]*data-quote="[^"]+"[^>]*onclick="openCallbackModal\('Расчёт доставки[^"]*, 'delivery'\)"/,p.url)
+  assert.equal(html.split('id="callbackCity"').length,2,p.url)
+  assert.match(html,/<input [^>]*id="callbackCity" name="Город доставки" [^>]*disabled/,p.url)
   if(faq){
    assert.match(label[2],/^<a href="#questions" class="product-questions-link">Вопросы и ответы <svg .*aria-hidden="true">.*<\/svg><\/a>$/,p.url)
    assert.equal((html.match(/id="questions"/g)||[]).length,1,p.url)

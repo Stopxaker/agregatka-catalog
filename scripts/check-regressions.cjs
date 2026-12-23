@@ -468,14 +468,15 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
  // pages and the unrelated, reviewed aliases independent of these old URLs.
  const rules=new Map(read('_redirects').trim().split('\n').map(line=>line.split(' ')))
  for(const name of ['awx-176','cdmd','cmsa-449','ctga-w12','cxza','dctb',
-  'dhra','dkzf-150','dnxb','dtha-220']){
+  'dhra','dkzf-150','dnxb','dtha-220','aga-120','dcsa','dhnf','djtb',
+  'dkwb','dkzf','dtpa-257']){
   const old='audi-'+name+'.html'
   assert(!base.redirects.has(old),old)
   assert.equal(rules.get('/dvigateli/'+old),'/dvigateli/marka-audi.html',old)
   assert(read('dvigateli/'+old).includes('href="marka-audi.html"'),old)
  }
  for(const [old,page] of [
-  ['audi-dhnf.html','vw-dnnf.html'],['audi-cduc-184.html','audi-cdud.html'],
+  ['audi-dkge.html','audi-deua.html'],['audi-cduc-184.html','audi-cdud.html'],
   ['audi-btr-235.html','audi-bvn.html'],['audi-crte-190.html','audi-ctba.html']
  ])assert.equal(base.redirects.get(old),page,old)
  for(const [q,code,brand] of [

@@ -12768,10 +12768,7 @@
    "displayName": "Двигатель VW DNNF",
    "description": "Бензиновый турбомотор DNNF семейства EA888 evo4 для Volkswagen Golf VIII R 20 Years с полным приводом 4Motion. Мощность составляет 245 кВт (333 л.с.). При заказе сверим маркировку, дату выпуска и исполнение системы выпуска.",
    "descriptionSource": "https://hg-motorsport.de/HJS-ECE-Downpipe-VAG-2.0-T-F-SI-EA888-Gen.4-AWD-OPF-z.B.-Golf-8-R-90821185-90821186/90821185",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-dhnf.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-DKWA",
@@ -13191,10 +13188,7 @@
    "displayName": "Двигатель Audi AGA",
    "description": "AGA — атмосферный бензиновый V6 объёмом 2393 см³ с 30 клапанами и мощностью 121 кВт (165 л.с.). Устанавливался на Audi A4 B5 и A6 C5. Перед заказом сверим дроссель, систему управления двигателем и тип привода.",
    "descriptionSource": "https://www.drivparts.com/content/dam/marketing/emea/fmmp/brands/catalogues/CATMX902.pdf#page=26",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-aga-120.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-AKN",
@@ -16104,8 +16098,7 @@
    "descriptionSource": "https://otoba.ru/dvigatel/audi/deua.html",
    "descriptionCheckedOn": "2026-12-17",
    "legacyUrls": [
-    "audi-dkge.html",
-    "audi-dkwb.html"
+    "audi-dkge.html"
    ]
   },
   {
@@ -16408,9 +16401,6 @@
    "description": "DKZA — бензиновый турбомотор объёмом 1984 см³ и мощностью 140 кВт (190 л.с.). На Audi A3 8V и Q2 GA обозначается TFSI, у Volkswagen, Škoda и SEAT встречается под названием TSI. На Octavia IV и Leon IV проверьте маркировку по VIN, у части автомобилей установлен DNNA.",
    "descriptionSource": "https://otoba.ru/dvigatel/vw/dkza.html",
    "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-dkzf.html"
-   ],
    "offerMake": "Audi"
   },
   {
@@ -16584,10 +16574,7 @@
    "displayName": "Двигатель Audi DTPA",
    "description": "Четырёхцилиндровый дизель DTPA объёмом 1968 см³ и мощностью 150 кВт (204 л.с.) встречается на версиях Audi 40 TDI. Для A4, A5, A6, A7 и Q5 проверьте тип привода, систему очистки выхлопа и исполнение электрической части.",
    "descriptionSource": "https://otoba.ru/dvigatel/audi/dtpa.html",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-dtpa-257.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-DNVA",
@@ -18176,10 +18163,7 @@
    "displayName": "Двигатель Audi DCUE",
    "description": "Бензиновый V8 DCUE с двумя турбинами мощностью 373 кВт (507 л.с.) применялся на Audi SQ7 и SQ8 поколения 4M. Для проверки уточните дату производства, рынок и номер блока управления. У дизельных SQ8 используется другой двигатель.",
    "descriptionSource": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10242909-0001.pdf#page=2",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-dcsa.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-DECC",
@@ -18418,10 +18402,7 @@
    "displayName": "Двигатель Audi DJPB",
    "description": "DJPB — бензиновый V8 объёмом 3996 см³ с двойным наддувом и 48-вольтовой системой. Мощность составляет 441 кВт (600 л.с.). Применялся на Audi RS6 Avant C8 и RS7 Sportback 4K. Для подбора сверим индекс и год выпуска.",
    "descriptionSource": "https://static.nhtsa.gov/odi/tsbs/2023/MC-10242909-0001.pdf#page=2",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-djtb.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-DLGA",

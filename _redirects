@@ -174,7 +174,6 @@
 /dvigateli/seat-czea.html /dvigateli/audi-czea.html 301
 /dvigateli/skoda-czea.html /dvigateli/audi-czea.html 301
 /dvigateli/vw-czea.html /dvigateli/audi-czea.html 301
-/dvigateli/audi-dhnf.html /dvigateli/vw-dnnf.html 301
 /dvigateli/dvs-dnue.html /dvigateli/audi-dnue.html 301
 /dvigateli/cupra-dnue.html /dvigateli/audi-dnue.html 301
 /dvigateli/dvs-dtua.html /dvigateli/audi-dtua.html 301
@@ -182,7 +181,6 @@
 /dvigateli/skoda-dtua.html /dvigateli/audi-dtua.html 301
 /dvigateli/vw-dtua.html /dvigateli/audi-dtua.html 301
 /dvigateli/audi-dtua-142.html /dvigateli/audi-dtua.html 301
-/dvigateli/audi-aga-120.html /dvigateli/audi-aga.html 301
 /dvigateli/dvs-akn.html /dvigateli/audi-akn.html 301
 /dvigateli/vw-akn.html /dvigateli/audi-akn.html 301
 /dvigateli/dvs-alt.html /dvigateli/audi-alt.html 301
@@ -209,15 +207,12 @@
 /dvigateli/skoda-dada.html /dvigateli/audi-dada.html 301
 /dvigateli/vw-dada.html /dvigateli/audi-dada.html 301
 /dvigateli/audi-dkge.html /dvigateli/audi-deua.html 301
-/dvigateli/audi-dkwb.html /dvigateli/audi-deua.html 301
 /dvigateli/dvs-dfga.html /dvigateli/audi-dfga.html 301
 /dvigateli/seat-dfga.html /dvigateli/audi-dfga.html 301
 /dvigateli/skoda-dfga.html /dvigateli/audi-dfga.html 301
 /dvigateli/vw-dfga.html /dvigateli/audi-dfga.html 301
 /dvigateli/dvs-dkza.html /dvigateli/audi-dkza.html 301
 /dvigateli/seat-dkza.html /dvigateli/audi-dkza.html 301
-/dvigateli/audi-dkzf.html /dvigateli/audi-dkza.html 301
-/dvigateli/audi-dtpa-257.html /dvigateli/audi-dtpa.html 301
 /dvigateli/dvs-bdg.html /dvigateli/audi-bdg.html 301
 /dvigateli/vw-bdg.html /dvigateli/audi-bdg.html 301
 /dvigateli/dvs-bmk.html /dvigateli/audi-bmk.html 301
@@ -225,8 +220,6 @@
 /dvigateli/audi-chva-140.html /dvigateli/audi-ccda.html 301
 /dvigateli/audi-cknb.html /dvigateli/audi-cpnb.html 301
 /dvigateli/audi-daub.html /dvigateli/vw-daub.html 301
-/dvigateli/audi-dcsa.html /dvigateli/audi-dcue.html 301
-/dvigateli/audi-djtb.html /dvigateli/audi-djpb.html 301
 /dvigateli/audi-audi-a6et-185.html /dvigateli/audi-a6-e-tron-210.html 301
 /dvigateli/audi-audi-a6et-270.html /dvigateli/audi-a6et-270.html 301
 /dvigateli/audi-btr-235.html /dvigateli/audi-bvn.html 301
@@ -629,6 +622,13 @@
 /dvigateli/audi-dkzf-150.html /dvigateli/marka-audi.html 301
 /dvigateli/audi-dnxb.html /dvigateli/marka-audi.html 301
 /dvigateli/audi-dtha-220.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-aga-120.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dcsa.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dhnf.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-djtb.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dkwb.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dkzf.html /dvigateli/marka-audi.html 301
+/dvigateli/audi-dtpa-257.html /dvigateli/marka-audi.html 301
 /dvigateli/hyundai-hyundai-fcev.html /dvigateli/marka-hyundai.html 301
 /dvigateli/nissan-yd22ddt.html /dvigateli/marka-nissan.html 301
 /assets/1azfe/1azfe-1.webp /assets/1azfe/toyota-1azfe-privod.webp 301

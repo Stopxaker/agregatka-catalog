@@ -185,7 +185,25 @@ function relatedIndex(products) {
   }
 }
 
-function pageInfo(item, listed, dir, brandFile) {
+// Only use alternatives that the generation comparison actually presents.
+// An engine for another version of this car is not a confirmed replacement.
+function compareOffers(item, pages, other, esc, link) {
+  const peers = new Map()
+  for (const page of pages) {
+    for (const peer of page.offers) {
+      if (peer.code === item.code || peer === other) continue
+      if (!peers.has(peer)) peers.set(peer, page.label)
+    }
+  }
+  if (!peers.size) return ''
+  const links = [...peers].map(([peer,model]) => {
+    const detail = peer.versions?.length ? ' · ' + (peer.mileage || peer.sku) : ''
+    return `<a class="${link}" href="${peer.url}">${esc(peer.code + detail)} <span class="text-sm font-normal text-slate-600">${esc(model)}</span></a>`
+  })
+  return `<section class="product-related"><h2>Двигатели для других версий этих моделей</h2><p class="fit-note">В одном поколении встречаются разные моторы. Перед заменой сверьте маркировку и проверьте совместимость по VIN.</p><div>${links.join('')}</div></section>`
+}
+
+function pageInfo(item, listed, dir, brandFile, delivery) {
   const brands = new Set([...item.fitments.map(r => r.brand), ...listed.map(r => r[0])])
   const combustion = item.type === 'engine' && item.fuel !== 'Электричество' && !item.fuelCell
   // Keep the full name for breadcrumbs, structured data and distinguishing variants in search.
@@ -199,7 +217,7 @@ function pageInfo(item, listed, dir, brandFile) {
   crumbs.push([name, dir + item.url])
   const price = item.price > 0 ? item.price.toLocaleString('ru') + ' ₽' : 'Цена по запросу'
   const info = { item, name, h1, price, crumbs }
-  if (item.type === 'engine' && !item.fuelCell) return { ...info, ...engineMeta(item, listed) }
+  if (item.type === 'engine' && !item.fuelCell) return { ...info, ...engineMeta(item, listed, delivery) }
 
   const heading = name.startsWith('Двигатель ') && name.endsWith(' ' + item.code)
     ? 'Двигатель ' + item.code + ' ' + item.brand
@@ -219,14 +237,16 @@ function pageInfo(item, listed, dir, brandFile) {
   return { ...info, title, description: item.metaDescription || meta.filter(Boolean).join(' · ') }
 }
 
-const { productTitle, mazdaFamily } = require('../assets/js/dvs-search.js')
-exports.renderProducts = ({ products, models, options, fitments, page, box, btn, link, dir, brandFile, esc, transmissions, generations }) => {
+const { productTitle, mazdaFamily, labelMake } = require('../assets/js/dvs-search.js')
+exports.renderProducts = ({ products, models, options, fitments, page, box, btn, link, dir, brandFile, esc, transmissions, generations, delivery }) => {
   const direct = Map.groupBy(fitments, r => r[4])
   const related = relatedIndex(products)
   const byId = new Map(products.map(p => [p.id, p]))
   for (const item of products) {
     const listed = direct.get(item.url) || []
-    const info = pageInfo(item, listed, dir, brandFile)
+    const shipping = delivery?.get(item.url)
+    const pages = generations?.get(item.url) || []
+    const info = pageInfo(item, listed, dir, brandFile, !!shipping)
     const { h1, title, price, crumbs } = info
     const gear = item.type === 'transmission'
     const subject = gear ? [item.code, item.offerEngine, item.offerDrive].filter(Boolean).join(' ') : item.code + ' (' + item.sku + ')'
@@ -244,7 +264,7 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
     const comparison = other
       ? `<p class="mt-3">Похожая маркировка у другого двигателя — <a class="${link} underline" href="${other.url}">${esc(other.code + ' · ' + engineSpec(other.volume))}</a>.</p>`
       : ''
-    const alternatives = related(item).filter(p => p !== other).map(p =>
+    const alternatives = shipping ? '' : related(item).filter(p => p !== other).map(p =>
       `<a class="${link}" href="${p.url}">${esc(p.code)}</a>`).join('')
     const versions = item.versions?.map(v=>{
       const peer = byId.get(v.id)
@@ -268,7 +288,14 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
     }
     const modelList = esc(models.get(item.url) || 'Модели уточняются')
     const facts = specifications(item)
-    const fit = fitPanel(item, listed, subject, esc, modelList, link, generations?.get(item.url))
+    const fit = fitPanel(item, listed, subject, esc, modelList, link, pages)
+    const brandLinks = shipping ? [...new Set(pages.map(p => p.brand))]
+      .filter(make => !crumbs.some(([,path]) => path === dir + brandFile(make)))
+      .map(make => `<a class="${link}" href="${brandFile(make)}">Двигатели ${esc(labelMake(make))}</a>`) : []
+    const browse = brandLinks.length ? `<nav class="product-related" aria-label="Каталог по маркам"><div>${brandLinks.join('')}</div></nav>` : ''
+    const more = shipping ? compareOffers(item, pages, other, esc, link) + browse
+      : alternatives ? `<section class="product-related"><h2>Другие ${gear ? 'КПП' : 'двигатели'} для этих моделей</h2>${gear ? '<p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p>' : ''}<div>${alternatives}</div></section>` : ''
+    const quote = shipping || `<section class="vin-box"><div><h2 id="lb-delivery" tabindex="-1" data-native-scroll>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}, рассчитаем стоимость отправки.</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}</div><button type="button" data-quote="${esc(subject)}" onclick="openCallbackModal(${gear ? "'Расчёт доставки КПП '+":''}this.dataset.quote)">Запросить расчёт</button></section>`
     const questions = productQuestions(item, esc)
     const jump = questions
       ? '<a href="#questions" class="product-questions-link">Вопросы и ответы ↓</a>'
@@ -280,8 +307,8 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
       ${versions ? `<section class="product-related"><h2>Другие предложения ${esc(item.code)}</h2><div>${versions}</div></section>` : ''}
       ${layout(item, facts, fit, esc, comparison)}${questions}
       ${pairs ? `<section class="product-related"><h2>Коробки передач для ${esc(item.code)}</h2><p class="fit-note">Выберите модель и проверьте привод и исполнение КПП в таблице применяемости.</p><div>${pairs}</div></section>` : ''}
-      ${alternatives ? `<section class="product-related"><h2>Другие ${gear ? 'КПП' : 'двигатели'} для этих моделей</h2>${gear ? '<p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p>' : ''}<div>${alternatives}</div></section>` : ''}
-      <section class="vin-box"><div><h2 id="lb-delivery" tabindex="-1" data-native-scroll>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}, рассчитаем стоимость отправки.</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}</div><button type="button" data-quote="${esc(subject)}" onclick="openCallbackModal(${gear ? "'Расчёт доставки КПП '+":''}this.dataset.quote)">Запросить расчёт</button></section>
+      ${more}
+      ${quote}
     </main>`
     page(dir + item.url, title, info.description, body, { product: info })
   }

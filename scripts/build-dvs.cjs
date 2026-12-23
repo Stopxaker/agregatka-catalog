@@ -168,7 +168,9 @@ page(knowledge.directory,'База знаний','Статьи о выборе �
 for(const article of knowledge.articles)page(article.path,article.title,article.description,knowledge.articlePage(article,esc),{article})
 page(warehouse.path,'Адрес склада','Адреса складов Agregatka в Москве, Калиновке и Владивостоке. Розничный и оптовые склады, цех дефектовки и ссылки на Яндекс Карты.',warehouse.page(esc))
 page('kontakty.html','Контакты','Телефон и мессенджеры Agregatka. Узнайте цену и наличие двигателя или КПП, уточните совместимость по VIN и условия доставки.',contacts.render(esc))
-page('dostavka.html','Калькулятор доставки','Рассчитайте ориентировочную стоимость и срок доставки двигателя по городу, весу груза и транспортной компании.',fill(read('scripts/delivery-template.html'),'calculator',calculator))
+const delivery=require('./engine-delivery.cjs').shipping(products,calculator,esc)
+const deliveryPage=fill(fill(read('scripts/delivery-template.html'),'calculator',calculator),'engines',delivery.directory)
+page('dostavka.html','Доставка двигателей по России и СНГ — калькулятор','Рассчитайте стоимость и срок доставки контрактного двигателя в ваш город. Выбор комплектации и перевозчика, обрешётка, страхование и фото перед отправкой.',deliveryPage)
 const links=(a,brand,gear)=>a.map(([file,c])=>{
  const href=gear?gearStore.brandHref(brand,file):brandHref(brand,file)
  return `<a href="${href}">${esc(c)}</a>`
@@ -223,7 +225,7 @@ page(dir,'Каталог двигателей по марке, модели и �
 page(kppDir,'Каталог КПП — вариаторы, АКПП, МКПП и роботы','Подбор коробки передач по марке, модели, поколению, приводу и маркировке двигателя. Маркировки КПП, фотографии и цены. Проверка по VIN.',catalog(false,'',true),{search:true})
 gearStore.renderBrands(page,(home,make)=>catalog(home,make,true))
 view.renderProducts({products:gears.products,models:indexModels(gears.rows),options:Map.groupBy(gears.rows,fileOf),fitments:[],page,box,btn,link,dir:kppDir,brandFile,esc})
-view.renderProducts({products,models:indexModels(engineRows,new Set(searchData.dvsReviewRows)),options:Map.groupBy(engineRows,fileOf),fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse,generations:generations.byOffer})
+view.renderProducts({products,models:indexModels(engineRows,new Set(searchData.dvsReviewRows)),options:Map.groupBy(engineRows,fileOf),fitments,page,box,btn,link,dir,brandFile,esc,transmissions:gears.reverse,generations:generations.byOffer,delivery:delivery.cards})
 require('./pages.cjs')({db,vehicleIndex,engineRows,gearRows:gears.rows,byUrl,page,box,esc,save,catalog})
 renderBrands(page,catalog)
 generations.render(page)

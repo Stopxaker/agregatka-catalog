@@ -170,6 +170,32 @@ for(const [url,cover] of qualified){
 }
 console.log('Generation pages OK: %d + hub, %d two-way links, %d distinct engines, %d by code only',pages.length,direct,expectedGenerations.size,qualified.size-expectedGenerations.size)
 
+// A related offer must be listed on a common generation page. Dedicated
+// comparison links live in the description and must not be repeated.
+const directory = read('dostavka.html')
+const delivery = [...directory.matchAll(/<a href="dvigateli\/([^"]+)" data-shipping-sku="([^"]+)"/g)]
+const {routes} = require('./engine-delivery.cjs')
+const active = new Set(delivery.map(([,url]) => url))
+for (const url of qualified.keys()) {
+  const product = products.get(url)
+  const html = read('dvigateli/'+url)
+  const eligible = routes.has(product.code) && product.status==='В наличии' &&
+    /<dt>Комплектация<\/dt><dd>[^<]*(?:с навесным|без навесного)/i.test(html)
+  assert.equal(active.has(url),eligible,url+' calculator directory')
+  if (!eligible) continue
+  const shared = expectedGenerations.get(url) || []
+  const peers = [...expectedGenerations].filter(([other,pages]) =>
+    products.get(other).code !== product.code && pages.some(p=>shared.includes(p)))
+  const section = html.match(/<section class="product-related"><h2>Двигатели для других версий.*?<\/section>/s)?.[0] || ''
+  const related = links(section)
+  unique(related,url+' repeated alternative')
+  for (const href of related) assert(peers.some(([other])=>base+other===href),url+' unrelated '+href)
+  const compared = links(html.match(/<section class="product-spec product-description".*?<\/section>/s)?.[0] || '')
+  for (const [other] of peers) {
+    assert.equal([...compared,...related].filter(link=>link===base+other).length,1,url+' → '+other)
+  }
+}
+
 // Homepage navigation and teaser prices must stay in sync when offers change.
 const home = read('index.html')
 const listed = pages.map(p => 'dvigateli/' + file(p))

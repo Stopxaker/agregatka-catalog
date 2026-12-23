@@ -50,7 +50,7 @@ module.exports = function generations({esc,byUrl,engineRows,brandFile,redirects}
     const offers=variants.flatMap(e=>[...e.items])
     for(const item of offers){
       if(!byOffer.has(item.url))byOffer.set(item.url,[])
-      byOffer.get(item.url).push({href:file(p),label:label(p),brand:p.brand,rows:p.rows})
+      byOffer.get(item.url).push({href:file(p),label:label(p),brand:p.brand,rows:p.rows,offers})
     }
     return {...p,engines,offers}
   }).filter(p=>p.engines.length)

@@ -40,11 +40,27 @@
         return [route.textContent, load.textContent, company.textContent, price.textContent, route.dataset.days].join(' · ');
     }
 
+    const product = get('deliveryProduct');
+    const offers = Array.from(document.querySelectorAll('a[data-shipping-sku]'));
+    let offer;
     function restore() {
         const hash = links.length ? history.state?.deliveryQuote || '' : location.hash;
         const params = new URLSearchParams(hash.slice(1));
         for (const [field, key] of [[city, 'city'], [cargo, 'cargo']]) {
             if (Array.from(field.options).some(option => option.value === params.get(key))) field.value = params.get(key);
+        }
+        if (product) {
+            // Resolve the public SKU against links rendered from the current catalog.
+            offer = offers.find(link => link.dataset.shippingSku === params.get('sku'));
+            product.hidden = !offer;
+            const back = product.querySelector('a');
+            if (offer) {
+                back.href = offer.href;
+                back.textContent = offer.textContent;
+            } else {
+                back.removeAttribute('href');
+                back.textContent = '';
+            }
         }
         const company = buttons.find(button => button.value === params.get('carrier'));
         if (company) chooseCarrier(company);
@@ -56,8 +72,19 @@
         chooseCarrier(button);
         calculate();
     });
+    function request(subject, context) {
+        if (offer) {
+            context.sku = offer.dataset.shippingSku;
+            context.selection = offer.textContent + ' (' + context.sku + ')';
+        }
+        window.openCallbackModal(subject, context, 'delivery');
+    }
     get('requestDelivery').addEventListener('click', () => {
-        window.openCallbackModal('Доставка · ' + selected(city).textContent, {delivery: calculate()});
+        request('Доставка · ' + selected(city).textContent, {delivery: calculate()});
+    });
+    get('requestOtherCity')?.addEventListener('click', () => {
+        // Never attach a quote for a different destination.
+        request('Доставка в другой город', {delivery: 'Укажите город и регион в комментарии'});
     });
     if (links.length) {
         // The global tracker only handles unparameterized links ending in dostavka.html.

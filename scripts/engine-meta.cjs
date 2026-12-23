@@ -30,7 +30,7 @@ function exampleModels(item, make, listed) {
 }
 
 const list = new Intl.ListFormat('ru', { type: 'conjunction' })
-module.exports = function engineMeta(item, listed) {
+module.exports = function engineMeta(item, listed, delivery) {
   const electric = item.fuel === 'Электричество'
   const code = item.code
   const featured = item.makes.find(brand => item.displayName?.startsWith('Двигатель ' + labelMake(brand) + ' ' + code))
@@ -51,10 +51,17 @@ module.exports = function engineMeta(item, listed) {
     km && 'Пробег ' + km,
     term && 'Гарантия ' + term[1],
     documents.includes('ГТД') && 'ГТД',
+    delivery && 'Доставка по России',
     'Подбор по VIN'
   ].filter(Boolean).join('. ') + '.'
-  const describe = () => 'Контрактный ' + subject + (models.length ? ' для ' + list.format(models) : '') + '. ' + facts
-  // Shorten the model list only. Measurements and warranty text must stay intact.
-  while (models.length > 1 && describe().length > 165) models.pop()
+  const describe = (details = facts) => 'Контрактный ' + subject + (models.length ? ' для ' + list.format(models) : '') + '. ' + details
+  // Keep the second model when a shorter shipping label fits the same budget.
+  while (models.length > 1 && describe().length > 165) {
+    if (delivery) {
+      const compact = describe(facts.replace('Доставка по России', 'Доставка по РФ'))
+      if (compact.length <= 165) return { title, description: compact }
+    }
+    models.pop()
+  }
   return { title, description: describe() }
 }

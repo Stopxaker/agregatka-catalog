@@ -15,9 +15,17 @@ module.exports = read => {
     }
   }
 
+  const offers = [...full.matchAll(/<a href="(dvigateli\/[^"]+)" data-shipping-sku="([^"]+)">([^<]+)<\/a>/g)]
+    .map(([,href,shippingSku,textContent])=>({href,dataset:{shippingSku},textContent}))
+  assert.equal(offers.length, new Set(offers.map(a => a.dataset.shippingSku)).size)
   function mount(html, hash = '', state = {other:'unchanged'}) {
     const link = Object.assign(new URL('https://agregatka77.ru/dostavka.html'), {addEventListener})
     const fields = {deliveryPrice:{}, deliveryDays:{}, requestDelivery:{addEventListener}}
+    if (html === full) {
+      const back = {removeAttribute(name) { delete this[name] }}
+      fields.deliveryProduct = {querySelector:()=>back,back}
+      fields.requestOtherCity = {addEventListener}
+    }
     const controls = []
     function addEventListener(event, fn) { this[event] = fn }
     function option(attrs, textContent) {
@@ -41,6 +49,7 @@ module.exports = read => {
     }
     const links = html===section ? [link] : []
     const document = {getElementById:id=>fields[id],querySelectorAll:s=>({
+      'a[data-shipping-sku]':html === full ? offers : [],
       '.carrier-btn':controls, 'body[data-page="home"] a[href="dostavka.html"]':links
     }[s] || [])}
     const narrow = {matches:html===section, addEventListener}
@@ -95,6 +104,39 @@ module.exports = read => {
       assert.equal(page.amount(),Math.round(load.dataset.base * city.dataset.factor * button.dataset.factor / 100) * 100)
     }
     count++
+  }
+  // Exercise every generated deep link, including alternative equipment and multiple SKUs.
+  const unknown = mount(full,'#city=spb&sku=unknown').fields
+  assert(unknown.deliveryProduct.hidden)
+  unknown.requestDelivery.click()
+  assert(!unknown.request.sku && !unknown.request.selection)
+  for (const offer of offers) {
+    const product = read(offer.href), sku = offer.dataset.shippingSku
+    assert(product.includes('data-sku="'+sku+'"') && product.includes('Доставка по Р'),sku)
+    const configs = product.match(/<dt>Комплектация<\/dt><dd>([^<]+)<\/dd>/)[1]
+    const routes = [...product.matchAll(/href="\.\.\/dostavka\.html(#city=[^"]+)"/g)].map(m=>m[1].replaceAll('&amp;','&'))
+    assert(routes.length && new Set(routes).size===routes.length,sku)
+    const loads = new Set()
+    for (const hash of routes) {
+      const params = new URLSearchParams(hash.slice(1))
+      const fields = mount(full,hash).fields
+      const {deliveryProduct,calcCity,calcWeight} = fields
+      assert.equal(params.get('sku'),sku)
+      assert.equal(params.get('carrier'),'pek')
+      assert.equal(calcCity.value,params.get('city'))
+      assert.equal(calcWeight.value,params.get('cargo'))
+      loads.add(calcWeight.value)
+      assert(!deliveryProduct.hidden && deliveryProduct.back.href === offer.href)
+      fields.requestDelivery.click()
+      assert.equal(fields.request.sku, sku)
+      assert(fields.request.selection.includes(sku))
+      fields.requestOtherCity.click()
+      assert.equal(fields.request.sku, sku)
+      assert(!fields.request.delivery.includes('₽') && !fields.request.delivery.includes(calcCity.options[calcCity.selectedIndex].textContent))
+    }
+    assert.equal(loads.has('engine'),configs.includes('без навесного'))
+    assert.equal(loads.has('assembled'),configs.includes('с навесным'))
+    assert(!loads.has('kit'))
   }
   return count
 }

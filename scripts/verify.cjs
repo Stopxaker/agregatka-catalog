@@ -25,6 +25,7 @@ for(let i=0;i<50;i++)for(const q of ['n','ni','nis','niss','nissa','nissan'])loo
 console.log('300 lookups ms',Math.round(performance.now()-start),'index gzip bytes',z.gzipSync(read('assets/js/dvs-data.js')).length)
 const files=fs.readdirSync('.').filter(p=>p.endsWith('.html')).concat(...['dvigateli','kpp','spravochnik','baza-znaniy'].map(d=>fs.readdirSync(d).filter(f=>f.endsWith('.html')).map(f=>d+'/'+f)))
 const paths=new Set(),bad=new Set()
+const aliases=new Set(read('_redirects').trim().split(/\r?\n/).map(line=>line.split(' ')[0]).filter(p=>p.endsWith('.html')))
 const legacyPhotos=require('./legacy-photos.json')
 const searchAssets=['assets/js/dvs-data.js','assets/js/kpp-data.js','assets/js/dvs-search.js'].map(file=>
  file+'?v='+require('node:crypto').hash('sha256',read(file).replaceAll('\r\n','\n')).slice(0,10))
@@ -33,7 +34,10 @@ for(const file of files){
  if(s.includes('id="dvsGrid"'))for(const asset of searchAssets.slice(file.startsWith('kpp/')?1:0))assert(s.includes(asset),file+' '+asset)
  const ids=[...s.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1])
  assert.equal(new Set(ids).size,ids.length,'Duplicate HTML id in '+file)
- if(s.includes('<meta http-equiv="refresh"')){assert(read('_redirects').includes('/'+file+' '));continue}
+ const page='/'+file
+ const redirect=aliases.has(page)&&!page.endsWith('/index.html')
+ assert.equal(s.includes('<meta http-equiv="refresh"'),redirect,file)
+ if(redirect)continue
  if(/^google[a-f0-9]+[.]html$/i.test(file)){
   assert.equal(s.trim(),'google-site-verification: '+file,file)
   continue
@@ -73,9 +77,11 @@ for(const file of files){
  for(const target of targets){
  const value=target.split(/[?#]/)[0]
  if(!value)continue
- if(/^(?:https?:|tel:|mailto:|data:|\/\/)/.test(value))continue
- const p=value.startsWith('/') ? value.slice(1)||'index.html' : require('path').join(require('path').dirname(file),value)
- assert(!Object.hasOwn(legacyPhotos,p.replaceAll('\\','/')),file+' uses old image URL '+p)
+ const url=new URL(value,'https://agregatka77.ru/'+file)
+ if(url.hostname!=='agregatka77.ru'&&url.hostname!=='www.agregatka77.ru')continue
+ assert(!aliases.has(url.pathname),file+' links to redirected URL '+target)
+ const p=url.pathname.slice(1)+(url.pathname.endsWith('/')?'index.html':'')
+ assert(!Object.hasOwn(legacyPhotos,p),file+' uses old image URL '+p)
  if(paths.has(p))continue
  paths.add(p)
  if(!fs.existsSync(p))bad.add(file+' '+p)

@@ -108,8 +108,11 @@ for(const name of ['privacy-policy','personal-data-consent']){
 }
 const missing=read('404.html')
 assert(missing.includes('noindex,follow')&&!urls.some(u=>u.endsWith('/404.html')))
-for(const href of ['/','/dvigateli/index.html#catalog','/kpp/index.html#catalog','/spravochnik/index.html'])
- assert(missing.includes('href="'+href+'"')&&fs.existsSync(href==='/'?'index.html':href.slice(1).split('#')[0]),href)
+for(const href of ['/','/dvigateli/#catalog','/kpp/#catalog','/spravochnik/index.html']){
+ const path=new URL(href,site).pathname.slice(1)
+ const file=!path||path.endsWith('/')?path+'index.html':path
+ assert(missing.includes('href="'+href+'"')&&fs.existsSync(file),href)
+}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 {
  const {directory,articles,featured,questions}=require('./knowledge.cjs')

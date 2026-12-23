@@ -78,10 +78,10 @@
 @media(forced-colors:active) {
   .delivery-fields .carrier-btn.active {border:3px solid Highlight}
 }
-.delivery-page :is(.delivery-routes,.delivery-other,#deliveryProduct) {
+.delivery-full .delivery-other,.delivery-page :is(.delivery-routes,#deliveryProduct) {
   font-size:14px;line-height:1.55;color:var(--site-text);
 }
-.delivery-page :is(.delivery-routes,.delivery-other,#deliveryProduct) :is(a,button) {
+.delivery-full .delivery-other button,.delivery-page :is(.delivery-routes,#deliveryProduct) :is(a,button) {
   color:var(--site-blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;
 }
 #deliveryProduct {margin-top:14px}

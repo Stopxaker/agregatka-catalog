@@ -42,8 +42,13 @@ assert(!same('volume','1,6 л MPI (110 л. с.)','1,6 л MPI (90 л. с.)'))
 assert(!same('origin','Япония','Япония','Корея'))
 for(const key of ['price','photo','sku'])assert(!same(key,'x','x'))
 const bundledCss=read('assets/css/site.min.css')
-assert(read('dostavka.html').includes('id="callbackCity"'))
-for(const file of ['index.html','dvigateli/index.html','kpp/index.html','kontakty.html']){
+for(const file of ['index.html','dostavka.html']){
+ const html=read(file)
+ assert.equal(html.split('id="callbackCity"').length,2,file)
+ const form=html.match(/<form id="callbackRequestForm".*?<\/form>/s)?.[0] || ''
+ assert.match(form,/<input [^>]*id="callbackCity" name="Город доставки" [^>]*disabled/,file)
+}
+for(const file of ['dvigateli/index.html','kpp/index.html','kontakty.html']){
  assert(!read(file).includes('id="callbackCity"'),file)
 }
 assert(bundledCss.includes('#dvsGrid:empty{min-height:'),'Reserve space before loading the catalog')

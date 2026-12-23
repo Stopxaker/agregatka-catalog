@@ -10,9 +10,10 @@ module.exports = read => {
   for (const html of [section,full]) {
     assert.equal((html.match(/class="delivery-page-link"/g) || []).length,html===section?1:0)
     assert(!html.includes('id="calcCarrier"'))
-    for (const id of ['calcCity','calcWeight','deliveryPrice','deliveryDays','requestDelivery']) {
+    for (const id of ['calcCity','calcWeight','deliveryPrice','deliveryDays','requestDelivery','requestOtherCity']) {
       assert.equal(html.split('id="'+id+'"').length,2,id)
     }
+    assert.match(html,/<button [^>]*id="requestOtherCity"[^>]*aria-controls="callbackModal"[^>]*>Запросить расчёт для другого города<\/button>/)
   }
 
   const offers = [...full.matchAll(/<a href="(dvigateli\/[^"]+)" data-shipping-sku="([^"]+)">([^<]+)<\/a>/g)]
@@ -20,11 +21,10 @@ module.exports = read => {
   assert.equal(offers.length, new Set(offers.map(a => a.dataset.shippingSku)).size)
   function mount(html, hash = '', state = {other:'unchanged'}) {
     const link = Object.assign(new URL('https://agregatka77.ru/dostavka.html'), {addEventListener})
-    const fields = {deliveryPrice:{}, deliveryDays:{}, requestDelivery:{addEventListener}}
+    const fields = {deliveryPrice:{}, deliveryDays:{}, requestDelivery:{addEventListener}, requestOtherCity:{addEventListener}}
     if (html === full) {
       const back = {removeAttribute(name) { delete this[name] }}
       fields.deliveryProduct = {querySelector:()=>back,back}
-      fields.requestOtherCity = {addEventListener}
     }
     const controls = []
     function addEventListener(event, fn) { this[event] = fn }
@@ -97,6 +97,9 @@ module.exports = read => {
       fields.requestDelivery.click()
       assert.equal(fields.request.subject,'Доставка · '+city.textContent)
       assert.equal(fields.request.delivery,[city.textContent,load.textContent,company.textContent,home.fields.deliveryPrice.textContent,city.dataset.days].join(' · '))
+      fields.requestOtherCity.click()
+      assert.deepEqual(fields.request,{subject:'Расчёт доставки в другой город',source:'delivery'})
+      assert.equal(fields.calcCity.value,city.value)
     }
     for (const button of page.controls) {
       button.click()

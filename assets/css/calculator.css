@@ -81,12 +81,30 @@
 .delivery-full .delivery-other,.delivery-page :is(.delivery-routes,#deliveryProduct) {
   font-size:14px;line-height:1.55;color:var(--site-text);
 }
-.delivery-full .delivery-other button,.delivery-page :is(.delivery-routes,#deliveryProduct) :is(a,button) {
+.delivery-page :is(.delivery-routes,#deliveryProduct) :is(a,button) {
   color:var(--site-blue);font-weight:600;text-decoration:underline;text-underline-offset:3px;
 }
 #deliveryProduct {margin-top:14px}
 .delivery-other {padding-top:16px;border-top:1px solid var(--site-border)}
-.delivery-other button {min-height:44px;text-align:left}
+.delivery-other button {
+  display:block;
+  width:100%;
+  min-height:44px;
+  margin-top:12px;
+  padding:10px 12px;
+  border:1px solid var(--site-blue-bright);
+  border-radius:12px;
+  background:#fff;
+  color:var(--site-blue);
+  font-weight:700;
+  line-height:1.4;
+  text-align:center;
+  text-wrap:balance;
+}
+@media(hover:hover) {
+  .delivery-other button:hover {background:#eff6ff;border-color:var(--site-blue)}
+}
+.delivery-other button:active {background:#dbeafe}
 .delivery-routes {padding:clamp(16px,3vw,32px) 0}
 .delivery-routes h2 {font-size:20px;font-weight:700;color:var(--site-heading)}
 .delivery-routes p {margin-top:12px}

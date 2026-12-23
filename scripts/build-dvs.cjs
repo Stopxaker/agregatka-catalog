@@ -246,7 +246,9 @@ console.log(rows.length,groups.size)
 const retiredAudi=[
  'audi-cjek.html','audi-awx-176.html','audi-cdmd.html','audi-cmsa-449.html',
  'audi-ctga-w12.html','audi-cxza.html','audi-dctb.html','audi-dhra.html',
- 'audi-dkzf-150.html','audi-dnxb.html','audi-dtha-220.html'
+ 'audi-dkzf-150.html','audi-dnxb.html','audi-dtha-220.html',
+ 'audi-aga-120.html','audi-dcsa.html','audi-dhnf.html','audi-djtb.html',
+ 'audi-dkwb.html','audi-dkzf.html','audi-dtpa-257.html'
 ]
 for(const [retired,make] of [
  ...retiredAudi.map(file=>[file,'Audi']),

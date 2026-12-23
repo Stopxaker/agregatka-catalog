@@ -241,7 +241,17 @@ save('robots.txt','User-agent: *\nAllow: /\nSitemap: '+site+'sitemap.xml\n')
 console.log(rows.length,groups.size)
 
 // Keep old bookmarks useful when a retired listing has no direct replacement.
-for(const [retired,make] of [['audi-cjek.html','Audi'],['hyundai-hyundai-fcev.html','Hyundai'],['nissan-yd22ddt.html','Nissan']]){
+// These Audi listings described different engines. Never infer a replacement
+// from similar letters in an old filename or from a shared vehicle generation.
+const retiredAudi=[
+ 'audi-cjek.html','audi-awx-176.html','audi-cdmd.html','audi-cmsa-449.html',
+ 'audi-ctga-w12.html','audi-cxza.html','audi-dctb.html','audi-dhra.html',
+ 'audi-dkzf-150.html','audi-dnxb.html','audi-dtha-220.html'
+]
+for(const [retired,make] of [
+ ...retiredAudi.map(file=>[file,'Audi']),
+ ['hyundai-hyundai-fcev.html','Hyundai'],['nissan-yd22ddt.html','Nissan']
+]){
  if(!byUrl.has(retired)&&!redirects.has(retired))redirects.set(retired,brandFile(make))
 }
 const rules=['/','/dvigateli/','/kpp/','/'+knowledge.directory].map(path=>path+'index.html '+path+' 301')

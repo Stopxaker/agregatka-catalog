@@ -9547,9 +9547,6 @@
    "description": "Дизель Volkswagen CXXA объёмом 1598 см³ развивает 66 кВт (90 л.с.). Встречается на Golf VII, Golf Sportsvan, Škoda Octavia III и SEAT Leon III. Для подбора проверьте все четыре буквы маркировки, мощность и коробку передач.",
    "descriptionSource": "https://www.mann-filter.com/uk-en/catalogue/search-results/product.html/c30005_mann-filter.html",
    "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-cxza.html"
-   ],
    "offerMake": "VW"
   },
   {
@@ -13558,9 +13555,6 @@
    "description": "AWX — дизель 1,9 TDI с насос-форсунками и продольной установкой. Мощность составляет 96 кВт (130 л.с.). Применялся на Audi A4 B6, A6 C5, Volkswagen Passat B5+ и Škoda Superb I. Перед заказом сверим опоры и коробку передач.",
    "descriptionSource": "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/automotiveaftermarket/catalogs/download_5/schaeffler-aftermarket-catalog-luk-transmission-systems-2018-2019.pdf#page=115",
    "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-awx-176.html"
-   ],
    "offerMake": "Audi"
   },
   {
@@ -16415,7 +16409,6 @@
    "descriptionSource": "https://otoba.ru/dvigatel/vw/dkza.html",
    "descriptionCheckedOn": "2026-12-17",
    "legacyUrls": [
-    "audi-dkzf-150.html",
     "audi-dkzf.html"
    ],
    "offerMake": "Audi"
@@ -17888,10 +17881,7 @@
    "displayName": "Двигатель Audi CTGA",
    "description": "CTGA — бензиновый V8 объёмом 3993 см³ с двумя турбинами. На Audi A8 D4 мощность этой версии составляет 320 кВт (435 л.с.). Для подбора нужны VIN, дата выпуска и обозначение с заводской наклейки.",
    "descriptionSource": "https://otoba.ru/dvigatel/audi/ctga.html",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-ctga-w12.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-CTGB",
@@ -18235,10 +18225,7 @@
    "displayName": "Двигатель Audi DECC",
    "description": "DECC — бензиновый V6 объёмом 2894 см³ с двумя турбинами мощностью 346 кВт (470 л.с.). Применялся на специальных версиях Audi RS4 Avant edition 25 years и RS5 Sportback performance edition. Перед заказом сверьте маркировку и комплектацию по VIN.",
    "descriptionSource": "https://www.continental-engineparts.com/eu/getmedia/447be267-fef9-44df-959a-5b33f90ecab9/TN25-2_Buyers_Guide.pdf#page=55",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-dctb.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-DEMA",
@@ -18710,10 +18697,7 @@
    "displayName": "Двигатель Audi DTHA",
    "description": "DTHA — бензиновый двигатель 2,0 TFSI мощностью 137 кВт (186 л.с.) для китайских FAW Audi Q3 и Q3 Sportback. Для проверки нужны VIN, маркировка кузова и заводская наклейка с обозначением двигателя.",
    "descriptionSource": "https://www.mann-filter.com/cn-zh/catalog/search-results/product.html/hu6013z_mann-filter.html",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-dtha-220.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-DTNA",
@@ -19533,10 +19517,7 @@
    "displayName": "Двигатель Audi DHVA",
    "description": "DHVA — восьмицилиндровый дизель объёмом 3956 см³ для Audi SQ8 4M TDI. Мощность составляет 320 кВт (435 л.с.). При заказе сверьте маркировку, топливную аппаратуру и комплектацию 48-вольтовой системы.",
    "descriptionSource": "https://www.mann-filter.com/en/catalog/search-results/product.html/hu9011z_mann-filter.html",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-dhra.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-AUDI-EM-230",
@@ -21137,9 +21118,6 @@
    "description": "CVMD — дизельный V6 объёмом 2967 см³ и мощностью 183 кВт (249 л.с.). Применялся на Audi A6, A7, A8, кроссоверах Q5, Q7, Q8 и Volkswagen Touareg III. Совместимость выпускной системы, электроники и креплений проверяется по VIN.",
    "descriptionSource": "https://otoba.ru/dvigatel/audi/cvmd.html",
    "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-cdmd.html"
-   ],
    "offerMake": "Audi"
   },
   {
@@ -21540,10 +21518,7 @@
    "displayName": "Двигатель Audi CMSA",
    "description": "CMSA — четырёхцилиндровый бензиновый турбомотор объёмом 1,4 л и мощностью 92 кВт (125 л.с.) для Audi A3 8P и A3 Sportback 8PA. На этих же автомобилях встречается маркировка CAXC. Сверьте надпись на блоке и данные автомобиля.",
    "descriptionSource": "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/automotiveaftermarket/catalogs/download_5/schaeffler-aftermarket-catalog-luk-transmission-systems-2018-2019.pdf#page=75",
-   "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-cmsa-449.html"
-   ]
+   "descriptionCheckedOn": "2026-12-17"
   },
   {
    "id": "DVS-AUDI-CSPB",
@@ -117892,9 +117867,6 @@
    "description": "Дизель DXNB объёмом 1968 см³ развивает 142 кВт (193 л.с.). У Audi Q3 и Q3 Sportback встречается в полноприводных версиях. У Volkswagen и Škoda применялся на нескольких моделях с поперечной установкой. Для подбора проверьте дату выпуска и маркировку на блоке.",
    "descriptionSource": "https://otoba.ru/dvigatel/audi/dxnb.html",
    "descriptionCheckedOn": "2026-12-17",
-   "legacyUrls": [
-    "audi-dnxb.html"
-   ],
    "offerMake": "Audi"
   },
   {

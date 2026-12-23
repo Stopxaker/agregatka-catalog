@@ -464,10 +464,19 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
  assert(inModel('VW','Golf VIII','Golf R','Golf R 20 Years 4Motion'))
  assert(!inModel('VW','Golf VIII','Golf R','GTD'))
  assert(inModel('Seat','Leon 1M','Leon Cupra R','Cupra R'))
+ // Retired applications have no verified successor. Keep the actual product
+ // pages and the unrelated, reviewed aliases independent of these old URLs.
+ const rules=new Map(read('_redirects').trim().split('\n').map(line=>line.split(' ')))
+ for(const name of ['awx-176','cdmd','cmsa-449','ctga-w12','cxza','dctb',
+  'dhra','dkzf-150','dnxb','dtha-220']){
+  const old='audi-'+name+'.html'
+  assert(!base.redirects.has(old),old)
+  assert.equal(rules.get('/dvigateli/'+old),'/dvigateli/marka-audi.html',old)
+  assert(read('dvigateli/'+old).includes('href="marka-audi.html"'),old)
+ }
  for(const [old,page] of [
-  ['audi-dkzf-150.html','audi-dkza.html'],['audi-awx-176.html','audi-awx.html'],
-  ['audi-dnxb.html','audi-dxnb.html'],['audi-cxza.html','vw-cxxa.html'],
-  ['audi-dhnf.html','vw-dnnf.html'],['audi-ctga-w12.html','audi-ctga.html']
+  ['audi-dhnf.html','vw-dnnf.html'],['audi-cduc-184.html','audi-cdud.html'],
+  ['audi-btr-235.html','audi-bvn.html'],['audi-crte-190.html','audi-ctba.html']
  ])assert.equal(base.redirects.get(old),page,old)
  for(const [q,code,brand] of [
   ['A3 8P 1.4 CMSA','CMSA'],['A6 C5 1.9 AWX','AWX'],['Q3 F3 DXNB','DXNB'],

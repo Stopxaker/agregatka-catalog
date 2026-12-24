@@ -1,3 +1,22 @@
+const identities = require('./product-identities.json')
+
+// Seller-sourced fields take priority. A model reference must match both
+// the public article and its code. Never infer identity from vehicle fitments.
+function productIdentity(item) {
+  const sku = item.sku || item.id
+  const ref = Object.hasOwn(identities, sku) ? identities[sku] : undefined
+  if (ref && ref.code !== item.code) throw Error('Review product identity for ' + sku)
+  const brand = item.brandSource && item.productBrand || ref?.brand
+  const manufacturer = item.manufacturerSource && item.manufacturer || ref?.manufacturer
+  return { brand, manufacturer }
+}
+
+const shippingId = site => site + 'dostavka.html#shipping'
+
+function shippingDetails(site) {
+  return { '@type': 'OfferShippingDetails', hasShippingService: { '@id': shippingId(site) } }
+}
+
 // Keep the seller distinct from the manufacturer and the product brand.
 function seller(site) {
   return { '@type': 'Organization', '@id': site + '#organization', name: 'Agregatka', url: site }
@@ -15,14 +34,14 @@ function organization(site) {
     // The calculator shows estimates. It does not publish a fixed rate or delivery deadline.
     hasShippingService: {
       '@type': 'ShippingService',
-      '@id': site + 'dostavka.html#shipping',
+      '@id': shippingId(site),
       url: site + 'dostavka.html',
-      name: 'Доставка по России и СНГ',
+      name: 'Доставка по России',
       description: 'Груз упаковывают в жёсткую обрешётку и страхуют на полную стоимость. Стоимость и сроки доставки уточняют у менеджера.',
-      shippingConditions: ['RU', 'BY', 'KZ'].map(addressCountry => ({
+      shippingConditions: [{
         '@type': 'ShippingConditions',
-        shippingDestination: { '@type': 'DefinedRegion', addressCountry }
-      }))
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'RU' }
+      }]
     }
   }
 }
@@ -47,4 +66,4 @@ function warranty(item) {
   }
 }
 
-module.exports = { seller, organization, warrantyText, warranty }
+module.exports = { seller, organization, productIdentity, shippingDetails, warrantyText, warranty }

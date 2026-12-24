@@ -6,6 +6,21 @@ global.window={}
 require('../assets/js/dvs-data.js')
 require('../assets/js/kpp-data.js')
 const create=require('../assets/js/dvs-search.js')
+// Vehicle fitments, counts and group labels are not evidence of a product brand.
+{
+ const {productIdentity}=require('./merchant.cjs')
+ const unknown={sku:'MISSING-IDENTITY',code:'G4KD',brand:'Hyundai / Kia',makes:['Kia','Hyundai'],
+  fitments:[{brand:'Kia',model:'A'},{brand:'Kia',model:'B'},{brand:'Hyundai',model:'C'}]}
+ assert.equal(productIdentity(unknown).brand,undefined)
+ assert.equal(productIdentity({...unknown,brand:'VAG (VW / Audi / Skoda)'}).brand,undefined)
+ assert.equal(productIdentity({...unknown,makes:['Kia'],productBrand:'Kia'}).brand,undefined)
+ assert.equal(productIdentity({...unknown,manufacturer:'Test'}).manufacturer,undefined)
+ const known={sku:'DVS-NISSAN-MR20DE',code:'MR20DE'}
+ assert.equal(productIdentity(known).brand,'Nissan')
+ assert.equal(productIdentity({...known,sku:known.sku+'-V2'}).brand,undefined)
+ assert.throws(()=>productIdentity({...known,code:'MR20DD'}),/Review product identity/)
+ assert.equal(productIdentity({...known,productBrand:'Test',brandSource:'https://example.org/'}).brand,'Test')
+}
 // Rebuild the same page both ways. Pictures and stock must never stand in for a price.
 for(const gear of [false,true]){
  const site='https://agregatka77.ru/',dir=gear?'kpp/':'dvigateli/',path=dir+'test.html'
@@ -33,11 +48,14 @@ for(const gear of [false,true]){
   assert.deepEqual(entity.image,gear?undefined:[site+'assets/test.webp'])
   if(price===65000){
    assert.equal(entity['@type'],'Product')
+   assert(!('brand' in entity||'manufacturer' in entity||'mpn' in entity))
+   assert.equal(entity.offers.shippingDetails.hasShippingService['@id'],site+'dostavka.html#shipping')
    assert.equal(entity.offers['@type'],'Offer')
    assert.equal(entity.offers.price,price)
    assert.equal(entity.offers.availability,gear?undefined:'https://schema.org/InStock')
   }else{
    assert.equal(entity['@type'],'WebPage')
+   assert(!('brand' in entity))
    assert.equal(trail['@id'],site+path+'#breadcrumb')
    assert.deepEqual(entity.breadcrumb,{'@id':trail['@id']})
    assert(!('offers' in entity))

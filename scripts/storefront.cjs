@@ -1,5 +1,5 @@
 const { imageUrls } = require('./photos.cjs')
-const { seller, organization, warranty } = require('./merchant.cjs')
+const { seller, organization, productIdentity, shippingDetails, warranty } = require('./merchant.cjs')
 const knowledge = require('./knowledge.cjs')
 const brandFile=b=>'marka-'+b.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
 module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false})=>{
@@ -23,10 +23,9 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
    if(gear){
      product.additionalProperty=[['Тип КПП',item.summarySpec],['Привод',item.offerDrive||item.drives],['Двигатель',item.offerEngine||item.enginesLabel]].map(([name,value])=>({'@type':'PropertyValue',name,value}))
    }
-   if(item.manufacturerSource&&item.manufacturer){
-    product.manufacturer={'@type':'Organization',name:item.manufacturer}
-    if(item.brandSource&&item.productBrand)product.brand={'@type':'Brand',name:item.productBrand}
-   }
+   const {brand,manufacturer}=productIdentity(item)
+   if(manufacturer)product.manufacturer={'@type':'Organization',name:manufacturer}
+   if(brand)product.brand={'@type':'Brand',name:brand}
    if(!gear){
     product.additionalProperty=[['Маркировка',item.code],['Тип питания',item.fuel],['Исполнение',item.volume]].filter(([,v])=>v).map(([name,value])=>({'@type':'PropertyValue',name,value}))
    }
@@ -34,7 +33,7 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
    if(images.length)product.image=images
    product.offers={
      '@type':'Offer',price:item.price,priceCurrency:'RUB',url,itemCondition:'https://schema.org/UsedCondition',
-     seller:seller(site),warranty:warranty(item)
+     seller:seller(site),warranty:warranty(item),shippingDetails:shippingDetails(site)
    }
    if(item.status==='В наличии')product.offers.availability='https://schema.org/InStock'
    if(item.status==='Под заказ'&&item.preorderConfirmed===true)product.offers.availability='https://schema.org/PreOrder'

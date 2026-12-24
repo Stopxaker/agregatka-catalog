@@ -22,6 +22,21 @@ const source=require('./catalog.json').products.filter(p=>p.type==='engine')
 const catalog=new Map(require('./consolidate.cjs')(source).products.map(p=>['dvigateli/'+p.url,p]))
 require('../assets/js/kpp-data.js')
 for(const p of require('./catalog.json').products.filter(p=>p.type==='transmission'))catalog.set('kpp/'+p.url,p)
+// Check the evidence register against the same consolidated articles as the site.
+const identities=require('./product-identities.json')
+const bySku=new Map([...catalog.values()].map(item=>[item.sku||(item.type==='transmission'?item.code:item.id),item]))
+for(const [sku,entry] of Object.entries(identities)){
+ const item=bySku.get(sku)
+ assert(item&&entry.code===item.code,sku)
+ assert(entry.note?.trim()&&entry.sources?.length,sku)
+ for(const url of entry.sources)assert.equal(new URL(url).protocol,'https:',sku)
+ for(const value of [entry.brand,entry.manufacturer].filter(v=>v!==undefined)){
+  assert(typeof value==='string'&&value.trim()===value&&value.length>0,sku)
+  assert(!value.includes('/')&&!value.startsWith('VAG ('),sku)
+ }
+ if(item.brandSource&&entry.brand)assert.equal(entry.brand,item.productBrand,sku)
+ if(item.manufacturerSource&&entry.manufacturer)assert.equal(entry.manufacturer,item.manufacturer,sku)
+}
 const indexed=new Map([...window.dvsProducts.map(p=>['dvigateli/'+p.url,p]),...window.kppProducts.map(p=>['kpp/'+p.url,p])])
 const titles=new Set(),descriptions=new Set(),productTexts=new Set()
 const site='https://agregatka77.ru/'
@@ -42,9 +57,12 @@ function checkMerchant(path,html){
  if(path==='index.html')assert.equal(graph.find(e=>e['@type']==='WebSite').publisher['@id'],merchantId)
  const service=merchant.hasShippingService
  assert.equal(service['@type'],'ShippingService')
+ assert.equal(service['@id'],site+'dostavka.html#shipping',path)
+ if(path==='dostavka.html')assert(html.includes('id="shipping"'),path)
  assert.equal(service.url,site+'dostavka.html')
- assert.deepEqual(service.shippingConditions.map(c=>c.shippingDestination.addressCountry),['RU','BY','KZ'])
- assert(html.includes('Минск')&&html.includes('Астана')&&html.includes('СНГ'),path)
+ assert.equal(service.name,'Доставка по России',path)
+ assert.deepEqual(service.shippingConditions.map(c=>c.shippingDestination.addressCountry),['RU'],path)
+ assert(html.includes('Санкт-Петербург')&&html.includes('Екатеринбург'),path)
  for(const c of service.shippingConditions){
   assert.equal(c['@type'],'ShippingConditions')
   assert.equal(c.shippingDestination['@type'],'DefinedRegion')
@@ -236,7 +254,7 @@ function checkCard(path,url,html,entity,trail){
   assert.equal(trail['@id'],url+'#breadcrumb',path)
   assert.deepEqual(entity.breadcrumb,{'@id':trail['@id']},path)
   assert.doesNotMatch(JSON.stringify(entity),/"@type":"(?:Product|Offer|AggregateOffer)"/,path)
-  for(const field of ['offers','price','sku','model','aggregateRating','review'])assert(!Object.hasOwn(entity,field),path)
+  for(const field of ['offers','price','sku','model','brand','manufacturer','shippingDetails','aggregateRating','review'])assert(!Object.hasOwn(entity,field),path)
  }
  const hint=html.match(/<div class="fit-foot"><p>([^<]+)<\/p>/)?.[1]
  const quote=html.match(/<section class="vin-box">.*?<p>([^<]+)<\/p>/)?.[1]
@@ -350,10 +368,18 @@ function checkCard(path,url,html,entity,trail){
    name:item.type==='transmission'?'Коробки передач':item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели',
    codeValue:item.type==='transmission'?'2641':item.fuelCell?'8231':'8137'},path)
   assert.equal(entity.mpn,item.mpnSource?item.mpn:undefined,path)
+  const evidence=identities[sku]
+  const brand=item.brandSource&&item.productBrand||evidence?.brand
+  const maker=item.manufacturerSource&&item.manufacturer||evidence?.manufacturer
+  assert.deepEqual(entity.brand,brand?{'@type':'Brand',name:brand}:undefined,path)
+  assert.deepEqual(entity.manufacturer,maker?{'@type':'Organization',name:maker}:undefined,path)
   assert.equal(entity.offers['@type'],'Offer',path)
   assert.equal(entity.offers.priceCurrency,'RUB',path)
   assert.equal(entity.offers.itemCondition,'https://schema.org/UsedCondition',path)
   assert.deepEqual(entity.offers.seller,{'@type':'Organization','@id':merchantId,name:'Agregatka',url:site},path)
+  assert.deepEqual(entity.offers.shippingDetails,{
+   '@type':'OfferShippingDetails',hasShippingService:{'@id':site+'dostavka.html#shipping'}
+  },path)
   assert(!entity.offers.hasMerchantReturnPolicy,path)
   const term=html.match(/<dt>(?:Документы и гарантия|Гарантия)<\/dt><dd>(?:ГТД, гарантия )?(\d+) (?:день|дня|дней)<\/dd>/i)
   if(term)assert.deepEqual(entity.offers.warranty,{

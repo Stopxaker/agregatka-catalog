@@ -6,6 +6,40 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  const noun=gear?'КПП':'двигателя'
 
  const cta=`<section class="vin-box"><div><h2>Не знаете маркировку ${noun}?</h2><p>Укажите VIN или номер кузова. Сверим модификацию, комплектацию и наличие, уточним цену и доставку.</p></div><button onclick="openCallbackModal('Подбор ${noun} по VIN')">Подобрать по VIN</button></section>`
+ function cardSchema({item,name,crumbs,description},url,images){
+   const trail={'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:site+path}))}
+   // Stock status and pictures are independent of a published numeric price.
+   if(!Number.isFinite(item.price)||item.price<=0){
+     trail['@id']=url+'#breadcrumb'
+     const page={'@type':'WebPage','@id':url+'#webpage',url,name,
+       description:item.description||description,inLanguage:'ru-RU',breadcrumb:{'@id':trail['@id']}}
+     if(images.length)page.image=images
+     return [trail,page]
+   }
+   const product={'@type':'Product',name,sku:item.sku||item.id,model:item.code,description:item.description||description,url}
+   product.category={'@type':'CategoryCode',inCodeSet:'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
+     name:gear?'Коробки передач':item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели',
+     codeValue:gear?'2641':item.fuelCell?'8231':'8137'}
+   if(gear){
+     product.additionalProperty=[['Тип КПП',item.summarySpec],['Привод',item.offerDrive||item.drives],['Двигатель',item.offerEngine||item.enginesLabel]].map(([name,value])=>({'@type':'PropertyValue',name,value}))
+   }
+   if(item.manufacturerSource&&item.manufacturer){
+    product.manufacturer={'@type':'Organization',name:item.manufacturer}
+    if(item.brandSource&&item.productBrand)product.brand={'@type':'Brand',name:item.productBrand}
+   }
+   if(!gear){
+    product.additionalProperty=[['Маркировка',item.code],['Тип питания',item.fuel],['Исполнение',item.volume]].filter(([,v])=>v).map(([name,value])=>({'@type':'PropertyValue',name,value}))
+   }
+   if(item.mpnSource&&item.mpn)product.mpn=item.mpn
+   if(images.length)product.image=images
+   product.offers={
+     '@type':'Offer',price:item.price,priceCurrency:'RUB',url,itemCondition:'https://schema.org/UsedCondition',
+     seller:seller(site),warranty:warranty(item)
+   }
+   if(item.status==='В наличии')product.offers.availability='https://schema.org/InStock'
+   if(item.status==='Под заказ'&&item.preorderConfirmed===true)product.offers.availability='https://schema.org/PreOrder'
+   return [trail,product]
+ }
  function decorate(html,path,title,productPage,article,generation){
  const home=!path
  const item=productPage?.item
@@ -48,10 +82,12 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  }
  if(generation){
   const {name,trail,links,cover}=generation
-  schema.push({'@type':'BreadcrumbList',itemListElement:trail.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
-  schema.push({'@type':'CollectionPage',name,url:site+path,inLanguage:'ru-RU',publisher:seller(site),
+  const breadcrumb=site+path+'#breadcrumb'
+  schema.push({'@type':'BreadcrumbList','@id':breadcrumb,itemListElement:trail.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
+  schema.push({'@type':'CollectionPage','@id':site+path+'#webpage',name,url:site+path,inLanguage:'ru-RU',publisher:seller(site),
+   breadcrumb:{'@id':breadcrumb},
    mainEntity:{'@type':'ItemList',numberOfItems:links.length,itemListElement:links.map(([name,url],i)=>({
-    '@type':'ListItem',position:i+1,name,url:site+url
+    '@type':'ListItem',position:i+1,name,url:url?site+url:undefined
    }))}})
   if(cover){
    const {webp,width,height}=cover.original
@@ -65,33 +101,7 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  }
  if(path===dir)html=html.replace('{{catalogCTA}}',()=>cta)
 
- if(item){
-   const {name, crumbs, description} = productPage
-   schema.push({'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:site+url}))})
-   const product={'@type':'Product',name,sku:item.sku||item.id,model:item.code,description:item.description||description,url:site+path}
-   product.category={'@type':'CategoryCode',inCodeSet:'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
-     name:gear?'Коробки передач':item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели',
-     codeValue:gear?'2641':item.fuelCell?'8231':'8137'}
-   if(gear){
-     product.additionalProperty=[['Тип КПП',item.summarySpec],['Привод',item.offerDrive||item.drives],['Двигатель',item.offerEngine||item.enginesLabel]].map(([name,value])=>({'@type':'PropertyValue',name,value}))
-   }
-   if(item.manufacturerSource&&item.manufacturer){
-    product.manufacturer={'@type':'Organization',name:item.manufacturer}
-    if(item.brandSource&&item.productBrand)product.brand={'@type':'Brand',name:item.productBrand}
-   }
-   if(!gear){
-    product.additionalProperty=[['Маркировка',item.code],['Тип питания',item.fuel],['Исполнение',item.volume]].filter(([,v])=>v).map(([name,value])=>({'@type':'PropertyValue',name,value}))
-   }
-   if(item.mpnSource&&item.mpn)product.mpn=item.mpn
-   if(images.length)product.image=images
-   if(item.price>0)product.offers={
-     '@type':'Offer',price:item.price,priceCurrency:'RUB',url:site+path,itemCondition:'https://schema.org/UsedCondition',
-     seller:seller(site),warranty:warranty(item)
-   }
-   if(product.offers&&item.status==='В наличии')product.offers.availability='https://schema.org/InStock'
-   if(product.offers&&item.status==='Под заказ'&&item.preorderConfirmed===true)product.offers.availability='https://schema.org/PreOrder'
-   schema.push(product)
- }
+ if(item)schema.push(...cardSchema(productPage,site+path,images))
  if(path===knowledge.directory){
   schema.push({'@type':'CollectionPage',name:title,url:site+path,inLanguage:'ru-RU',publisher:seller(site),
    mainEntity:{'@type':'ItemList',itemListElement:knowledge.articles.map((a,i)=>({

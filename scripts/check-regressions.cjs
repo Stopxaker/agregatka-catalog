@@ -6,6 +6,44 @@ global.window={}
 require('../assets/js/dvs-data.js')
 require('../assets/js/kpp-data.js')
 const create=require('../assets/js/dvs-search.js')
+// Rebuild the same page both ways. Pictures and stock must never stand in for a price.
+for(const gear of [false,true]){
+ const site='https://agregatka77.ru/',dir=gear?'kpp/':'dvigateli/',path=dir+'test.html'
+ const {decorate}=require('./storefront.cjs')({site,gear,dir,brands:new Map(),searchRows:[],fitments:[],esc:String})
+ const name='Test A1',crumbs=[['Главная',''],[name,path]]
+ const item={sku:'TEST',code:'A1',status:gear?'Уточнить наличие':'В наличии',
+  gallery:gear?[]:[{webp:'assets/test.webp',alt:name,width:640,height:480}]}
+ if(gear){
+  const box={...item,id:'TEST',brand:'Test',type:'transmission',kind:'АКПП',aliases:[],url:'test.html',photos:[],
+   description:name,price:65000,fitments:[{brand:'Test',model:'Example',engine:'A1',drive:'2WD',source:'https://example.org/'}]}
+  const build=p=>require('./transmissions.cjs')([p],[['Test','Example','A1','','a1.html']],String,new Map([['a1.html',{}]]))
+  const family=build(box)
+  assert(!family.products[0].hasOffer&&!family.rows.some(r=>r[8]))
+  assert.throws(()=>build({...box,status:'В наличии'}),/Incomplete transmission/)
+  assert.throws(()=>build({...box,offerDrive:'4WD',offerEngine:'A1'}),/Incomplete transmission/)
+  Object.assign(item,family.products[0])
+ }
+ for(const price of [null,65000,null,0,undefined,-1]){
+  item.price=price
+  const page=decorate('<html><head></head></html>',path,name,{item,name,description:name,crumbs})
+  const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
+  const trail=graph.find(n=>n['@type']==='BreadcrumbList'),entity=graph.find(n=>n!==trail)
+  assert.equal(graph.length,2)
+  assert.equal(trail.itemListElement.at(-1).item,site+path)
+  assert.deepEqual(entity.image,gear?undefined:[site+'assets/test.webp'])
+  if(price===65000){
+   assert.equal(entity['@type'],'Product')
+   assert.equal(entity.offers['@type'],'Offer')
+   assert.equal(entity.offers.price,price)
+   assert.equal(entity.offers.availability,gear?undefined:'https://schema.org/InStock')
+  }else{
+   assert.equal(entity['@type'],'WebPage')
+   assert.equal(trail['@id'],site+path+'#breadcrumb')
+   assert.deepEqual(entity.breadcrumb,{'@id':trail['@id']})
+   assert(!('offers' in entity))
+  }
+ }
+}
 // A later offer with a cover must outrank partial offers, without losing ties.
 {
  const ready={status:'В наличии',price:100,photo:true}
@@ -356,7 +394,8 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
  for(const p of base.products.filter(p=>p.fuel==='Электричество'||p.fuelCell)){
   const html=read('dvigateli/'+p.url)
   assert(!/компресси|ДВС/i.test(html),p.code)
-  assert(html.includes(p.fuelCell?'Блоки топливных элементов':'Электродвигатели'),p.code)
+  // The Product taxonomy is only present with a price. Check the visible heading on every page.
+  assert.match(html,p.fuelCell?/<h1>Блок топливных элементов\s/:/<h1>Электро(?:двигатель|привод|мотор)\s/,p.code)
  }
  for(const sku of ['DVS-ALFA-ROMEO-939A-000','DVS-ALFA-ROMEO-939A000']){
   const page=window.dvsProducts.find(p=>p.id===sku).url
@@ -504,6 +543,11 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
   assert.deepEqual(unique(q),[],q)
 }
 const publishedPath=(result,file)=>result.redirects.get(file)||file
+const inactive=join(engines.map(p=>({...p,price:null,status:'Нет в наличии',photos:[],thumbnail:''})))
+for(const family of require('./engine-families.json'))for(const id of family.separate||[]){
+ const published=base.products.find(p=>p.id===id)
+ assert(published&&inactive.products.some(p=>p.id===id&&p.url===published.url&&p.sku===published.sku),id)
+}
 const offers=new Map(base.products.filter(join.hasOffer).map(p=>[p.url,p.id]))
 const pool=engines.filter(x=>!join.hasOffer(x)&&offers.has(publishedPath(base,x.url)))
 const identity=result=>result.products.map(p=>[p.url,p.id,p.sku,p.status])

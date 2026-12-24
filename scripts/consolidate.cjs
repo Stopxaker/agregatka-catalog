@@ -5,13 +5,18 @@ const byMember = new Map()
 const valid = name => /^[a-z0-9-]+\.html$/.test(name)
 for (const family of families) {
   if (!family.basis || !valid(family.url) || !family.members.includes(family.primary)) throw Error('Invalid family '+family.url)
+  for (const id of family.separate || []) {
+    if (id===family.primary || !family.members.includes(id)) throw Error('Invalid standalone SKU '+id)
+  }
   for (const id of family.members) {
     if (byMember.has(id)) throw Error('Duplicate membership '+id)
     byMember.set(id,family)
   }
 }
 function hasOffer(p) {
-  return !!p.stockItem || p.price > 0 || ['В наличии','В пути'].includes(p.status)
+  // A gearbox price alone does not confirm a particular engine and drive.
+  const priced = p.price > 0 && (p.type !== 'transmission' || !!p.offerEngine || !!p.offerDrive)
+  return !!p.stockItem || priced || ['В наличии','В пути'].includes(p.status)
 }
 // Keep the internal id for photos, family membership and old links.
 // One public article belongs to the whole listing, regardless of the active filter.
@@ -61,7 +66,8 @@ function consolidate(items) {
       throw Error('Review changed family '+family.url)
     // Keep the published SKU on the primary record. A new offer gets its
     // own article address instead of replacing that SKU or inheriting its price.
-    const extra=rows.filter(p=>p!==primary&&hasOffer(p))
+    // Published units must not merge into another SKU when both price and status change.
+    const extra=rows.filter(p=>p!==primary&&(family.separate?.includes(p.id)||hasOffer(p)))
     const main=register(primary,rows.filter(p=>!extra.includes(p)),family,rows)
     if (extra.length) {
       const entries=[main,...extra.map(p=>register(p,[p],p,[p],main))]

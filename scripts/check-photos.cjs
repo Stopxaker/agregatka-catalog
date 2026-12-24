@@ -117,7 +117,8 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   }
   assert(html.includes('property="og:image" content="'+images[0]+'"'),page)
   const graph = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1])['@graph']
-  const schema = graph.find(e => e['@type'] === 'Product')
+  const schema = graph.find(e => e['@type'] === (p.price > 0 ? 'Product' : 'WebPage'))
+  assert(schema, page)
   assert.deepEqual(schema.image, images, page)
   assert.equal(schema.description, p.description, page)
   total += images.length

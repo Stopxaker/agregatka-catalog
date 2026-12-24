@@ -43,7 +43,9 @@
 .gen-ready:before,.gen-check:before{content:'';height:6px;width:6px;background:currentColor;border-radius:50%}
 .gen-price{color:var(--site-heading);font-size:1.07rem;font-weight:800;letter-spacing:-.025em}
 .gen-table tbody .gen-open{text-align:right;padding-right:2px}
-.gen-open a{min-height:44px}
+.gen-photo small{padding:6px;white-space:normal;text-align:center;line-height:1.35;color:#52637b;font-size:.81rem;font-weight:600;letter-spacing:normal}
+.gen-open :is(a,button){min-height:44px}
+.gen-open button{color:var(--site-blue);font-weight:700;cursor:pointer}
 .gen-request{margin-top:7px;gap:18px;padding:22px 24px;border-radius:16px;background:#eff6ff;border:1px solid #dbeafe}
 .gen-request div{flex:1 1 350px}
 .gen-request h2{font-size:1.1875rem;margin-bottom:4px}

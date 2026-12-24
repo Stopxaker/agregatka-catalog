@@ -135,7 +135,9 @@ function productSwitch(gear){
 }
 const {decorate,renderBrands,brandFile,brandHref}=require('./storefront.cjs')({brands:directory,groups,searchRows,fitments,byUrl,site,esc,dir})
 const gearStore=require('./storefront.cjs')({brands:gears.brands,groups:gears.groups,fitments:[],byUrl:gears.byUrl,site,esc,dir:kppDir,gear:true})
-const generations=require('./generations.cjs')({esc,byUrl,engineRows:engineRows.filter((_,i)=>applications[i]?.sourceScope!=='review'),brandFile,redirects})
+const generations=require('./generations.cjs')({esc,byUrl,engineRows:engineRows.filter((_,i)=>applications[i]?.sourceScope!=='review'&&!applications[i]?.referenceOnly),
+ brandFile:brand=>directory.has(brand)?brandFile(brand):null,redirects})
+const renderedGenerations=[]
 function page(path,title,desc,body,{search=false,product,article,generation}={}){
  const gear=path.startsWith(kppDir)
  const home=!path,delivery=path==="dostavka.html"
@@ -163,6 +165,7 @@ function page(path,title,desc,body,{search=false,product,article,generation}={})
  const result=(gear?gearStore.decorate:decorate)(adjust(header)+body+adjust(tail),path,title,product,article,generation)
  if(/{{\w+}}/.test(result))throw Error('Incomplete template '+path)
  save(home||path.endsWith('/')?path+'index.html':path,require('./presentation.cjs')(result,path,product?.item?.sku||product?.item?.id))
+ if(generation)renderedGenerations.push(path)
 }
 fs.mkdirSync(knowledge.directory,{recursive:true})
 page(knowledge.directory,'База знаний','Статьи о выборе и проверке контрактных двигателей и коробок передач. Ответы на вопросы о комплектации, гарантии и доставке.',knowledge.indexPage(esc))
@@ -235,7 +238,7 @@ urls.push(...generations.paths)
 urls.push(knowledge.directory,...knowledge.articles.map(a=>a.path))
 urls.push(kppDir,...[...gears.brands.keys()].map(b=>kppDir+brandFile(b)),...gears.products.map(p=>kppDir+p.url))
 const pagesByPath=new Map([...products.map(p=>[dir+p.url,p]),...gears.products.map(p=>[kppDir+p.url,p])])
-save('sitemap.xml', require('./sitemap.cjs')({site,urls,pagesByPath,esc}))
+const sitemap=require('./sitemap.cjs')({site,urls,pagesByPath,esc})
 save('llms.txt', require('./llms.cjs')({site,brandFile,pagesByPath,articles:knowledge.articles,sections:[
  {title:'Двигатели',dir,brands:directory},
  {title:'Коробки передач',dir:kppDir,brands:gears.brands}
@@ -275,3 +278,5 @@ for(const [old,to] of Object.entries(require('./legacy-photos.json'))){
  rules.push('/'+old+' /'+to+' 301')
 }
 save('_redirects',rules.join('\n')+'\n')
+require('./generation-guard.cjs')({site,rendered:renderedGenerations,sitemap,read})
+save('sitemap.xml',sitemap)

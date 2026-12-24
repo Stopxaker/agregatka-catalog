@@ -772,6 +772,7 @@ function renderCards(grid,index,cards=list.slice(index*pageSize,(index+1)*pageSi
    find('.gear-type').textContent=r.summarySpec
    find('.gear-drive').textContent=[...r.drives].join(', ')
    find('.gear-origin').textContent=r.origin||'По запросу'
+   find('strong').textContent=r.price>0?r.price.toLocaleString('ru')+' ₽':'Цена по запросу'
    find('button').dataset.item=[r.code,[...r.makes].join(', '),[...r.models].join(', '),[...r.engines].join(', '),[...r.drives].join(', ')].join(' · ')
   }
   bindRequest(card,r,'Запрос КПП '+r.code+(r.sku!==r.code?' ('+r.sku+')':''))

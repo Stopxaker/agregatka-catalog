@@ -45,7 +45,8 @@
 .home-models-grid a:hover{border-color:var(--site-blue-bright)}
 .home-models-grid a:hover h3{color:var(--site-blue)}
 .home-models-grid h3{font-size:1.125rem;margin:4px 0 0}
-.home-models-grid img{width:100%;height:150px;object-fit:contain;background:#f8fafc;border-radius:12px}
+.home-models-grid small{display:grid;place-items:center;color:#52637b;text-align:center}
+.home-models-grid :is(img,small){width:100%;height:150px;object-fit:contain;background:#f8fafc;border-radius:12px}
 .home-models-grid span{margin-top:auto}
 @media(max-width:1023px){
   .home-models{padding-inline:24px}
@@ -63,7 +64,7 @@
   .home-models{padding:0 16px 28px}
   .home-models-grid a{padding:10px;border-radius:15px}
   .home-models-grid h3{font-size:1rem}
-  .home-models-grid img{height:115px}
+  .home-models-grid :is(img,small){height:115px}
   .home-models-title{margin-bottom:6px}
 }
 /* Keep product, vehicle and both actions together at every breakpoint. */

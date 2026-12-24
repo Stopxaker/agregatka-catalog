@@ -10,11 +10,14 @@
   },
   "DVS-AUDI-CAXA": {
     "code": "CAXA",
+    "brand": "VAG Group",
     "sources": [
+      "https://www.originalanleitungen.de/mwdownloads/download/link/id/1418#page=1",
+      "https://www.volkswagen-group.com/en/group-15765",
       "https://www.dauto.ch/en/typenscheine/1xc532-audi-a1-1-4-tfsi",
       "https://otoba.ru/dvigatel/vw/caxa.html"
     ],
-    "note": "В названии Audi, в описании Volkswagen. Логотип VW на детали и надпись CAX не подтверждают марку агрегата."
+    "note": "Продавец подтвердил бренд предложения VAG Group 24.12.2026. В руководстве Volkswagen указан CAXA. В названии предложения указан Audi, в описании Volkswagen."
   },
   "DVS-AUDI-CAXC": {
     "code": "CAXC",
@@ -42,10 +45,13 @@
   },
   "DVS-AUDI-CJEA": {
     "code": "CJEA",
+    "brand": "VAG Group",
     "sources": [
+      "https://www.catalogogates.com.ar/images/pdf/catalogo_x_aplicacion_150419_LIVIANOS.pdf#page=10",
+      "https://www.volkswagen-group.com/en/group-15765",
       "https://turbocare.co.nz/products/ihi-turbo-for-jhj-audi-volkswagen-gen3-1-8l-gen3-2-0l"
     ],
-    "note": "Код найден в перечне применяемости турбины для нескольких марок. Нужна сверка маркировки самого двигателя."
+    "note": "Продавец подтвердил бренд предложения VAG Group 24.12.2026. В каталоге Gates указан именно CJEA для Audi A4 1.8 TFSI. Четвёртую букву на блоке нужно сверять отдельно."
   },
   "DVS-AUDI-CJEB": {
     "code": "CJEB",
@@ -220,11 +226,14 @@
   },
   "DVS-HYUNDAI-D4HB": {
     "code": "D4HB",
+    "brand": "Hyundai Motor Group",
     "sources": [
+      "https://www.hyundaimotorgroup.com/en/group/hyundai-motor-company",
+      "https://www.hyundaimotorgroup.com/en/group/kia",
       "https://www.dauto.ch/en/typenscheine/1ka385-kia-sorento-iv-2-2",
       "https://otoba.ru/dvigatel/hyundai/d4hb.html"
     ],
-    "note": "Для D4HB встречается совместное обозначение Hyundai/Kia. Документа на конкретный двигатель нет."
+    "note": "Продавец подтвердил бренд предложения Hyundai Motor Group 24.12.2026. В реестре D4HB встречается с совместным обозначением Hyundai/Kia. Документа на конкретный двигатель нет."
   },
   "DVS-HYUNDAI-G4EC": {
     "code": "G4EC",
@@ -236,11 +245,14 @@
   },
   "DVS-HYUNDAI-G4FC": {
     "code": "G4FC",
+    "brand": "Hyundai Motor Group",
     "sources": [
+      "https://www.hyundaimotorgroup.com/en/group/hyundai-motor-company",
+      "https://www.hyundaimotorgroup.com/en/group/kia",
       "https://www.dauto.ch/en/typenscheine/1ka219-kia-cee-d-1-6",
       "https://otoba.ru/dvigatel/hyundai/g4fc.html"
     ],
-    "note": "На съёмной крышке видна KIA. Для G4FC встречаются обозначения Kia и Hyundai. Для этого экземпляра нужен документ или заводская маркировка."
+    "note": "Продавец подтвердил бренд предложения Hyundai Motor Group 24.12.2026. Для G4FC встречаются обозначения Kia и Hyundai. На съёмной крышке видна KIA. У второго предложения G4FC отдельный артикул и бренд Hyundai."
   },
   "DVS-HYUNDAI-G4FC-V2": {
     "code": "G4FC",
@@ -253,26 +265,35 @@
   },
   "DVS-HYUNDAI-G4KD": {
     "code": "G4KD",
+    "brand": "Hyundai Motor Group",
     "sources": [
+      "https://www.hyundaimotorgroup.com/en/group/hyundai-motor-company",
+      "https://www.hyundaimotorgroup.com/en/group/kia",
       "https://www.dauto.ch/en/typenscheine/1ka252-kia-sportage-iii-2-0",
       "https://otoba.ru/dvigatel/hyundai/g4kd.html"
     ],
-    "note": "Для G4KD в реестре встречается общее обозначение Hyundai/Kia. По фотографиям нельзя выбрать одну марку."
+    "note": "Продавец подтвердил бренд предложения Hyundai Motor Group 24.12.2026. В реестре для G4KD встречается общее обозначение Hyundai/Kia. По фотографиям нельзя выбрать одну марку."
   },
   "DVS-HYUNDAI-G4NA": {
     "code": "G4NA",
+    "brand": "Hyundai Motor Group",
     "sources": [
+      "https://www.hyundaimotorgroup.com/en/group/hyundai-motor-company",
+      "https://www.hyundaimotorgroup.com/en/group/kia",
       "https://otoba.ru/dvigatel/hyundai/g4na.html"
     ],
-    "note": "Каталог относит семейство к Hyundai. В карточке указаны и Hyundai, и Kia. Нужны данные конкретного экземпляра."
+    "note": "Продавец подтвердил бренд предложения Hyundai Motor Group 24.12.2026. Справочник относит семейство к Hyundai. В карточке указаны Hyundai и Kia."
   },
   "DVS-HYUNDAI-G6BA": {
     "code": "G6BA",
+    "brand": "Hyundai Motor Group",
     "sources": [
+      "https://www.hyundaimotorgroup.com/en/group/hyundai-motor-company",
+      "https://www.hyundaimotorgroup.com/en/group/kia",
       "https://www.dauto.ch/en/typenscheine/1ka216-kia-sportage-ii-2-7v6",
       "https://otoba.ru/dvigatel/hyundai/g6ba.html"
     ],
-    "note": "Справочник относит G6BA к Hyundai, в реестре встречается и Kia. На снимке различим код G6BA, но не марка."
+    "note": "Продавец подтвердил бренд предложения Hyundai Motor Group 24.12.2026. Справочник относит G6BA к Hyundai, в реестре встречается и Kia. На снимке различим код G6BA."
   },
   "DVS-KIA-A5D": {
     "code": "A5D",
@@ -654,11 +675,13 @@
   },
   "DVS-TOYOTA-1KR-FE": {
     "code": "1KR-FE",
+    "brand": "Toyota",
     "sources": [
+      "https://global.toyota/en/newsroom/toyota/23334308.html",
       "https://u-catch.daihatsu.co.jp/catalog/BOON/GRADE__10118119/",
       "https://www.daihatsu.com/news/2024/20240625-2.html"
     ],
-    "note": "На фотографии есть пометка M700S. Каталог Daihatsu связывает этот кузов с Boon, для Toyota Passo указан M700A. Нужно сверить данные донора."
+    "note": "Продавец подтвердил бренд предложения Toyota 24.12.2026. Toyota указывает 1KR-FE для Passo. Пометка M700S на фото соответствует Daihatsu Boon. Автомобиль-донор и изготовитель этого экземпляра требуют отдельной проверки."
   },
   "DVS-TOYOTA-1UZ-FE": {
     "code": "1UZ-FE",
@@ -791,10 +814,13 @@
   },
   "DVS-VW-BZB": {
     "code": "BZB",
+    "brand": "VAG Group",
     "sources": [
+      "https://www.originalanleitungen.de/mwdownloads/download/link/id/2338#page=1",
+      "https://www.volkswagen-group.com/en/group-15765",
       "https://otoba.ru/dvigatel/vw/bzb.html"
     ],
-    "note": "Справочник относит семейство к Volkswagen. В карточке перечислены три марки без подтверждения конкретного экземпляра."
+    "note": "Продавец подтвердил бренд предложения VAG Group 24.12.2026. В руководстве Volkswagen указан BZB. В карточке перечислены три марки автомобилей."
   },
   "DVS-VW-CAWA": {
     "code": "CAWA",
@@ -814,17 +840,23 @@
   },
   "DVS-VW-CDAA": {
     "code": "CDAA",
+    "brand": "VAG Group",
     "sources": [
+      "https://www.originalanleitungen.de/mwdownloads/download/link/id/2338#page=1",
+      "https://www.volkswagen-group.com/en/group-15765",
       "https://otoba.ru/dvigatel/vw/cdaa.html"
     ],
-    "note": "Справочник относит семейство к Volkswagen. Семь фотографий совпадают с CDAB. Нужна проверка экземпляра."
+    "note": "Продавец подтвердил бренд предложения VAG Group 24.12.2026. Руководство Volkswagen различает CDAA и CDAB. Семь фотографий совпадают с CDAB. Нужна проверка экземпляра."
   },
   "DVS-VW-CDAB": {
     "code": "CDAB",
+    "brand": "VAG Group",
     "sources": [
+      "https://www.originalanleitungen.de/mwdownloads/download/link/id/2338#page=1",
+      "https://www.volkswagen-group.com/en/group-15765",
       "https://otoba.ru/dvigatel/vw/cdab.html"
     ],
-    "note": "Справочник относит семейство к Volkswagen. Семь фотографий совпадают с CDAA. Нужна проверка экземпляра."
+    "note": "Продавец подтвердил бренд предложения VAG Group 24.12.2026. Руководство Volkswagen различает CDAB и CDAA. Семь фотографий совпадают с CDAA. Нужна проверка экземпляра."
   },
   "DVS-VW-CFNA": {
     "code": "CFNA",

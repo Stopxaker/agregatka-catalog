@@ -121246,25 +121246,42 @@
    "type": "transmission",
    "url": "u250e.html",
    "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "status": "В наличии",
+   "thumbnail": "assets/u250e/kpp-toyota-u250e-akpp.webp",
+   "photos": [
+    "assets/u250e/toyota-u250e-selektor.webp",
+    "assets/u250e/toyota-u250e-kryshka.webp",
+    "assets/u250e/toyota-u250e-karter.webp",
+    "assets/u250e/toyota-u250e-sverhu.webp",
+    "assets/u250e/toyota-u250e-privod.webp",
+    "assets/u250e/toyota-u250e-kronshteyn.webp"
+   ],
    "code": "U250E",
    "brand": "Toyota",
    "kind": "АКПП",
    "gears": "5",
    "aliases": [],
-   "description": "Пятиступенчатая U250E устанавливалась на Toyota Camry XV40 с мотором 2AZ-FE объёмом 2,4 л. Для Camry с двигателем V6 нужна отдельная проверка маркировки.",
+   "description": "Пятиступенчатая АКПП Toyota U250E с гидротрансформатором. Для Camry XV40 с бензиновым мотором 2AZ-FE объёмом 2,4 л проверьте индекс трансмиссии на табличке автомобиля. На фотографиях можно сравнить верхний кронштейн, механизм выбора передач и расположение трубок охлаждения. Цена по запросу.",
    "fitments": [
     {
      "brand": "Toyota",
      "model": "Camry XV40",
      "engine": "2AZ-FE",
-     "drive": "2WD",
      "source": "https://otoba.ru/auto/toyota/camry-6.html",
-     "axis": "FWD"
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
     }
-   ]
+   ],
+   "mileage": "72 610 км",
+   "warehouse": "Москва / Владивосток",
+   "origin": "Япония",
+   "completeness": "С гидротрансформатором",
+   "stockItem": true,
+   "offerDrive": "2WD",
+   "offerEngine": "2AZ-FE",
+   "metaDescription": "АКПП Toyota U250E 2WD · Camry XV40, 2AZ-FE · 72 610 км · в наличии · цена по запросу. Фото, комплектация и проверка по VIN."
   },
   {
    "id": "KPP-U341E",
@@ -121485,25 +121502,42 @@
    "type": "transmission",
    "url": "u340e.html",
    "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "status": "В наличии",
+   "thumbnail": "assets/u340e/kpp-toyota-u340e-akpp.webp",
+   "photos": [
+    "assets/u340e/toyota-u340e-korpus.webp",
+    "assets/u340e/toyota-u340e-kryshka.webp",
+    "assets/u340e/toyota-u340e-karter.webp",
+    "assets/u340e/toyota-u340e-privod.webp",
+    "assets/u340e/toyota-u340e-trubki.webp",
+    "assets/u340e/toyota-u340e-markirovka.webp"
+   ],
    "code": "U340E",
    "brand": "Toyota",
    "kind": "АКПП",
    "gears": "4",
    "aliases": [],
-   "description": "На Toyota Corolla E150 с 1ZR-FE встречается четырёхступенчатая U340E. Если автомобиль оборудован роботизированной MultiMode, для подбора потребуется другой индекс.",
+   "description": "Четырёхступенчатая АКПП Toyota U340E. На Corolla E150 с двигателем 1ZR-FE 1,6 л устанавливались также роботизированные коробки MultiMode. Перед заказом сверьте тип трансмиссии и полный индекс по VIN. На последнем снимке видна часть маркировки U340. Гидротрансформатор входит в комплект, цена по запросу.",
    "fitments": [
     {
      "brand": "Toyota",
      "model": "Corolla E150",
      "engine": "1ZR-FE",
-     "drive": "2WD",
      "source": "https://otoba.ru/auto/toyota/corolla-10.html",
-     "axis": "FWD"
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
     }
-   ]
+   ],
+   "mileage": "74 800 км",
+   "warehouse": "Москва / Владивосток",
+   "origin": "Япония",
+   "completeness": "С гидротрансформатором",
+   "stockItem": true,
+   "offerDrive": "2WD",
+   "offerEngine": "1ZR-FE",
+   "metaDescription": "АКПП Toyota U340E 2WD · Corolla E150, 1ZR-FE · 74 800 км · в наличии · цена по запросу. Фото, комплектация и проверка по VIN."
   },
   {
    "id": "KPP-M5CF1",
@@ -121558,42 +121592,182 @@
    "id": "KPP-A4CF1",
    "type": "transmission",
    "url": "a4cf1.html",
-   "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "price": 69000,
+   "status": "В наличии",
+   "thumbnail": "assets/a4cf1/kpp-hyundai-a4cf1-akpp.webp",
+   "photos": [
+    "assets/a4cf1/hyundai-a4cf1-gidrotransformator.webp",
+    "assets/a4cf1/hyundai-a4cf1-karter.webp",
+    "assets/a4cf1/hyundai-a4cf1-korpus.webp",
+    "assets/a4cf1/hyundai-a4cf1-kryshka.webp",
+    "assets/a4cf1/hyundai-a4cf1-selektor.webp",
+    "assets/a4cf1/hyundai-a4cf1-sverhu.webp",
+    "assets/a4cf1/hyundai-a4cf1-markirovka.webp",
+    "assets/a4cf1/hyundai-a4cf1-razem.webp"
+   ],
    "code": "A4CF1",
    "brand": "Hyundai / Kia",
    "kind": "АКПП",
    "gears": "4",
    "aliases": [],
-   "description": "Четырёхступенчатая A4CF1 ставилась с бензиновым G4FC на Hyundai Solaris, Kia Rio и Ceed. У поздних Rio и Solaris с таким двигателем встречается шестиступенчатая A6GF1.",
+   "description": "A4CF1 — четырёхступенчатая АКПП для переднеприводных Hyundai и Kia. Для Solaris RB и Rio QB с мотором G4FC 1,6 л сначала уточните число передач. В этих поколениях встречается и шестиступенчатая A6GF1. В галерее есть крупный план разъёма и фото механизма выбора передач для сверки с вашей коробкой.",
    "fitments": [
     {
      "brand": "Hyundai",
      "model": "Solaris RB",
      "engine": "G4FC",
-     "drive": "2WD",
      "source": "https://otoba.ru/auto/hyundai/solaris-1.html",
-     "axis": "FWD"
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
     },
     {
      "brand": "Kia",
      "model": "Rio QB",
      "engine": "G4FC",
-     "drive": "2WD",
      "source": "https://otoba.ru/auto/kia/rio-3.html",
-     "axis": "FWD"
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
     },
     {
      "brand": "Kia",
      "model": "Ceed ED",
      "engine": "G4FC",
-     "drive": "2WD",
      "source": "https://otoba.ru/auto/kia/ceed-1.html",
-     "axis": "FWD"
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "ix20 JC",
+     "engine": "G4FC",
+     "source": "https://www.kroon-oil.com/en/product-recommendation/cars/hyundai-eu/ix20-jc/ix20-1-6-mpi/61133/",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "i30 FD",
+     "engine": "G4FC",
+     "source": "https://otoba.ru/auto/hyundai/i30-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "i30 FD-FL",
+     "engine": "G4FC",
+     "source": "https://otoba.ru/auto/hyundai/i30-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "i20 PB",
+     "engine": "G4FC",
+     "source": "https://otoba.ru/auto/hyundai/i20-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "i20 PB",
+     "engine": "G4FA",
+     "source": "https://otoba.ru/auto/hyundai/i20-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "i20 PB-FL",
+     "engine": "G4FA",
+     "source": "https://otoba.ru/auto/hyundai/i20-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Accent MC",
+     "engine": "G4ED",
+     "source": "https://otoba.ru/auto/hyundai/accent-3.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Accent MC",
+     "engine": "G4EE",
+     "source": "https://otoba.ru/auto/hyundai/accent-3.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Cerato LD",
+     "engine": "G4FC",
+     "source": "https://otoba.ru/auto/kia/cerato-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Cerato TD",
+     "engine": "G4FC",
+     "source": "https://otoba.ru/auto/kia/cerato-2.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Soul AM",
+     "engine": "G4FC",
+     "source": "https://otoba.ru/auto/kia/soul-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Venga YN",
+     "engine": "G4FC",
+     "source": "https://otoba.ru/auto/kia/venga-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
     }
-   ]
+   ],
+   "mileage": "71 240 км",
+   "warehouse": "Москва",
+   "origin": "Австралия",
+   "completeness": "С гидротрансформатором",
+   "stockItem": true,
+   "offerDrive": "2WD",
+   "offerEngine": "G4FC",
+   "selectByCode": true,
+   "metaDescription": "АКПП Hyundai / Kia A4CF1 2WD · Solaris RB, Rio QB, Ceed ED · 71 240 км · в наличии · 69 000 ₽. Фото, комплектация и проверка по VIN."
   },
   {
    "id": "KPP-M6CF1",
@@ -121958,34 +122132,78 @@
    "id": "KPP-iB5",
    "type": "transmission",
    "url": "ib5.html",
-   "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "price": 51000,
+   "status": "В наличии",
+   "thumbnail": "assets/ib5/kpp-ford-ib5-mkpp.webp",
+   "photos": [
+    "assets/ib5/ford-ib5-kolokol.webp",
+    "assets/ib5/ford-ib5-val.webp",
+    "assets/ib5/ford-ib5-karter.webp",
+    "assets/ib5/ford-ib5-kronshteyn.webp",
+    "assets/ib5/ford-ib5-kryshka.webp",
+    "assets/ib5/ford-ib5-sverhu.webp",
+    "assets/ib5/ford-ib5-shlitsy.webp",
+    "assets/ib5/ford-ib5-magistral.webp"
+   ],
    "code": "iB5",
    "brand": "Ford",
    "kind": "МКПП",
    "gears": "5",
    "aliases": [],
-   "description": "Механическая iB5 встречается на Ford Focus второго и третьего поколений с бензиновыми моторами 1,6 л. Для выбора версии укажите маркировку двигателя и год выпуска.",
+   "description": "Пятиступенчатая МКПП Ford iB5 с пробегом 61 900 км. Подбор для переднеприводного Focus II до и после рестайлинга. На этих автомобилях встречались разные исполнения iB5. Для сверки нужны код двигателя и номер коробки. В галерее крупно показаны шлицы первичного вала, картер сцепления и трубка гидропривода.",
    "fitments": [
     {
      "brand": "Ford",
      "model": "Focus DA3",
      "engine": "HWDA",
-     "drive": "2WD",
      "source": "https://otoba.ru/auto/ford/focus-2.html",
-     "axis": "FWD"
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Ford",
+     "model": "Focus DA3",
+     "engine": "HXDA",
+     "source": "https://otoba.ru/auto/ford/focus-2.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Ford",
+     "model": "Focus DA3",
+     "engine": "QQDB",
+     "source": "https://otoba.ru/auto/ford/focus-2.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
     },
     {
      "brand": "Ford",
      "model": "Focus DYB",
      "engine": "PNDA",
-     "drive": "2WD",
      "source": "https://otoba.ru/auto/ford/focus-3.html",
-     "axis": "FWD"
+     "drive": "2WD",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-25"
     }
-   ]
+   ],
+   "mileage": "61 900 км",
+   "warehouse": "Москва",
+   "origin": "Австралия",
+   "stockItem": true,
+   "offerDrive": "2WD",
+   "offerEngine": [
+    "HWDA",
+    "HXDA",
+    "QQDB"
+   ],
+   "selectByCode": true,
+   "metaDescription": "МКПП Ford iB5 2WD · Focus II, 5 передач · 61 900 км · в наличии · 51 000 ₽. Фото, комплектация и проверка по VIN."
   },
   {
    "id": "KPP-4F27E",
@@ -123264,6 +123482,586 @@
      "source": "https://www.opel-infos.de/technik/getriebe/m32.html",
      "axis": "FWD"
     }
+   ]
+  },
+  {
+   "id": "KPP-55-51SN",
+   "type": "transmission",
+   "url": "55-51sn.html",
+   "code": "55-51SN",
+   "brand": "Volvo",
+   "kind": "АКПП",
+   "gears": "5",
+   "aliases": [
+    "AW55-51SN",
+    "AW55-51"
+   ],
+   "price": 79000,
+   "mileage": "68 400 км",
+   "status": "В наличии",
+   "warehouse": "Москва",
+   "origin": "Южная Корея",
+   "completeness": "С гидротрансформатором",
+   "description": "Пятиступенчатая АКПП Aisin 55-51SN для подбора на полноприводный Volvo XC90 первого поколения с турбомотором B5254T2 объёмом 2,5 л. На четвёртом фото видна заводская табличка Volvo и Aisin AW. Сравните номер Volvo с номером на своей коробке и проверьте соединение с угловой передачей. Гидротрансформатор входит в комплект.",
+   "fitments": [
+    {
+     "brand": "Volvo",
+     "model": "XC90 I",
+     "engine": "B5254T2",
+     "source": "https://www.volvoclub.org.uk/press/pdf/presskits/XC90PressKitJune2002.pdf#page=29",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    }
+   ],
+   "stockItem": true,
+   "offerDrive": "4WD",
+   "offerEngine": "B5254T2",
+   "metaDescription": "АКПП Volvo 55-51SN 4WD · XC90 I 2.5T, B5254T2 · 68 400 км · в наличии · 79 000 ₽. Фото, комплектация и проверка по VIN.",
+   "thumbnail": "assets/5551sn/kpp-volvo-5551sn-akpp.webp",
+   "photos": [
+    "assets/5551sn/volvo-5551sn-gidrotransformator.webp",
+    "assets/5551sn/volvo-5551sn-zhgut.webp",
+    "assets/5551sn/volvo-5551sn-patrubki.webp",
+    "assets/5551sn/volvo-5551sn-tablichka.webp",
+    "assets/5551sn/volvo-5551sn-razemy.webp",
+    "assets/5551sn/volvo-5551sn-korpus.webp",
+    "assets/5551sn/volvo-5551sn-kryshka.webp",
+    "assets/5551sn/volvo-5551sn-sverhu.webp",
+    "assets/5551sn/volvo-5551sn-styki.webp"
+   ]
+  },
+  {
+   "id": "KPP-A4AF3-68760",
+   "type": "transmission",
+   "url": "a4af3-68760.html",
+   "code": "A4AF3",
+   "brand": "Hyundai",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "price": 54000,
+   "mileage": "68 760 км",
+   "status": "В наличии",
+   "warehouse": "Москва",
+   "origin": "Южная Корея",
+   "completeness": "С гидротрансформатором",
+   "description": "Четырёхступенчатая АКПП Hyundai A4AF3 с пробегом 68 760 км. У переднеприводного Accent LC с двигателем G4EC 1,5 л и у Getz с моторами G4ED и G4EE встречаются разные версии этой коробки. Для подбора сравните номер агрегата и расположение разъёмов. На снимках этого экземпляра видны механизм выбора передач и верхняя часть картера.",
+   "fitments": [
+    {
+     "brand": "Hyundai",
+     "model": "Accent LC",
+     "engine": "G4EC",
+     "source": "https://otoba.ru/auto/hyundai/accent-2.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Accent LC",
+     "engine": "G4ED",
+     "source": "https://otoba.ru/auto/hyundai/accent-2.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Accent MC",
+     "engine": "G4EE",
+     "source": "https://otoba.ru/auto/hyundai/accent-3.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Accent MC",
+     "engine": "G4ED",
+     "source": "https://otoba.ru/auto/hyundai/accent-3.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Getz TB",
+     "engine": "G4ED",
+     "source": "https://otoba.ru/auto/hyundai/getz-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Getz TB-FL",
+     "engine": "G4EE",
+     "source": "https://otoba.ru/auto/hyundai/getz-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Cerato LD",
+     "engine": "G4ED",
+     "source": "https://otoba.ru/auto/kia/cerato-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Rio JB",
+     "engine": "G4ED",
+     "source": "https://manuals.plus/m/40b660379ee757d821cf0468ff95c6b40b5bc9cef2873657cb0655706ae4afb5.pdf#page=23",
+     "drive": "2WD",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-25"
+    }
+   ],
+   "stockItem": true,
+   "offerDrive": "2WD",
+   "offerEngine": [
+    "G4EC",
+    "G4ED",
+    "G4EE"
+   ],
+   "sku": "A4AF3-68760",
+   "skuSuffix": "68760",
+   "displayName": "АКПП Hyundai A4AF3 2WD · 68 760 км",
+   "selectByCode": true,
+   "metaDescription": "АКПП Hyundai A4AF3 2WD · Accent LC и Getz TB · 68 760 км · в наличии · 54 000 ₽. Фото, комплектация и проверка по VIN.",
+   "thumbnail": "assets/a4af368760/kpp-hyundai-a4af3-akpp-68760-km.webp",
+   "photos": [
+    "assets/a4af368760/hyundai-a4af3-gidrotransformator.webp",
+    "assets/a4af368760/hyundai-a4af3-kolokol.webp",
+    "assets/a4af368760/hyundai-a4af3-korpus.webp",
+    "assets/a4af368760/hyundai-a4af3-kryshki.webp",
+    "assets/a4af368760/hyundai-a4af3-selektor.webp",
+    "assets/a4af368760/hyundai-a4af3-provodka.webp",
+    "assets/a4af368760/hyundai-a4af3-karter.webp"
+   ]
+  },
+  {
+   "id": "KPP-A4AF3-70060",
+   "type": "transmission",
+   "url": "a4af3-70060.html",
+   "code": "A4AF3",
+   "brand": "Hyundai",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "price": 54000,
+   "mileage": "70 060 км",
+   "status": "В наличии",
+   "warehouse": "Москва",
+   "origin": "Южная Корея",
+   "completeness": "С гидротрансформатором",
+   "description": "АКПП Hyundai A4AF3 с пробегом 70 060 км продаётся с гидротрансформатором. На фото видны его фиксирующая планка, разъёмы и выход привода. При подборе на Getz или Accent уточните поколение и код двигателя. Для Accent MC особенно важен номер старой коробки, поскольку с теми же моторами встречалась и A4CF1.",
+   "fitments": [
+    {
+     "brand": "Hyundai",
+     "model": "Accent LC",
+     "engine": "G4EC",
+     "source": "https://otoba.ru/auto/hyundai/accent-2.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Accent LC",
+     "engine": "G4ED",
+     "source": "https://otoba.ru/auto/hyundai/accent-2.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Accent MC",
+     "engine": "G4EE",
+     "source": "https://otoba.ru/auto/hyundai/accent-3.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Accent MC",
+     "engine": "G4ED",
+     "source": "https://otoba.ru/auto/hyundai/accent-3.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Getz TB",
+     "engine": "G4ED",
+     "source": "https://otoba.ru/auto/hyundai/getz-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Getz TB-FL",
+     "engine": "G4EE",
+     "source": "https://otoba.ru/auto/hyundai/getz-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Cerato LD",
+     "engine": "G4ED",
+     "source": "https://otoba.ru/auto/kia/cerato-1.html",
+     "drive": "2WD",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Rio JB",
+     "engine": "G4ED",
+     "source": "https://manuals.plus/m/40b660379ee757d821cf0468ff95c6b40b5bc9cef2873657cb0655706ae4afb5.pdf#page=23",
+     "drive": "2WD",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-25"
+    }
+   ],
+   "stockItem": true,
+   "offerDrive": "2WD",
+   "offerEngine": [
+    "G4EC",
+    "G4ED",
+    "G4EE"
+   ],
+   "sku": "A4AF3-70060",
+   "skuSuffix": "70060",
+   "displayName": "АКПП Hyundai A4AF3 2WD · 70 060 км",
+   "selectByCode": true,
+   "metaDescription": "АКПП Hyundai A4AF3 2WD · Getz TB и Accent MC · 70 060 км · в наличии · 54 000 ₽. Фото, комплектация и проверка по VIN.",
+   "thumbnail": "assets/a4af370060/kpp-hyundai-a4af3-akpp-70060-km.webp",
+   "photos": [
+    "assets/a4af370060/hyundai-a4af3-kolokol.webp",
+    "assets/a4af370060/hyundai-a4af3-venets.webp",
+    "assets/a4af370060/hyundai-a4af3-razemy.webp",
+    "assets/a4af370060/hyundai-a4af3-privod.webp",
+    "assets/a4af370060/hyundai-a4af3-starter.webp"
+   ]
+  },
+  {
+   "id": "KPP-1XT2D",
+   "type": "transmission",
+   "url": "1xt2d.html",
+   "code": "1XT2D",
+   "brand": "Nissan",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "JF011E",
+    "RE0F10A",
+    "31020-1XT2D"
+   ],
+   "price": 90000,
+   "mileage": "71 340 км",
+   "status": "В наличии",
+   "warehouse": "Москва / Владивосток",
+   "origin": "Япония",
+   "completeness": "С гидротрансформатором",
+   "description": "Вариатор Nissan 1XT2D из семейства Jatco JF011E. Номер для поиска в каталоге — 31020-1XT2D. При подборе на Qashqai, Dualis и X-Trail с двигателем MR20DE 2,0 л уточните привод. На фото полноприводное исполнение с выходом на карданный вал. Состав поставки углового редуктора и теплообменника уточните при заказе.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10",
+     "engine": "MR20DE",
+     "source": "https://autobahn.kz/sparepart/dualis-j10-qashqai-j10e-j10z-x-trail-t31-4wd/",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10-FL",
+     "engine": "MR20DE",
+     "source": "https://autobahn.kz/sparepart/dualis-j10-qashqai-j10e-j10z-x-trail-t31-4wd/",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Dualis J10",
+     "engine": "MR20DE",
+     "source": "https://autobahn.kz/sparepart/dualis-j10-qashqai-j10e-j10z-x-trail-t31-4wd/",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31",
+     "engine": "MR20DE",
+     "source": "https://autobahn.kz/sparepart/dualis-j10-qashqai-j10e-j10z-x-trail-t31-4wd/",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31-FL",
+     "engine": "MR20DE",
+     "source": "https://autobahn.kz/sparepart/dualis-j10-qashqai-j10e-j10z-x-trail-t31-4wd/",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    }
+   ],
+   "stockItem": true,
+   "offerDrive": "4WD",
+   "offerEngine": "MR20DE",
+   "selectByCode": true,
+   "metaDescription": "Вариатор Nissan 1XT2D 4WD · Qashqai J10 и X-Trail T31, MR20DE · 71 340 км · в наличии · 90 000 ₽. Фото, комплектация и проверка по VIN.",
+   "thumbnail": "assets/1xt2d/kpp-nissan-1xt2d-4wd.webp",
+   "photos": [
+    "assets/1xt2d/nissan-1xt2d-kolokol.webp",
+    "assets/1xt2d/nissan-1xt2d-flanets.webp",
+    "assets/1xt2d/nissan-1xt2d-razdatka.webp",
+    "assets/1xt2d/nissan-1xt2d-trubki.webp",
+    "assets/1xt2d/nissan-1xt2d-teploobmennik.webp",
+    "assets/1xt2d/nissan-1xt2d-patrubki.webp"
+   ]
+  },
+  {
+   "id": "KPP-1XT0D",
+   "type": "transmission",
+   "url": "1xt0d.html",
+   "code": "1XT0D",
+   "brand": "Nissan",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "JF011E",
+    "RE0F10A",
+    "31020-1XT0D"
+   ],
+   "price": 90000,
+   "mileage": "69 700 км",
+   "status": "В наличии",
+   "warehouse": "Москва / Владивосток",
+   "origin": "Япония",
+   "completeness": "С гидротрансформатором",
+   "description": "На маркировочной площадке этого вариатора читается 1XT0D. Каталожный номер 31020-1XT0D встречается у полноприводной Nissan Serena NC25 с двухлитровым двигателем MR20DE. Для проверки пришлите номер кузова и фото кода на старом агрегате. При подборе на Qashqai J10 потребуется отдельная сверка по каталогу.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "Serena C25",
+     "engine": "MR20DE",
+     "source": "https://store.shopping.yahoo.co.jp/kawasima00001/815570000030200.html",
+     "searchAliases": [
+      "NC25"
+     ],
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Nissan",
+     "model": "Qashqai J10",
+     "engine": "MR20DE",
+     "source": "https://motor-land.ru/autopart-product/0100000064afdfc9ce0ff13d/",
+     "drive": "4WD",
+     "sourceCheckedOn": "2026-12-25"
+    }
+   ],
+   "stockItem": true,
+   "offerDrive": "4WD",
+   "offerEngine": "MR20DE",
+   "selectByCode": true,
+   "metaDescription": "Вариатор Nissan 1XT0D 4WD · Serena C25, MR20DE · 69 700 км · в наличии · 90 000 ₽. Фото, комплектация и проверка по VIN.",
+   "thumbnail": "assets/1xt0d/kpp-nissan-1xt0d-4wd.webp",
+   "photos": [
+    "assets/1xt0d/nissan-1xt0d-korpus.webp",
+    "assets/1xt0d/nissan-1xt0d-sverhu.webp",
+    "assets/1xt0d/nissan-1xt0d-karter.webp",
+    "assets/1xt0d/nissan-1xt0d-reduktor.webp",
+    "assets/1xt0d/nissan-1xt0d-gidrotransformator.webp",
+    "assets/1xt0d/nissan-1xt0d-markirovka.webp"
+   ]
+  },
+  {
+   "id": "KPP-F4A42",
+   "type": "transmission",
+   "url": "f4a42.html",
+   "code": "F4A42",
+   "brand": "Hyundai / Kia",
+   "kind": "АКПП",
+   "gears": "4",
+   "aliases": [],
+   "price": 64000,
+   "mileage": "75 190 км",
+   "status": "В наличии",
+   "warehouse": "Москва",
+   "origin": "Южная Корея",
+   "completeness": "С гидротрансформатором",
+   "description": "Четырёхступенчатая АКПП F4A42 заявлена в исполнении 4WD с гидротрансформатором. Для Hyundai Tucson JM и Kia Sportage KM с бензиновым мотором G4GC 2,0 л проверьте полный номер коробки и узел соединения с раздаточной коробкой. Для дизеля D4EA и мотора V6 применяемость уточняется отдельно.",
+   "fitments": [
+    {
+     "brand": "Hyundai",
+     "model": "Tucson JM",
+     "engine": "G4GC",
+     "source": "https://otoba.ru/auto/hyundai/tucson-1.html",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage KM",
+     "engine": "G4GC",
+     "source": "https://otoba.ru/auto/kia/sportage-2.html",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Tucson JM",
+     "engine": "D4EA",
+     "source": "https://otoba.ru/auto/hyundai/tucson-1.html",
+     "drive": "4WD",
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Hyundai",
+     "model": "Tucson JM",
+     "engine": "G6BA",
+     "source": "https://otoba.ru/auto/hyundai/tucson-1.html",
+     "drive": "4WD",
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Kia",
+     "model": "Sportage KM",
+     "engine": "D4EA",
+     "source": "https://otoba.ru/auto/kia/sportage-2.html",
+     "drive": "4WD",
+     "sourceCheckedOn": "2026-12-25"
+    }
+   ],
+   "stockItem": true,
+   "offerDrive": "4WD",
+   "offerEngine": "G4GC",
+   "selectByCode": true,
+   "metaDescription": "АКПП Hyundai / Kia F4A42 4WD · Tucson JM и Sportage KM · 75 190 км · в наличии · 64 000 ₽. Фото, комплектация и проверка по VIN.",
+   "thumbnail": "assets/f4a42/kpp-hyundai-f4a42-akpp.webp",
+   "photos": [
+    "assets/f4a42/hyundai-f4a42-kolokol.webp",
+    "assets/f4a42/hyundai-f4a42-korpus.webp",
+    "assets/f4a42/hyundai-f4a42-provodka.webp",
+    "assets/f4a42/hyundai-f4a42-poddon.webp",
+    "assets/f4a42/hyundai-f4a42-gidrotransformator.webp",
+    "assets/f4a42/hyundai-f4a42-snizu.webp"
+   ]
+  },
+  {
+   "id": "KPP-1XF1C",
+   "type": "transmission",
+   "url": "1xf1c.html",
+   "code": "1XF1C",
+   "brand": "Nissan / Renault",
+   "kind": "Вариатор",
+   "gears": "",
+   "aliases": [
+    "JF011E",
+    "RE0F10A",
+    "31020-1XF1C"
+   ],
+   "price": 90000,
+   "mileage": "69 860 км",
+   "status": "В наличии",
+   "warehouse": "Москва / Владивосток",
+   "origin": "Япония",
+   "completeness": "С гидротрансформатором",
+   "description": "На корпусе вариатора выбит код 1XF1C. Для поиска по каталогу используется номер 31020-1XF1C. Он встречается в подборе для Nissan X-Trail T31 с QR25DE и Renault Koleos I с мотором 2TR объёмом 2,5 л. Автомобиль-донор не установлен. Перед заказом проверьте полный номер по VIN, привод и фланец углового редуктора.",
+   "fitments": [
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31",
+     "engine": "QR25DE",
+     "source": "https://www.farpost.ru/oem/310201XF1C/",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Nissan",
+     "model": "X-Trail T31-FL",
+     "engine": "QR25DE",
+     "source": "https://www.farpost.ru/oem/310201XF1C/",
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Renault",
+     "model": "Koleos I",
+     "engine": "QR25DE",
+     "source": "https://otoba.ru/auto/renault/koleos-1.html",
+     "searchAliases": [
+      "2TR"
+     ],
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    },
+    {
+     "brand": "Renault",
+     "model": "Koleos I-FL",
+     "engine": "QR25DE",
+     "source": "https://otoba.ru/auto/renault/koleos-1.html",
+     "searchAliases": [
+      "2TR"
+     ],
+     "drive": "4WD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-25"
+    }
+   ],
+   "stockItem": true,
+   "offerDrive": "4WD",
+   "offerEngine": "QR25DE",
+   "selectByCode": true,
+   "metaDescription": "Вариатор Nissan / Renault 1XF1C 4WD · X-Trail T31 и Koleos I, 2,5 л · 69 860 км · в наличии · 90 000 ₽. Фото, комплектация и проверка по VIN.",
+   "thumbnail": "assets/1xf1c/kpp-nissan-1xf1c-4wd.webp",
+   "photos": [
+    "assets/1xf1c/nissan-1xf1c-gidrotransformator.webp",
+    "assets/1xf1c/nissan-1xf1c-kolokol.webp",
+    "assets/1xf1c/nissan-1xf1c-trubki.webp",
+    "assets/1xf1c/nissan-1xf1c-teploobmennik.webp",
+    "assets/1xf1c/nissan-1xf1c-korpus.webp",
+    "assets/1xf1c/nissan-1xf1c-kryshka.webp",
+    "assets/1xf1c/nissan-1xf1c-reduktor.webp",
+    "assets/1xf1c/nissan-1xf1c-flanets.webp",
+    "assets/1xf1c/nissan-1xf1c-ploshchadka.webp",
+    "assets/1xf1c/nissan-1xf1c-markirovka.webp"
    ]
   },
   {

@@ -213,7 +213,7 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
   const row=offset<0?catalog.dvsRows[index]:catalog.dvsFitments[offset]
   specs.set(row,values)
  }
- // Expand only complete multi-brand or multiple Euro titles.
+ // Exact titles can identify an individual gearbox or a multi-brand / Euro variant.
  // Free-text terms and filters must still match a single fitment.
  const gearIds=new Map()
  for(const p of catalog.kppProducts||[]){
@@ -231,13 +231,14 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
   meta.set(p.url,p)
   // A transmission SKU can also be the cross-reference of another gearbox.
   // Published numbers take precedence over a reactivated family member's internal id.
+  if(p.kind && p.sku && p.sku!==p.code)articles.set(p.sku.toUpperCase(),p.url)
   if(!p.kind){
    if(p.id&&!articles.has(p.id.toUpperCase()))articles.set(p.id.toUpperCase(),p.url)
    if(p.sku)articles.set(p.sku.toUpperCase(),p.url)
   }
   for(const term of p.searchExclusions||[])exclusions.add(key(term))
   const title=p.searchTitle||p.displayName
-  if(title&&(/ \/ |euro\s+\d\//i.test(title))){
+  if(title&&(p.kind&&p.sku!==p.code||/ \/ |euro\s+\d\//i.test(title))){
    const id=key(title)
    if(!titles.has(id))titles.set(id,new Set())
    titles.get(id).add(p.url)

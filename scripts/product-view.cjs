@@ -92,7 +92,7 @@ function fitPanel(item, listed, subject, esc, models, link, generations = []) {
     return esc(name)
   }
   const details = r => gear
-    ? `${r.engineLinks.map(({link,label})=>`<a class="text-[#1D4ED8] font-semibold hover:underline" href="../dvigateli/${link}">${esc(label)}</a>`).join(' / ')} · ${r.drive === '4WD' ? 'Полный привод' : r.axis === 'FWD' ? 'Передний привод' : r.axis === 'RWD' ? 'Задний привод' : 'Одна ведущая ось'} (${r.drive}) <button type="button" class="text-[#1D4ED8] font-semibold hover:underline" data-fitment="${esc([item.code,r.brand,r.model,r.engine,r.drive].join(' · '))}" onclick="openCallbackModal('Подбор КПП по VIN',{selection:this.dataset.fitment})">Уточнить это исполнение</button>`
+    ? `${r.engineLinks.map(({link,label})=>`<a class="text-[#1D4ED8] font-semibold hover:underline" href="../dvigateli/${link}">${esc(label)}</a>`).join(' / ')} · ${r.drive === '4WD' ? 'Полный привод' : r.axis === 'FWD' ? 'Передний привод' : r.axis === 'RWD' ? 'Задний привод' : 'Одна ведущая ось'} (${r.drive})${item.selectByCode && !r.offer ? ' · Другое исполнение' : ''} <button type="button" class="text-[#1D4ED8] font-semibold hover:underline" data-fitment="${esc([item.sku || item.code,r.brand,r.model,r.engine,r.drive].join(' · '))}" onclick="openCallbackModal('Подбор КПП по VIN',{selection:this.dataset.fitment})">Уточнить это исполнение</button>`
     : esc(engineSpec(r.spec || item.volume))
   const pending = rows.filter(r=>r.sourceScope==='review').map(r=>r.brand+' '+r.model)
   const warning = pending.length ? '<p class="fit-note">Требуют проверки по VIN или номеру кузова — '+esc(pending.join(', '))+'. Совместимость с этими версиями пока не подтверждена.</p>' : ''
@@ -106,7 +106,8 @@ function fitPanel(item, listed, subject, esc, models, link, generations = []) {
     <h2 id="fit-title">Применяемость ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}</h2>
     ${models ? `<p class="product-models">${models}</p>` : ''}
     <p class="fit-note">${gear
-      ? (item.hasOffer ? `Цена и наличие указаны для ${esc(item.offerDrive)} с ${item.offerEngine.includes(',') ? 'двигателями' : 'двигателем'} ${esc(item.offerEngine)}. ` : '') + 'В таблице приведены варианты семейства. Выберите строку с вашим двигателем и приводом.'
+      ? item.selectByCode ? 'В таблице указаны варианты этого семейства КПП. Для проверки конкретной коробки пришлите VIN или номер кузова и фото маркировки вашей КПП.'
+      : (item.hasOffer ? `Цена и наличие указаны для ${esc(item.offerDrive)} с ${item.offerEngine.includes(',') ? 'двигателями' : 'двигателем'} ${esc(item.offerEngine)}. ` : '') + 'В таблице приведены варианты семейства. Выберите строку с вашим двигателем и приводом.'
       : item.fuelCell ? 'В таблице указаны модели с этим блоком.'
       : item.hasOffer && item.showOfferForFitments && item.offerModels
       ? 'В таблице перечислены модели, на которые устанавливали ' + esc(item.code) + '. Цена и наличие относятся к двигателю в этой карточке. Совместимость зависит от года выпуска и типа привода.'
@@ -249,9 +250,9 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
     const info = pageInfo(item, listed, dir, brandFile, !!shipping)
     const { h1, title, price, crumbs } = info
     const gear = item.type === 'transmission'
-    const subject = gear ? [item.code, item.offerEngine, item.offerDrive].filter(Boolean).join(' ') : item.code + ' (' + item.sku + ')'
+    const subject = gear ? [item.sku || item.code, item.offerEngine, item.offerDrive].filter(Boolean).join(' ') : item.code + ' (' + item.sku + ')'
     const pairs = [...(transmissions?.get(item.url) || [])].map(([url,p]) =>
-      `<a class="${link}" href="../kpp/${url}${p.reference?'#fit-title':''}">${esc(p.kind + ' ' + p.code)} <span class="text-sm font-normal text-slate-600">${esc([...p.models].join(', '))}</span></a>`).join('')
+      `<a class="${link}" href="../kpp/${url}${p.reference?'#fit-title':''}">${esc([p.kind + ' ' + p.code, p.detail].filter(Boolean).join(' · '))} <span class="text-sm font-normal text-slate-600">${esc([...p.models].join(', '))}</span></a>`).join('')
     const trail = crumbs.map(([label, path], i) => {
       if (i === crumbs.length - 1) return `<li aria-current="page">${esc(label)}</li>`
       const href = path === dir ? 'index.html#catalog' : path ? path.slice(dir.length) : '../index.html'

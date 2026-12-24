@@ -891,5 +891,93 @@
       "https://www.jatco.co.jp/english/archive/whatsnew/2005.html"
     ],
     "note": "JATCO описывает выпуск JF011E для нескольких марок. В описании карточки указан Jatco. На фото полное клеймо не читается."
+  },
+  "55-51SN": {
+    "code": "55-51SN",
+    "brand": "AISIN",
+    "manufacturer": "Aisin AW",
+    "sources": [
+      "https://www.volvoclub.org.uk/press/pdf/presskits/XC90PressKitJune2002.pdf#page=29",
+      "https://www.aisinlatinamerica.com/uploads/imnewkdd_DrivetrainCatalog.pdf#page=135"
+    ],
+    "note": "На заводской табличке 55-51SN на четвёртом снимке указана Aisin AW. В каталоге Volvo указана AW55-51."
+  },
+  "iB5": {
+    "code": "iB5",
+    "brand": "Ford",
+    "sources": [
+      "https://www.fordbook.ru/focus/2/power/transmission/osobennosti-konstrukcii-korobki-peredach",
+      "https://otoba.ru/auto/ford/focus-2.html"
+    ],
+    "note": "В руководстве Ford Focus II указана механическая коробка iB5."
+  },
+  "A4AF3-68760": {
+    "code": "A4AF3",
+    "brand": "Hyundai",
+    "sources": [
+      "https://otoba.ru/transmissii/hyundai-kia/a4af3.html"
+    ],
+    "note": "В каталоге указан индекс автоматической коробки Hyundai A4AF3. Изготовитель конкретного экземпляра по фото не установлен."
+  },
+  "A4AF3-70060": {
+    "code": "A4AF3",
+    "brand": "Hyundai",
+    "sources": [
+      "https://otoba.ru/transmissii/hyundai-kia/a4af3.html"
+    ],
+    "note": "В каталоге указан индекс автоматической коробки Hyundai A4AF3. Изготовитель конкретного экземпляра по фото не установлен."
+  },
+  "A4CF1": {
+    "code": "A4CF1",
+    "brand": "Hyundai",
+    "sources": [
+      "https://otoba.ru/transmissii/hyundai-kia/a4cf1.html"
+    ],
+    "note": "В каталоге указан индекс автоматической коробки Hyundai A4CF1. Изготовитель конкретного экземпляра по фото не установлен."
+  },
+  "1XT2D": {
+    "code": "1XT2D",
+    "brand": "JATCO",
+    "manufacturer": "JATCO Ltd",
+    "sources": [
+      "https://www.jatco.co.jp/english/innovation/first.html",
+      "https://www.jatco.co.jp/english/archive/whatsnew/2005.html",
+      "https://otoba.ru/transmissii/jatco/jf011e.html",
+      "https://autobahn.kz/sparepart/dualis-j10-qashqai-j10e-j10z-x-trail-t31-4wd/"
+    ],
+    "note": "Вариатор серии JF011E. Код 1XT2D служит для подбора исполнения по каталогу."
+  },
+  "1XT0D": {
+    "code": "1XT0D",
+    "brand": "JATCO",
+    "manufacturer": "JATCO Ltd",
+    "sources": [
+      "https://www.jatco.co.jp/english/innovation/first.html",
+      "https://www.jatco.co.jp/english/archive/whatsnew/2005.html",
+      "https://otoba.ru/transmissii/jatco/jf011e.html",
+      "https://store.shopping.yahoo.co.jp/kawasima00001/815570000030200.html"
+    ],
+    "note": "Вариатор серии JF011E. Код 1XT0D служит для подбора исполнения по каталогу."
+  },
+  "F4A42": {
+    "code": "F4A42",
+    "brand": "Mitsubishi",
+    "sources": [
+      "https://otoba.ru/transmissii/mitsubishi/f4a42.html",
+      "https://charm.li/Hyundai/2007/Tucson%20AWD%20L4-2.0L/Repair%20and%20Diagnosis/Transmission%20and%20Drivetrain/Automatic%20Transmission%2FTransaxle/Description%20and%20Operation/Automatic%20Transaxle%20%28F4A42%29/"
+    ],
+    "note": "Модель трансмиссии Mitsubishi F4A42 приведена в документации Hyundai Tucson AWD. Изготовитель данного экземпляра не установлен."
+  },
+  "1XF1C": {
+    "code": "1XF1C",
+    "brand": "JATCO",
+    "manufacturer": "JATCO Ltd",
+    "sources": [
+      "https://www.jatco.co.jp/english/innovation/first.html",
+      "https://www.jatco.co.jp/english/archive/whatsnew/2005.html",
+      "https://otoba.ru/transmissii/jatco/jf011e.html",
+      "https://atrs.ru/catalog/renault/jf011-e-re0f10a-b-f1cja-w1cja-fk0-cvt2-cvt-31020-1xf1c-310201xf1c-detail"
+    ],
+    "note": "Вариатор серии JF011E. Код 1XF1C служит для подбора исполнения по каталогу."
   }
 }

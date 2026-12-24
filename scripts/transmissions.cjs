@@ -34,7 +34,7 @@ module.exports = function transmissions(source, engineRows, esc, byUrl) {
           throw Error('Unrelated engines for '+id)
         if (!reverse.has(page)) reverse.set(page, new Map())
         const matches = reverse.get(page)
-        if (!matches.has(p.url)) matches.set(p.url, { code:p.code, kind:p.kind, models:new Set(), reference:hasOffer(p) })
+        if (!matches.has(p.url)) matches.set(p.url, { code:p.code, kind:p.kind, detail:p.sku && p.sku !== p.code ? p.mileage : '', models:new Set(), reference:hasOffer(p) })
         const match = matches.get(p.url)
         if (r.offer) match.reference = false
         match.models.add(brand+' '+model)
@@ -43,7 +43,7 @@ module.exports = function transmissions(source, engineRows, esc, byUrl) {
       if (!brands.has(brand)) brands.set(brand, [])
       const entries = brands.get(brand)
       if (!entries.some(([url]) => url === p.url)) entries.push([p.url, p.code])
-      rows.push([brand, model, p.code, p.aliases.join(' '), p.url, engine, drive, p.kind, !!r.offer, r.axis || null])
+      rows.push([brand, model, p.code, p.aliases.concat(r.searchAliases || []).join(' '), p.url, engine, drive, p.kind, !!r.offer, r.axis || null])
       return {...r, engineLinks, url:p.url}
     })
     const confirmed = new Set(fitments.filter(r => r.offer).map(r => r.engine))
@@ -52,7 +52,7 @@ module.exports = function transmissions(source, engineRows, esc, byUrl) {
     const enginesLabel = unique(fitments.map(r => r.engine))
     const drives = unique(fitments.map(r => r.drive))
     const summarySpec = p.gears ? p.kind + ' · ' + p.gears + (p.gears === '4' ? ' передачи' : ' передач') : 'Вариатор (CVT)'
-    const displayName = transmissionTitle(p, p.brand, p.offerDrive || (drives.includes(',') ? '' : drives))
+    const displayName = p.displayName || transmissionTitle(p, p.brand, p.offerDrive || (drives.includes(',') ? '' : drives))
     const models = p.models || unique(fitments.map(r => r.model))
     return {...p, sku:p.sku || p.code, offerEngine:unique(offerEngines), fitments, enginesLabel, drives, summarySpec, displayName, models}
   })

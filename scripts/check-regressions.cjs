@@ -15,6 +15,13 @@ const create=require('../assets/js/dvs-search.js')
  assert.equal(productIdentity({...unknown,brand:'VAG (VW / Audi / Skoda)'}).brand,undefined)
  assert.equal(productIdentity({...unknown,makes:['Kia'],productBrand:'Kia'}).brand,undefined)
  assert.equal(productIdentity({...unknown,manufacturer:'Test'}).manufacturer,undefined)
+ // The seller can confirm different brands for two offers of the same model.
+ const g4fc={sku:'DVS-HYUNDAI-G4FC',code:'G4FC'}
+ assert.equal(productIdentity(g4fc).brand,'Hyundai Motor Group')
+ assert.equal(productIdentity({...g4fc,sku:g4fc.sku+'-V2'}).brand,'Hyundai')
+ assert.equal(productIdentity({...g4fc,sku:g4fc.sku+'-V3'}).brand,undefined)
+ assert.equal(productIdentity({sku:'DVS-AUDI-CAXA',code:'CAXA'}).brand,'VAG Group')
+ assert.equal(productIdentity({sku:'DVS-TOYOTA-1KR-FE',code:'1KR-FE'}).brand,'Toyota')
  const known={sku:'DVS-NISSAN-MR20DE',code:'MR20DE'}
  assert.equal(productIdentity(known).brand,'Nissan')
  assert.equal(productIdentity({...known,sku:known.sku+'-V2'}).brand,undefined)

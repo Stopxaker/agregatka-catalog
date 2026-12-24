@@ -71,10 +71,7 @@ function fitHint(item) {
   return 'Укажите VIN или номер кузова и год выпуска автомобиля. Сверим ' + checks + '.'
 }
 
-function fitPanel(item, listed, subject, esc, models, link, generations = []) {
-  // A stock record can have only the seller's model list and no reference rows.
-  const rows = item.fitments.length ? item.fitments :
-    listed.map(([brand, model]) => ({ brand, model, spec: item.volume }))
+function fitPanel(item, rows, subject, esc, models, link, generations = []) {
   const gear = item.type === 'transmission'
   // Link one matching row per generation. A seller's offer may have no matching
   // table row (e.g. Discovery 3 and 4 share L319). Keep those links separate.
@@ -216,7 +213,10 @@ function pageInfo(item, listed, dir, brandFile, delivery) {
   }
   crumbs.push([name, dir + item.url])
   const price = item.price > 0 ? item.price.toLocaleString('ru') + ' ₽' : 'Цена по запросу'
-  const info = { item, name, h1, price, crumbs }
+  // Use the same fitments for the visible table and the structured product.
+  const rows = item.fitments.length ? item.fitments :
+    listed.map(([brand, model]) => ({ brand, model, spec: item.volume }))
+  const info = { item, name, h1, price, crumbs, rows }
   if (item.type === 'engine' && !item.fuelCell) return { ...info, ...engineMeta(item, listed, delivery) }
 
   const heading = name.startsWith('Двигатель ') && name.endsWith(' ' + item.code)
@@ -288,7 +288,7 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
     }
     const modelList = esc(models.get(item.url) || 'Модели уточняются')
     const facts = specifications(item)
-    const fit = fitPanel(item, listed, subject, esc, modelList, link, pages)
+    const fit = fitPanel(item, info.rows, subject, esc, modelList, link, pages)
     const brandLinks = shipping ? [...new Set(pages.map(p => p.brand))]
       .filter(make => !crumbs.some(([,path]) => path === dir + brandFile(make)))
       .map(make => `<a class="${link}" href="${brandFile(make)}">Двигатели ${esc(labelMake(make))}</a>`) : []

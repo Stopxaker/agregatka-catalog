@@ -1,12 +1,12 @@
 const { imageUrls } = require('./photos.cjs')
-const { seller, organization, warranty } = require('./merchant.cjs')
+const { seller, organization, productBrand, shippingDetails, warranty } = require('./merchant.cjs')
 const knowledge = require('./knowledge.cjs')
 const brandFile=b=>'marka-'+b.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
 module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false})=>{
  const noun=gear?'КПП':'двигателя'
 
  const cta=`<section class="vin-box"><div><h2>Не знаете маркировку ${noun}?</h2><p>Укажите VIN или номер кузова. Сверим модификацию, комплектацию и наличие, уточним цену и доставку.</p></div><button onclick="openCallbackModal('Подбор ${noun} по VIN')">Подобрать по VIN</button></section>`
- function cardSchema({item,name,crumbs,description},url,images){
+ function cardSchema({item,name,crumbs,description,rows},url,images){
    const trail={'@type':'BreadcrumbList',itemListElement:crumbs.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,item:site+path}))}
    // Stock status and pictures are independent of a published numeric price.
    if(!Number.isFinite(item.price)||item.price<=0){
@@ -25,8 +25,9 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
    }
    if(item.manufacturerSource&&item.manufacturer){
     product.manufacturer={'@type':'Organization',name:item.manufacturer}
-    if(item.brandSource&&item.productBrand)product.brand={'@type':'Brand',name:item.productBrand}
    }
+   const brand=productBrand(item,rows)
+   if(brand)product.brand={'@type':'Brand',name:brand}
    if(!gear){
     product.additionalProperty=[['Маркировка',item.code],['Тип питания',item.fuel],['Исполнение',item.volume]].filter(([,v])=>v).map(([name,value])=>({'@type':'PropertyValue',name,value}))
    }
@@ -34,7 +35,7 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
    if(images.length)product.image=images
    product.offers={
      '@type':'Offer',price:item.price,priceCurrency:'RUB',url,itemCondition:'https://schema.org/UsedCondition',
-     seller:seller(site),warranty:warranty(item)
+     seller:seller(site),warranty:warranty(item),shippingDetails:shippingDetails(site)
    }
    if(item.status==='В наличии')product.offers.availability='https://schema.org/InStock'
    if(item.status==='Под заказ'&&item.preorderConfirmed===true)product.offers.availability='https://schema.org/PreOrder'

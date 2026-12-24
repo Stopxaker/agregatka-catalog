@@ -42,9 +42,12 @@ function checkMerchant(path,html){
  if(path==='index.html')assert.equal(graph.find(e=>e['@type']==='WebSite').publisher['@id'],merchantId)
  const service=merchant.hasShippingService
  assert.equal(service['@type'],'ShippingService')
+ assert.equal(service['@id'],site+'dostavka.html#shipping',path)
+ if(path==='dostavka.html')assert(html.includes('id="shipping"'),path)
  assert.equal(service.url,site+'dostavka.html')
- assert.deepEqual(service.shippingConditions.map(c=>c.shippingDestination.addressCountry),['RU','BY','KZ'])
- assert(html.includes('Минск')&&html.includes('Астана')&&html.includes('СНГ'),path)
+ assert.equal(service.name,'Доставка по России',path)
+ assert.deepEqual(service.shippingConditions.map(c=>c.shippingDestination.addressCountry),['RU'],path)
+ assert(html.includes('Санкт-Петербург')&&html.includes('Екатеринбург'),path)
  for(const c of service.shippingConditions){
   assert.equal(c['@type'],'ShippingConditions')
   assert.equal(c.shippingDestination['@type'],'DefinedRegion')
@@ -236,7 +239,7 @@ function checkCard(path,url,html,entity,trail){
   assert.equal(trail['@id'],url+'#breadcrumb',path)
   assert.deepEqual(entity.breadcrumb,{'@id':trail['@id']},path)
   assert.doesNotMatch(JSON.stringify(entity),/"@type":"(?:Product|Offer|AggregateOffer)"/,path)
-  for(const field of ['offers','price','sku','model','aggregateRating','review'])assert(!Object.hasOwn(entity,field),path)
+  for(const field of ['offers','price','sku','model','brand','manufacturer','shippingDetails','aggregateRating','review'])assert(!Object.hasOwn(entity,field),path)
  }
  const hint=html.match(/<div class="fit-foot"><p>([^<]+)<\/p>/)?.[1]
  const quote=html.match(/<section class="vin-box">.*?<p>([^<]+)<\/p>/)?.[1]
@@ -350,10 +353,23 @@ function checkCard(path,url,html,entity,trail){
    name:item.type==='transmission'?'Коробки передач':item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели',
    codeValue:item.type==='transmission'?'2641':item.fuelCell?'8231':'8137'},path)
   assert.equal(entity.mpn,item.mpnSource?item.mpn:undefined,path)
+  assert.equal(entity.manufacturer?.name,item.manufacturerSource?item.manufacturer:undefined,path)
+  assert.equal(entity.brand?.['@type'],'Brand',path)
+  assert(entity.brand.name.trim(),path)
+  if(item.brandSource)assert.equal(entity.brand.name,item.productBrand,path)
+  else if(entity.brand.name.includes(' / ')){
+   const group=entity.brand.name
+   assert(group==='Hyundai / Kia'||/^VAG \(.+\)$/.test(group),path)
+   const members=value=>value.replace(/^VAG \((.*)\)$/,'$1').split(' / ').sort()
+   assert.deepEqual(members(group),members(item.brand),path)
+  }
   assert.equal(entity.offers['@type'],'Offer',path)
   assert.equal(entity.offers.priceCurrency,'RUB',path)
   assert.equal(entity.offers.itemCondition,'https://schema.org/UsedCondition',path)
   assert.deepEqual(entity.offers.seller,{'@type':'Organization','@id':merchantId,name:'Agregatka',url:site},path)
+  assert.deepEqual(entity.offers.shippingDetails,{
+   '@type':'OfferShippingDetails',hasShippingService:{'@id':site+'dostavka.html#shipping'}
+  },path)
   assert(!entity.offers.hasMerchantReturnPolicy,path)
   const term=html.match(/<dt>(?:Документы и гарантия|Гарантия)<\/dt><dd>(?:ГТД, гарантия )?(\d+) (?:день|дня|дней)<\/dd>/i)
   if(term)assert.deepEqual(entity.offers.warranty,{

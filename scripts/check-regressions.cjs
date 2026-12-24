@@ -6,6 +6,27 @@ global.window={}
 require('../assets/js/dvs-data.js')
 require('../assets/js/kpp-data.js')
 const create=require('../assets/js/dvs-search.js')
+// Count distinct model links. Ignore repeated variants and pending fitments.
+{
+ const {productBrand}=require('./merchant.cjs')
+ const links=(brand,n)=>Array.from({length:n},(_,i)=>({brand,model:'M'+i}))
+ const item={makes:['Renault','Toyota'],fitments:[...links('Renault',2),...links('Toyota',6)]}
+ assert.equal(productBrand(item),'Toyota')
+ assert.equal(productBrand(item,[...item.fitments,...Array(6).fill(item.fitments[0]),
+  ...links('Renault',8).map(r=>({...r,sourceScope:'review'}))]),'Toyota')
+ assert.equal(productBrand(item,[...links('Toyota',2),...links('Renault',2)]),'Renault')
+ assert.equal(productBrand({...item,productBrand:'Renault',brandSource:'catalog'}),'Renault')
+ const shared={brand:'Kia / Hyundai',makes:['Kia','Hyundai'],fitments:[...links('Kia',6),...links('Hyundai',4)]}
+ assert.equal(productBrand(shared),'Hyundai / Kia')
+ assert.equal(productBrand({...shared,brandSource:'catalog',productBrand:'Kia'}),'Kia')
+ assert.equal(productBrand({brand:'Audi / Skoda / VW'}),'VAG (VW / Audi / Skoda)')
+ assert.equal(productBrand({brand:'VAG (VW / Audi / Skoda)'}),'VAG (VW / Audi / Skoda)')
+ assert.equal(productBrand({brand:'Skoda / VW'}),'VAG (VW / Skoda)')
+ assert.equal(productBrand({brand:'Ford / VW'},[...links('VW',2),...links('Ford',1)]),'Volkswagen')
+ assert.equal(productBrand({brand:'Kia',makes:['Kia']}),'Kia')
+ assert.equal(productBrand(item,[]),undefined)
+ assert.equal(productBrand({makes:['VW']},[]),'Volkswagen')
+}
 // Rebuild the same page both ways. Pictures and stock must never stand in for a price.
 for(const gear of [false,true]){
  const site='https://agregatka77.ru/',dir=gear?'kpp/':'dvigateli/',path=dir+'test.html'
@@ -25,7 +46,7 @@ for(const gear of [false,true]){
  }
  for(const price of [null,65000,null,0,undefined,-1]){
   item.price=price
-  const page=decorate('<html><head></head></html>',path,name,{item,name,description:name,crumbs})
+  const page=decorate('<html><head></head></html>',path,name,{item,name,description:name,crumbs,rows:[{brand:'Test',model:'Example'}]})
   const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
   const trail=graph.find(n=>n['@type']==='BreadcrumbList'),entity=graph.find(n=>n!==trail)
   assert.equal(graph.length,2)
@@ -33,11 +54,14 @@ for(const gear of [false,true]){
   assert.deepEqual(entity.image,gear?undefined:[site+'assets/test.webp'])
   if(price===65000){
    assert.equal(entity['@type'],'Product')
+   assert.deepEqual(entity.brand,{'@type':'Brand',name:'Test'})
+   assert.equal(entity.offers.shippingDetails.hasShippingService['@id'],site+'dostavka.html#shipping')
    assert.equal(entity.offers['@type'],'Offer')
    assert.equal(entity.offers.price,price)
    assert.equal(entity.offers.availability,gear?undefined:'https://schema.org/InStock')
   }else{
    assert.equal(entity['@type'],'WebPage')
+   assert(!('brand' in entity))
    assert.equal(trail['@id'],site+path+'#breadcrumb')
    assert.deepEqual(entity.breadcrumb,{'@id':trail['@id']})
    assert(!('offers' in entity))

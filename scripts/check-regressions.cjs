@@ -6,26 +6,20 @@ global.window={}
 require('../assets/js/dvs-data.js')
 require('../assets/js/kpp-data.js')
 const create=require('../assets/js/dvs-search.js')
-// Count distinct model links. Ignore repeated variants and pending fitments.
+// Vehicle fitments, counts and group labels are not evidence of a product brand.
 {
- const {productBrand}=require('./merchant.cjs')
- const links=(brand,n)=>Array.from({length:n},(_,i)=>({brand,model:'M'+i}))
- const item={makes:['Renault','Toyota'],fitments:[...links('Renault',2),...links('Toyota',6)]}
- assert.equal(productBrand(item),'Toyota')
- assert.equal(productBrand(item,[...item.fitments,...Array(6).fill(item.fitments[0]),
-  ...links('Renault',8).map(r=>({...r,sourceScope:'review'}))]),'Toyota')
- assert.equal(productBrand(item,[...links('Toyota',2),...links('Renault',2)]),'Renault')
- assert.equal(productBrand({...item,productBrand:'Renault',brandSource:'catalog'}),'Renault')
- const shared={brand:'Kia / Hyundai',makes:['Kia','Hyundai'],fitments:[...links('Kia',6),...links('Hyundai',4)]}
- assert.equal(productBrand(shared),'Hyundai / Kia')
- assert.equal(productBrand({...shared,brandSource:'catalog',productBrand:'Kia'}),'Kia')
- assert.equal(productBrand({brand:'Audi / Skoda / VW'}),'VAG (VW / Audi / Skoda)')
- assert.equal(productBrand({brand:'VAG (VW / Audi / Skoda)'}),'VAG (VW / Audi / Skoda)')
- assert.equal(productBrand({brand:'Skoda / VW'}),'VAG (VW / Skoda)')
- assert.equal(productBrand({brand:'Ford / VW'},[...links('VW',2),...links('Ford',1)]),'Volkswagen')
- assert.equal(productBrand({brand:'Kia',makes:['Kia']}),'Kia')
- assert.equal(productBrand(item,[]),undefined)
- assert.equal(productBrand({makes:['VW']},[]),'Volkswagen')
+ const {productIdentity}=require('./merchant.cjs')
+ const unknown={sku:'MISSING-IDENTITY',code:'G4KD',brand:'Hyundai / Kia',makes:['Kia','Hyundai'],
+  fitments:[{brand:'Kia',model:'A'},{brand:'Kia',model:'B'},{brand:'Hyundai',model:'C'}]}
+ assert.equal(productIdentity(unknown).brand,undefined)
+ assert.equal(productIdentity({...unknown,brand:'VAG (VW / Audi / Skoda)'}).brand,undefined)
+ assert.equal(productIdentity({...unknown,makes:['Kia'],productBrand:'Kia'}).brand,undefined)
+ assert.equal(productIdentity({...unknown,manufacturer:'Test'}).manufacturer,undefined)
+ const known={sku:'DVS-NISSAN-MR20DE',code:'MR20DE'}
+ assert.equal(productIdentity(known).brand,'Nissan')
+ assert.equal(productIdentity({...known,sku:known.sku+'-V2'}).brand,undefined)
+ assert.throws(()=>productIdentity({...known,code:'MR20DD'}),/Review product identity/)
+ assert.equal(productIdentity({...known,productBrand:'Test',brandSource:'https://example.org/'}).brand,'Test')
 }
 // Rebuild the same page both ways. Pictures and stock must never stand in for a price.
 for(const gear of [false,true]){
@@ -46,7 +40,7 @@ for(const gear of [false,true]){
  }
  for(const price of [null,65000,null,0,undefined,-1]){
   item.price=price
-  const page=decorate('<html><head></head></html>',path,name,{item,name,description:name,crumbs,rows:[{brand:'Test',model:'Example'}]})
+  const page=decorate('<html><head></head></html>',path,name,{item,name,description:name,crumbs})
   const graph=JSON.parse(page.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph']
   const trail=graph.find(n=>n['@type']==='BreadcrumbList'),entity=graph.find(n=>n!==trail)
   assert.equal(graph.length,2)
@@ -54,7 +48,7 @@ for(const gear of [false,true]){
   assert.deepEqual(entity.image,gear?undefined:[site+'assets/test.webp'])
   if(price===65000){
    assert.equal(entity['@type'],'Product')
-   assert.deepEqual(entity.brand,{'@type':'Brand',name:'Test'})
+   assert(!('brand' in entity||'manufacturer' in entity||'mpn' in entity))
    assert.equal(entity.offers.shippingDetails.hasShippingService['@id'],site+'dostavka.html#shipping')
    assert.equal(entity.offers['@type'],'Offer')
    assert.equal(entity.offers.price,price)

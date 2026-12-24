@@ -1,0 +1,863 @@
+{
+  "4F27E": {
+    "code": "4F27E",
+    "brand": "Ford",
+    "manufacturer": "Ford Motor Company",
+    "sources": [
+      "https://atsg.docfix.ca/bulletins/01/01-24.pdf#page=1"
+    ],
+    "note": "Бюллетень ATSG указывает Ford Motor Company изготовителем 4F27E. По фото нельзя надёжно прочитать этикетку."
+  },
+  "DVS-AUDI-CAXA": {
+    "code": "CAXA",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1xc532-audi-a1-1-4-tfsi",
+      "https://otoba.ru/dvigatel/vw/caxa.html"
+    ],
+    "note": "В названии Audi, в описании Volkswagen. Логотип VW на детали и надпись CAX не подтверждают марку агрегата."
+  },
+  "DVS-AUDI-CAXC": {
+    "code": "CAXC",
+    "brand": "Audi",
+    "sources": [
+      "https://vwts.ru/engine/caxc/caxc_1_4_tfsi_rus.pdf#page=7"
+    ],
+    "note": "Материал Audi по двигателю 1.4 TFSI содержит точную маркировку CAXC."
+  },
+  "DVS-AUDI-CBZA": {
+    "code": "CBZA",
+    "brand": "Audi",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1xg757-audi-a1-1-2tfsi-sb"
+    ],
+    "note": "В карточке указан Audi. В реестре у Audi A1 идентифицирован двигатель Audi CBZA. Все четыре снимка встречаются и у CBZC."
+  },
+  "DVS-AUDI-CBZB": {
+    "code": "CBZB",
+    "brand": "Audi",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1ac665-audi-a3-1-2-tfsi-5t"
+    ],
+    "note": "В карточке указан Audi. Реестр подтверждает Audi CBZB в A3. Пять снимков есть и у CBZC."
+  },
+  "DVS-AUDI-CJEA": {
+    "code": "CJEA",
+    "sources": [
+      "https://turbocare.co.nz/products/ihi-turbo-for-jhj-audi-volkswagen-gen3-1-8l-gen3-2-0l"
+    ],
+    "note": "Код найден в перечне применяемости турбины для нескольких марок. Нужна сверка маркировки самого двигателя."
+  },
+  "DVS-AUDI-CJEB": {
+    "code": "CJEB",
+    "brand": "Audi",
+    "sources": [
+      "https://otoba.ru/dvigatel/audi/cjeb.html"
+    ],
+    "note": "Справочник относит CJEB к Audi 1.8 TFSI и выделяет версии CJED и CJEE."
+  },
+  "DVS-AUDI-CJED": {
+    "code": "CJED",
+    "brand": "Audi",
+    "sources": [
+      "https://www.drom.ru/catalog/audi/engine/cjed/"
+    ],
+    "note": "Каталог двигателей Drom идентифицирует CJED как Audi 1.8 мощностью 144 л. с."
+  },
+  "DVS-AUDI-CJEE": {
+    "code": "CJEE",
+    "brand": "Audi",
+    "sources": [
+      "https://otoba.ru/dvigatel/audi/cjeb.html"
+    ],
+    "note": "Справочник называет CJEE версией двигателя Audi 1.8 TFSI мощностью 177 л. с."
+  },
+  "DVS-AUDI-CJSA": {
+    "code": "CJSA",
+    "brand": "Audi",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1ad883-audi-a3-li-1-8tfsi"
+    ],
+    "note": "В названии Audi. В графах марки и типа двигателя реестр указывает Audi и CJSA."
+  },
+  "DVS-AUDI-CNCB": {
+    "code": "CNCB",
+    "brand": "Audi",
+    "sources": [
+      "https://audihelp.narod.ru/reading/A4/pdf/pps_606_dvig_audi_tfsi_18_20_ea888_rus.pdf#page=7"
+    ],
+    "note": "В учебной программе Audi № 606 приведена маркировка CNCB двигателя 2.0 TFSI."
+  },
+  "DVS-AUDI-CNCD": {
+    "code": "CNCD",
+    "brand": "Audi",
+    "sources": [
+      "https://otoba.ru/dvigatel/audi/cncd.html"
+    ],
+    "note": "В каталоге CNCD обозначен как Audi 2.0 TFSI мощностью 225 л. с."
+  },
+  "DVS-AUDI-CNCE": {
+    "code": "CNCE",
+    "brand": "Audi",
+    "sources": [
+      "https://otoba.ru/dvigatel/audi/cncd.html"
+    ],
+    "note": "В справочнике CNCE обозначен как версия Audi 2.0 TFSI мощностью 230 л. с."
+  },
+  "DVS-BMW-N20B20A": {
+    "code": "N20B20A",
+    "brand": "BMW",
+    "manufacturer": "BMW",
+    "sources": [
+      "https://www.press.bmwgroup.com/japan/article/attachment/T0180562JA/266552#page=1",
+      "https://bmwtechinfo.bmwgroup.com/tech_training_manual/ST1111%20N20%20Engine.pdf#page=10"
+    ],
+    "note": "В спецификации BMW указан N20B20A. На фото карточки различимы маркировка и отливка BMW."
+  },
+  "DVS-BMW-N55B30A": {
+    "code": "N55B30A",
+    "brand": "BMW",
+    "manufacturer": "BMW",
+    "sources": [
+      "https://bmwtechinfo.bmwgroup.com/tech_training_manual/ST916%20N55%20Engine.pdf#page=9",
+      "https://www.drom.ru/catalog/bmw/engine/n55b30a/"
+    ],
+    "note": "Руководство BMW по серии N55 дополняет запись продавца. Точный индекс N55B30A отдельно сверен в каталоге двигателей."
+  },
+  "DVS-CHEVROLET-F16D4": {
+    "code": "F16D4",
+    "brand": "Chevrolet",
+    "sources": [
+      "https://otoba.ru/dvigatel/chevrolet/f16d4.html"
+    ],
+    "note": "Справочник относит F16D4 к Chevrolet. На фото есть рукописная пометка F16D4."
+  },
+  "DVS-CHEVROLET-F18D4": {
+    "code": "F18D4",
+    "brand": "Chevrolet",
+    "sources": [
+      "https://otoba.ru/dvigatel/chevrolet/f18d4.html"
+    ],
+    "note": "F18D4 соответствует двигателю Chevrolet 1,8 Ecotec."
+  },
+  "DVS-FIAT-955A2-000": {
+    "code": "955A2.000",
+    "brand": "Fiat",
+    "sources": [
+      "https://otoba.ru/dvigatel/fiat/955a2000.html",
+      "https://aftersales.fiat.com/eLumData/EN/83/145_MITO/83_145_MITO_604.90.005_EN_01_05.16_L_LG/83_145_MITO_604.90.005_EN_01_05.16_L_LG.pdf#page=158"
+    ],
+    "note": "Маркировка 955A2.000 соответствует обозначению Fiat 955A2000. Для проверки использовано полное обозначение с блока."
+  },
+  "DVS-FORD-AODA": {
+    "code": "AODA",
+    "brand": "Ford",
+    "sources": [
+      "https://otoba.ru/dvigatel/ford/aoda.html"
+    ],
+    "note": "AODA относится к двухлитровой серии Ford Duratec HE."
+  },
+  "DVS-FORD-M8DA": {
+    "code": "M8DA",
+    "brand": "Ford",
+    "sources": [
+      "https://otoba.ru/dvigatel/ford/m8da.html"
+    ],
+    "note": "M8DA соответствует исполнению Ford 1,5 EcoBoost."
+  },
+  "DVS-FORD-PNDA": {
+    "code": "PNDA",
+    "brand": "Ford",
+    "sources": [
+      "https://otoba.ru/dvigatel/ford/pnda.html"
+    ],
+    "note": "Код PNDA относится к двигателю Ford 1,6 с системой Ti-VCT."
+  },
+  "DVS-FORD-QQDB": {
+    "code": "QQDB",
+    "brand": "Ford",
+    "sources": [
+      "https://otoba.ru/dvigatel/ford/qqdb.html"
+    ],
+    "note": "Для исполнения Ford Duratec HE 1,8 л в справочнике указан код QQDB."
+  },
+  "DVS-HONDA-K20A": {
+    "code": "K20A",
+    "brand": "Honda",
+    "manufacturer": "Honda Motor Company",
+    "sources": [
+      "https://www.motorreviewer.com/engine.php?engine_id=163",
+      "https://www.honda.co.jp/sportscar/vtec_history/K20A/"
+    ],
+    "note": "В спецификации K20A и других K20 указан изготовитель Honda Motor Company. Маркировку подтверждает архив Honda VTEC."
+  },
+  "DVS-HONDA-K24A": {
+    "code": "K24A",
+    "brand": "Honda",
+    "manufacturer": "Honda Motor Company",
+    "sources": [
+      "https://www.motorreviewer.com/engine.php?engine_id=164",
+      "https://global.honda/jp/technical-review/PDF/020-1/Vol.20-1.pdf#page=35"
+    ],
+    "note": "Спецификация серии K24 указывает изготовителя Honda Motor Company. Код K24A приведён в техническом обзоре Honda."
+  },
+  "DVS-HONDA-R20A": {
+    "code": "R20A",
+    "brand": "Honda",
+    "manufacturer": "Honda Motor Company",
+    "sources": [
+      "https://www.motorreviewer.com/engine.php?engine_id=165",
+      "https://www.honda.co.jp/auto-archive/accord/4door/2013/webcatalog/spec/pdf/ACCORD-spec-list.pdf#page=1"
+    ],
+    "note": "Спецификация R20A указывает Honda Motor Company. Тот же индекс двигателя есть в заводских данных Accord."
+  },
+  "DVS-HYUNDAI-D4CB": {
+    "code": "D4CB",
+    "brand": "Hyundai",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1xa692-kia-sorento-ii-vgt"
+    ],
+    "note": "В реестре у Kia Sorento с кодом D4CB маркой двигателя прямо названа Hyundai."
+  },
+  "DVS-HYUNDAI-D4HB": {
+    "code": "D4HB",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1ka385-kia-sorento-iv-2-2",
+      "https://otoba.ru/dvigatel/hyundai/d4hb.html"
+    ],
+    "note": "Для D4HB встречается совместное обозначение Hyundai/Kia. Документа на конкретный двигатель нет."
+  },
+  "DVS-HYUNDAI-G4EC": {
+    "code": "G4EC",
+    "brand": "Hyundai",
+    "sources": [
+      "https://otoba.ru/dvigatel/hyundai/g4ec.html"
+    ],
+    "note": "Справочник идентифицирует G4EC 1.5 как двигатель Hyundai."
+  },
+  "DVS-HYUNDAI-G4FC": {
+    "code": "G4FC",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1ka219-kia-cee-d-1-6",
+      "https://otoba.ru/dvigatel/hyundai/g4fc.html"
+    ],
+    "note": "На съёмной крышке видна KIA. Для G4FC встречаются обозначения Kia и Hyundai. Для этого экземпляра нужен документ или заводская маркировка."
+  },
+  "DVS-HYUNDAI-G4FC-V2": {
+    "code": "G4FC",
+    "brand": "Hyundai",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1hb938-hyundai-ix20-1-6",
+      "https://otoba.ru/dvigatel/hyundai/g4fc.html"
+    ],
+    "note": "В названии предложения указан Hyundai. Реестр подтверждает сочетание марки двигателя Hyundai и кода G4FC."
+  },
+  "DVS-HYUNDAI-G4KD": {
+    "code": "G4KD",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1ka252-kia-sportage-iii-2-0",
+      "https://otoba.ru/dvigatel/hyundai/g4kd.html"
+    ],
+    "note": "Для G4KD в реестре встречается общее обозначение Hyundai/Kia. По фотографиям нельзя выбрать одну марку."
+  },
+  "DVS-HYUNDAI-G4NA": {
+    "code": "G4NA",
+    "sources": [
+      "https://otoba.ru/dvigatel/hyundai/g4na.html"
+    ],
+    "note": "Каталог относит семейство к Hyundai. В карточке указаны и Hyundai, и Kia. Нужны данные конкретного экземпляра."
+  },
+  "DVS-HYUNDAI-G6BA": {
+    "code": "G6BA",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1ka216-kia-sportage-ii-2-7v6",
+      "https://otoba.ru/dvigatel/hyundai/g6ba.html"
+    ],
+    "note": "Справочник относит G6BA к Hyundai, в реестре встречается и Kia. На снимке различим код G6BA, но не марка."
+  },
+  "DVS-KIA-A5D": {
+    "code": "A5D",
+    "brand": "Kia",
+    "sources": [
+      "https://otoba.ru/dvigatel/kia/a5d.html"
+    ],
+    "note": "Справочник идентифицирует A5D как двигатель Kia объёмом 1,5 л. В карточке указана та же модель."
+  },
+  "DVS-KIA-S6D": {
+    "code": "S6D",
+    "brand": "Kia",
+    "sources": [
+      "https://otoba.ru/dvigatel/kia/s6d.html"
+    ],
+    "note": "Справочник обозначает S6D 1.6 как двигатель Kia и отличает его от A6D."
+  },
+  "DVS-LAND-ROVER-204PT": {
+    "code": "204PT",
+    "brand": "Land Rover",
+    "sources": [
+      "https://otoba.ru/dvigatel/land-rover/204pt.html"
+    ],
+    "note": "Обозначение Land Rover для версии 2,0 GTDi — 204PT. В справочнике у Jaguar указан другой индекс."
+  },
+  "DVS-LAND-ROVER-276DT-EURO-4": {
+    "code": "276DT Euro 4",
+    "brand": "Land Rover",
+    "sources": [
+      "https://otoba.ru/dvigatel/land-rover/276dt.html"
+    ],
+    "note": "Код 276DT соответствует дизелю Land Rover 2,7 TDV6. Класс Euro 4 указан в карточке."
+  },
+  "DVS-LAND-ROVER-276DT-EURO-4-V2": {
+    "code": "276DT Euro 4",
+    "brand": "Land Rover",
+    "sources": [
+      "https://otoba.ru/dvigatel/land-rover/276dt.html"
+    ],
+    "note": "Второй экземпляр Land Rover 276DT имеет отдельный артикул. Справочник подтверждает модель 2,7 TDV6."
+  },
+  "DVS-LAND-ROVER-508PS": {
+    "code": "508PS",
+    "brand": "Land Rover",
+    "sources": [
+      "https://otoba.ru/dvigatel/land-rover/508ps.html"
+    ],
+    "note": "Индекс 508PS соответствует Land Rover 5,0 Supercharged. Для версии Jaguar в справочнике указан AJ133S."
+  },
+  "DVS-MAZDA-LF-VE": {
+    "code": "LF-VE",
+    "brand": "Mazda",
+    "manufacturer": "Mazda",
+    "sources": [
+      "https://www.motorreviewer.com/engine.php?engine_id=112",
+      "https://newsroom.mazda.com/ja/publicity/release/2009/200906/090611a.pdf#page=1"
+    ],
+    "note": "В спецификации двигателя LF-VE указан изготовитель Mazda. Заводской каталог Axela также содержит этот код."
+  },
+  "DVS-MAZDA-Z6": {
+    "code": "Z6",
+    "brand": "Mazda",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1ma801-mazda-3-1-6"
+    ],
+    "note": "В омологации 1MA801 для двигателя Z6 отдельно указана марка Mazda."
+  },
+  "DVS-MAZDA-ZY-VE": {
+    "code": "ZY-VE",
+    "brand": "Mazda",
+    "sources": [
+      "https://www.mazda.com/content/dam/mazda/corporate/mazda-com/en/pdf/innovation/monozukuri/technology/tech-review/2003/giho_all2003.pdf#page=132",
+      "https://newsroom.mazda.com/ja/publicity/release/2009/200906/090611a.pdf#page=1"
+    ],
+    "note": "В техническом обзоре Mazda № 21 указана модификация MZR 1,5 л с кодом ZY-VE."
+  },
+  "DVS-MERCEDES-BENZ-M274-920": {
+    "code": "M274.920",
+    "brand": "Mercedes-Benz",
+    "sources": [
+      "https://www.drom.ru/catalog/mercedes-benz/engine/274-920/"
+    ],
+    "note": "В каталоге Mercedes-Benz указан двигатель 274.920 с наддувом и объёмом 2,0 л."
+  },
+  "DVS-MITSUBISHI-3B20": {
+    "code": "3B20",
+    "brand": "Mitsubishi",
+    "sources": [
+      "https://otoba.ru/dvigatel/mitsubishi/3b20.html",
+      "https://faq.mitsubishi-motors.co.jp/faq/show/3448?site_domain=default"
+    ],
+    "note": "Справочник определяет 3B20 как двигатель Mitsubishi и отдельно отмечает его применение на Nissan Dayz."
+  },
+  "DVS-MITSUBISHI-4A91": {
+    "code": "4A91",
+    "brand": "Mitsubishi",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1mk429-mitsubishi-colt-1-5-16v",
+      "https://faq.mitsubishi-motors.co.jp/faq/show/3448?site_domain=default"
+    ],
+    "note": "В омологации 1MK429 для 4A91 указана марка двигателя Mitsubishi. Точный завод сборки не установлен."
+  },
+  "DVS-MITSUBISHI-4A92": {
+    "code": "4A92",
+    "brand": "Mitsubishi",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1mk491-mitsubishi-asx-1-6"
+    ],
+    "note": "В омологации 1MK491 указан двигатель 4A92 марки Mitsubishi. Точный завод сборки не установлен."
+  },
+  "DVS-MITSUBISHI-4B10": {
+    "code": "4B10",
+    "brand": "Mitsubishi",
+    "manufacturer": "Mitsubishi Motors",
+    "sources": [
+      "https://otoba.ru/dvigatel/mitsubishi/4b10.html",
+      "https://www.dauto.ch/en/typenscheine/1mk458-mitsubishi-lancer-sb-1-8"
+    ],
+    "note": "Справочник относит сборку 1,8-литрового 4B10 к Mitsubishi. Марка также указана в омологации 1MK458."
+  },
+  "DVS-MITSUBISHI-4B11": {
+    "code": "4B11",
+    "brand": "Mitsubishi",
+    "manufacturer": "Mitsubishi Motors",
+    "sources": [
+      "https://www.engine-specs.net/mitsubishi/4b11.html"
+    ],
+    "note": "Engine Specs указывает Mitsubishi Motors изготовителем 4B11 объёмом 1 998 см³."
+  },
+  "DVS-MITSUBISHI-4B12": {
+    "code": "4B12",
+    "brand": "Mitsubishi",
+    "manufacturer": "Mitsubishi Motors",
+    "sources": [
+      "https://www.motorreviewer.com/engine.php?engine_id=259"
+    ],
+    "note": "Для модели 4B12 объёмом 2,4 л в графе изготовителя указан Mitsubishi Motors."
+  },
+  "DVS-MITSUBISHI-4G18": {
+    "code": "4G18",
+    "brand": "Mitsubishi",
+    "sources": [
+      "https://www.dauto.ch/en/typenscheine/1mk407-mitsubishi-space-star-1-6"
+    ],
+    "note": "В швейцарской омологации 1MK407 для двигателя 4G18 прямо указана марка Mitsubishi."
+  },
+  "DVS-MITSUBISHI-4G93": {
+    "code": "4G93",
+    "brand": "Mitsubishi",
+    "sources": [
+      "https://www.mitsubishi-motors.com/en/company/history/company/",
+      "https://faq.mitsubishi-motors.co.jp/faq/show/3448?site_domain=default"
+    ],
+    "note": "В истории Mitsubishi Motors описан двигатель 4G93 объёмом 1,8 л из линейки 4G9."
+  },
+  "DVS-NISSAN-CR10DE": {
+    "code": "CR10DE",
+    "brand": "Nissan",
+    "manufacturer": "Nissan",
+    "sources": [
+      "https://otoba.ru/dvigatel/nissan/cr10de.html"
+    ],
+    "note": "Каталог указывает, что Nissan выпускал двигатель CR10DE объёмом 1,0 л."
+  },
+  "DVS-NISSAN-CR12DE": {
+    "code": "CR12DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://global.nissannews.com/en/releases/020226-01?origin=channel-4d8a00a17213f4aa5e4c5f3aa2002787"
+    ],
+    "note": "В документации Nissan по семейству CR для March двигатель 1,2 л имеет обозначение CR12DE."
+  },
+  "DVS-NISSAN-CR14DE": {
+    "code": "CR14DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://global.nissannews.com/en/releases/021008-01?origin=channel-6cc809ed3d53e589ae8e761996001b48"
+    ],
+    "note": "Nissan приводит индекс CR14DE для бензинового двигателя 1,4 л в документации Cube."
+  },
+  "DVS-NISSAN-HR12DDR": {
+    "code": "HR12DDR",
+    "brand": "Nissan",
+    "sources": [
+      "https://global.nissannews.com/en/releases/100716-02-e"
+    ],
+    "note": "Nissan описывает разработку трёхцилиндрового HR12DDR 1,2 л с нагнетателем."
+  },
+  "DVS-NISSAN-HR12DE": {
+    "code": "HR12DE",
+    "brand": "Nissan",
+    "manufacturer": "Nissan",
+    "sources": [
+      "https://otoba.ru/dvigatel/nissan/hr12de.html"
+    ],
+    "note": "Справочник указывает Nissan как производителя трёхцилиндрового HR12DE 1,2 л."
+  },
+  "DVS-NISSAN-HR15DE": {
+    "code": "HR15DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://www.nissan-global.com/EN/DOCUMENT/PDF/SR/2011/SR11E_P013.pdf#page=15"
+    ],
+    "note": "Nissan описывает разработанную компанией версию двигателя HR15DE 1,5 л с двумя форсунками на цилиндр."
+  },
+  "DVS-NISSAN-HR16DE": {
+    "code": "HR16DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://europe.nissannews.com/en-GB/releases/release-3085-nissan-juke-bringing-the-small-car-market-to-life"
+    ],
+    "note": "Nissan относит атмосферный двигатель HR16DE 1,6 л к своему семейству HR."
+  },
+  "DVS-NISSAN-MR16DDT": {
+    "code": "MR16DDT",
+    "brand": "Nissan",
+    "sources": [
+      "https://europe.nissannews.com/en-GB/releases/release-3085-nissan-juke-bringing-the-small-car-market-to-life"
+    ],
+    "note": "Маркировка MR16DDT у Nissan соответствует турбомотору 1,6 л с прямым впрыском."
+  },
+  "DVS-NISSAN-MR20DD": {
+    "code": "MR20DD",
+    "brand": "Nissan",
+    "manufacturer": "Nissan",
+    "sources": [
+      "https://otoba.ru/dvigatel/nissan/mr20dd.html"
+    ],
+    "note": "Каталог относит производство MR20DD к японскому предприятию Nissan."
+  },
+  "DVS-NISSAN-MR20DE": {
+    "code": "MR20DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://uk.nissannews.com/en-GB/releases/the-all-new-evolution-of-x-trail"
+    ],
+    "note": "В спецификации Nissan X-Trail обозначение MR20DE соответствует бензиновому мотору Nissan 2,0 л."
+  },
+  "DVS-NISSAN-QG15DE": {
+    "code": "QG15DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://uk.nissannews.com/en-GB/releases/the-new-nissan-almera?downloadUrl=%2Fen-GB%2Freleases%2Frelease-11590%2Fdownload&la=1"
+    ],
+    "note": "Nissan подтверждает код QG15DE для двигателя 1,5 л. Данные о британской сборке относятся к европейской Almera."
+  },
+  "DVS-NISSAN-QG16DE": {
+    "code": "QG16DE",
+    "brand": "Nissan",
+    "manufacturer": "Nissan",
+    "sources": [
+      "https://otoba.ru/dvigatel/nissan/qg16de.html"
+    ],
+    "note": "Справочник относит выпуск двигателя QG16DE 1,6 л к концерну Nissan."
+  },
+  "DVS-NISSAN-QG18DE": {
+    "code": "QG18DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://uk.nissannews.com/en-GB/releases/new-1-8-litre-engine-from-nissan"
+    ],
+    "note": "В документации Nissan по двигателю 1,8 л указана маркировка QG18DE."
+  },
+  "DVS-NISSAN-QR20DE": {
+    "code": "QR20DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://global.nissannews.com/en/releases/010130-02"
+    ],
+    "note": "В документации Nissan двигатель QR20DE 2,0 л обозначен как NEO. Версия с прямым впрыском имеет другой индекс."
+  },
+  "DVS-NISSAN-QR25DD": {
+    "code": "QR25DD",
+    "brand": "Nissan",
+    "sources": [
+      "https://global.nissannews.com/en/releases/010130-02"
+    ],
+    "note": "В документации Nissan двигатель QR25DD относится к линейке NEO Di с непосредственным впрыском."
+  },
+  "DVS-NISSAN-QR25DE": {
+    "code": "QR25DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://uk.nissannews.com/en-GB/releases/the-all-new-evolution-of-x-trail"
+    ],
+    "note": "В документации Nissan X-Trail указана маркировка QR25DE для бензинового двигателя Nissan 2,5 л."
+  },
+  "DVS-NISSAN-VQ25DE": {
+    "code": "VQ25DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://global.nissannews.com/en/releases/080602-01-e"
+    ],
+    "note": "В документации Nissan Teana индекс VQ25DE обозначает мотор V6 объёмом 2,5 л."
+  },
+  "DVS-NISSAN-VQ35DE": {
+    "code": "VQ35DE",
+    "brand": "Nissan",
+    "sources": [
+      "https://global.nissannews.com/en/releases/080602-01-e"
+    ],
+    "note": "В техническом описании Teana компания Nissan выделяет VQ35DE как двигатель V6 объёмом 3,5 л."
+  },
+  "DVS-NISSAN-YD22DDTI": {
+    "code": "YD22DDTi",
+    "brand": "Nissan",
+    "sources": [
+      "https://www.nissan-global.com/PDF/env2001_00_e.pdf#page=10"
+    ],
+    "note": "Nissan описывает YD22DDTi в разделе о собственных дизелях Di с прямым впрыском."
+  },
+  "DVS-NISSAN-YD25DDTI": {
+    "code": "YD25DDTi",
+    "brand": "Nissan",
+    "sources": [
+      "https://global.nissannews.com/en/releases/120615-01-e"
+    ],
+    "note": "В технических материалах Nissan двигатель YD25DDTi относится к линейке дизельных моторов компании."
+  },
+  "DVS-OPEL-Z18XER": {
+    "code": "Z18XER",
+    "brand": "Opel",
+    "sources": [
+      "https://otoba.ru/dvigatel/opel/z18xer.html"
+    ],
+    "note": "Индекс Z18XER относится к мотору Opel 1,8 л. Применяемость на Chevrolet не меняет этот индекс."
+  },
+  "DVS-SEAT-CWVA": {
+    "code": "CWVA",
+    "brand": "Volkswagen",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cwva.html"
+    ],
+    "note": "В каталоге CWVA обозначен как Volkswagen 1.6 MPI мощностью 110 л. с."
+  },
+  "DVS-SSANGYONG-D22DTR": {
+    "code": "D22DTR",
+    "brand": "SsangYong",
+    "sources": [
+      "https://otoba.ru/dvigatel/ssangyong/d22dtr.html",
+      "https://www.valeoservice.com/en-com/techassist/vehicle/P-117773?country=FR"
+    ],
+    "note": "Справочник относит дизель D22DTR к SsangYong. По данным Valeo, D22DTR соответствует типу 672.980."
+  },
+  "DVS-SUBARU-EJ255": {
+    "code": "EJ255",
+    "brand": "Subaru",
+    "sources": [
+      "https://www.motorreviewer.com/engine.php?engine_id=53"
+    ],
+    "note": "Технический справочник связывает индекс EJ255 с турбоверсией оппозитного мотора Subaru EJ25."
+  },
+  "DVS-SUZUKI-M16A": {
+    "code": "M16A",
+    "brand": "Suzuki",
+    "sources": [
+      "https://www.suzuki.co.jp/suzuki_digital_library/7_engine/4-m.html"
+    ],
+    "note": "Заводская библиотека Suzuki содержит отдельный раздел двигателя M16A объёмом 1 586 см³."
+  },
+  "DVS-TOYOTA-1AZ-FE": {
+    "code": "1AZ-FE",
+    "brand": "Toyota",
+    "manufacturer": "Toyota",
+    "sources": [
+      "https://otoba.ru/dvigatel/toyota/1az-fe.html"
+    ],
+    "note": "Справочник указывает, что Toyota выпускала двигатель 1AZ-FE объёмом 2,0 л."
+  },
+  "DVS-TOYOTA-1JZ-GE": {
+    "code": "1JZ-GE",
+    "brand": "Toyota",
+    "manufacturer": "Toyota",
+    "sources": [
+      "https://otoba.ru/dvigatel/toyota/1jz-ge.html",
+      "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/japan/general_status/tahara.html"
+    ],
+    "note": "Справочник связывает Toyota 1JZ-GE с заводом Tahara. Toyota подтверждает выпуск там семейства 1JZ."
+  },
+  "DVS-TOYOTA-1KR-FE": {
+    "code": "1KR-FE",
+    "sources": [
+      "https://u-catch.daihatsu.co.jp/catalog/BOON/GRADE__10118119/",
+      "https://www.daihatsu.com/news/2024/20240625-2.html"
+    ],
+    "note": "На фотографии есть пометка M700S. Каталог Daihatsu связывает этот кузов с Boon, для Toyota Passo указан M700A. Нужно сверить данные донора."
+  },
+  "DVS-TOYOTA-1UZ-FE": {
+    "code": "1UZ-FE",
+    "brand": "Toyota",
+    "manufacturer": "Toyota",
+    "sources": [
+      "https://otoba.ru/dvigatel/toyota/1uz-fe.html",
+      "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/japan/general_status/tahara.html"
+    ],
+    "note": "Каталог связывает Toyota 1UZ-FE с заводом Tahara. Toyota подтверждает выпуск там семейства 1UZ."
+  },
+  "DVS-TOYOTA-1ZR-FE": {
+    "code": "1ZR-FE",
+    "brand": "Toyota",
+    "sources": [
+      "https://media.toyota.co.uk/auris-the-new-toyota/"
+    ],
+    "note": "В технической документации Toyota Auris индекс 1ZR-FE указан для двигателя 1,6 л."
+  },
+  "DVS-TOYOTA-1ZZ-FE": {
+    "code": "1ZZ-FE",
+    "brand": "Toyota",
+    "sources": [
+      "https://media.toyota.co.uk/wp-content/uploads/sites/5/pdf/Avensis-Gen1-MC-VVT-i-launch-pack-2000.pdf#page=24"
+    ],
+    "note": "Toyota указывает индекс 1ZZ-FE для двигателя Avensis объёмом 1,8 л с VVT-i."
+  },
+  "DVS-TOYOTA-2AZ-FE": {
+    "code": "2AZ-FE",
+    "brand": "Toyota",
+    "sources": [
+      "https://global.toyota/en/detail/279304"
+    ],
+    "note": "В описании Toyota Vanguard обозначение 2AZ-FE относится к бензиновому двигателю Toyota объёмом 2,4 л."
+  },
+  "DVS-TOYOTA-2JZ-GE": {
+    "code": "2JZ-GE",
+    "brand": "Toyota",
+    "manufacturer": "Toyota",
+    "sources": [
+      "https://otoba.ru/dvigatel/toyota/2jz-ge.html",
+      "https://www.toyota-global.com/company/history_of_toyota/75years/data/automotive_business/production/production/japan/general_status/tahara.html"
+    ],
+    "note": "Справочник связывает Toyota 2JZ-GE с заводом Tahara. Toyota подтверждает выпуск там семейства 2JZ."
+  },
+  "DVS-TOYOTA-2ZR-FAE": {
+    "code": "2ZR-FAE",
+    "brand": "Toyota",
+    "sources": [
+      "https://www.toyota-global.com/company/history_of_toyota/75years/vehicle_lineage/car/id60008578/"
+    ],
+    "note": "В документации Toyota обозначение 2ZR-FAE относится к двигателю 1,8 л с системой Valvematic."
+  },
+  "DVS-TOYOTA-2ZR-FE": {
+    "code": "2ZR-FE",
+    "brand": "Toyota",
+    "sources": [
+      "https://global.toyota/en/detail/274024"
+    ],
+    "note": "Toyota описывает 2ZR-FE как двигатель 1,8 л с Dual VVT-i, сменивший 1ZZ-FE."
+  },
+  "DVS-TOYOTA-2ZR-FXE": {
+    "code": "2ZR-FXE",
+    "brand": "Toyota",
+    "manufacturer": "Toyota",
+    "sources": [
+      "https://otoba.ru/dvigatel/toyota/2zr-fxe.html"
+    ],
+    "note": "Каталог указывает производство гибридного двигателя 2ZR-FXE объёмом 1,8 л на предприятиях Toyota."
+  },
+  "DVS-TOYOTA-3ZR-FE": {
+    "code": "3ZR-FE",
+    "brand": "Toyota",
+    "sources": [
+      "https://global.toyota/en/detail/280032"
+    ],
+    "note": "Toyota указывает индекс 3ZR-FE для двухлитровой версии Dual VVT-i и отдельно выделяет версию 3ZR-FAE."
+  },
+  "DVS-TOYOTA-3ZZ-FE": {
+    "code": "3ZZ-FE",
+    "brand": "Toyota",
+    "manufacturer": "Toyota",
+    "sources": [
+      "https://otoba.ru/dvigatel/toyota/3zz-fe.html"
+    ],
+    "note": "Справочник связывает выпуск бензинового двигателя 3ZZ-FE 1,6 л с предприятиями Toyota."
+  },
+  "DVS-TOYOTA-4ZZ-FE": {
+    "code": "4ZZ-FE",
+    "brand": "Toyota",
+    "manufacturer": "Toyota",
+    "sources": [
+      "https://otoba.ru/dvigatel/toyota/4zz-fe.html"
+    ],
+    "note": "Справочник указывает производство двигателя 4ZZ-FE 1,4 л на предприятии Toyota."
+  },
+  "DVS-VOLVO-B4164T": {
+    "code": "B4164T",
+    "brand": "Volvo",
+    "manufacturer": "Ford",
+    "sources": [
+      "https://otoba.ru/dvigatel/volvo/b4164t.html",
+      "https://www.volvocars.com/uk/support/car/v70/13w46/article/d24bb7d1e21ec6e4c0a801e801cf6114_510652ac31fe5b38c0a801e8014486bc_051b13e2c4f62dc7c0a801e8002ae137/"
+    ],
+    "note": "Спецификация Volvo указывает B4164T для T4 мощностью 180 л. с. В техническом справочнике сборщиком назван Ford."
+  },
+  "DVS-VW-AWM": {
+    "code": "AWM",
+    "brand": "Volkswagen",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/awm.html"
+    ],
+    "note": "В справочнике AWM 1.8 T классифицирован как мотор Volkswagen для американского рынка."
+  },
+  "DVS-VW-AWT": {
+    "code": "AWT",
+    "brand": "Volkswagen",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/awt.html"
+    ],
+    "note": "Справочник относит AWT 1.8 T к Volkswagen и отдельно перечисляет совместимые Audi и Skoda."
+  },
+  "DVS-VW-BSE": {
+    "code": "BSE",
+    "brand": "Volkswagen",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/bse.html"
+    ],
+    "note": "В справочнике BSE 1.6 MPI отнесён к Volkswagen. Указано несколько стран сборки."
+  },
+  "DVS-VW-BZB": {
+    "code": "BZB",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/bzb.html"
+    ],
+    "note": "Справочник относит семейство к Volkswagen. В карточке перечислены три марки без подтверждения конкретного экземпляра."
+  },
+  "DVS-VW-CAWA": {
+    "code": "CAWA",
+    "brand": "Volkswagen",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cawa.html"
+    ],
+    "note": "В каталоге CAWA обозначен как двигатель Volkswagen 2,0 TSI. Номер отливки не используется как артикул двигателя."
+  },
+  "DVS-VW-CBZC": {
+    "code": "CBZC",
+    "brand": "Volkswagen",
+    "sources": [
+      "https://www.drom.ru/catalog/volkswagen/engine/cbzc/"
+    ],
+    "note": "Справочник выделяет CBZC как модель Volkswagen. Часть фотографий совпадает с CBZA и CBZB. Нужна проверка комплекта снимков."
+  },
+  "DVS-VW-CDAA": {
+    "code": "CDAA",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cdaa.html"
+    ],
+    "note": "Справочник относит семейство к Volkswagen. Семь фотографий совпадают с CDAB. Нужна проверка экземпляра."
+  },
+  "DVS-VW-CDAB": {
+    "code": "CDAB",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cdab.html"
+    ],
+    "note": "Справочник относит семейство к Volkswagen. Семь фотографий совпадают с CDAA. Нужна проверка экземпляра."
+  },
+  "DVS-VW-CFNA": {
+    "code": "CFNA",
+    "brand": "Volkswagen",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cfna.html"
+    ],
+    "note": "Справочник относит CFNA к Volkswagen 1.6 MPI мощностью 105 л. с."
+  },
+  "DVS-VW-CFNB": {
+    "code": "CFNB",
+    "brand": "Volkswagen",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cfnb.html"
+    ],
+    "note": "Справочник относит CFNB к Volkswagen 1.6 MPI мощностью 85 л. с."
+  },
+  "DVS-VW-CWVB": {
+    "code": "CWVB",
+    "brand": "Volkswagen",
+    "sources": [
+      "https://otoba.ru/dvigatel/vw/cwvb.html"
+    ],
+    "note": "В каталоге CWVB обозначен как Volkswagen 1.6 MPI мощностью 90 л. с."
+  },
+  "JF011E": {
+    "code": "JF011E",
+    "brand": "JATCO",
+    "manufacturer": "JATCO Ltd",
+    "sources": [
+      "https://www.jatco.co.jp/english/innovation/first.html",
+      "https://www.jatco.co.jp/english/archive/whatsnew/2005.html"
+    ],
+    "note": "JATCO описывает выпуск JF011E для нескольких марок. В описании карточки указан Jatco. На фото полное клеймо не читается."
+  }
+}

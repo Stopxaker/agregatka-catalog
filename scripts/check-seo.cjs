@@ -22,6 +22,21 @@ const source=require('./catalog.json').products.filter(p=>p.type==='engine')
 const catalog=new Map(require('./consolidate.cjs')(source).products.map(p=>['dvigateli/'+p.url,p]))
 require('../assets/js/kpp-data.js')
 for(const p of require('./catalog.json').products.filter(p=>p.type==='transmission'))catalog.set('kpp/'+p.url,p)
+// Check the evidence register against the same consolidated articles as the site.
+const identities=require('./product-identities.json')
+const bySku=new Map([...catalog.values()].map(item=>[item.sku||(item.type==='transmission'?item.code:item.id),item]))
+for(const [sku,entry] of Object.entries(identities)){
+ const item=bySku.get(sku)
+ assert(item&&entry.code===item.code,sku)
+ assert(entry.note?.trim()&&entry.sources?.length,sku)
+ for(const url of entry.sources)assert.equal(new URL(url).protocol,'https:',sku)
+ for(const value of [entry.brand,entry.manufacturer].filter(v=>v!==undefined)){
+  assert(typeof value==='string'&&value.trim()===value&&value.length>0,sku)
+  assert(!value.includes('/')&&!value.startsWith('VAG ('),sku)
+ }
+ if(item.brandSource&&entry.brand)assert.equal(entry.brand,item.productBrand,sku)
+ if(item.manufacturerSource&&entry.manufacturer)assert.equal(entry.manufacturer,item.manufacturer,sku)
+}
 const indexed=new Map([...window.dvsProducts.map(p=>['dvigateli/'+p.url,p]),...window.kppProducts.map(p=>['kpp/'+p.url,p])])
 const titles=new Set(),descriptions=new Set(),productTexts=new Set()
 const site='https://agregatka77.ru/'
@@ -353,16 +368,11 @@ function checkCard(path,url,html,entity,trail){
    name:item.type==='transmission'?'Коробки передач':item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели',
    codeValue:item.type==='transmission'?'2641':item.fuelCell?'8231':'8137'},path)
   assert.equal(entity.mpn,item.mpnSource?item.mpn:undefined,path)
-  assert.equal(entity.manufacturer?.name,item.manufacturerSource?item.manufacturer:undefined,path)
-  assert.equal(entity.brand?.['@type'],'Brand',path)
-  assert(entity.brand.name.trim(),path)
-  if(item.brandSource)assert.equal(entity.brand.name,item.productBrand,path)
-  else if(entity.brand.name.includes(' / ')){
-   const group=entity.brand.name
-   assert(group==='Hyundai / Kia'||/^VAG \(.+\)$/.test(group),path)
-   const members=value=>value.replace(/^VAG \((.*)\)$/,'$1').split(' / ').sort()
-   assert.deepEqual(members(group),members(item.brand),path)
-  }
+  const evidence=identities[sku]
+  const brand=item.brandSource&&item.productBrand||evidence?.brand
+  const maker=item.manufacturerSource&&item.manufacturer||evidence?.manufacturer
+  assert.deepEqual(entity.brand,brand?{'@type':'Brand',name:brand}:undefined,path)
+  assert.deepEqual(entity.manufacturer,maker?{'@type':'Organization',name:maker}:undefined,path)
   assert.equal(entity.offers['@type'],'Offer',path)
   assert.equal(entity.offers.priceCurrency,'RUB',path)
   assert.equal(entity.offers.itemCondition,'https://schema.org/UsedCondition',path)

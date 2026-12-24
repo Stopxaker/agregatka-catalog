@@ -1,36 +1,14 @@
-const { labelMake } = require('../assets/js/dvs-search.js')
+const identities = require('./product-identities.json')
 
-// Only group makes listed together in this catalog record. A single make
-// or a mixed family (e.g. Ford / VW) must not acquire an umbrella label.
-function catalogGroup(brand) {
-  const makes = new Set(brand?.replace(/^VAG \((.*)\)$/, '$1').split(' / '))
-  if (makes.size < 2) return
-  if (makes.size === 2 && makes.has('Hyundai') && makes.has('Kia')) return 'Hyundai / Kia'
-  const vag = ['VW', 'Audi', 'Skoda', 'Seat', 'Cupra'].filter(make => makes.has(make))
-  if (vag.length === makes.size) return 'VAG (' + vag.join(' / ') + ')'
-}
-
-// Each model/generation contributes once, even with multiple engines or drives.
-// Catalog order breaks ties. Fitments never establish a manufacturer or an MPN.
-function productBrand(item, rows = item.fitments || []) {
-  if (item.brandSource && item.productBrand) return item.productBrand
-  const group = catalogGroup(item.brand)
-  if (group) return group
-  const models = new Map((item.makes || []).map(make => [labelMake(make), new Set()]))
-  for (const { brand, model, sourceScope } of rows) {
-    if (!brand || !model || sourceScope === 'review') continue
-    const make = labelMake(brand)
-    if (!models.has(make)) models.set(make, new Set())
-    models.get(make).add(model.replace(/ ---$/, '').trim())
-  }
-  let winner, best = 0
-  for (const [make, names] of models) {
-    if (names.size > best) {
-      winner = make
-      best = names.size
-    }
-  }
-  return winner || (models.size === 1 ? models.keys().next().value : undefined)
+// Seller-sourced fields take priority. A model reference must match both
+// the public article and its code. Never infer identity from vehicle fitments.
+function productIdentity(item) {
+  const sku = item.sku || item.id
+  const ref = Object.hasOwn(identities, sku) ? identities[sku] : undefined
+  if (ref && ref.code !== item.code) throw Error('Review product identity for ' + sku)
+  const brand = item.brandSource && item.productBrand || ref?.brand
+  const manufacturer = item.manufacturerSource && item.manufacturer || ref?.manufacturer
+  return { brand, manufacturer }
 }
 
 const shippingId = site => site + 'dostavka.html#shipping'
@@ -88,4 +66,4 @@ function warranty(item) {
   }
 }
 
-module.exports = { seller, organization, productBrand, shippingDetails, warrantyText, warranty }
+module.exports = { seller, organization, productIdentity, shippingDetails, warrantyText, warranty }

@@ -31,12 +31,16 @@ module.exports = function homeFeature(pages, esc, productSwitch) {
 
   const cards = [...new Set([...featured.map(slug=>pages.find(p=>p.slug===slug)).filter(Boolean), ...sorted])].slice(0,4)
   const links = cards.map(p => {
-    const offer = p.offers.reduce((cheapest,item) => item.price < cheapest.price ? item : cheapest)
-    const photo = offer.gallery[0]
-    const source = photo.avif ? '<source type="image/avif" srcset="'+esc(photo.avif)+'">' : ''
-    const price = (p.offers.some(item=>item.price>offer.price) ? 'от ' : '') + offer.price.toLocaleString('ru-RU') + ' ₽'
+    const priced = p.offers.filter(item => Number.isFinite(item.price) && item.price > 0)
+    const offer = priced.reduce((best,item) => !best || item.price < best.price ? item : best, null)
+    // An image of a different version must not illustrate the minimum price.
+    const photo = (offer || p.offers.find(item => item.gallery.length))?.gallery[0]
+    const source = photo?.avif ? '<source type="image/avif" srcset="'+esc(photo.avif)+'">' : ''
+    const picture = photo ? `<picture>${source}<img src="${esc(photo.webp)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" alt="${esc(photo.alt)}"></picture>` :
+      '<small>Фото по запросу</small>'
+    const price = offer ? (priced.some(item=>item.price>offer.price) ? 'от ' : '') + offer.price.toLocaleString('ru-RU') + ' ₽' : 'Цена по запросу'
     return `<a href="${esc(url(p))}">
-      <picture>${source}<img src="${esc(photo.webp)}" width="${photo.width}" height="${photo.height}" loading="lazy" decoding="async" alt="${esc(photo.alt)}"></picture>
+      ${picture}
       <h3>${esc(makeName(p)+' '+modelName(p))}</h3>
       <span>${price}</span>
     </a>`

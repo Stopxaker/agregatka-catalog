@@ -209,13 +209,35 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
   const [example,anchor]=a.example[1].split('#')
   assert(urls.includes(site+example)&&html.includes('href="../'+a.example[1]+'"'),example)
   if(anchor)assert(read(example).includes('id="'+anchor+'"'),example)
-  assert(read(example).includes('src="../'+a.photo+'"'),a.photo)
+  const item=catalog.get(example)
+  assert(item&&fs.existsSync(a.photo),a.photo)
+  if(item.thumbnail||item.photos.length)assert(read(example).includes('src="../'+a.photo+'"'),a.photo)
+  else {
+   // A knowledge article can keep its own illustrated example after the gallery is taken down.
+   const {folder}=require('./photo-names.cjs').photoIdentity(item)
+   assert(a.photo.startsWith('assets/'+folder+'/')&&require('./photo-captions.json')[a.photo],a.photo)
+  }
   assert(html.includes('href="./">База знаний</a>')&&html.includes('href="./#questions"'),a.path)
  }
 }
-function checkProduct(path,url,html,product,trail){
+function checkCard(path,url,html,entity,trail){
  const item=catalog.get(path)
- assert(item && trail,path)
+ assert(item && trail && entity,path)
+ const priced=Number.isFinite(item.price)&&item.price>0
+ assert.equal(entity['@type'],priced?'Product':'WebPage',path)
+ assert.equal(trail['@type'],'BreadcrumbList',path)
+ assert(trail.itemListElement.length>=2,path)
+ trail.itemListElement.forEach((crumb,i)=>{
+  assert(crumb['@type']==='ListItem'&&crumb.position===i+1&&crumb.name?.trim()&&urls.includes(crumb.item),path)
+ })
+ if(!priced){
+  assert.equal(entity['@id'],url+'#webpage',path)
+  assert.equal(entity.inLanguage,'ru-RU',path)
+  assert.equal(trail['@id'],url+'#breadcrumb',path)
+  assert.deepEqual(entity.breadcrumb,{'@id':trail['@id']},path)
+  assert.doesNotMatch(JSON.stringify(entity),/"@type":"(?:Product|Offer|AggregateOffer)"/,path)
+  for(const field of ['offers','price','sku','model','aggregateRating','review'])assert(!Object.hasOwn(entity,field),path)
+ }
  const hint=html.match(/<div class="fit-foot"><p>([^<]+)<\/p>/)?.[1]
  const quote=html.match(/<section class="vin-box">.*?<p>([^<]+)<\/p>/)?.[1]
  assert(hint?.includes('VIN или номер кузова')&&quote?.includes('город доставки')&&!quote.includes('VIN'),path)
@@ -248,7 +270,6 @@ function checkProduct(path,url,html,product,trail){
  assert.equal(search.price,item.price,path)
  const sku=item.sku||(item.type==='transmission'?item.code:item.id)
  assert.equal(search.sku,sku,path)
- assert.equal(product.sku,sku,path)
  const questions=html.match(/<section id="questions"[^>]*>([\s\S]*?)<\/section>/)?.[1]
  const hasPhoto=Boolean(item.photos?.length||item.thumbnail)
  const faq=require('./product-questions.json')[sku]
@@ -282,17 +303,11 @@ function checkProduct(path,url,html,product,trail){
   for(const [q] of require('./knowledge.cjs').questions)assert(!summaries.includes(esc(q)),path)
  }
  assert(html.includes('data-sku="'+sku+'"')&&html.includes('class="product-sku">Арт. '+sku+'</span>'),path)
- assert.equal(product.model,item.code,path)
- assert.deepEqual(product.category,{'@type':'CategoryCode',
-  inCodeSet:'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
-  name:item.type==='transmission'?'Коробки передач':item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели',
-  codeValue:item.type==='transmission'?'2641':item.fuelCell?'8231':'8137'},path)
- assert.equal(product.mpn,item.mpnSource?item.mpn:undefined,path)
- assert.equal(product.url,url,path)
- assert.equal(product.name,trail.itemListElement.at(-1).name,path)
+ assert.equal(entity.url,url,path)
+ assert.equal(entity.name,trail.itemListElement.at(-1).name,path)
  const combustion=item.type==='engine'&&item.fuel!=='Электричество'&&!item.fuelCell
- if(combustion)assert.equal(product.name,item.displayName||'Двигатель '+item.brand+' '+item.code,path)
- assert.equal(html.match(/<h1>(.*?)<\/h1>/)?.[1].replaceAll('\u00a0',' '),esc(combustion?'ДВС '+item.code:product.name),path)
+ if(combustion)assert.equal(entity.name,item.displayName||'Двигатель '+item.brand+' '+item.code,path)
+ assert.equal(html.match(/<h1>(.*?)<\/h1>/)?.[1].replaceAll('\u00a0',' '),esc(combustion?'ДВС '+item.code:entity.name),path)
  const nav=html.match(/<nav class="product-trail"[^>]*>(.*?)<\/nav>/)?.[1]
  assert(nav && trail.itemListElement.every(c=>nav.includes(esc(c.name))),path)
  const title=html.match(/<title>(.*?)<\/title>/)[1]
@@ -316,28 +331,38 @@ function checkProduct(path,url,html,product,trail){
  }
  assert(!titles.has(title)&&!descriptions.has(meta),path)
  assert(item.price>0||!/цена/i.test(title),path)
- assert(!!product.image?.length===!html.includes('assets/images/share-'),path)
+ assert(!!entity.image?.length===!html.includes('assets/images/share-'),path)
  if(item.descriptionSource){
   assert(item.descriptionCheckedOn&&item.description&&html.includes(esc(item.description)),path)
  }
  titles.add(title)
  descriptions.add(meta)
- assert.equal(esc(product.description),item.description?esc(item.description):meta,path)
+ assert.equal(esc(entity.description),item.description?esc(item.description):meta,path)
  assert(html.includes('<meta property="og:type" content="product">')&&html.includes('<meta property="og:description" content="'+meta+'">'),path)
  const price=item.price>0?item.price.toLocaleString('ru')+' ₽':'Цена по запросу'
  assert(html.includes('<strong>'+price+'</strong>')&&html.includes('>'+esc(status)+'</span>'),path)
- assert.equal(Boolean(product.offers),item.price>0,path)
- if(product.offers){
-  assert.deepEqual(product.offers.seller,{'@type':'Organization','@id':merchantId,name:'Agregatka',url:site},path)
-  assert(!product.offers.hasMerchantReturnPolicy,path)
+ assert.equal(Boolean(entity.offers),priced,path)
+ if(priced){
+  assert.equal(entity.sku,sku,path)
+  assert.equal(entity.model,item.code,path)
+  assert.deepEqual(entity.category,{'@type':'CategoryCode',
+   inCodeSet:'https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt',
+   name:item.type==='transmission'?'Коробки передач':item.fuelCell?'Блоки топливных элементов':item.fuel==='Электричество'?'Электродвигатели':'Двигатели',
+   codeValue:item.type==='transmission'?'2641':item.fuelCell?'8231':'8137'},path)
+  assert.equal(entity.mpn,item.mpnSource?item.mpn:undefined,path)
+  assert.equal(entity.offers['@type'],'Offer',path)
+  assert.equal(entity.offers.priceCurrency,'RUB',path)
+  assert.equal(entity.offers.itemCondition,'https://schema.org/UsedCondition',path)
+  assert.deepEqual(entity.offers.seller,{'@type':'Organization','@id':merchantId,name:'Agregatka',url:site},path)
+  assert(!entity.offers.hasMerchantReturnPolicy,path)
   const term=html.match(/<dt>(?:Документы и гарантия|Гарантия)<\/dt><dd>(?:ГТД, гарантия )?(\d+) (?:день|дня|дней)<\/dd>/i)
-  if(term)assert.deepEqual(product.offers.warranty,{
+  if(term)assert.deepEqual(entity.offers.warranty,{
    '@type':'WarrantyPromise',durationOfWarranty:{'@type':'QuantitativeValue',value:Number(term[1]),unitCode:'DAY'}
   },path)
-  else assert.equal(product.offers.warranty,undefined,path)
-  assert.equal(product.offers.price,item.price,path)
-  assert.equal(product.offers.url,url,path)
-  assert.equal(product.offers.availability,status==='В наличии'?'https://schema.org/InStock':item.preorderConfirmed&&status==='Под заказ'?'https://schema.org/PreOrder':undefined,path)
+  else assert.equal(entity.offers.warranty,undefined,path)
+  assert.equal(entity.offers.price,item.price,path)
+  assert.equal(entity.offers.url,url,path)
+  assert.equal(entity.offers.availability,status==='В наличии'?'https://schema.org/InStock':item.preorderConfirmed&&status==='Под заказ'?'https://schema.org/PreOrder':undefined,path)
  }
  const subject=esc(item.type==='transmission'?[item.code,[].concat(item.offerEngine||[]).join(', '),item.offerDrive].filter(Boolean).join(' '):item.code+' ('+sku+')')
  assert(html.includes('data-quote="'+subject+'"')&&html.split('data-item="'+subject+'"').length===3,path)
@@ -346,7 +371,7 @@ function checkProduct(path,url,html,product,trail){
  }
  assert(!/class="fit-(row|models)\b/.test(html),path)
 }
-let products=0,blocks=0
+let products=0,unpriced=0,blocks=0
 for(const url of urls){
  const p=new URL(url).pathname.slice(1)+(url.endsWith('/')?'index.html':'')
  const html=read(p)
@@ -358,21 +383,26 @@ for(const url of urls){
  }
  assert.deepEqual([...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map(m=>m[1]),[url],p)
  for(const re of [/<title>[^<]+<\/title>/g,/<h1\b/g,/<meta name="description" content="[^"]+"/g])assert.equal((html.match(re)||[]).length,1,p)
+ const nodes=[]
  for(const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)){
- const graph=JSON.parse(match[1])['@graph']
- for(const entry of graph){
- if(entry['@type']==='BreadcrumbList')assert.equal(entry.itemListElement.at(-1).item,url)
- if(entry['@type']==='Product'){
-  checkProduct(p,url,html,entry,graph.find(e=>e['@type']==='BreadcrumbList'))
+  const data=JSON.parse(match[1])
+  assert.equal(data['@context'],'https://schema.org',p)
+  nodes.push(...data['@graph'])
+  blocks++
+ }
+ for(const entry of nodes)if(entry['@type']==='BreadcrumbList')assert.equal(entry.itemListElement.at(-1).item,url,p)
+ if(catalog.has(p)){
+  assert.equal(nodes.length,2,p)
+  const trail=nodes.find(e=>e['@type']==='BreadcrumbList')
+  const entity=nodes.find(e=>e['@type']!=='BreadcrumbList')
+  checkCard(p,url,html,entity,trail)
+  if(entity['@type']==='Product')products++
+  else unpriced++
   catalog.delete(p)
-  products++
- }
- }
- blocks++
- }
+ }else assert(!nodes.some(e=>e['@type']==='Product'||e['@type']==='Offer'),p)
 }
-assert.equal(catalog.size,0,'Missing Product pages')
-assert.equal(products,window.dvsProducts.length+window.kppProducts.length)
+assert.equal(catalog.size,0,'Missing catalog pages')
+assert.equal(products+unpriced,window.dvsProducts.length+window.kppProducts.length)
 const photoRedirects=new Map()
 const redirects=new Map()
 for(const line of read('_redirects').trim().split('\n')){
@@ -401,4 +431,4 @@ const original=require('./cards.cjs')(null,source).stock.map(p=>({...p,url:redir
 const extra=require('./fitments.cjs')(source.flatMap(p=>p.fitments.map(r=>[r.brand,r.model,r.code,r.spec,r.url])),original)
 for(const row of extra)assert(window.dvsFitments.some(r=>JSON.stringify(r)===JSON.stringify(row)),row.join(' '))
 
-console.log({urls:urls.length,products,blocks})
+console.log({urls:urls.length,products,unpriced,blocks})

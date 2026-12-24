@@ -202,7 +202,8 @@ for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/mar
 }
 const query='?make=Nissan&model=Qashqai&gen=Qashqai+J10&type=Вариатор&engine=MR20DE&drive=4WD'
 // Simulate a known origin for the 4WD offer only, and for a non-stock gearbox.
-const withOrigin=data.kppProducts.map(p=>['JF011E','KPP-JF015E'].includes(p.id)?{...p,origin:'Япония'}:p)
+const withOrigin=data.kppProducts.map(p=>p.id==='KPP-JF015E'?{...p,origin:'Япония',price:65000}:
+ p.id==='JF011E'?{...p,origin:'Япония'}:p)
 const {els}=visit('kpp/index.html',query,'navigate',withOrigin)
 assert.equal(els.catalogCount.textContent,'1')
 assert.equal(els.dvsGrid.cards[0].id,'item-JF011E')
@@ -210,6 +211,7 @@ els.gearDrive.value='2WD'
 els.gearDrive.onchange()
 assert.equal(els.dvsGrid.cards[0].id,'kppCard')
 assert.equal(els.dvsGrid.cards[0]['.gear-origin'].textContent,'По запросу')
+assert.equal(els.dvsGrid.cards[0].strong.textContent,'Цена по запросу')
 assert.equal(els.dvsGrid.cards[0]['h3 a'].textContent,'Вариатор Nissan JF011E 2WD')
 assert.equal(els.dvsGrid.cards[0]['.motor-id'].textContent,'Арт. JF011E')
 els.gearType.value='МКПП'
@@ -224,6 +226,7 @@ require('./catalog-dom.cjs').checkModelLabels(els,items.length)
 const fresh=visit('kpp/index.html',query+'&utm_source=demo','reload')
 const known=visit('kpp/index.html','?q=JF015E','navigate',withOrigin)
 assert.equal(known.els.dvsGrid.cards[0]['.gear-origin'].textContent,'Япония')
+assert.equal(known.els.dvsGrid.cards[0].strong.textContent,(65000).toLocaleString('ru')+' ₽')
 assert.equal(fresh.ctx.location.search,new URL('https://example.org/'+query+'&utm_source=demo').search)
 assert.equal(fresh.els.gearEngine.value,'MR20DE')
 assert.equal(fresh.els.gearDrive.value,'4WD')

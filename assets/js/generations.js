@@ -57,7 +57,9 @@
         const action=e.target.closest('[data-vehicle]');
         if (!action) return;
         const chosen=filters?.querySelector('[aria-pressed=true]')?.dataset.filter || (!filters && rows.length===1 ? rows[0].dataset.kind : '');
-        const variant=chosen ? chosen+' · '+rows.filter(row=>!row.hidden).map(row=>row.dataset.engine).join(', ') : '';
+        const row=action.closest('tr[data-engine]');
+        const variant=row ? row.dataset.kind+' · '+row.dataset.engine :
+            chosen ? chosen+' · '+rows.filter(row=>!row.hidden).map(row=>row.dataset.engine).join(', ') : '';
         window.openCallbackModal('Подбор двигателя по VIN',{selection:vehicle,generation:vehicle,variant},'catalog');
     });
 })();

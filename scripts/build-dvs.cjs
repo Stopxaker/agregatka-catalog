@@ -129,9 +129,17 @@ function makeNav(prefix,current,names){
  <button type="button" class="make-expand" id="toggleMakes" aria-controls="makeLinks" aria-expanded="false" hidden>Все марки</button>
  </nav>`
 }
-function productSwitch(gear){
- const option=(id,value,label,path,checked)=>`<label><input id="${id}" type="radio" name="productKind" value="${value}"${checked?' checked':''} aria-controls="dvsGrid"><span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${path}</svg>${label}</span></label>`
- return `<fieldset id="productKind"><legend>Товар</legend><div class="product-switch">${option('productEngine','engine','ДВС','<path d="M7 8h2l2-2h6v3h2v8h-3l-2 2H9l-3-3H4V8h3Zm5-5h5m-2.5 0v3M1 9v6m0-3h3m15 0h3m0-3v6"/>',!gear)}${option('productGear','gear','КПП','<path d="M5 7v10M12 7v10M19 7v5H5"/><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/>',gear)}</div></fieldset>`
+const kindIcon=path=>'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>'
+const engineIcon=kindIcon('<path d="M10 3h6m-3 0v3M2 10v6m0-3h3m0-4h3l2-3h6l2 3v2h2l2-2v9l-2-2h-2v2l-2 2h-6l-3-3H5z"/>')
+const gearIcon=kindIcon('<path d="M5 7v10m7-10v10m7-10v5H5"/><circle cx="5" cy="5" r="2"/><circle cx="12" cy="5" r="2"/><circle cx="19" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/>')
+layout.header=fill(fill(layout.header,'engineIcon',engineIcon),'gearIcon',gearIcon)
+function productSwitch(gear,place='catalog'){
+ const inline=place==='filters'
+ const prefix=inline?'catalog':'product'
+ const style=place==='catalog'?'product-switch':'home-kind'
+ const option=(key,value,label,icon,checked)=>`<label><input id="${prefix}${key}" type="radio" name="${prefix}Kind" value="${value}"${checked?' checked':''} aria-controls="dvsGrid"><span>${icon}${label}</span></label>`
+ const legend=inline?'<legend class="sr-only">Тип товара в каталоге</legend>':'<legend>Товар</legend>'
+ return `<fieldset id="${prefix}Kind"${inline?' hidden':''}>${legend}<div class="${style}">${option('Engine','engine','ДВС',engineIcon,!gear)}${option('Gear','gear','КПП',gearIcon,gear)}</div></fieldset>`
 }
 const {decorate,renderBrands,brandFile,brandHref}=require('./storefront.cjs')({brands:directory,groups,searchRows,fitments,byUrl,site,esc,dir})
 const gearStore=require('./storefront.cjs')({brands:gears.brands,groups:gears.groups,fitments:[],byUrl:gears.byUrl,site,esc,dir:kppDir,gear:true})
@@ -194,13 +202,14 @@ function catalog(home,current='',gear=false,guide=false){
  const picker=(name,id,choices='')=>`<label class="block text-sm font-semibold">${name}<select id="${id}" ${attr}>${choices}</select></label>`
  const generation=`<label id="generationField" class="block text-sm font-semibold" hidden>Поколение<select id="generation" class="w-full mt-2 p-3 border rounded-xl bg-white font-normal"></select></label>`
  const modelLinks=gear||guide?'':current?generations.nav(current):'<a class="gen-catalog-link" href="'+prefix+generations.hub+'">Двигатели по моделям и поколениям →</a>'
+ const actions=home?'<div class="home-catalog-actions">'+productSwitch(gear,'filters')+modelLinks+'</div>':modelLinks
  const fields=picker('Марка','filterBrand')+picker('Модель','filterModel')+generation+productSwitch(gear)
  // On the homepage the quick links and the upper picker share the same state
  // with URL restoration and analytics. Only the dedicated catalogs need a filter row.
  const state=home?'<div hidden><input type="hidden" id="filterSearch"><select id="filterBrand"></select><select id="filterModel"></select></div>':''
  return `<section id="catalog" class="${box}">
 ${home?'<h2 class="text-3xl font-extrabold">Каталог двигателей</h2>':'<h1 class="text-4xl font-extrabold tracking-tight">'+(current?(gear?'КПП ':'Двигатели ')+esc(current):heading)+'</h1>'}
-<nav id="catalogTrail" aria-label="Путь по каталогу">${trail}</nav>${modelLinks?'\n'+modelLinks:''}
+<nav id="catalogTrail" aria-label="Путь по каталогу">${trail}</nav>${actions?'\n'+actions:''}
 ${state}<div class="vehicle-picker">
 ${home?'':`<label class="catalog-search">Поиск<span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><input type="search" maxlength="160" id="filterSearch" ${attr} placeholder="Марка, модель или маркировка"></span></label>
 ${fields}`}
@@ -220,7 +229,7 @@ ${gear?'':`<a id="openGearCatalog" hidden class="${link}" href="${gearPrefix}ind
 ${current||guide?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и маркировки двигателей →</a>':'{{catalogCTA}}'+require('./brand-directory.cjs')({makes,gear,links,esc})}
 </section>`
 }
-const homeFeature=require('./home-feature.cjs')(generations.pages,esc,productSwitch(false))
+const homeFeature=require('./home-feature.cjs')(generations.pages,esc,productSwitch(false,'vehicle'))
 layout.intro=fill(layout.intro,'homePicker',homeFeature.picker)
 page('','','Контрактные двигатели и КПП Agregatka. Поиск по марке, модели и маркировке агрегата, проверка по VIN и доставка по России.',
  layout.intro+catalog(true)+homeFeature.models+layout.content,{search:true})

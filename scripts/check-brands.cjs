@@ -20,7 +20,16 @@ for(const path of ['index.html','dvigateli/index.html','kpp/index.html','spravoc
   assert(!picker.includes('catalog-search'))
   const home=html.slice(html.indexOf('class="home-picker"'),html.indexOf('id="catalog"'))
   assert.deepEqual([...home.matchAll(/id="(productKind|homeMake|homeModel|homeVehicleLink)"/g)].map(m=>m[1]),['productKind','homeMake','homeModel','homeVehicleLink'])
-  for(const id of ['productKind','productEngine','productGear','heroSearchInput'])assert.equal(html.split('id="'+id+'"').length,2,id)
+  const icons=block=>[...block.matchAll(/<svg .*?<\/svg>/g)].map(m=>m[0])
+  const headerIcons=icons(html.split('class="store-catalog">')[1].split('</div>')[0])
+  assert.equal(headerIcons.length,2)
+  for(const prefix of ['product','catalog']){
+   for(const id of ['Kind','Engine','Gear'])assert.equal(html.split('id="'+prefix+id+'"').length,2,prefix+id)
+   const block=html.split('id="'+prefix+'Kind"')[1].split('</fieldset>')[0]
+   assert.deepEqual(icons(block),headerIcons)
+   assert.deepEqual([...block.matchAll(/type="radio" name="(\w+)" value="(\w+)"( checked)? aria-controls="dvsGrid"/g)].map(m=>[m[1],m[2],!!m[3]]),[[prefix+'Kind','engine',true],[prefix+'Kind','gear',false]])
+  }
+  assert.equal(html.split('id="heroSearchInput"').length,2)
  }else assert.deepEqual(controls.map(m=>m[1]),['filterSearch','filterBrand','filterModel','productKind'],path)
  assert(!/aria-controls="makeLinks"|class="make-arrows"|class="lb-filter-buttons"/.test(picker),path)
 }

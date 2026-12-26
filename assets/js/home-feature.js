@@ -88,6 +88,12 @@
   const vin = document.getElementById('vinRequestForm')
   const modelLabel = document.getElementById('homeModelLabel')
   const engineLink = document.querySelector('#catalog .gen-catalog-link')
+  // The existing vehicle picker owns the category, history and filter transitions.
+  const filters = document.getElementById('catalogKind')
+  const engines = document.getElementById('catalogEngine')
+  const gears = document.getElementById('catalogGear')
+  engines.addEventListener('change', () => document.getElementById('productEngine').click())
+  gears.addEventListener('change', () => document.getElementById('productGear').click())
   const engineSubject = vin.dataset.leadSubject
   let renderedGear
 
@@ -131,6 +137,8 @@
   // Restore selection after catalog shortcuts, browser navigation and code searches.
   catalog.pending = () => ({make:make.value,model:model.selectedOptions[0]?.dataset.model})
   catalog.sync = () => {
+    engines.checked = !catalog.gear
+    gears.checked = catalog.gear
     if (renderedGear !== catalog.gear) {
       renderedGear = catalog.gear
       make.replaceChildren(new Option('Выберите марку',''))
@@ -152,4 +160,5 @@
   model.addEventListener('change',changeModel)
   catalog.sync()
   panel.hidden = false
+  filters.hidden = false
 })()

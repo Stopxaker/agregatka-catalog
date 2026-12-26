@@ -1,6 +1,7 @@
 const fs=require('fs'),postcss=require('postcss'),tw=require('tailwindcss'),Clean=require('clean-css')
 process.chdir(__dirname+'/..')
-const read=p=>fs.readFileSync(p,'utf8'),write=(p,s)=>fs.writeFileSync(p,s)
+// Deduplicate template styles against the generated HTML across LF and CRLF checkouts.
+const read=p=>fs.readFileSync(p,'utf8').replaceAll('\r\n','\n'),write=(p,s)=>fs.writeFileSync(p,s)
 const dir='assets/fonts/',src=require('path').dirname(require.resolve('@fontsource-variable/inter/package.json'))+'/'
 fs.mkdirSync(dir,{recursive:true})
 fs.copyFileSync(src+'LICENSE',dir+'Inter-LICENSE.txt')

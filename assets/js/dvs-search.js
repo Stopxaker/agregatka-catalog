@@ -1012,6 +1012,7 @@ function search(historyMode='replace',start=0){
   results:list.length,sensitive,restored:historyMode==='restore'
  }
  window.onCatalogResult?.(window.lastCatalogResult)
+ if(historyMode!=='restore')window.homeCatalog?.onResults?.()
 }
 const fields={make:brand,model,gen:generation,q,sort}
 if(!kind)fields.product=productKind
@@ -1141,6 +1142,12 @@ if(hero!==q)window.homeCatalog={
  get makes(){return this.gear?gearMakes:makeNames},
  get make(){return brand.value},
  get model(){return model.value},
+ // Never infer a part number from the first of several different matches.
+ get marking(){
+  const term=key(withoutBuy(q.value)),code=list[0]?.code||list[0]?.[2]
+  if(!term||!code||window.privateTerm?.(q.value)||!key(code).includes(term))return ''
+  return list.every(item=>(item.code||item[2])===code)?code:''
+ },
  models(make){return quickModels(make,this.gear)},
  href(make,name){return modelHref(make,name,this.gear)},
  open:openHomeCatalog

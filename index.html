@@ -51,7 +51,7 @@
     <!-- /Yandex.Metrika counter -->
 
 
-<meta property="og:image" content="https://agregatka77.ru/assets/images/share-home.jpg"><meta property="og:image:alt" content="Agregatka — двигатели и КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Agregatka","url":"https://agregatka77.ru/","inLanguage":"ru-RU","publisher":{"@id":"https://agregatka77.ru/#organization"}},{"@type":"Organization","@id":"https://agregatka77.ru/#organization","name":"Agregatka","url":"https://agregatka77.ru/","telephone":"+79850461219","location":[{"@type":"Place","name":"Оптовый склад","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Видное","streetAddress":"д. Калиновка 85с3"}},{"@type":"Place","name":"Розничный склад","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Москва","streetAddress":"ул. Бусиновская горка 2Ас3"}},{"@type":"Place","name":"Оптовый склад и цех дефектовки","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Владивосток","streetAddress":"ул. Нейбута, д. 125с3"}}],"hasShippingService":{"@type":"ShippingService","@id":"https://agregatka77.ru/dostavka.html#shipping","url":"https://agregatka77.ru/dostavka.html","name":"Доставка по России","description":"Груз упаковывают в жёсткую обрешётку и страхуют на полную стоимость. Стоимость и сроки доставки уточняют у менеджера.","shippingConditions":[{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"RU"}}]}}]}</script><link rel="preload" as="font" href="assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.min.css?v=6ee0f3bbb0"><link rel="stylesheet" href="assets/css/knowledge.min.css?v=8645330d18"><link rel="stylesheet" href="assets/css/warehouse.min.css?v=eb9a622e5a"><link rel="stylesheet" href="assets/css/calculator.min.css?v=d9b6f2d7e3"><link rel="stylesheet" href="assets/css/generations.min.css?v=2ba4ee6dc6"><link rel="stylesheet" href="assets/css/home-feature.min.css?v=571940b86a"></head>
+<meta property="og:image" content="https://agregatka77.ru/assets/images/share-home.jpg"><meta property="og:image:alt" content="Agregatka — двигатели и КПП"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Agregatka","url":"https://agregatka77.ru/","inLanguage":"ru-RU","publisher":{"@id":"https://agregatka77.ru/#organization"}},{"@type":"Organization","@id":"https://agregatka77.ru/#organization","name":"Agregatka","url":"https://agregatka77.ru/","telephone":"+79850461219","location":[{"@type":"Place","name":"Оптовый склад","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Видное","streetAddress":"д. Калиновка 85с3"}},{"@type":"Place","name":"Розничный склад","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Москва","streetAddress":"ул. Бусиновская горка 2Ас3"}},{"@type":"Place","name":"Оптовый склад и цех дефектовки","address":{"@type":"PostalAddress","addressCountry":"RU","addressLocality":"Владивосток","streetAddress":"ул. Нейбута, д. 125с3"}}],"hasShippingService":{"@type":"ShippingService","@id":"https://agregatka77.ru/dostavka.html#shipping","url":"https://agregatka77.ru/dostavka.html","name":"Доставка по России","description":"Груз упаковывают в жёсткую обрешётку и страхуют на полную стоимость. Стоимость и сроки доставки уточняют у менеджера.","shippingConditions":[{"@type":"ShippingConditions","shippingDestination":{"@type":"DefinedRegion","addressCountry":"RU"}}]}}]}</script><link rel="preload" as="font" href="assets/fonts/inter-cyrillic-wght-normal.woff2" type="font/woff2" crossorigin><link rel="stylesheet" href="assets/css/site.min.css?v=a83fe1d070"><link rel="stylesheet" href="assets/css/knowledge.min.css?v=8645330d18"><link rel="stylesheet" href="assets/css/warehouse.min.css?v=eb9a622e5a"><link rel="stylesheet" href="assets/css/calculator.min.css?v=d9b6f2d7e3"><link rel="stylesheet" href="assets/css/generations.min.css?v=2ba4ee6dc6"><link rel="stylesheet" href="assets/css/home-feature.min.css?v=355b005b55"></head>
 <body data-page="home" class="antialiased selection:bg-[#2563EB] selection:text-white"><a class="skip-main" href="#main-content">К содержимому</a>
     <noscript><img class="analytics-fallback" src="https://mc.yandex.ru/watch/114954399" width="1" height="1" alt=""></noscript>
 
@@ -165,20 +165,22 @@
       </div>
       <a class="home-picker-go" id="homeVehicleLink" href="dvigateli/po-modelyam.html">Все модели</a>
     </div>
-                        <details class="home-vin">
-                        <summary>Подобрать по VIN</summary>
-                        <div class="home-vin-body">
-                        <div class="absolute -top-3 -right-3 bg-[#2563EB] text-white text-xs font-extrabold px-3 py-1 rounded-full shadow-lg">
-                            Ответ за 10 минут
-                        </div>
-                        <h2 class="text-xl font-bold text-[#142338] mb-2">Быстрый подбор по VIN или номеру кузова</h2>
-                        <p class="text-sm text-slate-600 mb-6">Сверим совместимость по VIN или номеру кузова и пришлём фото в WhatsApp, Telegram или MAX.</p>
-
+            <button class="home-vin" type="button" aria-haspopup="dialog" aria-controls="vinDialog">Подобрать по VIN</button>
+        </div>
+    </section>
+    <dialog id="vinDialog" aria-labelledby="vinTitle">
+        <div class="vin-sheet">
+            <button class="vin-close" type="button" aria-label="Закрыть подбор по VIN">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <h2 id="vinTitle" tabindex="-1" autofocus>Подбор по VIN или номеру кузова</h2>
+            <p id="vinSelection" hidden></p>
+            <p class="text-sm text-slate-600 mb-4">Сверим совместимость и пришлём фото в WhatsApp, Telegram или MAX.</p>
                         <form id="vinRequestForm" aria-describedby="vinRequestError" data-lead-form data-lead-subject="Подбор двигателя по VIN" method="post" action="https://functions.yandexcloud.net/d4eqj7e15cr3li9t5r7r" class="ym-disable-keys ym-hide-content space-y-4">
                             <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                             <div>
                                 <label for="vinInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">VIN, Frame или маркировка</label>
-                                <input type="text" id="vinInput" name="VIN или Frame номер" required maxlength="160" placeholder="Например: JTMZD33V105089412" class="w-full bg-white/95 border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none uppercase">
+                                <input type="text" id="vinInput" name="VIN или Frame номер" required maxlength="160" placeholder="JTMZD33V105089412" class="w-full bg-white/95 border border-slate-300 rounded-xl px-4 py-3 text-sm text-[#142338] placeholder-slate-500 focus:border-[#BFDBFE] focus:outline-none uppercase">
                             </div>
                             <div>
                                 <label for="vinPhone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">Телефон / WhatsApp / Telegram / MAX</label>
@@ -199,7 +201,7 @@
                                 <input type="hidden" name="Редакция согласия" value="10.12.2026 (редакция 3)">
                             </div>
                             <button type="submit" disabled data-vk-click-goal="vin_form_click" aria-controls="vinCaptchaStep" class="w-full bg-gradient-to-r from-[#60A5FA] to-[#2563EB] hover:from-[#3B82F6] hover:to-[#1D4ED8] text-white font-extrabold py-3.5 rounded-xl transition shadow-lg shadow-[#2563EB]/20 cursor-pointer">
-                                Получить расчет и фото
+                                Получить расчёт и фото
                             </button>
                             <div id="vinCaptchaStep" class="lead-captcha" hidden>
                                 <p role="status" class="lead-captcha__status">Подтвердите, что вы не робот.</p>
@@ -214,10 +216,20 @@
                 </div>
                 <noscript><p class="lead-captcha__status">Для отправки заявки включите JavaScript в браузере или свяжитесь с нами по телефону.</p></noscript>
                         </form>
-                        </div>
-                        </details>
         </div>
-    </section>
+    </dialog>
+    <nav id="quickContact" aria-label="Быстрая связь" hidden>
+        <a href="tel:+79850461219">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H4a1 1 0 0 0-1 1c0 9.4 7.6 17 17 17a1 1 0 0 0 1-1v-3l-5-2-2 2a17 17 0 0 1-7-7l2-2z"/></svg>
+            Позвонить
+        </a>
+        <button type="button" aria-controls="vinDialog" aria-haspopup="dialog">Подобрать по VIN</button>
+        <button type="button" aria-expanded="false" aria-controls="quickMessages">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-6 4V6a2 2 0 0 1 2-2Z"/><path d="M7 9h10M7 13h6"/></svg>
+            Написать
+        </button>
+        <div id="quickMessages" hidden></div>
+    </nav>
 <section id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 text-[#142338]">
 <h2 class="text-3xl font-extrabold">Каталог двигателей</h2>
 <nav id="catalogTrail" aria-label="Путь по каталогу"></nav>
@@ -1312,6 +1324,6 @@
         </div>
     </div>
 
-<script src="assets/js/dvs-data.js?v=70717b56df"></script><script src="assets/js/kpp-data.js?v=11779d5e2e"></script><script src="assets/js/vehicle-data.js?v=ea495cec4b"></script><script src="assets/js/vehicle-search.js?v=284de732f0"></script><script src="assets/js/dvs-search.js?v=0dc5708c5d"></script><script src="assets/js/warehouse.js?v=8ebad8df7e"></script><script src="assets/js/home-feature.js?v=85cd748dbe"></script>    <script defer src="assets/js/vitals.js?v=a5e608cea0"></script><script src="assets/js/site.js?v=6bc092269a"></script><script src="assets/js/lead-config.js?v=b8cbd95861"></script><script src="assets/js/lead-forms.js?v=64f3d5e4cd"></script><script src="assets/js/lead-captcha.js?v=993798317f"></script><script src="assets/js/contact-dock.js?v=074c53e270"></script><script src="assets/js/catalog-ui.js?v=1dd9893012"></script><script src="assets/js/requests.js?v=92387328de"></script><script src="assets/js/calculator.js?v=bb78d917d5"></script>
+<script src="assets/js/dvs-data.js?v=70717b56df"></script><script src="assets/js/kpp-data.js?v=11779d5e2e"></script><script src="assets/js/vehicle-data.js?v=ea495cec4b"></script><script src="assets/js/vehicle-search.js?v=284de732f0"></script><script src="assets/js/dvs-search.js?v=b4542862e2"></script><script src="assets/js/warehouse.js?v=8ebad8df7e"></script><script src="assets/js/home-feature.js?v=31d7c40099"></script>    <script defer src="assets/js/vitals.js?v=a5e608cea0"></script><script src="assets/js/site.js?v=6bc092269a"></script><script src="assets/js/lead-config.js?v=b8cbd95861"></script><script src="assets/js/lead-forms.js?v=64f3d5e4cd"></script><script src="assets/js/lead-captcha.js?v=993798317f"></script><script src="assets/js/contact-dock.js?v=074c53e270"></script><script src="assets/js/catalog-ui.js?v=1dd9893012"></script><script src="assets/js/requests.js?v=92387328de"></script><script src="assets/js/calculator.js?v=bb78d917d5"></script>
 </body>
 </html>

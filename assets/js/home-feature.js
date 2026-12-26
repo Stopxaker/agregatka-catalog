@@ -1,60 +1,4 @@
 (() => {
-  const disclosure = document.querySelector('.home-vin')
-  if (disclosure) enableVinPreview(disclosure)
-
-  function enableVinPreview(details) {
-    const summary = details.querySelector('summary')
-    const body = details.querySelector('.home-vin-body')
-    const form = body.querySelector('form')
-    const canHover = matchMedia('(any-hover: hover)')
-    let preview = false
-    let timer
-
-    function close() {
-      clearTimeout(timer)
-      preview = false
-      details.open = false
-    }
-    function scheduleClose() {
-      clearTimeout(timer)
-      if (!preview) return
-      timer = setTimeout(() => {
-        if (!preview || details.matches(':hover') || body.contains(document.activeElement)) return
-        if (form.elements.vinInput.value || form.elements.vinPhone.value || form.elements.vinConsent.checked) return
-        close()
-      }, 180)
-    }
-    details.addEventListener('pointerenter', event => {
-      if (event.pointerType !== 'mouse' || !canHover.matches) return
-      clearTimeout(timer)
-      if (details.open) return
-      timer = setTimeout(() => {
-        if (!summary.matches(':hover') || details.open) return
-        preview = true
-        details.open = true
-      }, 110)
-    })
-    details.addEventListener('pointerleave', event => {
-      if (event.pointerType === 'mouse') scheduleClose()
-    })
-    details.addEventListener('focusout', scheduleClose)
-    // Click pins a hover preview. Taps and keyboard activation toggle natively.
-    summary.addEventListener('click', event => {
-      clearTimeout(timer)
-      if (preview && event.pointerType === 'mouse') event.preventDefault()
-      preview = false
-    })
-    body.addEventListener('input', () => { preview = false })
-    document.addEventListener('keydown', event => {
-      if (event.key !== 'Escape' || event.defaultPrevented) return
-      clearTimeout(timer)
-      if (!details.open) return
-      if (details.contains(document.activeElement)) summary.focus({preventScroll:true})
-      else if (!preview) return
-      close()
-    })
-  }
-
   const panel = document.getElementById('homeVehicle')
   if (!panel) return
   const make = document.getElementById('homeMake')
@@ -161,4 +105,150 @@
   catalog.sync()
   panel.hidden = false
   filters.hidden = false
+  setupVin()
+  setupContact()
+  setupMotion()
+
+  // Reuse the VIN form, including its consent, CAPTCHA, retry and success state.
+  function setupVin() {
+    const dialog = document.getElementById('vinDialog')
+    const title = document.getElementById('vinTitle')
+    const selection = document.getElementById('vinSelection')
+    const close = dialog.querySelector('.vin-close')
+    let origin
+    function open(event) {
+      if (dialog.open) return
+      origin = event.currentTarget
+      vin.dataset.openedFrom = origin.closest('#quickContact') ? 'mobile' : origin.closest('header') ? 'header' : 'inline'
+      const variant = catalog.marking
+      changeModel()
+      if (variant) vin.leadDetails.variant = variant
+      selection.textContent = [vin.leadDetails.selection, variant].filter(Boolean).join(' · ')
+      selection.hidden = !selection.textContent
+      title.textContent = catalog.gear ? 'Подбор КПП по VIN или номеру кузова' : 'Подбор двигателя по VIN или номеру кузова'
+      dialog.showModal()
+      dialog.scrollTop = 0
+      vin.dispatchEvent(new Event('agregatka:request-open', {bubbles:true}))
+    }
+    for (const button of document.querySelectorAll('button[aria-controls="vinDialog"], .store-head button[data-vk-click-goal="vin_pick_click"], #catalogRequest')) {
+      button.setAttribute('aria-haspopup','dialog')
+      button.setAttribute('aria-controls','vinDialog')
+      button.removeAttribute('onclick')
+      button.onclick = open
+    }
+    const busy = () => vin.getAttribute('aria-busy') === 'true'
+    close.onclick = () => { if (!busy()) dialog.close() }
+    dialog.addEventListener('click', event => { if (event.target === dialog) close.click() })
+    dialog.addEventListener('cancel', event => { if (busy()) event.preventDefault() })
+    dialog.addEventListener('close', () => {
+      vin.dispatchEvent(new Event('lead:cancel'))
+      requestAnimationFrame(() => origin?.focus({preventScroll:true}))
+    })
+  }
+
+  function setupContact() {
+    const bar = document.getElementById('quickContact')
+    const options = document.getElementById('quickMessages')
+    const toggle = bar.querySelector('[aria-controls="quickMessages"]')
+    const mobile = matchMedia('(max-width:1023px)')
+    const footer = document.querySelector('footer')
+    const grid = document.getElementById('dvsGrid')
+    const compare = document.querySelector('.compare-bar')
+    const pager = document.querySelector('.motor-nav')
+    const empty = document.getElementById('catalogRequest')
+    const callback = document.getElementById('callbackModal')
+    // Share the actual configured destinations and icons with the header.
+    for (const a of document.querySelectorAll('.compact-contact a')) options.append(a.cloneNode(true))
+    function messages(open) {
+      options.hidden = !open
+      toggle.setAttribute('aria-expanded', String(open))
+    }
+    toggle.onclick = () => messages(options.hidden)
+    options.addEventListener('click', () => messages(false))
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && !options.hidden) {
+        messages(false)
+        toggle.focus({preventScroll:true})
+      }
+    })
+    for (const type of ['pointerdown','focusin']) document.addEventListener(type, event => {
+      if (!options.hidden && !bar.contains(event.target)) messages(false)
+    })
+
+    // Check just the visible page of offers. Make room for their actions and the comparison bar.
+    let frame
+    function update() {
+      frame = 0
+      const active = document.activeElement
+      const blocked = !mobile.matches || scrollY < innerHeight || footer.getBoundingClientRect().top <= innerHeight ||
+        active?.matches('input,textarea,select,[contenteditable=true]') ||
+        document.querySelector('dialog[open], .store-menu[aria-expanded=true], .compact-contact[open]') ||
+        !callback.classList.contains('hidden') || (compare && !compare.hidden)
+      const edge = innerHeight - bar.offsetHeight - 4
+      const overlaps = node => {
+        const r = node.getBoundingClientRect()
+        return r.top < innerHeight && r.bottom > edge
+      }
+      const overlap = !blocked && ((innerWidth <= 620 && overlaps(pager)) || overlaps(empty) ||
+        [...grid.querySelectorAll('.motor-footer, .motor-info summary')].some(overlaps))
+      const show = !blocked && !overlap
+      if (!show && !options.hidden) messages(false)
+      bar.toggleAttribute('data-active',show)
+    }
+    function schedule() {
+      if (!frame && (mobile.matches || bar.hasAttribute('data-active'))) frame = requestAnimationFrame(update)
+    }
+    bar.hidden = false
+    for (const type of ['resize','scroll','pageshow']) window.addEventListener(type,schedule,{passive:true})
+    for (const type of ['focusin','focusout','toggle']) document.addEventListener(type,schedule,true)
+    window.visualViewport?.addEventListener('resize',schedule)
+    mobile.addEventListener('change', schedule)
+    const state = new MutationObserver(schedule)
+    for (const el of [compare,callback,document.querySelector('.store-menu'),...document.querySelectorAll('dialog')]) {
+      if (el) state.observe(el,{attributes:true,attributeFilter:['hidden','open','class','aria-expanded']})
+    }
+    const size = new ResizeObserver(schedule)
+    size.observe(grid)
+    size.observe(bar)
+    schedule()
+  }
+
+  function setupMotion() {
+    const reduced = matchMedia('(prefers-reduced-motion:reduce)')
+    const grid = document.getElementById('dvsGrid')
+    let animation
+    // Only animate a new result set. Swiping and history restoration own their transitions.
+    catalog.onResults = () => {
+      animation?.cancel()
+      if (reduced.matches || !grid.animate || !grid.getClientRects().length) return
+      animation = grid.animate([{opacity:.55,transform:'translateY(5px)'},{opacity:1,transform:'none'}],
+        {duration:150,easing:'cubic-bezier(.23,1,.32,1)'})
+    }
+    let frame
+    const stop = () => cancelAnimationFrame(frame)
+    for (const type of ['wheel','touchstart','keydown','pointerdown']) window.addEventListener(type,stop,{passive:true})
+    reduced.addEventListener('change', () => { stop(); animation?.cancel() })
+    document.addEventListener('click', event => {
+      const a = event.target.closest('a[href^="#"]')
+      if (!a || !event.detail || event.defaultPrevented || event.button || event.ctrlKey || event.metaKey ||
+          event.shiftKey || event.altKey || reduced.matches || a.matches('.skip-main')) return
+      const target = document.getElementById(a.hash.slice(1))
+      if (!target || !target.getClientRects().length || target.closest('details:not([open])')) return
+      event.preventDefault()
+      stop()
+      if (location.hash !== a.hash) history.pushState(history.state,'',a.hash)
+      if (target.tabIndex < 0) target.tabIndex = -1
+      target.focus({preventScroll:true})
+      const start = scrollY
+      const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0
+      const delta = target.getBoundingClientRect().top - offset
+      const begin = performance.now()
+      const step = time => {
+        const t = Math.max(0,Math.min(1,(time-begin)/360))
+        scrollTo({top:start+delta*(1-(1-t)**3),behavior:'instant'})
+        if (t < 1) frame = requestAnimationFrame(step)
+      }
+      frame = requestAnimationFrame(step)
+    })
+  }
 })()

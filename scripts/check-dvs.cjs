@@ -152,6 +152,7 @@ for(const html of [cat,read('index.html')]){
    ctx.document.activeElement=els.heroSearchInput
    window.jumpToCatalogSearch()
    count(expected)
+   assert.equal(picker.marking,term==='276DT'?'276DT Euro 4':'')
    assert.equal(ctx.document.activeElement,els['catalog-results'])
    assert.equal(ctx.location.hash,'#catalog-results')
    assert.equal(ctx.location.searchParams.get('q'),term)

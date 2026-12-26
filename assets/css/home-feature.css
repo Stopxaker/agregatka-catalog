@@ -1,5 +1,4 @@
 .shop-hero{padding-block:clamp(24px,3vw,44px)}
-/* Keep the summary under the pointer as the right column grows. */
 .shop-hero>div>.grid{align-items:start}
 .shop-hero .space-y-8{gap:18px}
 .shop-hero h1{font-size:clamp(2rem,4.1vw,3.625rem);text-wrap:balance}
@@ -9,33 +8,11 @@
 .home-picker #homeVehicle>label,.home-picker #productKind legend{color:var(--site-text);font-size:.9375rem;font-weight:600;line-height:20px}
 .home-picker select{width:100%;font-size:1rem;background-color:#f8fafc;color:var(--site-heading);border:1px solid #cbd5e1;border-radius:12px;padding:12px;min-height:48px}
 .home-picker select:disabled{color:#64748b}
-.home-picker-go,.home-vin summary{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;line-height:1.4;padding:10px 12px;border-radius:12px}
+.home-picker-go,.home-vin{display:flex;align-items:center;justify-content:center;min-height:48px;font-weight:700;line-height:1.4;padding:10px 12px;border-radius:12px}
 .home-picker-go{background:var(--site-blue-bright);color:white;margin-top:20px}
 .home-picker-go:hover{background:var(--site-blue)}
-.home-vin summary{gap:10px;list-style:none;color:var(--site-blue);cursor:pointer;margin-top:8px}
-.home-vin summary::-webkit-details-marker{display:none}
-.home-vin summary::after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
-.home-vin[open] summary::after{transform:translateY(2px) rotate(225deg)}
-.home-vin-body{min-height:0}
-.home-vin-body h2{padding-top:14px}
-.home-vin-body>.absolute{pointer-events:none}
-.home-vin summary:hover{background:#eff6ff}
-@media(prefers-reduced-motion:no-preference){
-  .home-vin summary::after{transition:transform 240ms ease}
-  @supports selector(details::details-content) and (transition-behavior:allow-discrete){
-    .home-vin::details-content{
-      display:grid;
-      grid-template-rows:minmax(0,0fr);
-      overflow:clip;
-      overflow-clip-margin:4px;
-      opacity:0;
-      transition:grid-template-rows 260ms ease,opacity 200ms ease,content-visibility 260ms allow-discrete;
-    }
-    .home-vin[open]::details-content{grid-template-rows:minmax(0,1fr);opacity:1}
-    .home-vin:not([open]) .home-vin-body{pointer-events:none}
-  }
-}
-.home-picker :focus-visible,.home-models a:focus-visible,.home-vin summary:focus-visible{outline:3px solid var(--site-blue-bright);outline-offset:3px}
+.home-vin{color:var(--site-blue);cursor:pointer}
+.home-picker :focus-visible,.home-models a:focus-visible,.home-vin:focus-visible{outline:3px solid var(--site-blue-bright);outline-offset:3px}
 .home-models{max-width:1280px;padding:0 32px 48px;margin:auto}
 .home-models-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;margin-bottom:12px}
 .home-models-title a{display:inline-flex;align-items:center;gap:8px;color:var(--site-blue);font-weight:650;min-height:44px}
@@ -87,10 +64,9 @@
 @media(scripting:enabled){#catalogKind[hidden]{display:block;visibility:hidden}}
 @media(max-width:639px){#catalogKind{flex-basis:100%}.home-catalog-actions{margin-top:12px}}
 #homeVehicle>label{grid-row:1}
-.lb-vehicle .home-picker select,.lb-vehicle .home-picker-go,.lb-vehicle .home-vin summary{height:50px;min-width:0;margin:0}
+.lb-vehicle .home-picker select,.lb-vehicle .home-picker-go,.lb-vehicle .home-vin{height:50px;min-width:0;margin:0}
 .lb-vehicle .home-vin{margin-top:63px;min-width:0}
-.lb-vehicle .home-vin summary{border:1px solid #bfd2f6}
-.lb-vehicle .home-vin-body>.absolute{display:none}
+.lb-vehicle .home-vin{border:1px solid #bfd2f6}
 #catalog #generationField{grid-column:1/-1;width:min(100%,360px)}
 #catalog .gen-catalog-link[hidden]{display:none}
 @media(max-width:1279px){
@@ -110,3 +86,85 @@
  #homeVehicle>label{grid-row:auto}
  #homeVehicle>label[for=homeModel]{margin-top:6px}
 }
+
+/* The dialog is outside the layout of the vehicle picker. */
+#vinDialog{padding:0;margin:auto;width:min(492px,calc(100vw - 32px));max-width:100%;max-height:90vh;max-height:90dvh;border:0;border-radius:22px;box-shadow:0 24px 75px #081a3d38;color:var(--site-heading);overflow:auto;overscroll-behavior:contain}
+#vinDialog::backdrop{background:rgb(13 31 56 / .55)}
+html:has(#vinDialog[open]){overflow:hidden;scrollbar-gutter:stable}
+.vin-sheet{padding:26px;position:relative;background:#fff}
+.vin-close{position:absolute;top:14px;right:14px;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:#314561;background:#f1f5f9}
+#vinTitle{font-size:22px;font-weight:760;line-height:1.22;letter-spacing:-.02em;padding-right:42px;margin:0 0 10px;outline:none}
+#vinSelection{font-size:14px;color:var(--site-blue);font-weight:650;margin-bottom:8px;overflow-wrap:anywhere}
+#vinDialog input:not([type=checkbox]){font-size:16px}
+#vinDialog [type=submit]{background:var(--site-blue-bright);color:#fff}
+#vinDialog [type=submit]:disabled{opacity:.6}
+#quickContact{display:none}
+@media(max-width:759px){
+ #vinDialog{margin:auto 0 0;width:100%;border-radius:22px 22px 0 0;max-height:94dvh}
+ .vin-sheet{padding:22px 18px calc(18px + env(safe-area-inset-bottom))}
+ #vinTitle{font-size:20px}
+ .vin-close{top:10px;right:10px}
+}
+@media(max-width:1023px){
+ #quickContact:not([hidden]){display:grid;position:fixed;z-index:20;inset:auto 0 0;grid-template-columns:1fr minmax(138px,1.55fr) 1fr;gap:4px;align-items:stretch;background:#fff;border-top:1px solid #dce6f4;padding:7px max(6px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));box-shadow:0 -5px 22px #0c285112;color:var(--site-blue);font-size:clamp(12px,3.1vw,14px);font-weight:650;line-height:1.2;visibility:hidden;pointer-events:none}
+ #quickContact[data-active]:not([hidden]){visibility:visible;pointer-events:auto}
+ #quickContact>:is(button,a){display:flex;flex-direction:column;gap:3px;justify-content:center;align-items:center;min-width:0;min-height:48px;border-radius:12px}
+ #quickContact [aria-controls="vinDialog"]{background:var(--site-blue-bright);color:white;font-size:clamp(13px,3.55vw,16px);font-weight:720;letter-spacing:-.02em}
+ #quickContact [aria-expanded=true]{background:#edf4ff}
+ #quickMessages{position:absolute;right:10px;bottom:calc(100% + 6px);width:198px;max-height:55dvh;overflow:auto;background:white;border:1px solid #d5e3f7;padding:6px;box-shadow:0 8px 30px #14233820;border-radius:16px}
+ #quickMessages a{display:flex;align-items:center;gap:12px;padding:10px;min-height:48px;border-radius:10px;font-size:15px;color:var(--site-heading)}
+ #quickMessages a:focus-visible,#quickMessages a:hover{background:#eef5ff}
+ html:has(#quickContact[data-active]){scroll-padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+}
+@media(min-width:580px){
+ #quickContact:not([hidden])>:is(button,a){flex-direction:row;gap:8px}
+}
+@media(hover:hover) and (pointer:fine){
+ .vin-close:hover,.home-vin:hover{background:#eaf1ff}
+ #vinDialog [type=submit]:enabled:hover{background:var(--site-blue)}
+}
+/* The native checked/current states remain the source of truth for both pickers and the header. */
+@supports selector(:has(*)){
+ :is(.store-catalog,.home-kind){position:relative;isolation:isolate}
+ :is(.store-catalog,.home-kind)::before{content:"";position:absolute;inset:3px auto 3px 3px;width:calc(50% - 5px);border-radius:9px;background:var(--site-blue-bright);box-shadow:0 2px 5px #2563eb30;pointer-events:none}
+ .store-catalog:has(a:last-child[aria-current])::before,.home-kind:has(label:last-child input:checked)::before{transform:translateX(calc(100% + 4px))}
+ .store-catalog a[aria-current]::before,.home-kind input:checked+span::before{background:transparent;box-shadow:none}
+ .store-catalog a[aria-current]:active::before,.home-kind label:active input:checked+span::before{background:#102a591a}
+}
+#dvsGrid .compare-pick[aria-pressed=true]::before{box-shadow:none;background:var(--site-blue-bright) center/13px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3 3 7-7' stroke='white' stroke-width='2.3' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E")}
+@media(prefers-reduced-motion:no-preference){
+ :root{--ui-out:cubic-bezier(.23,1,.32,1)}
+ :is(.store-head button,.home-picker-go,.home-vin,.shop-hero button,.motor-actions>*,.compare-pick,.compare-bar button,.motor-nav button,#quickContact>a,#quickContact button,#vinDialog button,#makeLinks a,.home-models-grid>a){transition:background-color 140ms ease,color 140ms ease,border-color 140ms ease,transform 130ms var(--ui-out)}
+ :is(.store-head button,.home-picker-go,.home-vin,.shop-hero button,.motor-actions>*,.compare-pick,.compare-bar button,.motor-nav button,#quickContact>a,#quickContact button,#vinDialog button,#makeLinks a):not(:disabled):active{transform:scale(.975)}
+ :is(.store-catalog,.home-kind)::before{transition:transform 200ms cubic-bezier(.65,0,.25,1)}
+ .store-catalog a,.home-kind span{transition:color 150ms ease}
+ .search-suggest:not([hidden]),#quickMessages:not([hidden]){animation:home-hints 150ms var(--ui-out)}
+ #vinDialog[open]{animation:home-modal 235ms var(--ui-out)}
+ #vinDialog[open]::backdrop{animation:home-fade 220ms ease}
+ @media(max-width:759px){#vinDialog[open]{animation-name:home-sheet}}
+ .motor-info summary::after{transition:transform 200ms var(--ui-out),margin 200ms var(--ui-out)}
+ @supports (interpolate-size:allow-keywords) and selector(details::details-content){
+  .motor-info{interpolate-size:allow-keywords}
+  .motor-info::details-content{height:0;overflow:clip;opacity:0;transition:height 200ms var(--ui-out),opacity 180ms ease,content-visibility 200ms allow-discrete}
+  .motor-info[open]::details-content{height:auto;opacity:1}
+ }
+ .compare-bar:not([hidden]),#quickContact[data-active]{animation:home-bar 180ms var(--ui-out)}
+ #dvsGrid .compare-pick[aria-pressed=true]::before{animation:home-check 180ms var(--ui-out)}
+}
+@media(prefers-reduced-motion:no-preference) and (hover:hover) and (pointer:fine){
+ #dvsGrid .motor-tile{transition:border-color 180ms ease,transform 180ms var(--ui-out),box-shadow 180ms ease}
+ #dvsGrid:not(.dragging) .motor-tile:hover{transform:translateY(-3px);box-shadow:0 7px 15px #15387516}
+ #dvsGrid .motor-photo img{transition:transform 250ms var(--ui-out)}
+ #dvsGrid:not(.dragging) .motor-photo:hover img{transform:scale(1.04)}
+ #catalog .motor-carousel{overflow:clip;overflow-clip-margin:5px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ :is(.motor-tile,.home-vin,.motor-actions>*,.home-kind span,.store-catalog a,.shop-hero button,.store-head button,#quickContact button,.compare-pick,.compare-bar button,#makeLinks a){transition:none}
+}
+@keyframes home-hints{from{opacity:0;transform:translateY(-5px)}}
+@keyframes home-fade{from{opacity:0}}
+@keyframes home-modal{from{opacity:0;transform:translateY(10px) scale(.98)}}
+@keyframes home-sheet{from{opacity:.5;transform:translateY(100%)}}
+@keyframes home-check{from{opacity:.2;transform:scale(.65)}}
+@keyframes home-bar{from{opacity:0;transform:translateY(8px)}}

@@ -359,7 +359,8 @@ for(const code of ['YD22ETI','YD22DDTI','MR20DE','MR20DD'])
    assert.deepEqual(codes(find('Mazda '+gen)),items,gen)
   }
   const transmissions=k.map(i=>gears[i])
-  assert.deepEqual(codes(transmissions),name==='3'?['C66M-R','F35M-R','FN4A-EL','FS5A-EL']:[])
+  assert.deepEqual(codes(transmissions),name==='3'?['C66M-R','F35M-R','FN4A-EL','FS5A-EL','FW6A-EL']:[])
+  if(name==='3')assert.deepEqual(transmissions.filter(r=>r[2]==='FW6A-EL').map(r=>[r[1],r[5],r[6],r[8]]),[['3 BM','PE-VPS','2WD',true]])
   const queries=name==='3'?['Mazda 3','Мазда 3','Mazda3','Мазда3','купить двигатель мазда 3']:
    ['Axela','Мазда Аксела','Аксэла','Mazda 3 / Axela','3/Axela','мазда 3 аксела']
   for(const q of queries){

@@ -74423,7 +74423,7 @@
    "url": "opel-z18xe.html",
    "brand": "Opel",
    "code": "Z18XE",
-   "models": "Astra G, Corsa C, Vectra B, Vectra C, Zafira A",
+   "models": "Astra G, Astra H, Corsa C, Vectra B, Vectra C, Zafira A",
    "volume": "1.8L 16V",
    "price": null,
    "status": "В наличии",
@@ -74491,6 +74491,17 @@
      "index": 2550,
      "source": "https://github.com/teeaich/used-car-reliability-data/blob/71be3309dd2ca6004f465037bf3ec17797010390/engines.csv#L1267",
      "sourceCheckedOn": "2026-12-17",
+     "sourceScope": "code-model"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "code": "Z18XE",
+     "spec": "1.8L 16V",
+     "url": "opel-z18xe.html",
+     "index": 6451,
+     "source": "https://www.opel-infos.de/technik/getriebe/af17.html",
+     "sourceCheckedOn": "2026-12-26",
      "sourceScope": "code-model"
     }
    ],
@@ -121245,7 +121256,7 @@
    "id": "KPP-U250E",
    "type": "transmission",
    "url": "u250e.html",
-   "price": null,
+   "price": 96000,
    "status": "В наличии",
    "thumbnail": "assets/u250e/kpp-toyota-u250e-akpp.webp",
    "photos": [
@@ -121261,7 +121272,7 @@
    "kind": "АКПП",
    "gears": "5",
    "aliases": [],
-   "description": "Пятиступенчатая АКПП Toyota U250E с гидротрансформатором. Для Camry XV40 с бензиновым мотором 2AZ-FE объёмом 2,4 л проверьте индекс трансмиссии на табличке автомобиля. На фотографиях можно сравнить верхний кронштейн, механизм выбора передач и расположение трубок охлаждения. Цена по запросу.",
+   "description": "Пятиступенчатая АКПП Toyota U250E с гидротрансформатором. Для Camry XV40 с бензиновым мотором 2AZ-FE объёмом 2,4 л проверьте индекс трансмиссии на табличке автомобиля. На фотографиях можно сравнить верхний кронштейн, механизм выбора передач и расположение трубок охлаждения. Стоимость коробки с гидротрансформатором — 96 000 ₽.",
    "fitments": [
     {
      "brand": "Toyota",
@@ -121281,7 +121292,7 @@
    "stockItem": true,
    "offerDrive": "2WD",
    "offerEngine": "2AZ-FE",
-   "metaDescription": "АКПП Toyota U250E 2WD · Camry XV40, 2AZ-FE · 72 610 км · в наличии · цена по запросу. Фото, комплектация и проверка по VIN."
+   "metaDescription": "АКПП Toyota U250E 2WD · Camry XV40, 2AZ-FE · 72 610 км · в наличии · 96 000 ₽. Фото, комплектация и проверка по VIN."
   },
   {
    "id": "KPP-U341E",
@@ -123041,16 +123052,27 @@
    "id": "KPP-FW6A-EL",
    "type": "transmission",
    "url": "fw6a-el.html",
-   "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "price": 80000,
+   "status": "В наличии",
+   "thumbnail": "assets/fw6ael/kpp-mazda-fw6ael-akpp.webp",
+   "photos": [
+    "assets/fw6ael/mazda-fw6ael-gidrotransformator.webp",
+    "assets/fw6ael/mazda-fw6ael-differentsial.webp",
+    "assets/fw6ael/mazda-fw6ael-kryshka.webp",
+    "assets/fw6ael/mazda-fw6ael-korpus.webp",
+    "assets/fw6ael/mazda-fw6ael-privod.webp",
+    "assets/fw6ael/mazda-fw6ael-razem.webp",
+    "assets/fw6ael/mazda-fw6ael-sverhu.webp",
+    "assets/fw6ael/mazda-fw6ael-poddon.webp",
+    "assets/fw6ael/mazda-fw6ael-kleymo.webp",
+    "assets/fw6ael/mazda-fw6ael-tablichka.webp"
+   ],
    "code": "FW6A-EL",
    "brand": "Mazda",
    "kind": "АКПП",
    "gears": "6",
    "aliases": [],
-   "description": "На переднеприводную Mazda CX-5 KE с двухлитровым PE-VPS ставили автомат FW6A-EL. У полноприводной версии этого кроссовера в индексе появляется буква X.",
+   "description": "Шестиступенчатая АКПП Mazda FW6A-EL с гидротрансформатором. Для подбора на Mazda 3 BM, Mazda 6 GJ и CX-5 KE с двигателем PE-VPS 2,0 л важны привод и код на наклейке коробки. Здесь переднеприводное исполнение. У полноприводной CX-5 обозначение отличается одной буквой — FW6AX-EL. На последнем снимке видна заводская наклейка Mazda.",
    "fitments": [
     {
      "brand": "Mazda",
@@ -123058,9 +123080,40 @@
      "engine": "PE-VPS",
      "drive": "2WD",
      "source": "https://otoba.ru/auto/mazda/cx-5-1.html",
-     "axis": "FWD"
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-26"
+    },
+    {
+     "brand": "Mazda",
+     "model": "3 BM",
+     "engine": "PE-VPS",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mazda/3-3.html",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-26"
+    },
+    {
+     "brand": "Mazda",
+     "model": "6 GJ",
+     "engine": "PE-VPS",
+     "drive": "2WD",
+     "source": "https://otoba.ru/auto/mazda/6-3.html",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-26"
     }
-   ]
+   ],
+   "mileage": "67 900 км",
+   "warehouse": "Москва",
+   "origin": "Австралия",
+   "completeness": "С гидротрансформатором",
+   "offerEngine": "PE-VPS",
+   "metaDescription": "АКПП Mazda FW6A-EL 2WD для подбора на Mazda 3 BM, 6 GJ и CX-5 KE 2,0 л. Пробег 67 900 км, цена 80 000 ₽. Фото, комплектация и проверка по VIN.",
+   "stockItem": true,
+   "offerDrive": "2WD",
+   "selectByCode": true
   },
   {
    "id": "KPP-FW6AX-EL",
@@ -123318,24 +123371,59 @@
    "id": "KPP-AF17",
    "type": "transmission",
    "url": "af17.html",
-   "price": null,
-   "status": "Уточнить наличие",
-   "thumbnail": "",
-   "photos": [],
+   "price": 56000,
+   "status": "В наличии",
+   "thumbnail": "assets/af17/kpp-opel-af17-akpp.webp",
+   "photos": [
+    "assets/af17/opel-af17-kolokol.webp",
+    "assets/af17/opel-af17-provodka.webp",
+    "assets/af17/opel-af17-gidrotransformator.webp",
+    "assets/af17/opel-af17-selektor.webp",
+    "assets/af17/opel-af17-teploobmennik.webp",
+    "assets/af17/opel-af17-korpus.webp",
+    "assets/af17/opel-af17-tablichka.webp",
+    "assets/af17/opel-af17-privod.webp",
+    "assets/af17/opel-af17-razemy.webp"
+   ],
    "code": "AF17",
    "brand": "Opel",
    "kind": "АКПП",
    "gears": "4",
-   "aliases": [],
-   "description": "Автомат AF17 устанавливался на Opel Astra H с двигателями Z18XER и A18XER. Табличка с обозначением находится сверху на корпусе коробки.",
+   "aliases": [
+    "AF17 TB",
+    "60-41SN",
+    "55355341"
+   ],
+   "description": "На табличке этой четырёхступенчатой АКПП Opel AF17 виден буквенный код TB. Для Opel Astra G и Astra H с двигателем Z18XE 1,8 л каталог указывает исполнение TB. При подборе на Astra H с Z18XER или A18XER обратите внимание на код PU. Для проверки пришлите VIN и фотографию заводской таблички вашей коробки.",
    "fitments": [
+    {
+     "brand": "Opel",
+     "model": "Astra G",
+     "engine": "Z18XE",
+     "drive": "2WD",
+     "source": "https://astra-g.nl/tech/af17-automatic-transmission-part-numbers/",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-26"
+    },
+    {
+     "brand": "Opel",
+     "model": "Astra H",
+     "engine": "Z18XE",
+     "drive": "2WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/af17.html",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-26"
+    },
     {
      "brand": "Opel",
      "model": "Astra H",
      "engine": "Z18XER",
      "drive": "2WD",
      "source": "https://www.opel-infos.de/technik/getriebe/af17.html",
-     "axis": "FWD"
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-26"
     },
     {
      "brand": "Opel",
@@ -123343,9 +123431,19 @@
      "engine": "A18XER",
      "drive": "2WD",
      "source": "https://www.opel-infos.de/technik/getriebe/af17.html",
-     "axis": "FWD"
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-26"
     }
-   ]
+   ],
+   "mileage": "71 080 км",
+   "warehouse": "Москва",
+   "origin": "Австралия",
+   "completeness": "С гидротрансформатором",
+   "offerEngine": "Z18XE",
+   "metaDescription": "АКПП Opel AF17 TB для подбора на Astra G и Astra H с Z18XE 1,8 л. Пробег 71 080 км, цена 56 000 ₽. Фото таблички и проверка исполнения по VIN.",
+   "stockItem": true,
+   "offerDrive": "2WD",
+   "selectByCode": true
   },
   {
    "id": "KPP-F17",
@@ -124062,6 +124160,82 @@
     "assets/1xf1c/nissan-1xf1c-flanets.webp",
     "assets/1xf1c/nissan-1xf1c-ploshchadka.webp",
     "assets/1xf1c/nissan-1xf1c-markirovka.webp"
+   ]
+  },
+  {
+   "id": "KPP-6T40",
+   "type": "transmission",
+   "url": "6t40.html",
+   "code": "6T40",
+   "brand": "Chevrolet",
+   "kind": "АКПП",
+   "gears": "6",
+   "aliases": [
+    "MH8",
+    "1CHW"
+   ],
+   "price": 68000,
+   "mileage": "67 960 км",
+   "status": "В наличии",
+   "warehouse": "Москва",
+   "origin": "Австралия",
+   "completeness": "С гидротрансформатором",
+   "description": "На наклейке этой шестиступенчатой АКПП GM 6T40 виден код 1CHW. Для Chevrolet Cruze с двигателем F18D4 1,8 л сверьте номер коробки и главную пару по VIN. На Orlando встречаются другие исполнения 6T40. У гидроблоков первого и второго поколений разная конструкция. Колпачки соленоидов бывают чёрными и цветными. По одному цвету определить поколение нельзя.",
+   "fitments": [
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J300",
+     "engine": "F18D4",
+     "drive": "2WD",
+     "source": "https://detalteka.ru/avtozapchasti/korobka-peredach/kontraktniy-10024330/",
+     "axis": "FWD",
+     "offer": true,
+     "sourceCheckedOn": "2026-12-26"
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J305",
+     "engine": "F18D4",
+     "drive": "2WD",
+     "source": "https://detalteka.ru/avtozapchasti/korobka-peredach/kontraktniy-10024330/",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-26"
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J308",
+     "engine": "F18D4",
+     "drive": "2WD",
+     "source": "https://detalteka.ru/avtozapchasti/korobka-peredach/kontraktniy-10024330/",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-26"
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Orlando J309",
+     "engine": "F18D4",
+     "drive": "2WD",
+     "source": "https://detalteka.ru/avtozapchasti/korobka-peredach/kontraktniy-10024330/",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-26"
+    }
+   ],
+   "offerEngine": "F18D4",
+   "metaDescription": "АКПП Chevrolet 6T40 1CHW с гидротрансформатором, 67 960 км, 68 000 ₽. Фото, подбор для Cruze и проверка исполнения для Orlando по VIN.",
+   "stockItem": true,
+   "offerDrive": "2WD",
+   "selectByCode": true,
+   "thumbnail": "assets/6t40/kpp-chevrolet-6t40-akpp.webp",
+   "photos": [
+    "assets/6t40/chevrolet-6t40-kolokol.webp",
+    "assets/6t40/chevrolet-6t40-gidrotransformator.webp",
+    "assets/6t40/chevrolet-6t40-karter.webp",
+    "assets/6t40/chevrolet-6t40-kronshteyn.webp",
+    "assets/6t40/chevrolet-6t40-etiketka.webp",
+    "assets/6t40/chevrolet-6t40-selektor.webp",
+    "assets/6t40/chevrolet-6t40-provodka.webp",
+    "assets/6t40/chevrolet-6t40-kryshka.webp",
+    "assets/6t40/chevrolet-6t40-sverhu.webp"
    ]
   },
   {

@@ -979,5 +979,31 @@
       "https://atrs.ru/catalog/renault/jf011-e-re0f10a-b-f1cja-w1cja-fk0-cvt2-cvt-31020-1xf1c-310201xf1c-detail"
     ],
     "note": "Вариатор серии JF011E. Код 1XF1C служит для подбора исполнения по каталогу."
+  },
+  "FW6A-EL": {
+    "code": "FW6A-EL",
+    "brand": "Mazda",
+    "sources": [
+      "https://otoba.ru/transmissii/mazda/fw6a-el.html"
+    ],
+    "note": "Марка Mazda видна на заводской наклейке на последнем фото. Модель подтверждена каталогом трансмиссий."
+  },
+  "6T40": {
+    "code": "6T40",
+    "brand": "GM",
+    "sources": [
+      "https://otoba.ru/transmissii/general-motors/6t40.html",
+      "https://nemigaparts.com/cat_spares/epc/chevrolet/1p1-p/04/1p04-001/"
+    ],
+    "note": "На наклейке читается 1CHW, в каталоге Cruze исполнение относится к MH8. Указан бренд GM, без предположения о заводе сборки."
+  },
+  "AF17": {
+    "code": "AF17",
+    "brand": "Aisin",
+    "sources": [
+      "https://www.opel-infos.de/technik/getriebe/af17.html",
+      "https://autobahn.kz/sparepart/astra-h-z18xer-pu/"
+    ],
+    "note": "AF17 относится к типу Aisin-Warner 60-41SN. На табличке этой коробки указано исполнение TB."
   }
 }

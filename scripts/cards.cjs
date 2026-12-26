@@ -22,7 +22,7 @@ function build(esc,items){
  const a=e.gallery[0],root=p&&!p.startsWith('../')?'':'../'
  // The gallery only generates small selectors for products with multiple frames.
  const hint=e.gallery.length>1?' data-thumb':''
- return '<picture>'+(a.avif?'<source type="image/avif" srcset="'+root+a.avif+'">':'')+'<img width="'+a.width+'" height="'+a.height+'" src="'+root+a.webp+'" alt="'+esc(a.alt)+'"'+hint+' loading="lazy" class="h-52 w-full object-contain object-center sm:h-60"></picture>'
+ return '<picture>'+(a.avif?'<source type="image/avif" srcset="'+root+a.avif+'">':'')+'<img width="'+a.width+'" height="'+a.height+'" src="'+root+a.webp+'" alt="'+esc(a.alt)+'"'+hint+' loading="lazy"></picture>'
  }
  function card(e,p=''){
  const href=e?p+e.url:'#',status=e?.status||'Уточнить наличие'

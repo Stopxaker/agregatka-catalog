@@ -84,6 +84,7 @@
 ## Коробки передач по маркам
 
 - [Audi (4)](https://agregatka77.ru/kpp/marka-audi.html)
+- [Chevrolet (1)](https://agregatka77.ru/kpp/marka-chevrolet.html)
 - [Citroën (1)](https://agregatka77.ru/kpp/marka-citroen.html)
 - [Ford (6)](https://agregatka77.ru/kpp/marka-ford.html)
 - [Honda (8)](https://agregatka77.ru/kpp/marka-honda.html)
@@ -212,10 +213,13 @@
 - [1XT2D](https://agregatka77.ru/kpp/1xt2d.html)
 - [4F27E](https://agregatka77.ru/kpp/4f27e.html)
 - [55-51SN](https://agregatka77.ru/kpp/55-51sn.html)
+- [6T40](https://agregatka77.ru/kpp/6t40.html)
 - [A4AF3](https://agregatka77.ru/kpp/a4af3-68760.html)
 - [A4AF3](https://agregatka77.ru/kpp/a4af3-70060.html)
 - [A4CF1](https://agregatka77.ru/kpp/a4cf1.html)
+- [AF17](https://agregatka77.ru/kpp/af17.html)
 - [F4A42](https://agregatka77.ru/kpp/f4a42.html)
+- [FW6A-EL](https://agregatka77.ru/kpp/fw6a-el.html)
 - [iB5](https://agregatka77.ru/kpp/ib5.html)
 - [JF011E](https://agregatka77.ru/kpp/jf011e.html)
 - [U250E](https://agregatka77.ru/kpp/u250e.html)

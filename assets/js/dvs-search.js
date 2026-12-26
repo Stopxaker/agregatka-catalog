@@ -857,8 +857,13 @@ function updateControls(){
 function requestsTransmission(requested){
  return /(^|\s)(?:кпп|акпп|мкпп|ркпп|вариатор|робот|cvt|dsg|jf-?\d+[a-z]*)(?=\s|$)/i.test(requested)
 }
+const catalogLinks=document.querySelectorAll?.('.store-catalog > a')
 function updateHeading(){
  const gear=productKind.value==='gear'
+ if(!guidePage)catalogLinks?.forEach((link,i)=>{
+  if(i===Number(gear))link.setAttribute('aria-current','true')
+  else link.removeAttribute('aria-current')
+ })
  const title=[labelMake(brand.value),generation.value||model.value].filter(Boolean).join(' ')
  const heading=document.querySelector('#catalog h1, #catalog h2')
  const category=gear?'КПП':'Двигатели'

@@ -743,6 +743,20 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
   const item=window.dvsStock.find(x=>x.id===sku)
   assert(motor([make,model,code].join(' ')).some(r=>r[4]===item.url),sku+' '+model)
  }
+ // The mobile switch reuses the desktop navigation and works before scripts run.
+ for(const [file,active] of [['index.html',0],['dvigateli/index.html',0],['kpp/index.html',1],['dostavka.html',-1]]){
+  const group=read(file).match(/<div class="store-catalog">([\s\S]*?)<\/div>/)?.[1]
+  assert(group,file)
+  const links=[...group.matchAll(/<a ([^>]+)>([\s\S]*?)<\/a>/g)]
+  assert.equal(links.length,2,file)
+  for(const [i,[,attrs,body]] of links.entries()){
+   const url=new URL(attrs.match(/href="([^"]+)"/)[1],'https://agregatka77.ru/'+file)
+   assert.equal(url.pathname+url.hash,i?'/kpp/#catalog':'/dvigateli/#catalog',file)
+   assert.equal(attrs.includes('aria-current="true"'),i===active,file)
+   assert.match(body,/<svg [^>]*aria-hidden="true"/)
+   assert(body.endsWith(i?'КПП':'ДВС'),file)
+  }
+ }
  const css=read('assets/css/site.min.css')
  assert(css.includes('.review-heading')&&css.includes('.compact-contact')&&css.includes('overflow-wrap:anywhere'))
  assert.equal((home.match(/aria-label="5 из 5"/g)||[]).length,3)

@@ -52,6 +52,25 @@ for(const item of items){
   assert(search(engine+' '+drive,brand,model,item.code).some(x=>x[4]===item.url&&x[8]===!!r.offer),JSON.stringify(r))
  }
 }
+// Match the family across engines without offering a 2WD Cruze unit for a 4WD Mokka.
+const gmRows=q=>search(q).filter(r=>r[4]==='6t40.html')
+const gmModels='Chevrolet Cruze (2WD), Orlando (2WD) · Opel Mokka (4WD)'
+assert.equal(require('../assets/js/dvs-search.js').indexModels(rows).get('6t40.html'),gmModels)
+assert(read('kpp/6t40.html').includes(gmModels))
+assert(home.includes(gmModels))
+for(const engine of ['Z18XER','F18D4']){
+ const cruze=gmRows('6T40 '+engine).filter(r=>r[0]==='Chevrolet'&&r[1].startsWith('Cruze '))
+ assert.deepEqual(cruze.map(r=>r[1]).sort(),['Cruze J300','Cruze J305','Cruze J308'])
+ assert(cruze.every(r=>r[5]===engine&&r[6]==='2WD'))
+}
+for(const q of ['6T40 A18XER','MHB','MNK']){
+ const matches=gmRows(q)
+ assert.equal(matches.length,1,q)
+ const [make,model,,,,engine,drive,,offer]=matches[0]
+ assert.deepEqual([make,model,engine,drive,offer],['Opel','Mokka A','A18XER','4WD',false])
+}
+assert(gmRows('1CHW').some(r=>r[5]==='F18D4'&&r[6]==='2WD'&&r[8]))
+for(const q of ['1CHW 4WD','Mokka 1CHW','MH8 A18XER','6T40 A18XER 2WD'])assert.equal(gmRows(q).length,0,q)
 for(const make of brands){
  const file='marka-'+make.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,'-')+'.html'
  const html=read('kpp/'+file)

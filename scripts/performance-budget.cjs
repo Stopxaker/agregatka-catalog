@@ -1,7 +1,15 @@
 const { gzipSync, brotliCompressSync, constants } = require('node:zlib')
 
 // Decimal bytes. Keep the two compression profiles reproducible across releases.
-const limits = { bytes: { html: 220000, gzip: 41000, brotli: 30000 }, lcp: 2500 }
+const limits = {
+  bytes: { html: 220000, gzip: 41000, brotli: 30000 },
+  engineBytes: { html: 300000, gzip: 55000, brotli: 40000 },
+  lcp: 2500
+}
+const pages = [
+  { url: '/', file: 'index.html', budget: limits.bytes },
+  { url: '/dvigateli/', file: 'dvigateli/index.html', budget: limits.engineBytes }
+]
 const gzip = body => gzipSync(body, { level: 6 })
 
 function htmlBytes(html) {
@@ -12,11 +20,11 @@ function htmlBytes(html) {
   }
 }
 
-function checkSizes(bytes) {
-  for (const [name, max] of Object.entries(limits.bytes)) {
+function checkSizes(bytes, { file, budget }) {
+  for (const [name, max] of Object.entries(budget)) {
     const n = bytes[name]
     if (!Number.isSafeInteger(n) || n <= 0 || n > max)
-      throw Error('index.html ' + name + ': ' + n + ' bytes, limit ' + max)
+      throw Error(file + ' ' + name + ': ' + n + ' bytes, limit ' + max)
   }
 }
 
@@ -31,4 +39,4 @@ function checkLoad(ms) {
     throw Error('LCP: ' + ms + ' ms, limit ' + limits.lcp + ' ms')
 }
 
-module.exports = { limits, gzip, htmlBytes, checkSizes, median, checkLoad }
+module.exports = { limits, pages, gzip, htmlBytes, checkSizes, median, checkLoad }

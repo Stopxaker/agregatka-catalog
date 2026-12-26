@@ -2219,6 +2219,30 @@
      "sourceCheckedOn": "2026-12-17"
     },
     {
+     "brand": "Chevrolet",
+     "model": "Cruze J305",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V · 2H0, только с маркировкой Z18XER",
+     "url": "mp-1128.html",
+     "index": 6452,
+     "sourceScope": "model",
+     "source": "https://www.drom.ru/catalog/chevrolet/cruze/2013/",
+     "sourceCheckedOn": "2026-12-26",
+     "referenceOnly": true
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J308",
+     "code": "Z18XER",
+     "spec": "1.8 ECOTEC 16V · 2H0, только с маркировкой Z18XER",
+     "url": "mp-1128.html",
+     "index": 6453,
+     "sourceScope": "model",
+     "source": "https://www.drom.ru/catalog/chevrolet/cruze/2013/",
+     "sourceCheckedOn": "2026-12-26",
+     "referenceOnly": true
+    },
+    {
      "brand": "Vauxhall",
      "model": "Astra H",
      "code": "Z18XER",
@@ -120044,8 +120068,10 @@
      "spec": "1.8 л ECOTEC 16V · 141 л.с.",
      "url": "chevrolet-f18d4.html",
      "index": 4174,
-     "sourceScope": "review",
-     "referenceOnly": true
+     "sourceScope": "model",
+     "referenceOnly": true,
+     "source": "https://www.drom.ru/catalog/chevrolet/cruze/2013/",
+     "sourceCheckedOn": "2026-12-26"
     },
     {
      "brand": "Chevrolet",
@@ -120054,8 +120080,10 @@
      "spec": "1.8 л ECOTEC 16V · 141 л.с.",
      "url": "chevrolet-f18d4.html",
      "index": 4175,
-     "sourceScope": "review",
-     "referenceOnly": true
+     "sourceScope": "model",
+     "referenceOnly": true,
+     "source": "https://www.drom.ru/catalog/chevrolet/cruze/2013/",
+     "sourceCheckedOn": "2026-12-26"
     },
     {
      "brand": "Chevrolet",
@@ -124180,48 +124208,110 @@
    "warehouse": "Москва",
    "origin": "Австралия",
    "completeness": "С гидротрансформатором",
-   "description": "На наклейке этой шестиступенчатой АКПП GM 6T40 виден код 1CHW. Для Chevrolet Cruze с двигателем F18D4 1,8 л сверьте номер коробки и главную пару по VIN. На Orlando встречаются другие исполнения 6T40. У гидроблоков первого и второго поколений разная конструкция. Колпачки соленоидов бывают чёрными и цветными. По одному цвету определить поколение нельзя.",
+   "description": "Для Chevrolet Cruze 1,8 л с двигателем F18D4 или Z18XER сверьте по VIN номер АКПП и передаточное число главной пары. На Chevrolet Orlando J309 встречаются другие исполнения 6T40. У гидроблоков первого и второго поколений разная конструкция. Эта коробка рассчитана на передний привод. Для Opel Mokka A с A18XER и полным приводом нужна другая версия 6T40.",
    "fitments": [
     {
      "brand": "Chevrolet",
      "model": "Cruze J300",
      "engine": "F18D4",
      "drive": "2WD",
-     "source": "https://detalteka.ru/avtozapchasti/korobka-peredach/kontraktniy-10024330/",
+     "source": "https://autobahn.kz/sparepart/cruze-6t40e-f18d4/",
      "axis": "FWD",
      "offer": true,
      "sourceCheckedOn": "2026-12-26"
     },
     {
      "brand": "Chevrolet",
+     "model": "Cruze J300",
+     "engine": "Z18XER",
+     "drive": "2WD",
+     "source": "https://autobahn.kz/sparepart/cruze-6t40e-f18d4/",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-26",
+     "variantAliases": [
+      "MH8"
+     ]
+    },
+    {
+     "brand": "Chevrolet",
      "model": "Cruze J305",
      "engine": "F18D4",
      "drive": "2WD",
-     "source": "https://detalteka.ru/avtozapchasti/korobka-peredach/kontraktniy-10024330/",
+     "source": "https://autobahn.kz/sparepart/cruze-6t40e-f18d4/",
      "axis": "FWD",
-     "sourceCheckedOn": "2026-12-26"
+     "sourceCheckedOn": "2026-12-26",
+     "variantAliases": [
+      "MH8"
+     ]
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J305",
+     "engine": "Z18XER",
+     "drive": "2WD",
+     "source": "https://autobahn.kz/sparepart/cruze-6t40e-f18d4/",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-26",
+     "variantAliases": [
+      "MH8"
+     ]
     },
     {
      "brand": "Chevrolet",
      "model": "Cruze J308",
      "engine": "F18D4",
      "drive": "2WD",
-     "source": "https://detalteka.ru/avtozapchasti/korobka-peredach/kontraktniy-10024330/",
+     "source": "https://autobahn.kz/sparepart/cruze-6t40e-f18d4/",
      "axis": "FWD",
-     "sourceCheckedOn": "2026-12-26"
+     "sourceCheckedOn": "2026-12-26",
+     "variantAliases": [
+      "MH8"
+     ]
+    },
+    {
+     "brand": "Chevrolet",
+     "model": "Cruze J308",
+     "engine": "Z18XER",
+     "drive": "2WD",
+     "source": "https://autobahn.kz/sparepart/cruze-6t40e-f18d4/",
+     "axis": "FWD",
+     "sourceCheckedOn": "2026-12-26",
+     "variantAliases": [
+      "MH8"
+     ]
     },
     {
      "brand": "Chevrolet",
      "model": "Orlando J309",
      "engine": "F18D4",
      "drive": "2WD",
-     "source": "https://detalteka.ru/avtozapchasti/korobka-peredach/kontraktniy-10024330/",
+     "source": "https://otoba.ru/transmissii/general-motors/6t40.html",
      "axis": "FWD",
-     "sourceCheckedOn": "2026-12-26"
+     "sourceCheckedOn": "2026-12-26",
+     "variantAliases": [
+      "2H0"
+     ]
+    },
+    {
+     "brand": "Opel",
+     "model": "Mokka A",
+     "engine": "A18XER",
+     "drive": "4WD",
+     "source": "https://www.opel-infos.de/technik/getriebe/6t.html",
+     "sourceCheckedOn": "2026-12-26",
+     "variantAliases": [
+      "MHB",
+      "MNK",
+      "3HNW",
+      "5SEW",
+      "6QWW",
+      "6HWW",
+      "7HWW"
+     ]
     }
    ],
    "offerEngine": "F18D4",
-   "metaDescription": "АКПП Chevrolet 6T40 1CHW с гидротрансформатором, 67 960 км, 68 000 ₽. Фото, подбор для Cruze и проверка исполнения для Orlando по VIN.",
+   "metaDescription": "АКПП Chevrolet 6T40 1CHW с гидротрансформатором, 67 960 км, 68 000 ₽. Фото и подбор по VIN для Cruze 1,8 л с F18D4 или Z18XER.",
    "stockItem": true,
    "offerDrive": "2WD",
    "selectByCode": true,

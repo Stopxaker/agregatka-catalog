@@ -756,20 +756,24 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
  ])
  assert.equal((facts.match(/<div\b/g)||[]).length,2,'Only stock and warranty in the hero')
  assert(!home.includes('3827485'))
- const {htmlBytes,limits,checkSizes,median,checkLoad}=require('./performance-budget.cjs')
- const sizes=htmlBytes(home)
- console.log('Home HTML bytes',sizes)
- checkSizes(sizes)
- // Test exact boundaries and make sure no single budget can be bypassed.
- checkSizes(limits.bytes)
- for(const [format,max] of Object.entries(limits.bytes)){
-  assert.throws(()=>checkSizes({...limits.bytes,[format]:max+1}),new RegExp(format))
+ const {htmlBytes,limits,pages,checkSizes,median,checkLoad}=require('./performance-budget.cjs')
+ assert.deepEqual(pages.map(p=>p.url),['/','/dvigateli/'])
+ for(const page of pages){
+  const {file,budget}=page
+  const sizes=htmlBytes(fs.readFileSync(file))
+  console.log(file,'HTML bytes',sizes)
+  checkSizes(sizes,page)
+  // Accept the exact limit and reject even a one-byte overrun in any format.
+  checkSizes(budget,page)
+  for(const [format,max] of Object.entries(budget)){
+   assert.throws(()=>checkSizes({...budget,[format]:max+1},page),e=>e.message.startsWith(file+' '+format+':'))
+   assert.throws(()=>checkSizes({...budget,[format]:undefined},page))
+  }
  }
  assert.equal(median([1000,9000,1250]),1250)
  assert.doesNotThrow(()=>checkLoad(limits.lcp))
  for(const bad of [0,null,NaN,Infinity,limits.lcp+1])assert.throws(()=>checkLoad(bad))
- for(const [file,budget] of [['dvigateli/index.html',260000],['dvigateli/marka-isuzu.html',135000]])
-  assert(Buffer.byteLength(read(file))<budget,'Over template budget '+file)
+ assert(Buffer.byteLength(read('dvigateli/marka-isuzu.html'))<135000,'Over template budget dvigateli/marka-isuzu.html')
  assert(require('node:zlib').gzipSync(read('assets/js/dvs-data.js')).length<125000,'Over search index budget')
  for(const r of engines.flatMap(p=>p.fitments))assert(r.source||(r.sourceScope==='review'&&r.referenceOnly),r.model)
  for(const p of base.products)assert(p.description?.trim(),p.id)

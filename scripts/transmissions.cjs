@@ -1,6 +1,6 @@
 // Join to the canonical engine page only after engine consolidation and stock matching.
 const { hasOffer } = require('./consolidate.cjs')
-const { transmissionTitle } = require('../assets/js/dvs-search.js')
+const { transmissionTitle, indexModels } = require('../assets/js/dvs-search.js')
 const key = (brand, model, engine) => [brand, model, engine.toUpperCase()].join('|')
 const unique = values => [...new Set(values)].join(', ')
 
@@ -18,7 +18,9 @@ module.exports = function transmissions(source, engineRows, esc, byUrl) {
     if (!['Вариатор','АКПП','МКПП','Робот'].includes(p.kind) || !Array.isArray(p.aliases))
       throw Error('Invalid transmission type or aliases ' + p.id)
     const offerEngines = new Set([].concat(p.offerEngine || []))
-    const seen = new Set()
+    // For code-specific gearboxes, distinguish 2WD and 4WD in the shared model summary.
+    const showDrive = p.selectByCode && new Set(p.fitments.map(r => r.drive)).size > 1
+    const seen = new Set(), productRows = []
     const fitments = p.fitments.map(r => {
       const {brand, model, engine, drive, source} = r
       const id = key(brand, model, engine)
@@ -43,7 +45,11 @@ module.exports = function transmissions(source, engineRows, esc, byUrl) {
       if (!brands.has(brand)) brands.set(brand, [])
       const entries = brands.get(brand)
       if (!entries.some(([url]) => url === p.url)) entries.push([p.url, p.code])
-      rows.push([brand, model, p.code, p.aliases.concat(r.searchAliases || []).join(' '), p.url, engine, drive, p.kind, !!r.offer, r.axis || null])
+      // A family can include variants with different gearbox codes and drives.
+      const aliases = r.variantAliases ?? p.aliases
+      const row = [brand, model, p.code, aliases.concat(r.searchAliases || []).join(' '), p.url, engine, drive, p.kind, !!r.offer, r.axis || null]
+      if (showDrive) row.push(true)
+      productRows.push(row)
       return {...r, engineLinks, url:p.url}
     })
     const confirmed = new Set(fitments.filter(r => r.offer).map(r => r.engine))
@@ -53,7 +59,8 @@ module.exports = function transmissions(source, engineRows, esc, byUrl) {
     const drives = unique(fitments.map(r => r.drive))
     const summarySpec = p.gears ? p.kind + ' · ' + p.gears + (p.gears === '4' ? ' передачи' : ' передач') : 'Вариатор (CVT)'
     const displayName = p.displayName || transmissionTitle(p, p.brand, p.offerDrive || (drives.includes(',') ? '' : drives))
-    const models = p.models || unique(fitments.map(r => r.model))
+    rows.push(...productRows)
+    const models = showDrive ? indexModels(productRows).get(p.url) : p.models || unique(fitments.map(r => r.model))
     return {...p, sku:p.sku || p.code, offerEngine:unique(offerEngines), fitments, enginesLabel, drives, summarySpec, displayName, models}
   })
   const cards = require('./cards.cjs')(esc, items)

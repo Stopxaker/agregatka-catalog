@@ -4,7 +4,7 @@ const path = require('node:path')
 const http = require('node:http')
 const { once } = require('node:events')
 const { chromium } = require('playwright-core')
-const { limits, gzip, htmlBytes, checkSizes, median, checkLoad } = require('./performance-budget.cjs')
+const { limits, pages, gzip, htmlBytes, checkSizes, median, checkLoad } = require('./performance-budget.cjs')
 
 const profiles = [
   { name: 'mobile', width: 390, height: 844, mbps: 10, latency: 60 },
@@ -92,19 +92,34 @@ async function main() {
   const folder = path.resolve(process.argv[2])
   const root = path.join(folder, 'public')
   const { hashes, revision } = JSON.parse(fs.readFileSync(path.join(folder, 'manifest.json')))
-  const home = fs.readFileSync(path.join(root, 'index.html'), 'utf8')
-  const bytes = htmlBytes(home)
-  checkSizes(bytes)
+  const files = new Map(pages.map(p => [p.url, fs.readFileSync(path.join(root, p.file))]))
+  const home = files.get('/').toString('utf8')
+  const pageBytes = Object.fromEntries(pages.map(p => [p.url, htmlBytes(files.get(p.url))]))
   const product = home.match(/class="motor-photo" href="(dvigateli\/[a-z0-9-]+\.html)"/)?.[1]
   if (!product) throw Error('Missing engine card with photo')
-  const routes = ['/', '/dvigateli/', '/kpp/', '/' + product]
+  const routes = [...files.keys(), '/kpp/', '/' + product]
   const results = [], failures = []
   const summary = [
     '## Performance check', '',
-    'Home HTML (bytes) — ' + Object.entries(bytes).map(([k,n]) => k + ' ' + n + ' / ' + limits.bytes[k]).join(' · '),
+    'HTML sizes in bytes (actual / limit)', '',
+    '| Page | HTML | Gzip | Brotli | Status |', '|---|---:|---:|---:|---|'
+  ]
+  for (const page of pages) {
+    const bytes = pageBytes[page.url]
+    let status = 'OK'
+    try { checkSizes(bytes, page) } catch (e) {
+      failures.push(e.message)
+      status = 'FAIL'
+    }
+    const sizes = ['html','gzip','brotli'].map(k => bytes[k] + ' / ' + page.budget[k])
+    const line = '| ' + [page.url, ...sizes, status].join(' | ') + ' |'
+    console.log(line)
+    summary.push(line)
+  }
+  summary.push(
     '', 'Cold loads in Chrome, median of three, milliseconds. LCP limit ' + limits.lcp + ' ms.', '',
     '| Page | Profile | FCP | LCP | Load | Status |', '|---|---|---:|---:|---:|---|'
-  ]
+  )
   const server = await serve(root, hashes)
   const origin = 'http://127.0.0.1:' + server.address().port
   let browser
@@ -124,7 +139,7 @@ async function main() {
       summary.push(line)
       results.push({ url, profile: profile.name, fcp, lcp, load, status, samples })
     }
-    const report = { revision, chrome: browser.version(), limits, profiles, bytes, results }
+    const report = { revision, chrome: browser.version(), limits, profiles, bytes: pageBytes['/'], pageBytes, results }
     fs.writeFileSync(path.join(folder, 'performance.json'), JSON.stringify(report,null,2))
     if (failures.length) throw Error(failures.join('\n'))
   } finally {

@@ -369,7 +369,8 @@ function indexModels(entries,review=new Set()){
   if(!index.has(url))index.set(url,new Map())
   const makes=index.get(url)
   if(!makes.has(make))makes.set(make,new Set())
-  if(!review.has(i))makes.get(make).add(cardModel(variant))
+  const drive=gear&&entries[i][10]?' ('+entries[i][6]+')':''
+  if(!review.has(i))makes.get(make).add(cardModel(variant)+drive)
  }
  const labels=new Map()
  for(const [url,makes] of index){

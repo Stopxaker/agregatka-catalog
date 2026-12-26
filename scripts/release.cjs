@@ -20,7 +20,7 @@ const fixed=['404.html','privacy-policy.html','personal-data-consent.html','CNAM
 const normalized=file=>file.split(path.sep).join('/')
 const files=dir=>fs.readdirSync(dir,{recursive:true}).map(normalized).filter(f=>fs.statSync(path.join(dir,f)).isFile())
 const asset=/^assets\/(?:thumbs\/[a-z0-9]+\/[a-z0-9-]+\.webp|[a-z0-9-]+\/[a-zA-Z0-9_.-]+\.(?:webp|avif)|(?:icons|images)\/[a-z0-9-]+\.(?:svg|jpg)|fonts\/(?:inter-[a-z-]+\.woff2|Inter-LICENSE\.txt)|css\/(?:site|knowledge|contacts|warehouse|calculator|brand-directory|generations|home-feature|guide)\.min\.css|vehicles\/(?:(?:\d+|index)\.json|LICENSE-DATA\.txt)|js\/(?:site|vitals|lead-forms|lead-config|lead-captcha|requests|calculator|catalog-ui|contact-dock|warehouse|brand-directory|generations|home-feature|dvs-data|kpp-data|vehicle-data|vehicle-search|dvs-search)\.js)$/
-const generated=/^assets\/(?:thumbs\/|vehicles\/(?:\d+|index)\.json|css\/(?:site|knowledge|contacts|warehouse|calculator|brand-directory|generations|home-feature|guide)\.min\.css|js\/(?:vitals|(?:dvs|kpp|vehicle)-data)\.js|fonts\/.*)$/
+const generated=/^assets\/(?:thumbs\/.*|vehicles\/(?:\d+|index)\.json|css\/(?:site|knowledge|contacts|warehouse|calculator|brand-directory|generations|home-feature|guide)\.min\.css|js\/(?:vitals|(?:dvs|kpp|vehicle)-data)\.js|fonts\/.*)$/
 for(const dir of htmlDirs.concat('assets/vehicles'))fs.mkdirSync(path.join(work,dir),{recursive:true})
 for(const f of fixed)copy(f,root,work)
 for(const dir of ['scripts','assets'])for(const file of files(path.join(root,dir))){

@@ -19,8 +19,19 @@ const engines = data.dvsRows.concat(data.dvsFitments)
 const brands = new Set(rows.map(r=>r[0]))
 const pictured = new Set(items.filter(p=>p.thumbnail).map(p=>'item-'+p.id))
 const originOf = item => item?.origin || 'По запросу'
+const priceNotes = new Set()
 for(const item of items){
  const html = read('kpp/'+item.url)
+ const notes = [...html.matchAll(/<p [^>]*data-price-note>(.*?)<\/p>/g)]
+ assert.equal(notes.length, item.price > 0 && hasOffer(item) ? 1 : 0, item.id)
+ if(notes.length){
+  const note = notes[0][1].replaceAll('&nbsp;', ' ')
+  assert(/class="product-sku">[^<]+<\/span>\s*<\/div>\s*$/.test(html.slice(0,notes[0].index)),item.id)
+  for(const value of [item.offerDrive,...[].concat(item.offerEngine)]) assert(note.includes(value),item.id+' '+value)
+  if(item.sku && item.sku!==item.code) assert(note.includes(item.mileage),item.id)
+  assert(!priceNotes.has(note),'Duplicate price note for '+item.id)
+  priceNotes.add(note)
+ }
  assert(catalog.includes('href="'+item.url+'"'),item.id)
  assert(html.includes('Описание КПП') && html.includes('Применяемость КПП '+item.code), item.id)
  assert(!html.includes('>Рассчитать доставку</a>'),item.id)

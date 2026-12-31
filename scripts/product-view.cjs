@@ -159,12 +159,55 @@ function gearboxQuote(item, esc) {
   return `<h2 id="lb-delivery" tabindex="-1" data-native-scroll>Стоимость и доставка КПП</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену КПП ${esc(item.code)}. Стоимость доставки рассчитывает выбранная транспортная компания.</p><p><a class="underline" href="../dostavka.html#cargo=transmission&amp;sku=${sku}">Выбрать город и перевозчика для отдельной КПП</a></p>`
 }
 
+// A family can include other fitments. The price belongs to the individual SKU.
+const accentGetz = ['Hyundai Accent и Getz', '2WD',
+  'Двигатели для Accent — G4EC, G4ED или G4EE, для Getz — G4ED или G4EE. Для Kia Cerato и Rio цену уточните отдельно.']
+const transmissionOffers = {
+  JF011E: ['Nissan', 'MR20DE 2,0 л, полный привод 4WD',
+    'Для 2WD или другого двигателя уточните стоимость отдельно.'],
+  U250E: ['Toyota Camry XV40', '2AZ-FE 2,4 л, 2WD',
+    'Гидротрансформатор входит в цену. Перед заказом сверим индекс коробки.'],
+  A4CF1: ['Hyundai и Kia', 'G4FC 1,6 л, 2WD',
+    'Для G4FA, G4ED и G4EE уточните стоимость отдельно.'],
+  iB5: ['Ford Focus II DA3', 'HWDA, HXDA или QQDB, 2WD',
+    'Для Focus DYB с двигателем PNDA уточните цену отдельно.'],
+  '4F27E': ['Ford Focus II DA3', 'HWDA или AODA, 2WD',
+    'Перед заказом сверим номер коробки по табличке Ford.'],
+  'FW6A-EL': ['Mazda 3 BM, Mazda 6 GJ и CX-5 KE', 'PE-VPS 2,0 л, 2WD',
+    'Для полноприводной CX-5 уточните цену FW6AX-EL.'],
+  AF17: ['Opel Astra G и H', 'Z18XE, 2WD, код TB',
+    'Для Z18XER и A18XER уточните исполнение и цену отдельно.'],
+  '55-51SN': ['Volvo XC90 I', 'B5254T2 2,5 л, 4WD',
+    'Гидротрансформатор входит в цену. Сверим номер Volvo на табличке АКПП.'],
+  'A4AF3-68760': accentGetz,
+  'A4AF3-70060': accentGetz,
+  '1XT2D': ['Nissan Qashqai J10, Dualis J10 и X-Trail T31', 'MR20DE, 4WD',
+    'Перед заказом сверим номер 31020-1XT2D. Для 2WD уточните цену отдельно.'],
+  '1XT0D': ['Nissan Serena NC25', 'MR20DE, 4WD',
+    'Для Qashqai J10 отдельно проверим совместимость и стоимость.'],
+  F4A42: ['Hyundai Tucson JM и Kia Sportage KM', 'G4GC 2,0 л, 4WD',
+    'Для D4EA и G6BA уточните стоимость отдельно.'],
+  '1XF1C': ['Nissan X-Trail T31 и Renault Koleos I', 'QR25DE / 2TR, 4WD',
+    'Перед заказом сверим номер 31020-1XF1C и фланец углового редуктора.'],
+  '6T40': ['Chevrolet Cruze J300', 'F18D4, 2WD, код 1CHW',
+    'Для других версий Cruze, Orlando и Opel Mokka уточните исполнение и цену отдельно.']
+}
+
+function transmissionPriceNote(item, esc) {
+  if (item.type !== 'transmission' || !(item.price > 0) || !item.hasOffer) return ''
+  const offer = transmissionOffers[item.sku]
+  if (!offer) return ''
+  const [models, spec, advice] = offer
+  const unit = item.kind === 'Вариатор' ? 'этот вариатор' : 'эту ' + item.kind
+  const mileage = item.sku !== item.code && item.mileage
+    ? ' с пробегом <b>' + esc(item.mileage).replace(/ /g, '&nbsp;') + '</b>' : ''
+  return `<p class="text-sm text-slate-600" data-price-note>Цена указана за ${esc(unit)}${mileage} для ${esc(models)} (<b>${esc(spec)}</b>). ${esc(advice)}</p>`
+}
+
 function overview({item, h1, price, jump, choices, makes, facts, request, subject, esc}) {
   const title = `<h1>${esc(h1)}</h1>`
   const cost = `<strong>${price}</strong><span class="product-sku">Арт. ${esc(item.sku||item.id)}</span>`
-  const priceNote = item.sku === 'JF011E' && item.price > 0 && item.offerEngine === 'MR20DE' && item.offerDrive === '4WD'
-    ? '<p class="text-sm text-slate-600">Цена указана для <b>MR20DE&nbsp;2.0</b> с полным приводом&nbsp;(<b>4WD</b>). Для&nbsp;<b>2WD</b> уточните стоимость другого исполнения.</p>'
-    : ''
+  const priceNote = transmissionPriceNote(item, esc)
   const info = `<div class="product-info" data-options="${esc(JSON.stringify([...choices.values()]))}">`
   const {subtitle, stats} = summary(item, facts, esc)
   return `<div class="lb-item">

@@ -202,7 +202,17 @@ for(const path of ['index.html','dvigateli/index.html','spravochnik/index.html']
  assert.deepEqual(new Set(els.makeLinks.children.slice(1).map(a=>a.dataset.make)),brands)
  els.resetDvs.onclick()
  check(false,data.dvsProducts.length)
- for(const [text,gear] of [['Passat B6',false],['JF011E',true],['MR20DE',false]]){
+ // Type from the engine catalog first. A full query followed by Backspace
+ // would leave the gear radio selected and mask a missing partial-code match.
+ for(const text of ['a4af','А4АФ','A4-AF','4AF3','Hyundai a4af','купить a4af']){
+  els.resetDvs.onclick()
+  els.filterSearch.value=text
+  els.filterSearch.oninput()
+  assert.equal(els.productGear.checked,true,path+' '+text)
+  assert.deepEqual(els.dvsGrid.cards.map(c=>c.id),['item-KPP-A4AF3-68760','item-KPP-A4AF3-70060'],text)
+ }
+ els.resetDvs.onclick()
+ for(const [text,gear] of [['Audi A4',false],['Audi RS5',false],['Passat B6',false],['6t4',true],['G4FC',false],['fw6a',true],['MR20DE',false],['JF011E',true],['MR20DE',false]]){
   els.filterSearch.value=text
   els.filterSearch.oninput()
   assert.equal(els.productGear.checked,gear,text)
@@ -235,6 +245,13 @@ for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/mar
 }
 for(const path of ['index.html','kpp/index.html']){
  const {els,window,ctx}=visit(path)
+ els.heroSearchInput.value='a4af'
+ window.jumpToCatalogSearch()
+ assert.equal(els.catalogCount.textContent,'2')
+ assert.equal(ctx.location.searchParams.get('q'),'a4af')
+ const restored=visit(path,'?q=a4af')
+ assert.equal(restored.els.catalogCount.textContent,'2')
+ els.resetDvs.onclick()
  els.heroSearchInput.value='A4AF3'
  window.jumpToCatalogSearch()
  const ids=['A4AF3-68760','A4AF3-70060']

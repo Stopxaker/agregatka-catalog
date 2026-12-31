@@ -455,6 +455,12 @@ function detectProduct(text){
  // Short gearbox codes can also denote a chassis, e.g. Passat B6.
  if(gearCodes.has(tokens[0])||tokens.some(t=>t.length>=4&&gearCodes.has(t)))return 'gear'
  if(tokens.some(t=>motorCodes.has(t)))return 'engine'
+ // Only infer a gearbox from a partial code when it matches a real fitment
+ // and has no engine or vehicle match (e.g. Audi RS5, MINI U25).
+ for(const t of new Set(tokens)){
+  if(t.length<3||!/[a-z]/.test(t)||!/[0-9]/.test(t))continue
+  if(gearLookup(query,'','',t).length&&!lookup(query).length)return 'gear'
+ }
  return ''
 }
 const extra=kind?[]:window.dvsFitments,productRows=new Set(extra)

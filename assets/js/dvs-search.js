@@ -313,6 +313,9 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  const ford=!exact && (!brand||brand==='Ford') && fordGeneration(words)
  const audi=!exact&&(!brand||brand==='Audi')&&words.some(group=>audiSeries.test(group[0]))
  const bmw=!exact&&(!brand||brand==='BMW')&&words.some(([t])=>bmwSeries.test(t))
+ // A bare M5 can mean the model or the start of M54B30. Keep BMW M5
+ // and searches within a selected make restricted to the vehicle family.
+ const bareSeries=!brand&&!model&&!year&&!hp&&words.length===1&&(audi||bmw||query==='ka')
  const narrow=!special&&!trim&&!mazda&&!byCode&&!bmw&&!audi&&!exact&&!generation&&!ford&&last&&brand===last.brand&&model===last.model&&c.startsWith(last.c)&&last.words.every((group,i)=>words[i]?.every(w=>group.some(old=>w.startsWith(old))))
  const pool=narrow?found:brand?byBrand.get(brand)||[]:all
  found=pool.filter(a=>(!byCode||a.r[4].split('#')[0]===byCode)&&(!model||a.r[1]===model)&&a.code.includes(c)&&
@@ -320,6 +323,7 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
    (!(year||hp)||matchesSpecs(a))&&
    (!a.excluded || (!a.excluded.includes(c) && !words.some(group=>a.excluded.includes(group[0])))) &&
    (exact ? exact.has(a.r[4].split('#')[0]) : words.every((group,i)=>{
+    if(bareSeries&&!a.r[7]&&a.code.includes(words[0][0]))return true
     if(bmw&&a.bmw&&bmwSeries.test(group[0]))return a.bmw===group[0]
     if(a.r[0]==='Toyota'&&toyotaSedan.test(group[0])&&/ J(?:ZX|ZS)\d{3}[GW]$/.test(a.r[1]))return false
     if(audi&&a.series&&audiSeries.test(group[0]))return a.series===group[0]
@@ -417,18 +421,33 @@ function sameSpec(key,items){
 }
 // Preserve the original relevance order within each group, before pagination.
 function prioritizeOffers(items,mode,hasPhoto,query=''){
- const codes=codeKeys(withoutBuy(query))
- const direct=[],complete=[],available=[],rest=[]
+ const codes=codeKeys(withoutBuy(query).replace(/^(?:двс|двигатель|двигатели|моторы?|engine)\s+/i,''))
+ const offers=[],available=[],rest=[],markings=[],ranks=new Map()
  for(const item of items){
   const ready=item.status==='В наличии'&&!item.reference
-  if(ready&&item.price>0&&hasPhoto(item)){
-   // A marking can also occur in an unrelated chassis code, e.g. 276DT and L276.
-   if(codes.some(code=>key(item.code||'').includes(code)))direct.push(item)
-   else complete.push(item)
-  }else if(ready&&mode==='available')available.push(item)
+  const offer=ready&&item.price>0&&hasPhoto(item)
+  // Rank exact markings, prefixes and other fragments ahead of chassis matches.
+  // Keep the previous order for equal ranks, including multiple copies of a unit.
+  if(codes.length&&(!item.kind||offer)){
+   let rank=3
+   for(const name of [item.code||item[2],...item.engineAliases||[]]){
+    if(!name)continue
+    const k=key(name)
+    for(const c of codes)rank=Math.min(rank,k===c?0:k.startsWith(c)?1:k.includes(c)?2:3)
+   }
+   if(rank<3){
+    ranks.set(item,rank)
+    if(!offer)markings.push(item)
+   }
+  }
+  if(offer)offers.push(item)
+  else if(ready&&mode==='available')available.push(item)
   else rest.push(item)
  }
- return {offers:direct.concat(complete),others:available.concat(rest)}
+ const rank=item=>ranks.get(item)??3
+ const compare=(a,b)=>rank(a)-rank(b)
+ if(ranks.size)for(const group of [offers,available,rest,markings])group.sort(compare)
+ return {offers,others:available.concat(rest),markings,reserve:rank(markings[0])<rank(offers[0])}
 }
 if(typeof module!=='undefined')module.exports=Object.assign(createSearch,{indexModels,productTitle,transmissionTitle,engineTitle,key,terms,withoutBuy,labelMake,familyName,mazdaFamily,mazdaQuery,pickerOrder,engineSpec,sharedModels,sameSpec,prioritizeOffers})
 else {
@@ -444,7 +463,7 @@ const productKind={
  set value(v){gearRadio.checked=!!kind||v==='gear';engineRadio.checked=!gearRadio.checked}
 }
 const gearCodes=new Set([...gearProducts.values()].flatMap(p=>[p.code,p.id,...p.aliases||[]]).map(key))
-const motorCodes=new Set((window.dvsRows||[]).map(r=>key(r[2])))
+const motorCodes=new Set([...(window.dvsRows||[]),...(window.dvsFitments||[])].map(r=>key(r[2])))
 function detectProduct(text){
  if(kind)return 'gear'
  const query=withoutBuy(text)
@@ -455,11 +474,16 @@ function detectProduct(text){
  // Short gearbox codes can also denote a chassis, e.g. Passat B6.
  if(gearCodes.has(tokens[0])||tokens.some(t=>t.length>=4&&gearCodes.has(t)))return 'gear'
  if(tokens.some(t=>motorCodes.has(t)))return 'engine'
- // Only infer a gearbox from a partial code when it matches a real fitment
- // and has no engine or vehicle match (e.g. Audi RS5, MINI U25).
+ // A compatible engine (MR20DE) in a gearbox row is not a gearbox code.
+ // Keep the selected catalog for fragments shared by both types of unit.
  for(const t of new Set(tokens)){
-  if(t.length<3||!/[a-z]/.test(t)||!/[0-9]/.test(t))continue
-  if(gearLookup(query,'','',t).length&&!lookup(query).length)return 'gear'
+  if(t.length<2)continue
+  if(productKind.value==='gear'){
+   if(lookup(query,'','',t).length&&!gearLookup(query,'','',t).length)return 'engine'
+  }else if(t.length>=3&&/[a-z]/.test(t)&&/[0-9]/.test(t)){
+   // Do not steal vehicle searches such as Audi RS5 or MINI U25.
+   if(gearLookup(query,'','',t).length&&!lookup(query).length)return 'gear'
+  }
  }
  return ''
 }
@@ -976,9 +1000,34 @@ function search(historyMode='replace',start=0){
  const ranked=prioritizeOffers(list,mode,item=>$('item-'+item.id)?.content.querySelector('.motor-photo img'),q.value)
  // Build only the visible hints, from this search's filtered variants.
  window.catalogHints=limit=>{
-  const top=ranked.offers.slice(0,limit)
+  // Keep a place for a matching marking even if six other offers match a model.
+  const reserve=ranked.reserve&&limit>0?1:0
+  const top=ranked.offers.slice(0,limit-reserve)
   const slots=limit-top.length
-  const labels=new Set(vehicleHints.slice(0,slots))
+  const labels=new Set()
+  for(const item of ranked.markings){
+   if(labels.size>=slots)break
+   const row=item.compareRows[0]
+   if(!row)continue
+   const [b,m,c]=row,label=b+' '+m+' '+c
+   if(rawMatches(label,brand.value,model.value).includes(row))labels.add(label)
+   else if(rawMatches(c,brand.value,model.value).includes(row))labels.add(c)
+  }
+  // A short gearbox name can also begin an engine marking (B6, DSG).
+  // Keep the gearbox results, but offer an explicit route to those engines.
+  if(!kind&&productKind.value==='gear'&&labels.size<slots){
+   const part=key(withoutBuy(q.value))
+   if(part.length>=2&&(gearCodes.has(part)||requestsTransmission(part))){
+    const match=matches(brand.value,model.value,generation.value)
+    for(const row of lookup(part,brand.value,'',part)){
+     if(key(row[2]).startsWith(part)&&match(row)){
+      labels.add('ДВС '+row[2])
+      break
+     }
+    }
+   }
+  }
+  for(const name of vehicleHints)if(labels.size<slots)labels.add(name)
   const shown=new Set(top.map(item=>item.url)),checked=new Set()
   for(const [b,m,c,,file] of matched){
    if(labels.size>=slots)break

@@ -86,6 +86,13 @@ for(const gear of [false,true]){
  const hints=create.prioritizeOffers([chassis,...cases.slice(0,5),...pair],'',item=>item.photo,'276')
  assert.deepEqual(hints.offers,[...pair,chassis])
  assert.deepEqual(hints.others,cases.slice(0,5))
+ const partial={code:'M54B25'},exact={code:'M54'},alias={code:'N63B44TU',engineAliases:['N63B44O1']}
+ const sample=create.prioritizeOffers([chassis,{code:'A1'},partial,exact],'',item=>item.photo,'M54')
+ assert.deepEqual(sample.offers,[chassis])
+ assert.deepEqual(sample.others.slice(0,2),[exact,partial])
+ assert.deepEqual(sample.markings,[exact,partial])
+ assert(sample.reserve)
+ assert(create.prioritizeOffers([alias],'',()=>false,'44o').reserve)
 }
 // The comparison uses full model lists, even when only the first two are expanded.
 const same=(key,...values)=>create.sameSpec(key,values.map(value=>({[key]:value})))
@@ -706,6 +713,10 @@ assert(!/private|JF011E|local/.test(JSON.stringify(report)))
  ])assert(motor(q).some(r=>r[2]===code&&!r[4].includes('#')),q)
  for(const q of ['BMW 320i 2013 245 л.с.','BMW 335i F30 2022','BMW X4 M40i 306 лс',
   'BMW 335i 2013 184 лс','N55B30A 1306 лс','Solaris G4FC 2022','BMW 335i 2013 2021'])assert.deepEqual(motor(q),[],q)
+ for(const [part,code] of [['M4','M40B18'],['M5','M54B30'],['M6','M62B44'],['ka','B2KA'],['А18Х','A18XER']]){
+  assert(motor(part).some(r=>r[2]===code),part)
+ }
+ assert(!motor('BMW M5').some(r=>r[2]==='M54B30'))
  assert(motor('Peugeot 2008').some(r=>r[1].startsWith('2008 ')))
  assert.equal(new Set(motor('Рио 2013 123 л.с.').filter(r=>r[2]==='G4FC').map(r=>r[4])).size,2)
  assert(motor('N55B30A 306 л.с.').length>0)

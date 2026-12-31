@@ -141,7 +141,11 @@
  field.addEventListener('input',()=>{
  close();box.replaceChildren()
  const val=field.value.trim().split(/\s+/).map(key).join('')
- if(val.length<2||window.privateTerm?.(field.value))return
+ if(val.length<2)return
+ // Only show local suggestions for a sensitive-looking token if it is a
+ // literal fragment of a public marking. URL and analytics guards still apply.
+ if(window.privateTerm?.(field.value)&&!(/^[a-z0-9]+$/i.test(field.value.trim())&&
+    [window.dvsRows,window.dvsFitments].some(rows=>rows?.some(row=>key(row[2]).includes(val)))))return
  const {offers,labels}=window.catalogHints(6)
  for(const offer of offers){
  const el=productOption(offer)

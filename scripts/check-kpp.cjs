@@ -218,6 +218,28 @@ for(const path of ['index.html','dvigateli/index.html','spravochnik/index.html']
   assert.equal(els.productGear.checked,gear,text)
   assert(els.dvsGrid.cards.length,text)
  }
+ // Neither a previous gearbox search nor an engine in its fitments may trap
+ // an unambiguous partial engine search in the transmission catalog.
+ for(const [text,code] of [['MR20','MR20DE'],['G4F','G4FC'],['Н55Б','N55B30A'],
+  ['CWV','CWVB'],['276','276DT'],['M274.9','M274.920'],['1KR-F','1KR-FE'],['54B3','M54B30']]){
+  for(const term of ['a4af',text]){
+   els.filterSearch.value=term
+   els.filterSearch.oninput()
+   assert.equal(els.productGear.checked,term==='a4af',path+' '+term)
+  }
+  assert(window.lookupDvs(text).some(r=>r[2]===code),path+' '+text)
+  assert(els.dvsGrid.cards.length,text)
+ }
+ for(const prefix of ['B6','DSG']){
+  els.filterSearch.value=prefix
+  els.filterSearch.oninput()
+  assert(els.productGear.checked)
+  const hint=[...window.catalogHints(6).labels].find(t=>t.startsWith('ДВС '+prefix))
+  assert(hint,prefix)
+  els.filterSearch.value=hint
+  els.filterSearch.oninput()
+  assert(!els.productGear.checked&&els.dvsGrid.cards.length,hint)
+ }
 }
 for(const path of ['index.html','dvigateli/index.html','kpp/index.html','kpp/marka-nissan.html']){
  const {els,window}=visit(path)

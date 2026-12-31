@@ -126,13 +126,37 @@ function fitPanel(item, listed, subject, esc, models, link, generations = []) {
 function summary(item, facts, esc) {
   const keys = item.type === 'transmission' ? ['Тип КПП','Привод'] : ['Объём и тип','Комплектация','Тип двигателя','Узел']
   const values = keys.map(k=>facts[k]).filter(Boolean)
+  const variant = item.versions?.length && item.price > 0 && facts['Пробег'] && facts['Страна вывоза']
+  if (variant) values.unshift('Пробег ' + facts['Пробег'], 'Страна вывоза — ' + facts['Страна вывоза'])
+  if (item.price > 0) {
+    if (item.type === 'transmission' && facts['Комплектация']) values.push(facts['Комплектация'])
+    if (facts['Документы и гарантия']?.includes('ГТД')) values.push('ГТД')
+  }
   const days = warranty(item)?.durationOfWarranty.value
   if (days) values.push('Гарантия ' + (facts['Документы и гарантия'] || facts['Гарантия']).trim().replace(/^(?:ГТД,\s*)?гарантия\s+/i,''))
-  const highlights = rows({'Пробег':facts['Пробег'], 'Страна вывоза':facts['Страна вывоза'], 'Компрессия':facts['Компрессия']}, esc)
+  const highlights = rows({'Пробег':!variant && facts['Пробег'], 'Страна вывоза':!variant && facts['Страна вывоза'], 'Компрессия':facts['Компрессия']}, esc)
   return {
     subtitle: values.length ? `<p class="lb-item-sub">${esc(values.join(' · '))}</p>` : '',
     stats: highlights ? `<dl class="lb-item-stats">${highlights}</dl>` : ''
   }
+}
+
+function purchaseNote(item, facts, esc) {
+  if (!(item.price > 0)) return ''
+  const terms = item.type === 'transmission'
+    ? 'До оплаты уточните комплектность, документы, дату начала гарантии и условия возврата.'
+    : 'До оплаты уточните дату начала гарантии, требования к установке и условия возврата.'
+  const warehouse = facts['Склад']
+  const location = !warehouse || /уточн/i.test(warehouse)
+    ? 'Уточните склад отправки. '
+    : 'Склад · ' + esc(warehouse) + '. '
+  return '<p class="lb-item-sub">' + location + terms + '</p>'
+}
+
+function gearboxQuote(item, esc) {
+  if (item.type !== 'transmission' || !item.hasOffer || !(item.price > 0) || item.status !== 'В наличии') return ''
+  const sku = esc(encodeURIComponent(item.sku))
+  return `<h2 id="lb-delivery" tabindex="-1" data-native-scroll>Стоимость и доставка КПП</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену КПП ${esc(item.code)}. Стоимость доставки рассчитывает выбранная транспортная компания.</p><p><a class="underline" href="../dostavka.html#cargo=transmission&amp;sku=${sku}">Выбрать город и перевозчика для отдельной КПП</a></p>`
 }
 
 function overview({item, h1, price, jump, choices, makes, facts, request, subject, esc}) {
@@ -149,7 +173,7 @@ function overview({item, h1, price, jump, choices, makes, facts, request, subjec
         <div class="price-line"><div class="lb-makes">${esc([...makes].join(' / ') || item.brand || '')}</div>${status(item,esc)}
           ${title}${subtitle}${cost}
         </div>${priceNote}
-        ${stats}
+        ${purchaseNote(item, facts, esc)}${stats}
         <button type="button" class="lb-vin" data-vin-item="${esc(subject)}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.vinItem, productSelection())">Проверить совместимость по VIN</button>
         ${request}
         <div class="lb-item-links">${jump}<a href="#lb-details">Характеристики и гарантия ↓</a><a href="#lb-delivery">Расчёт доставки ↓</a></div>
@@ -299,7 +323,7 @@ exports.renderProducts = ({ products, models, options, fitments, page, box, btn,
     const browse = brandLinks.length ? `<nav class="product-related" aria-label="Каталог по маркам"><div>${brandLinks.join('')}</div></nav>` : ''
     const more = shipping ? compareOffers(item, pages, other, esc, link) + browse
       : alternatives ? `<section class="product-related"><h2>Другие ${gear ? 'КПП' : 'двигатели'} для этих моделей</h2>${gear ? '<p class="fit-note">У разных комплектаций одной модели коробки могут отличаться.</p>' : ''}<div>${alternatives}</div></section>` : ''
-    const deliveryInfo = shipping || `<h2 id="lb-delivery" tabindex="-1" data-native-scroll>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}, рассчитаем стоимость отправки.</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}`
+    const deliveryInfo = shipping || gearboxQuote(item, esc) || `<h2 id="lb-delivery" tabindex="-1" data-native-scroll>${gear ? 'Стоимость и доставка КПП' : 'Что входит в стоимость?'}</h2><p>Укажите город доставки. Уточним наличие, комплектацию и цену ${gear ? 'КПП' : item.fuelCell ? 'блока' : 'двигателя'} ${esc(item.code)}, рассчитаем стоимость отправки.</p>${gear ? '' : '<a class="inline-block mt-3 underline" href="../dostavka.html">Рассчитать доставку</a>'}`
     const questions = productQuestions(item, esc)
     const jump = questions
       ? '<a href="#questions" class="product-questions-link">Вопросы и ответы ↓</a>'

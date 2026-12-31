@@ -302,12 +302,12 @@
                         <span class="text-xs font-bold uppercase tracking-widest text-[#1D4ED8]">Логистика по всей России и СНГ</span>
                         <h2 id="delivery-title" class="text-3xl font-extrabold text-[#142338]">Калькулятор доставки</h2>
                         <p class="text-slate-600 text-sm leading-relaxed">
-                            Перед отправкой мы сливаем технические жидкости. Груз страхуется на полную стоимость.
+                            Для отправки коробки выберите «Отдельная КПП». Тариф на доставку КПП устанавливает перевозчик. Груз страхуется на полную стоимость.
                         </p>
                         <ul class="space-y-2 text-sm text-slate-700 pt-2">
                             <li class="flex items-center gap-2"><span class="text-emerald-700">✓</span> Груз упаковывается в жёсткую обрешётку</li>
                             <li class="flex items-center gap-2"><span class="text-emerald-700">✓</span> Фотоотчёт перед передачей перевозчику</li>
-                            <li class="flex items-center gap-2"><span class="text-emerald-700">✓</span> Возможна оплата при получении</li>
+                            <li class="flex items-center gap-2"><span class="text-emerald-700">✓</span> Возможность оплаты при получении уточните для своего заказа</li>
                         </ul>
                         <a class="delivery-page-link" href="dostavka.html">Открыть на отдельной странице →</a>
                     </div>

@@ -14,7 +14,11 @@ function productIdentity(item) {
 const shippingId = site => site + 'dostavka.html#shipping'
 
 function shippingDetails(site) {
-  return { '@type': 'OfferShippingDetails', hasShippingService: { '@id': shippingId(site) } }
+  return {
+    '@type': 'OfferShippingDetails',
+    shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'RU' },
+    hasShippingService: { '@id': shippingId(site) }
+  }
 }
 
 // Keep the seller distinct from the manufacturer and the product brand.

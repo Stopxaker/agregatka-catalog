@@ -77,4 +77,9 @@ function shipping(products, calculator, esc) {
   const directory = links.length ? `<details class="delivery-engines"><summary>Проверить комплектацию двигателя по маркировке</summary><nav aria-label="Карточки двигателей">${links.join('')}</nav></details>` : ''
   return {cards,directory}
 }
-module.exports = {shipping,routes}
+function gearboxDirectory(products, esc) {
+  const links = products.filter(p => p.hasOffer && p.price > 0 && p.status === 'В наличии').map(p =>
+    '<a href="kpp/' + esc(p.url) + '" data-shipping-sku="' + esc(p.sku) + '" data-cargo="transmission">' + esc(p.displayName) + '</a>')
+  return links.length ? '<details class="delivery-engines"><summary>Выбрать КПП для доставки</summary><nav aria-label="Карточки КПП">' + links.join('') + '</nav></details>' : ''
+}
+module.exports = {shipping,routes,gearboxDirectory}

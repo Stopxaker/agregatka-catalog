@@ -11,16 +11,16 @@ const location = {
 }
 
 // Keep existing footer spellings, and spell out the building for visitors and map search.
-function branch(name, city, road, house, unit, separator = ' ') {
+function branch(anchor, name, city, road, house, unit, separator = ' ') {
   const building = `${house}, стр. ${unit}`
   return {
-    name, city, road, building, street: `${road}${separator}${house}с${unit}`,
+    anchor, name, city, road, building, street: `${road}${separator}${house}с${unit}`,
     address: `${road}, ${building}`
   }
 }
 const branches = [
-  branch('Розничный склад', 'Москва', 'ул. Бусиновская горка', '2А', '3'),
-  branch('Оптовый склад и цех дефектовки', 'Владивосток', 'ул. Нейбута', '125', '3', ', д. ')
+  branch('moscow', 'Розничный склад', 'Москва', 'ул. Бусиновская горка', '2А', '3'),
+  branch('vladivostok', 'Оптовый склад и цех дефектовки', 'Владивосток', 'ул. Нейбута', '125', '3', ', д. ')
 ]
 const warehouses = [location, ...branches]
 
@@ -43,11 +43,11 @@ function render(esc, standalone = false) {
   }).join('\n')
   const heading = standalone ? '<h1 id="warehouse-title">Адрес склада</h1>'
     : `<h2 id="warehouse-title"><a href="${path}">Адрес склада →</a></h2>`
-  const otherLocations = standalone ? branches.map(({ name, city, road, building, address }) => {
+  const otherLocations = standalone ? branches.map(({ anchor, name, city, road, building, address }) => {
     const url = 'https://yandex.ru/maps/?text=' + encodeURIComponent(city + ', ' + address)
     return `<article class="warehouse-branch">
 <a href="${esc(url)}" ${external}>
-<h2>${esc(name)}</h2>
+<h2 id="${anchor}">${esc(name)}</h2>
 <p>${pin}<span><strong>${esc(city)}</strong>, ${esc(road)}, <span class="warehouse-unit">${esc(building)}</span></span></p>
 <span class="warehouse-map-link">Открыть в Яндекс Картах ${icon('M6 18 18 6M6 6h12v12')}</span>
 </a>
@@ -61,11 +61,12 @@ function render(esc, standalone = false) {
 ${heading}
 <a href="kontakty.html">Все контакты →</a>
 </div>${standalone ? `
+<p class="mt-4 text-sm">Розничная выдача — в Москве. Для оптовых заказов выберите Калиновку или Владивосток. Перед поездкой подтвердите наличие по артикулу и время выдачи. График ниже относится только к Калиновке.</p>
 <div class="warehouse-branches">
 ${otherLocations}
 </div>` : ''}
 <div class="warehouse-card">
-<div class="warehouse-info">${standalone ? `
+<div class="warehouse-info" id="kalinovka">${standalone ? `
 <h2>${esc(location.name)}</h2>` : ''}
 <a class="warehouse-place" href="${esc(map)}" ${external} aria-label="${esc(region + ', ' + address)}. Открыть в Яндекс Картах">
 ${pin}

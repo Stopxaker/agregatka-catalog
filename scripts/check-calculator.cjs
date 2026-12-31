@@ -18,7 +18,10 @@ module.exports = read => {
 
   const offers = [...full.matchAll(/<a href="(dvigateli\/[^"]+)" data-shipping-sku="([^"]+)">([^<]+)<\/a>/g)]
     .map(([,href,shippingSku,textContent])=>({href,dataset:{shippingSku},textContent}))
-  assert.equal(offers.length, new Set(offers.map(a => a.dataset.shippingSku)).size)
+  const gearboxes = [...full.matchAll(/<a href="(kpp\/[^"]+)" data-shipping-sku="([^"]+)" data-cargo="transmission">([^<]+)<\/a>/g)]
+    .map(([,href,shippingSku,textContent])=>({href,dataset:{shippingSku,cargo:'transmission'},textContent}))
+  const products = [...offers,...gearboxes]
+  assert.equal(products.length, new Set(products.map(a => a.dataset.shippingSku)).size)
   function mount(html, hash = '', state = {other:'unchanged'}) {
     const link = Object.assign(new URL('https://agregatka77.ru/dostavka.html'), {addEventListener})
     const fields = {deliveryPrice:{}, deliveryDays:{}, requestDelivery:{addEventListener}, requestOtherCity:{addEventListener}}
@@ -49,7 +52,7 @@ module.exports = read => {
     }
     const links = html===section ? [link] : []
     const document = {getElementById:id=>fields[id],querySelectorAll:s=>({
-      'a[data-shipping-sku]':html === full ? offers : [],
+      'a[data-shipping-sku]':html === full ? products : [],
       '.carrier-btn':controls, 'body[data-page="home"] a[href="dostavka.html"]':links
     }[s] || [])}
     const narrow = {matches:html===section, addEventListener}
@@ -67,11 +70,13 @@ module.exports = read => {
   home.narrow.change()
   assert.equal(calcWeight.options[1].label,calcWeight.options[1].textContent)
   assert.equal(mount(full,'#city=bad&cargo=0&carrier=2').amount(),3900)
-  assert.deepEqual([calcCity.options.length,calcWeight.options.length,home.controls.length],[11,3,4])
+  assert.deepEqual([calcCity.options.length,calcWeight.options.length,home.controls.length],[11,4,4])
   const params = () => Object.fromEntries(new URLSearchParams(home.link.hash.slice(1)))
   assert.deepEqual(params(),{city:'spb',cargo:'assembled',carrier:'pek'})
   let count = 0
-  for (const city of calcCity.options) for (const load of calcWeight.options) for (const company of home.controls) {
+  const engines = calcWeight.options.filter(o=>o.dataset.base)
+  assert.equal(engines.length,3)
+  for (const city of calcCity.options) for (const load of engines) for (const company of home.controls) {
     calcCity.value = city.value
     calcCity.change()
     assert.equal(params().city,city.value)
@@ -108,6 +113,48 @@ module.exports = read => {
     }
     count++
   }
+  // A standalone gearbox needs a manual quote. No engine price or transit time may survive.
+  calcWeight.value = 'transmission'
+  calcWeight.change()
+  for (const city of calcCity.options) for (const company of home.controls) {
+    calcCity.value = city.value
+    calcCity.change()
+    company.click()
+    assert.equal(params().cargo,'transmission')
+    for (const {fields} of [home, mount(full, home.link.hash)]) {
+      assert.equal(fields.deliveryPrice.textContent,'По запросу')
+      assert(!fields.deliveryDays.textContent.includes(city.dataset.days))
+      assert(fields.deliveryDays.textContent.includes('Тариф на доставку КПП устанавливает перевозчик.'))
+      assert(fields.deliveryDays.textContent.includes('«'+company.textContent.trim()+'»'))
+      fields.requestDelivery.click()
+      assert.equal(fields.request.delivery,[city.textContent,'Отдельная КПП (по запросу)',company.textContent].join(' · '))
+      fields.requestOtherCity.click()
+      assert.equal(fields.request.delivery,undefined)
+      assert.match(fields.request.subject,/КПП/)
+    }
+  }
+  for (const box of gearboxes) {
+    const sku = box.dataset.shippingSku
+    const hash = '#cargo=transmission&sku=' + encodeURIComponent(sku)
+    assert(read(box.href).includes('../dostavka.html'+hash.replace('&','&amp;')),sku)
+    for (const target of [hash,hash.replace('transmission','engine')]) {
+      const {fields} = mount(full,target)
+      assert.equal(fields.calcWeight.value,'transmission',sku)
+      assert.equal(fields.deliveryPrice.textContent,'По запросу')
+      assert.equal(fields.deliveryProduct.back.href,box.href)
+      for (const button of [fields.requestDelivery, fields.requestOtherCity]) {
+        button.click()
+        assert.equal(fields.request.sku,sku)
+        assert(fields.request.selection.includes(sku))
+        assert(!fields.request.delivery?.includes('₽'))
+      }
+      fields.calcWeight.value = 'assembled'
+      fields.calcWeight.change()
+      fields.requestDelivery.click()
+      assert(fields.deliveryProduct.hidden && !fields.request.sku && !fields.request.selection)
+      assert(fields.request.delivery.includes('₽'))
+    }
+  }
   // Exercise every generated deep link, including alternative equipment and multiple SKUs.
   const unknown = mount(full,'#city=spb&sku=unknown').fields
   assert(unknown.deliveryProduct.hidden)
@@ -137,6 +184,11 @@ module.exports = read => {
       assert.equal(fields.request.sku, sku)
       assert.equal(fields.request.source,'delivery')
       assert.equal(fields.request.delivery,undefined)
+      calcWeight.value = 'transmission'
+      calcWeight.change()
+      fields.requestDelivery.click()
+      assert(deliveryProduct.hidden && !fields.request.sku && !fields.request.selection)
+      assert.equal(fields.deliveryPrice.textContent,'По запросу')
     }
     assert.equal(loads.has('engine'),configs.includes('без навесного'))
     assert.equal(loads.has('assembled'),configs.includes('с навесным'))

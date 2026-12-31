@@ -181,8 +181,9 @@ for(const article of knowledge.articles)page(article.path,article.title,article.
 page(warehouse.path,'Адрес склада','Адреса складов Agregatka в Москве, Калиновке и Владивостоке. Розничный и оптовые склады, цех дефектовки и ссылки на Яндекс Карты.',warehouse.page(esc))
 page('kontakty.html','Контакты','Телефон и мессенджеры Agregatka. Узнайте цену и наличие двигателя или КПП, уточните совместимость по VIN и условия доставки.',contacts.render(esc))
 const delivery=require('./engine-delivery.cjs').shipping(products,calculator,esc)
-const deliveryPage=fill(fill(read('scripts/delivery-template.html'),'calculator',calculator),'engines',delivery.directory)
-page('dostavka.html','Доставка двигателей по России и СНГ — калькулятор','Рассчитайте стоимость и срок доставки контрактного двигателя в ваш город. Выбор комплектации и перевозчика, обрешётка, страхование и фото перед отправкой.',deliveryPage)
+const gearboxDirectory=require('./engine-delivery.cjs').gearboxDirectory(gears.products,esc)
+const deliveryPage=fill(fill(read('scripts/delivery-template.html'),'calculator',calculator),'engines',delivery.directory+gearboxDirectory)
+page('dostavka.html','Доставка двигателей и КПП по России — калькулятор','Рассчитайте примерную стоимость доставки двигателя. Для отдельной КПП выберите город и транспортную компанию. Тариф устанавливает перевозчик.',deliveryPage)
 const links=(a,brand,gear)=>a.map(([file,c])=>{
  const href=gear?gearStore.brandHref(brand,file):brandHref(brand,file)
  return `<a href="${href}">${esc(c)}</a>`

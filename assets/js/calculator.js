@@ -29,20 +29,38 @@
         const route = selected(city);
         const load = selected(cargo);
         const company = buttons.find(b => b.getAttribute('aria-pressed') === 'true');
-        const amount = Math.round(load.dataset.base * route.dataset.factor * company.dataset.factor / 100) * 100;
-        price.textContent = amount.toLocaleString('ru-RU') + ' ₽';
-        days.textContent = 'Срок в пути: ' + route.dataset.days + ' (включая обрешётку)';
+        const gearbox = load.value === 'transmission';
+        // Never attach an engine estimate or its SKU to a separate gearbox (or vice versa).
+        if (offer && gearbox !== (offer.dataset.cargo === 'transmission')) clearProduct();
+        if (gearbox) {
+            price.textContent = 'По запросу';
+            days.textContent = 'Тариф на доставку КПП устанавливает перевозчик. Стоимость и срок уточним в ТК «' + company.textContent.trim() + '».';
+        } else {
+            const amount = Math.round(load.dataset.base * route.dataset.factor * company.dataset.factor / 100) * 100;
+            price.textContent = amount.toLocaleString('ru-RU') + ' ₽';
+            days.textContent = 'Срок в пути: ' + route.dataset.days + ' (включая обрешётку)';
+        }
         // Only public identifiers travel between pages. Rates and labels always come from the template.
         if (links.length) {
             const params = new URLSearchParams({city: route.value, cargo: load.value, carrier: company.value});
             for (const link of links) link.hash = params.toString();
         }
-        return [route.textContent, load.textContent, company.textContent, price.textContent, route.dataset.days].join(' · ');
+        const details = [route.textContent, load.textContent, company.textContent];
+        if (!gearbox) details.push(price.textContent, route.dataset.days);
+        return details.join(' · ');
     }
 
     const product = get('deliveryProduct');
     const offers = Array.from(document.querySelectorAll('a[data-shipping-sku]'));
     let offer;
+    function clearProduct() {
+        offer = undefined;
+        if (!product) return;
+        product.hidden = true;
+        const back = product.querySelector('a');
+        back.removeAttribute('href');
+        back.textContent = '';
+    }
     function restore() {
         const hash = links.length ? history.state?.deliveryQuote || '' : location.hash;
         const params = new URLSearchParams(hash.slice(1));
@@ -51,15 +69,15 @@
         }
         if (product) {
             // Resolve the public SKU against links rendered from the current catalog.
+            clearProduct();
             offer = offers.find(link => link.dataset.shippingSku === params.get('sku'));
-            product.hidden = !offer;
-            const back = product.querySelector('a');
             if (offer) {
+                // A known gearbox link always starts in manual quote mode.
+                if (offer.dataset.cargo === 'transmission') cargo.value = 'transmission';
+                product.hidden = false;
+                const back = product.querySelector('a');
                 back.href = offer.href;
                 back.textContent = offer.textContent;
-            } else {
-                back.removeAttribute('href');
-                back.textContent = '';
             }
         }
         const company = buttons.find(button => button.value === params.get('carrier'));
@@ -84,7 +102,7 @@
     });
     get('requestOtherCity')?.addEventListener('click', () => {
         // Never attach a quote for a different destination.
-        request('Расчёт доставки в другой город', {});
+        request(cargo.value === 'transmission' ? 'Доставка отдельной КПП в другой город' : 'Расчёт доставки в другой город', {});
     });
     if (links.length) {
         // The global tracker only handles unparameterized links ending in dostavka.html.

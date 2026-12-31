@@ -155,6 +155,10 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
  const places=JSON.parse(standalone.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'].find(n=>n['@type']==='WebPage').mainEntity
  assert.equal(cards.length,2)
  assert.equal(places.length,3)
+ for(const anchor of ['kalinovka',...branches.map(b=>b.anchor)]){
+  assert.equal(standalone.split('id="'+anchor+'"').length,2,anchor)
+  assert(read('dostavka.html').includes('href="adres-sklada.html#'+anchor+'"'),anchor)
+ }
  for(const {name,city,address,street} of branches){
   const card=cards.find(s=>s.includes('<strong>'+city+'</strong>'))
   assert(card?.includes(esc(name))&&card.replace(/<[^>]+>/g,'').includes(esc(address)))
@@ -361,6 +365,23 @@ function checkCard(path,url,html,entity,trail){
  assert(html.includes('<strong>'+price+'</strong>')&&html.includes('>'+esc(status)+'</span>'),path)
  assert.equal(Boolean(entity.offers),priced,path)
  if(priced){
+  const summary=html.split('<div class="price-line">')[1].split('class="lb-vin"')[0]
+  assert(summary.includes('дату начала гарантии'),path)
+  if(entity.offers.warranty?.durationOfWarranty?.value===30){
+   assert.equal((summary.match(/Гарантия 30 дней/g)||[]).length,1,path)
+   assert.doesNotMatch(summary,/срок на проверку/i,path)
+  }
+  if(item.warehouse && !/уточн/i.test(item.warehouse))assert(summary.includes(esc(item.warehouse)),path)
+  if(item.docs?.includes('ГТД'))assert(summary.includes('ГТД'),path)
+  if(item.type==='engine'&&item.versions?.length&&item.mileage&&item.origin){
+   const variant=summary.match(/<p class="lb-item-sub">([^<]+)<\/p>/)?.[1]
+   assert(variant?.includes(esc(item.mileage)) && variant.includes(esc(item.origin)),path)
+  }
+  if(item.type==='transmission' && status==='В наличии' && search.hasOffer){
+   assert(quote.includes('Стоимость доставки рассчитывает выбранная транспортная компания.'),path)
+   assert(html.includes('href="../dostavka.html#cargo=transmission&amp;sku='+encodeURIComponent(sku)+'"'),path)
+   assert(read('dostavka.html').includes('data-shipping-sku="'+sku+'" data-cargo="transmission"'),path)
+  }
   assert.equal(entity.sku,sku,path)
   assert.equal(entity.model,item.code,path)
   assert.deepEqual(entity.category,{'@type':'CategoryCode',
@@ -378,7 +399,7 @@ function checkCard(path,url,html,entity,trail){
   assert.equal(entity.offers.itemCondition,'https://schema.org/UsedCondition',path)
   assert.deepEqual(entity.offers.seller,{'@type':'Organization','@id':merchantId,name:'Agregatka',url:site},path)
   assert.deepEqual(entity.offers.shippingDetails,{
-   '@type':'OfferShippingDetails',hasShippingService:{'@id':site+'dostavka.html#shipping'}
+   '@type':'OfferShippingDetails',shippingDestination:{'@type':'DefinedRegion',addressCountry:'RU'},hasShippingService:{'@id':site+'dostavka.html#shipping'}
   },path)
   assert(!entity.offers.hasMerchantReturnPolicy,path)
   const term=html.match(/<dt>(?:Документы и гарантия|Гарантия)<\/dt><dd>(?:ГТД, гарантия )?(\d+) (?:день|дня|дней)<\/dd>/i)

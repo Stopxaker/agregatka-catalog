@@ -138,6 +138,9 @@ function summary(item, facts, esc) {
 function overview({item, h1, price, jump, choices, makes, facts, request, subject, esc}) {
   const title = `<h1>${esc(h1)}</h1>`
   const cost = `<strong>${price}</strong><span class="product-sku">Арт. ${esc(item.sku||item.id)}</span>`
+  const priceNote = item.sku === 'JF011E' && item.price > 0 && item.offerEngine === 'MR20DE' && item.offerDrive === '4WD'
+    ? '<p class="text-sm text-slate-600">Цена указана для <b>MR20DE&nbsp;2.0</b> с полным приводом&nbsp;(<b>4WD</b>). Для&nbsp;<b>2WD</b> уточните стоимость другого исполнения.</p>'
+    : ''
   const info = `<div class="product-info" data-options="${esc(JSON.stringify([...choices.values()]))}">`
   const {subtitle, stats} = summary(item, facts, esc)
   return `<div class="lb-item">
@@ -145,7 +148,7 @@ function overview({item, h1, price, jump, choices, makes, facts, request, subjec
       ${info}
         <div class="price-line"><div class="lb-makes">${esc([...makes].join(' / ') || item.brand || '')}</div>${status(item,esc)}
           ${title}${subtitle}${cost}
-        </div>
+        </div>${priceNote}
         ${stats}
         <button type="button" class="lb-vin" data-vin-item="${esc(subject)}" onclick="openCallbackModal('Проверка по VIN — '+this.dataset.vinItem, productSelection())">Проверить совместимость по VIN</button>
         ${request}

@@ -205,6 +205,13 @@ function mitsubishiGeneration(words){
   return {index:i,models}
  }
 }
+// Alternate numbers can depend on the fitment (e.g. 1CHW vs MHB on 6T40).
+// Preserve composite numbers such as "AF17 TB" as well as their separate tokens.
+function transmissionCodes(row,product){
+ const aliases=row[3]||''
+ const composite=(product?.aliases||[]).filter(n=>n.includes(' ')&&(' '+aliases+' ').includes(' '+n+' '))
+ return [row[2],...aliases.split(' '),...composite].filter(Boolean)
+}
 function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  const specs=new Map()
  for(const [index,values] of (catalog.dvsSpecs||[]).entries()){
@@ -253,9 +260,9 @@ function createSearch(rows, catalog=typeof window==='undefined'?{}:window){
  }
  function compile(r){
   if(r[7]){
-   const [brand,model,code,aliases,,engine,drive,kind]=r
+   const [brand,model,code,,,engine,drive,kind]=r
    const driveNames=drive==='4WD'?'4WD AWD 4x4 полный':r[9]==='FWD'?'2WD FWD передний':r[9]==='RWD'?'2WD RWD задний':'2WD'
-   const names=[code,...aliases.split(' ')].filter(Boolean).map(normalized)
+   const names=transmissionCodes(r,meta.get(r[4])).map(normalized)
    const text=[brand,model,engine,driveNames,'КПП коробка передач',gearTerms[kind],names.some(n=>/^jf\d/.test(n))?'Jatco':''].map(normalized).concat(names).join(' ')
    return {r,code:names.join(' '),text,sku:'kpp'+key(code)}
   }
@@ -419,22 +426,26 @@ function sameSpec(key,items){
  })
  return values.every(value=>value===values[0])
 }
+function markingRank(name,codes){
+ const k=key(name)
+ let rank=3
+ for(const c of codes)rank=Math.min(rank,k===c?0:k.startsWith(c)?1:k.includes(c)?2:3)
+ return rank
+}
 // Preserve the original relevance order within each group, before pagination.
 function prioritizeOffers(items,mode,hasPhoto,query=''){
- const codes=codeKeys(withoutBuy(query).replace(/^(?:двс|двигатель|двигатели|моторы?|engine)\s+/i,''))
+ const codes=codeKeys(withoutBuy(query).replace(/^(?:двс|двигатель|двигатели|моторы?|engine|кпп|акпп|мкпп|ркпп|вариатор|робот)\s+/i,''))
  const offers=[],available=[],rest=[],markings=[],ranks=new Map()
  for(const item of items){
   const ready=item.status==='В наличии'&&!item.reference
   const offer=ready&&item.price>0&&hasPhoto(item)
   // Rank exact markings, prefixes and other fragments ahead of chassis matches.
   // Keep the previous order for equal ranks, including multiple copies of a unit.
-  if(codes.length&&(!item.kind||offer)){
+  if(codes.length){
    let rank=3
-   for(const name of [item.code||item[2],...item.engineAliases||[]]){
-    if(!name)continue
-    const k=key(name)
-    for(const c of codes)rank=Math.min(rank,k===c?0:k.startsWith(c)?1:k.includes(c)?2:3)
-   }
+   const names=item.kind?new Set(item.compareRows.flatMap(row=>transmissionCodes(row,item))):
+    [item.code||item[2],...item.engineAliases||[]]
+   for(const name of names)if(name)rank=Math.min(rank,markingRank(name,codes))
    if(rank<3){
     ranks.set(item,rank)
     if(!offer)markings.push(item)
@@ -480,9 +491,16 @@ function detectProduct(text){
   if(t.length<2)continue
   if(productKind.value==='gear'){
    if(lookup(query,'','',t).length&&!gearLookup(query,'','',t).length)return 'engine'
-  }else if(t.length>=3&&/[a-z]/.test(t)&&/[0-9]/.test(t)){
-   // Do not steal vehicle searches such as Audi RS5 or MINI U25.
-   if(gearLookup(query,'','',t).length&&!lookup(query).length)return 'gear'
+  }else{
+   const boxes=gearLookup(query,'','',t)
+   if(!boxes.length)continue
+   const motors=lookup(query)
+   if(!motors.length)return 'gear'
+   // A prefix like A4A can span two words in "A4 allroad". Prefer the
+   // marking, but keep real model, chassis and engine codes such as RS5 or U25.
+   if(t!==tokens[0]||/\s/.test(query)||!/[a-z]/.test(t)||lookup(query,'','',t).length)continue
+   if(motors.some(r=>[r[0],r[1]].some(v=>v.split(/[\s/-]+/).some(w=>key(w).startsWith(t)))))continue
+   if(t.length>=3||boxes.some(r=>transmissionCodes(r,gearProducts.get(r[4])).some(name=>key(name).startsWith(t))))return 'gear'
   }
  }
  return ''
@@ -977,6 +995,30 @@ function groupCards(rows,restoring=false){
   return item
  })
 }
+// For shared fragments offer a way into the other catalog without overriding
+// the current vehicle search. Reuse the matching row to retain drive restrictions.
+function gearboxHint(){
+ if(productKind.value!=='engine')return ''
+ const term=withoutBuy(q.value)
+ if(!/^[a-zа-я0-9+-]+$/i.test(term)||term.length<2)return ''
+ const codes=codeKeys(term).filter(c=>c.length>=2)
+ if(!codes.length)return ''
+ const match=matches(brand.value,model.value,generation.value)
+ let best=Infinity,label=''
+ for(const row of gearLookup(term,brand.value)){
+  if(!match(row))continue
+  const p=gearProducts.get(row[4])
+  for(const name of transmissionCodes(row,p)){
+   const rank=markingRank(name,codes)
+   if(rank===3)continue
+   const score=rank*4+Number(!row[8])*2+Number(name!==p.code)
+   if(score>=best)continue
+   best=score
+   label='КПП '+(key(name).includes(key(p.code))?name:name+' '+p.code)
+  }
+ }
+ return label
+}
 function search(historyMode='replace',start=0){
  const began=window.performance?.now?.()
  page=0
@@ -1001,18 +1043,20 @@ function search(historyMode='replace',start=0){
  // Build only the visible hints, from this search's filtered variants.
  window.catalogHints=limit=>{
   // Keep a place for a matching marking even if six other offers match a model.
-  const reserve=ranked.reserve&&limit>0?1:0
-  const top=ranked.offers.slice(0,limit-reserve)
+  const alternative=gearboxHint()
+  const reserve=Number(ranked.reserve)+Number(!!alternative)
+  const top=ranked.offers.slice(0,Math.max(0,limit-reserve))
   const slots=limit-top.length
   const labels=new Set()
   for(const item of ranked.markings){
-   if(labels.size>=slots)break
+   if(labels.size>=slots-Number(!!alternative))break
    const row=item.compareRows[0]
    if(!row)continue
    const [b,m,c]=row,label=b+' '+m+' '+c
    if(rawMatches(label,brand.value,model.value).includes(row))labels.add(label)
    else if(rawMatches(c,brand.value,model.value).includes(row))labels.add(c)
   }
+  if(alternative&&labels.size<slots)labels.add(alternative)
   // A short gearbox name can also begin an engine marking (B6, DSG).
   // Keep the gearbox results, but offer an explicit route to those engines.
   if(!kind&&productKind.value==='gear'&&labels.size<slots){
@@ -1027,7 +1071,12 @@ function search(historyMode='replace',start=0){
     }
    }
   }
-  for(const name of vehicleHints)if(labels.size<slots)labels.add(name)
+  for(const name of vehicleHints){
+   if(labels.size>=slots)break
+   // Some chassis names match a gearbox fragment but have no such gearbox.
+   if(productKind.value==='gear'&&!rawMatches(name,brand.value,model.value).length)continue
+   labels.add(name)
+  }
   const shown=new Set(top.map(item=>item.url)),checked=new Set()
   for(const [b,m,c,,file] of matched){
    if(labels.size>=slots)break

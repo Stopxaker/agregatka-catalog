@@ -9,6 +9,26 @@ const {hasOffer}=require('./consolidate.cjs')
 const items = require('./catalog.json').products.filter(p=>p.type==='transmission')
 const rows = data.kppRows
 const search = require('../assets/js/dvs-search.js')(rows,data)
+// Check every public gearbox marking and fitment-specific number. Different
+// offers can share a code, and punctuation is optional in the search field.
+const {key}=require('../assets/js/dvs-search.js')
+const fragments=new Map()
+for(const p of data.kppProducts){
+ const names=new Set([p.code,...p.aliases||[]])
+ for(const row of rows)if(row[4]===p.url)for(const number of row[3].split(' '))if(number)names.add(number)
+ for(const name of names){
+  const k=key(name)
+  for(let i=0;i<k.length;i++)for(let end=i+2;end<=k.length;end++){
+   const fragment=k.slice(i,end)
+   if(!fragments.has(fragment))fragments.set(fragment,new Set())
+   fragments.get(fragment).add(p.url)
+  }
+ }
+}
+for(const [part,files] of [...fragments].sort()){
+ const hits=new Set(search(part).map(r=>r[4]))
+ for(const url of files)assert(hits.has(url),part+' '+url)
+}
 const home = read('index.html'), catalog = read('kpp/index.html')
 assert(home.includes('href="kpp/#catalog"'))
 assert(!catalog.includes('/dvs-data.js'))
@@ -217,6 +237,29 @@ for(const path of ['index.html','dvigateli/index.html','spravochnik/index.html']
   els.filterSearch.oninput()
   assert.equal(els.productGear.checked,gear,text)
   assert(els.dvsGrid.cards.length,text)
+ }
+ // Type and paste unambiguous gearbox fragments after an engine search.
+ for(const [text,code] of [['MTX','MTX75'],['МТХ','MTX75'],['dps','DPS6'],['power','DPS6'],
+  ['easy','F17-MTA'],['55-51','55-51SN'],['55355','AF17'],['AF17T','AF17'],['af17 tb','AF17'],
+  ['31020-1','1XT2D'],['4af','A4AF3'],['a4a','A4AF3'],['RS5F','RS5F92R'],['mhb','6T40']]){
+  for(const term of ['G4FC',text]){
+   els.filterSearch.value=term
+   els.filterSearch.oninput()
+   assert.equal(els.productGear.checked,term!=='G4FC',path+' '+term)
+  }
+  assert(window.lookupDvs(text).some(r=>r[2]===code),path+' '+text)
+  assert(els.dvsGrid.cards.length,text)
+ }
+ for(const [part,code] of [['RS5','RS5F92R'],['U25','U250E']]){
+  els.resetDvs.onclick()
+  els.filterSearch.value=part
+  els.filterSearch.oninput()
+  assert(!els.productGear.checked,part)
+  const hint='КПП '+code
+  assert(window.catalogHints(6).labels.has(hint),part)
+  els.filterSearch.value=hint
+  els.filterSearch.oninput()
+  assert(els.productGear.checked&&window.lookupDvs(hint).some(r=>r[2]===code),hint)
  }
  // Neither a previous gearbox search nor an engine in its fitments may trap
  // an unambiguous partial engine search in the transmission catalog.

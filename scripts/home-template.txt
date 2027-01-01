@@ -301,9 +301,7 @@
                     <div class="lg:col-span-6 space-y-4">
                         <span class="text-xs font-bold uppercase tracking-widest text-[#1D4ED8]">Логистика по всей России и СНГ</span>
                         <h2 id="delivery-title" class="text-3xl font-extrabold text-[#142338]">Калькулятор доставки</h2>
-                        <p class="text-slate-600 text-sm leading-relaxed">
-                            Для отправки коробки выберите «Отдельная КПП». Тариф на доставку КПП устанавливает перевозчик. Груз страхуется на полную стоимость.
-                        </p>
+                        {{deliveryNote}}
                         <ul class="space-y-2 text-sm text-slate-700 pt-2">
                             <li class="flex items-center gap-2"><span class="text-emerald-700">✓</span> Груз упаковывается в жёсткую обрешётку</li>
                             <li class="flex items-center gap-2"><span class="text-emerald-700">✓</span> Фотоотчёт перед передачей перевозчику</li>

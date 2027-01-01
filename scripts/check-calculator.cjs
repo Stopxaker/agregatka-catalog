@@ -7,7 +7,12 @@ module.exports = read => {
   const section = read('index.html').split('id="delivery"')[1].split('</section>')[0]
   const full = read('dostavka.html')
   assert.match(section, /<a class="delivery-page-link" href="dostavka\.html">\s*Открыть на отдельной странице/)
+  const note = read('scripts/delivery-note.html').trim().replaceAll('\r\n','\n')
+  assert.match(note,/Для отправки коробки передач выберите «Отдельная КПП»\.<\/p>\s*<p [^>]+>Тарифы на доставку устанавливает перевозчик\./)
   for (const html of [section,full]) {
+    const block = html===full ? full.split('id="shipping"')[1].split('</section>')[0] : section
+    assert.equal(block.replaceAll('\r\n','\n').split(note).length,2)
+    assert.equal((block.match(/на полную стоимость/g)||[]).length,1)
     assert.equal((html.match(/class="delivery-page-link"/g) || []).length,html===section?1:0)
     assert(!html.includes('id="calcCarrier"'))
     for (const id of ['calcCity','calcWeight','deliveryPrice','deliveryDays','requestDelivery','requestOtherCity']) {
@@ -124,8 +129,7 @@ module.exports = read => {
     for (const {fields} of [home, mount(full, home.link.hash)]) {
       assert.equal(fields.deliveryPrice.textContent,'По запросу')
       assert(!fields.deliveryDays.textContent.includes(city.dataset.days))
-      assert(fields.deliveryDays.textContent.includes('Тариф на доставку КПП устанавливает перевозчик.'))
-      assert(fields.deliveryDays.textContent.includes('«'+company.textContent.trim()+'»'))
+      assert.equal(fields.deliveryDays.textContent,'Менеджер уточнит стоимость и сроки доставки в ТК «'+company.textContent.trim()+'».')
       fields.requestDelivery.click()
       assert.equal(fields.request.delivery,[city.textContent,'Отдельная КПП (по запросу)',company.textContent].join(' · '))
       fields.requestOtherCity.click()

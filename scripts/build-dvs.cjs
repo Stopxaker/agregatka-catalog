@@ -18,7 +18,11 @@ function fill(text, key, value) {
 }
 layout.intro=fill(layout.intro,'searchForm',layout.searchForm)
 const calculator=read('scripts/calculator.html')
-layout.content=fill(layout.content,'calculator',calculator)
+const deliveryNote=read('scripts/delivery-note.html').trim()
+function withCalculator(template){
+ return fill(fill(template,'calculator',calculator),'deliveryNote',deliveryNote)
+}
+layout.content=withCalculator(layout.content)
 const knowledge=require('./knowledge.cjs')
 const warehouse=require('./warehouse.cjs')
 const addresses=warehouse.warehouses.map(({city,street,name},i)=>
@@ -182,8 +186,8 @@ page(warehouse.path,'Адрес склада','Адреса складов Agreg
 page('kontakty.html','Контакты','Телефон и мессенджеры Agregatka. Узнайте цену и наличие двигателя или КПП, уточните совместимость по VIN и условия доставки.',contacts.render(esc))
 const delivery=require('./engine-delivery.cjs').shipping(products,calculator,esc)
 const gearboxDirectory=require('./engine-delivery.cjs').gearboxDirectory(gears.products,esc)
-const deliveryPage=fill(fill(read('scripts/delivery-template.html'),'calculator',calculator),'engines',delivery.directory+gearboxDirectory)
-page('dostavka.html','Доставка двигателей и КПП по России — калькулятор','Рассчитайте примерную стоимость доставки двигателя. Для отдельной КПП выберите город и транспортную компанию. Тариф устанавливает перевозчик.',deliveryPage)
+const deliveryPage=fill(withCalculator(read('scripts/delivery-template.html')),'engines',delivery.directory+gearboxDirectory)
+page('dostavka.html','Доставка двигателей и КПП по России — калькулятор','Рассчитайте примерную стоимость доставки двигателя или запросите расчёт для КПП. Тарифы на доставку устанавливает перевозчик. Стоимость и сроки уточнит менеджер.',deliveryPage)
 const links=(a,brand,gear)=>a.map(([file,c])=>{
  const href=gear?gearStore.brandHref(brand,file):brandHref(brand,file)
  return `<a href="${href}">${esc(c)}</a>`

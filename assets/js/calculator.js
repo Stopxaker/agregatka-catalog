@@ -34,7 +34,7 @@
         if (offer && gearbox !== (offer.dataset.cargo === 'transmission')) clearProduct();
         if (gearbox) {
             price.textContent = 'По запросу';
-            days.textContent = 'Тариф на доставку КПП устанавливает перевозчик. Стоимость и срок уточним в ТК «' + company.textContent.trim() + '».';
+            days.textContent = 'Менеджер уточнит стоимость и сроки доставки в ТК «' + company.textContent.trim() + '».';
         } else {
             const amount = Math.round(load.dataset.base * route.dataset.factor * company.dataset.factor / 100) * 100;
             price.textContent = amount.toLocaleString('ru-RU') + ' ₽';

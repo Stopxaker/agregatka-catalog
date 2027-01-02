@@ -44,6 +44,36 @@
   .home-models-grid :is(img,small){height:115px}
   .home-models-title{margin-bottom:6px}
 }
+/* Frame the warehouse on the front row without changing the banner grid. */
+.lb-warehouse{overflow:hidden}
+.lb-warehouse img{height:133%;inset:auto 0 -2%;object-position:50% 94%}
+@media(min-width:761px) and (max-width:1023px){
+  .lb-warehouse img{height:123%}
+}
+@media(max-width:760px){
+  .lb-warehouse{height:clamp(154px,50vw,320px)}
+  .lb-warehouse img{height:100%;position:absolute;inset:0}
+}
+/* Keep the aisle and forklift visible above the front row. */
+.lb-aisle img{bottom:-8%;object-position:46% 79%}
+@media(min-width:761px) and (max-width:1023px){
+  .lb-aisle img{object-position:37% 79%}
+}
+@media(max-width:760px){
+  .lb-aisle img{bottom:0}
+}
+a.lb-warehouse{cursor:zoom-in}
+a.lb-warehouse:focus-visible{outline:3px solid white;outline-offset:-5px}
+.lb-expand,#warehousePhoto button{position:absolute;display:grid;place-items:center;border-radius:50%;background:#0d1f38d9;border:1px solid #ffffff59;color:white}
+.lb-expand{right:12px;bottom:12px;width:36px;height:36px;pointer-events:none}
+a.lb-warehouse:is(:hover,:focus-visible) .lb-expand,#warehousePhoto button:hover{background:var(--site-blue-bright)}
+/* Keep the close button outside the uncropped image in either orientation. */
+#warehousePhoto{position:fixed;inset:0;margin:0;padding:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;overflow:hidden;overscroll-behavior:contain;border:0;background:transparent}
+#warehousePhoto::backdrop{background:#0b192c}
+#warehousePhoto img{position:absolute;inset:0;margin:auto;width:auto;height:auto;max-width:100%;max-height:calc(100% - 120px);object-fit:contain}
+#warehousePhoto button{top:max(8px,env(safe-area-inset-top));right:max(8px,env(safe-area-inset-right));width:44px;height:44px;cursor:pointer}
+#warehousePhoto button:focus-visible{outline:2px solid white;outline-offset:2px}
+@media(min-aspect-ratio:4/3){#warehousePhoto img{max-width:calc(100% - 120px);max-height:100%}}
 /* Keep product, vehicle and both actions together at every breakpoint. */
 .lb-vehicle{margin-top:16px;border-radius:18px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,20vw,276px);gap:14px;align-items:start}
 .lb-vehicle .home-picker{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:12px 14px;align-items:end;min-width:0}
@@ -90,7 +120,7 @@
 /* The dialog is outside the layout of the vehicle picker. */
 #vinDialog{padding:0;margin:auto;width:min(492px,calc(100vw - 32px));max-width:100%;max-height:90vh;max-height:90dvh;border:0;border-radius:22px;box-shadow:0 24px 75px #081a3d38;color:var(--site-heading);overflow:auto;overscroll-behavior:contain}
 #vinDialog::backdrop{background:rgb(13 31 56 / .55)}
-html:has(#vinDialog[open]){overflow:hidden;scrollbar-gutter:stable}
+html:has(#vinDialog[open],#warehousePhoto[open]){overflow:hidden;scrollbar-gutter:stable}
 .vin-sheet{padding:26px;position:relative;background:#fff}
 .vin-close{position:absolute;top:14px;right:14px;border-radius:50%;width:44px;height:44px;display:grid;place-items:center;color:#314561;background:#f1f5f9}
 #vinTitle{font-size:22px;font-weight:760;line-height:1.22;letter-spacing:-.02em;padding-right:42px;margin:0 0 10px;outline:none}
@@ -140,6 +170,7 @@ html:has(#vinDialog[open]){overflow:hidden;scrollbar-gutter:stable}
  .store-catalog a,.home-kind span{transition:color 150ms ease}
  .search-suggest:not([hidden]),#quickMessages:not([hidden]){animation:home-hints 150ms var(--ui-out)}
  #vinDialog[open]{animation:home-modal 235ms var(--ui-out)}
+ #warehousePhoto[open],#warehousePhoto[open]::backdrop{animation:home-fade 160ms ease}
  #vinDialog[open]::backdrop{animation:home-fade 220ms ease}
  @media(max-width:759px){#vinDialog[open]{animation-name:home-sheet}}
  .motor-info summary::after{transition:transform 200ms var(--ui-out),margin 200ms var(--ui-out)}

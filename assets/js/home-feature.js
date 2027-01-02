@@ -105,9 +105,26 @@
   catalog.sync()
   panel.hidden = false
   filters.hidden = false
+  setupWarehousePhoto()
   setupVin()
   setupContact()
   setupMotion()
+
+  function setupWarehousePhoto() {
+    const link = document.querySelector('.lb-warehouse[aria-controls]')
+    const dialog = document.getElementById('warehousePhoto')
+    if (!link || !dialog?.showModal) return
+    link.addEventListener('click', event => {
+      if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      dialog.showModal()
+    })
+    dialog.querySelector('button').onclick = () => dialog.close()
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog) dialog.close()
+    })
+    dialog.addEventListener('close', () => link.focus({preventScroll:true}))
+  }
 
   // Reuse the VIN form, including its consent, CAPTCHA, retry and success state.
   function setupVin() {

@@ -5,6 +5,9 @@ process.chdir(__dirname+'/..')
 const read = p => fs.readFileSync(p,'utf8')
 const data = {}
 for (const name of ['kpp','dvs']) vm.runInNewContext(read('assets/js/'+name+'-data.js'),{window:data})
+vm.runInNewContext(read('assets/js/home-card-data.js'),{window:data})
+const homeCardData=data.homeCardData
+delete data.homeCardData
 const {hasOffer}=require('./consolidate.cjs')
 const items = require('./catalog.json').products.filter(p=>p.type==='transmission')
 const rows = data.kppRows
@@ -88,7 +91,7 @@ const gmRows=q=>search(q).filter(r=>r[4]==='6t40.html')
 const gmModels='Chevrolet Cruze (2WD), Orlando (2WD) · Opel Mokka (4WD)'
 assert.equal(require('../assets/js/dvs-search.js').indexModels(rows).get('6t40.html'),gmModels)
 assert(read('kpp/6t40.html').includes(gmModels))
-assert(home.includes(gmModels))
+assert.equal(homeCardData[data.kppProducts.find(p=>p.code==='6T40').id].models,gmModels)
 for(const engine of ['Z18XER','F18D4']){
  const cruze=gmRows('6T40 '+engine).filter(r=>r[0]==='Chevrolet'&&r[1].startsWith('Cruze '))
  assert.deepEqual(cruze.map(r=>r[1]).sort(),['Cruze J300','Cruze J305','Cruze J308'])
@@ -117,13 +120,20 @@ function visit(path, query='', navigation='navigate',products=data.kppProducts){
  assert(!/\bid="(?:filterCode|scope)"/.test(html),path)
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g)){
   els[id]={value:'',dataset:{},replaceChildren(){this.cards=[]},add(){},append(node){this.cards.push(node)},scrollIntoView(){},
-   content:{querySelector(selector){return selector==='.motor-photo img' && pictured.has(id) ? {} : null},cloneNode(){return {id,querySelector(selector){return this[selector]??={dataset:{},style:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}}}}}}}}
+   content:{querySelector(selector){return selector==='.motor-photo img' && pictured.has(id) ? {} : null},cloneNode(){return {id,querySelector(selector){return this[selector]??={dataset:{},style:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}},replaceChildren(...nodes){this.children=nodes}}}}}}}
  }
  els.dvsGrid.dataset={prefix:path==='index.html'?'dvigateli/':'',kppPrefix:html.match(/data-kpp-prefix="([^"]*)"/)[1],make:html.match(/data-make="([^"]*)"/)[1]}
  els.filterBrand.closest=()=>({})
  const window={kppRows:rows,kppProducts:data.kppProducts,innerWidth:1350,performance:{getEntriesByType:()=>[{type:navigation}]}}
  if(!els.gearType)Object.assign(window,data)
  window.kppProducts=products
+ if(path==='index.html')window.homeCardData=homeCardData
+ if(path==='index.html')els.dvsGrid.append=function(card){
+  const href=card['.more']?.href
+  const p=products.find(p=>href===this.dataset.kppPrefix+p.url)
+  if(p&&homeCardData[p.id])card.id='item-'+p.id
+  this.cards.push(card)
+ }
  const ctx=require('./catalog-dom.cjs')(els,window)
  ctx.location=new URL('https://example.org/'+path+query)
  ctx.history.replaceState=ctx.history.pushState=(_state,_title,url)=>{ctx.location.href=url}
@@ -145,7 +155,15 @@ for(const p of items.filter(p=>p.thumbnail&&!hasOffer(p))){
 }
 // Stock and reference cards share one set of fields and actions on every catalog surface.
 const offerItems=items.filter(hasOffer)
-for(const page of [home,catalog,read('dvigateli/index.html')]){
+assert(!home.includes('<template id="item-'))
+for(const p of offerItems){
+ const e=data.kppProducts.find(e=>e.id===p.id)
+ assert.equal(homeCardData[e.id].make,p.brand)
+ assert.equal(homeCardData[e.id].warehouse,p.warehouse)
+ assert.equal(homeCardData[e.id].drive,p.offerDrive||p.drives)
+ for(const k of ['price','status','mileage','origin','url'])assert.equal(e[k]??'',p[k]??'',p.id+' '+k)
+}
+for(const page of [catalog,read('dvigateli/index.html')]){
  for(const id of ['kppCard',...offerItems.map(p=>'item-'+p.id)]){
   const tile=page.split('<template id="'+id+'">')[1].split('</template>')[0]
   assert.deepEqual([...tile.matchAll(/<dt>([^<]+)<\/dt>/g)].map(m=>m[1]),['Тип КПП','Привод','Страна вывоза','Пробег'],id)

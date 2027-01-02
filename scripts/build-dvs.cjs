@@ -56,7 +56,7 @@ for(const r of rows){
  if(g.length&&(g[0][2]!==c))throw Error(file)
  g.push(r)
 }
-const {stock,products,byUrl,templates}=require('./cards.cjs')(esc,items)
+const {stock,products,byUrl,templates,card}=require('./cards.cjs')(esc,items)
 // Preserve compatibility anchors in static directories. The grid groups by product URL.
 const searchRows=rows.map((r,i)=>{
  const item=byUrl.get(r[4])
@@ -79,6 +79,12 @@ const numbers=[...new Set([...products,...gears.products].flatMap(p=>[p.id,p.sku
 layout.header=fill(layout.header,'publicNumbers',JSON.stringify(numbers.filter(n=>privacy(n)||privacy('Арт. '+n))).replaceAll('<','\\u003c'))
 const engineRows=searchRows.concat(fitments)
 const {indexModels,pickerOrder,labelMake}=require('../assets/js/dvs-search.js')
+const initialModels=indexModels(engineRows,new Set(applications.flatMap((r,i)=>r.sourceScope==='review'?[i]:[])))
+// Mirror the unfiltered catalog's ordering: exact offer rows first, then
+// the remaining distinct products in fitment order, then photo/price priority.
+const directFiles=new Set(fitments.map(r=>r[4]))
+const firstOrder=stock.filter(p=>directFiles.has(p.url)).concat([...new Set(searchRows.map(r=>r[4].split('#')[0]))].filter(url=>!directFiles.has(url)).map(url=>byUrl.get(url)))
+const initialCards=firstOrder.filter(p=>p.status==='В наличии'&&p.price>0&&p.gallery.length).slice(0,12).map(p=>card(p,'dvigateli/',true,initialModels.get(p.url))).join('')
 const fileOf=r=>r[4].split('#')[0]
 function scope(rows,make){return make?new Set(rows.filter(r=>r[0]===make).map(fileOf)):null}
 save('assets/js/kpp-data.js','window.kppProducts='+JSON.stringify(gears.index)+';window.kppRows='+JSON.stringify(gears.rows)+';')
@@ -94,6 +100,7 @@ const searchData={
 save('assets/js/dvs-data.js',Object.entries(searchData).map(([name,value])=>'window.'+name+'='+JSON.stringify(value)+';').join('')+
  // Each consolidated offer usually has one canonical URL. Keep empty lists explicit.
  'window.dvsStock=window.dvsProducts.filter(p=>p.hasOffer);for(const p of window.dvsStock)p.files??=[p.url];')
+save('assets/js/home-card-data.js','window.homeCardData='+JSON.stringify(Object.fromEntries(products.concat(gears.products).filter(p=>p.detail).map(p=>[p.id,p.detail])))+';')
 function script(file){
  const version=require('node:crypto').hash('sha256',read(file).replaceAll('\r\n','\n')).slice(0,10)
  // Footer scripts run in dependency order. Only field monitoring waits for the full document.
@@ -170,7 +177,7 @@ function page(path,title,desc,body,{search=false,product,article,generation}={})
  const warehouseScript=home||path===warehouse.path?script('assets/js/warehouse.js'):''
  const directoryScript=path===dir||path===kppDir?script('assets/js/brand-directory.js'):''
  const footer=fill(layout.footer,'deliveryCity',product || home || delivery ? layout.deliveryCity.trimEnd() : '')
- const tail=fill(footer,'engineMenu',electric?'двигателей':'ДВС')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+directoryScript+(home?script('assets/js/home-feature.js'):'')+(generation?script('assets/js/generations.js'):'')+(home||delivery?deliveryScripts:commonScripts)
+ const tail=fill(footer,'engineMenu',electric?'двигателей':'ДВС')+(home?script('assets/js/home-card-data.js'):'')+(search?(gear?gearScripts:searchScripts):'')+warehouseScript+directoryScript+(home?script('assets/js/home-feature.js'):'')+(generation?script('assets/js/generations.js'):'')+(home||delivery?deliveryScripts:commonScripts)
  if(home){
   body=fill(body,'searchHint','Марка или маркировка')
   body=fill(body,'knowledge',knowledge.home(esc))
@@ -231,9 +238,9 @@ ${makeNav(prefix,current,gear?[...makes.keys()]:names)}${home?generation:''}
 ${gear?'':`<a id="openGearCatalog" hidden class="${link}" href="${gearPrefix}index.html#catalog">Фильтры КПП по типу и приводу →</a>`}
 <div id="activeSelection"></div><label>Сортировка <select id="sortDvs"><option value="">По умолчанию</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="available">Сначала в наличии</option><option value="mileage">По возрастанию пробега</option></select></label></div>
 <div class="motor-carousel" role="region" aria-label="Карточки ${gear?'КПП':'двигателей'}" aria-roledescription="карусель">
-<div id="dvsGrid" aria-label="Товары каталога" data-prefix="${prefix}" data-kpp-prefix="${gearPrefix}" data-make="${esc(current)}" class="grid"></div>
+<div id="dvsGrid" aria-label="Товары каталога" data-prefix="${prefix}" data-kpp-prefix="${gearPrefix}" data-make="${esc(current)}"${home?' data-initial':''} class="grid">${home?initialCards:''}</div>
 <div class="motor-nav"><button type="button" id="prevDvs" aria-label="Предыдущая страница" aria-controls="dvsGrid" disabled></button><button type="button" id="nextDvs" aria-label="Следующая страница" aria-controls="dvsGrid" disabled></button></div></div>
-<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button type="button" id="catalogRequest" class="${btn}">Запросить подбор по VIN</button></div>${gear?'':templates(prefix,scope(engineRows,current))}${gears.templates(gearPrefix,scope(gears.rows,current))}
+<p id="privateSearch" hidden>VIN, телефон, почта и номер кузова не сохраняются в ссылке. Для сверки автомобиля выберите подбор по VIN.</p><div id="missAction" hidden><button type="button" id="catalogRequest" class="${btn}">Запросить подбор по VIN</button></div>${gear?'':templates(prefix,scope(engineRows,current),home)}${gears.templates(gearPrefix,scope(gears.rows,current),home)}
 <div id="dvsPage" aria-live="polite" class="text-center my-6 font-semibold"></div>
 ${current||guide?'':home?'<a class="'+link+'" href="dvigateli/index.html#brands">Все марки и маркировки двигателей →</a>':'{{catalogCTA}}'+require('./brand-directory.cjs')({makes,gear,links,esc})}
 </section>`

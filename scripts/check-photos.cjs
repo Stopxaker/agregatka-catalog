@@ -31,7 +31,10 @@ const descriptions = new Set()
 const templates = ['index.html','dvigateli/index.html'].map(read)
 let total = 0
 
-const gearTemplates = ['index.html','kpp/index.html','dvigateli/index.html'].map(read)
+const gearTemplates = ['kpp/index.html','dvigateli/index.html'].map(read)
+const data={}
+require('node:vm').runInNewContext(read('assets/js/home-card-data.js'),{window:data})
+assert(!templates[0].includes('<template id="item-'))
 for (const p of products.concat(db.products.filter(p=>p.type==='transmission'))) {
   const gear = p.type==='transmission'
   const page = (gear?'kpp/':'dvigateli/') + p.url
@@ -107,7 +110,11 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
     assert(labels[i].trim() && tag.includes('width="') && tag.includes('height="'),src)
     if (!i) {
       assert(html.includes('property="og:image:alt" content="'+alt+'"'),page)
-      for (const catalog of gear ? gearTemplates : templates) {
+      const product=data.homeCardData[p.id]
+      assert.equal(product.photo[0],cover,page)
+      assert.equal(product.photo[4],expected[0].alt,page)
+      assert.equal(product.photo[5],thumbs.length>0,page)
+      for (const catalog of gear ? gearTemplates : templates.slice(1)) {
         const card = catalog.split('id="item-'+p.id+'">')[1]?.split('</template>')[0]
         assert(card?.includes(cover+'" alt="'+alt+'"'),page)
         const preview = card.includes(' data-thumb ')?cover.replace(/^assets\//,'assets/thumbs/'):undefined

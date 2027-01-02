@@ -199,3 +199,8 @@ html:has(#vinDialog[open],#warehousePhoto[open]){overflow:hidden;scrollbar-gutte
 @keyframes home-sheet{from{opacity:.5;transform:translateY(100%)}}
 @keyframes home-check{from{opacity:.2;transform:scale(.65)}}
 @keyframes home-bar{from{opacity:0;transform:translateY(8px)}}
+
+/* Reserve the same geometry before the interactive catalog binds. */
+@media (min-width:621px){#catalog .motor-carousel #dvsGrid[data-initial]{margin-inline:calc(var(--rail) + var(--gutter))}}
+#catalog .motor-carousel:has(#dvsGrid[data-initial]) .motor-nav{display:flex}
+@media (max-width:929px){#dvsGrid[data-initial] > :nth-child(n+3){display:none}}

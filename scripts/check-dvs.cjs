@@ -20,6 +20,8 @@ for(const price of [null,84000]){
 }
 global.window={}
 require('../assets/js/dvs-data.js')
+require('../assets/js/home-card-data.js')
+const homeCardData=window.homeCardData
 const rows=window.dvsRows.map(r=>[...r.slice(0,4),r[4].split('#')[0]]),cat=read('dvigateli/index.html'),map=read('sitemap.xml'),titles=new Set()
 const groups=Object.groupBy(rows,r=>r[4])
 const directFiles=new Set([...window.dvsRows,...window.dvsFitments].map(r=>r[4]))
@@ -47,9 +49,16 @@ assert.equal(titles.size,Object.keys(groups).length)
 for(const html of [cat,read('index.html')]){
  assert(!/\bid="(?:filterCode|scope)"/.test(html))
  const els={}
+ const compactHome=html!==cat
+ window.homeCardData=compactHome?homeCardData:undefined
+ if(compactHome){assert(!html.includes('<template id="item-'));assert.equal((html.match(/<article class="glass-card motor-tile" data-sku=/g)||[]).length,12)}
  for(const [,id] of html.matchAll(/\bid="([^"]+)"/g))els[id]={value:'',dataset:{prefix:html===cat?'':'dvigateli/'},replaceChildren(){this.value='';this.cards=[]},add(){},append(c){this.cards.push(c)},scrollIntoView(){}}
  for(const el of Object.values(els))el.content={cloneNode(){return {querySelector(k){return this[k]??={dataset:{},style:{},classList:{add(){}},previousElementSibling:{},parentElement:{remove(){}},replaceChildren(src){this.src=src}}}}}}
- for(const e of window.dvsStock.filter(e=>!e.tile)){assert(html.includes('id="item-'+e.id+'"'));assert(html.includes('href="'+els.dvsGrid.dataset.prefix+e.url+'"'));for(const f of e.files)assert.equal(f,e.url)}
+ for(const e of window.dvsStock.filter(e=>!e.tile)){
+  if(compactHome)assert(homeCardData[e.id], e.id)
+  else {assert(html.includes('id="item-'+e.id+'"'));assert(html.includes('href="'+els.dvsGrid.dataset.prefix+e.url+'"'))}
+  for(const f of e.files)assert.equal(f,e.url)
+ }
  for(const e of window.dvsStock){
   if(e.tile){
    const p=byId.get(e.id)
@@ -58,8 +67,13 @@ for(const html of [cat,read('index.html')]){
    for(const k of ['price','mileage','status','url','code'])assert.equal(e[k],p[k],e.id+' '+k)
    continue
   }
-  const block=html.split('id="item-'+e.id+'"')[1].split('</template>')[0]
   const item=byId.get(e.id)
+  if(compactHome){
+   assert.deepEqual(homeCardData[e.id].specs,[item.brand,item.volume,item.origin,item.compression?.length?item.compression.join(' / ')+' бар':'',item.warehouse],e.id)
+   for(const k of ['price','mileage','status','url','sku'])assert.equal(e[k],item[k],e.id+' '+k)
+   continue
+  }
+  const block=html.split('id="item-'+e.id+'"')[1].split('</template>')[0]
   assert(block.includes('class="motor-location">'+escaped(item.warehouse||'Склад уточняется')+'</div>'),e.id)
   assert(block.includes('<strong>'+(item.price>0?item.price.toLocaleString('ru')+' ₽':'Цена по запросу')+'</strong>'),e.id)
   assert(block.includes('class="motor-state '+(item.status==='В наличии'?'ready':'')+'">'+escaped(item.status)+'</span>'),e.id)
@@ -75,6 +89,17 @@ for(const html of [cat,read('index.html')]){
    link:{href:templateHref},querySelectorAll(k){return k==='a[href]'?[this.link]:[]}
   })
   els['item-'+e.id].content.querySelector=k=>k==='.motor-location'?{textContent:block.match(/class="motor-location">([^<]+)/)?.[1]}:src?{cloneNode:()=>src}:null
+ }
+ if(compactHome){
+  const clone=els.dvsCard.content.cloneNode
+  els.dvsCard.content.cloneNode=()=>Object.assign(clone(),{
+   querySelectorAll(k){if(k!=='a[href]')return [];this.link={href:this['h3 a'].href};return [this.link]}
+  })
+ }
+ if(compactHome)els.dvsGrid.append=function(card){
+  const photo=card['.motor-photo']?.src?.children?.find(e=>e.src)
+  if(photo){card.preview=photo.src;card.templateHref=card['h3 a'].href}
+  this.cards.push(card)
  }
  const handlers={}
  Object.assign(els.dvsGrid,{clientWidth:340,style:{},classList:{add(){},remove(){}},addEventListener(k,f){handlers[k]=f},setPointerCapture(){}})
@@ -439,7 +464,8 @@ for(const html of [cat,read('index.html')]){
   assert(els.dvsGrid.cards[0].templateHref.endsWith(product.url),'Expected the same SKU for '+r.slice(0,3))
   assert.match(els.dvsGrid.cards[0]['.motor-models'].textContent,/Peugeot 4007, 4008 · Citroën C4 Aircross/)
   assert(!window.dvsFitments.some(f=>f[0]===r[0] && f[4]===product.url))
- }else assert(!els.dvsGrid.cards[0]['h3 a'],'Expected photographed product for '+r.slice(0,3))
+ }else if(compactHome)assert(els.dvsGrid.cards[0].preview&&els.dvsGrid.cards[0].templateHref.endsWith(product.url),'Expected photographed product for '+r.slice(0,3))
+ else assert(!els.dvsGrid.cards[0]['h3 a'],'Expected photographed product for '+r.slice(0,3))
  }
  }
  els.resetDvs.onclick()
@@ -500,7 +526,7 @@ for(const html of [cat,read('index.html')]){
  }
  els.heroSearchInput.value='nissan xtrail mr-20dd';window.jumpToCatalogSearch();count(1)
  assert.equal((els.dvsGrid.cards[0].templateHref||els.dvsGrid.cards[0]['h3 a']?.href),els.dvsGrid.dataset.prefix+'nissan-mr20dd.html')
- els.resetDvs.onclick();els.filterBrand.value='Nissan';els.filterBrand.onchange();els.filterSearch.value='mr20de';els.filterSearch.oninput();count(1);assert(!els.dvsGrid.cards[0]['h3 a'])
+ els.resetDvs.onclick();els.filterBrand.value='Nissan';els.filterBrand.onchange();els.filterSearch.value='mr20de';els.filterSearch.oninput();count(1);if(compactHome)assert(els.dvsGrid.cards[0].preview.endsWith(previewFor('MR20DE')));else assert(!els.dvsGrid.cards[0]['h3 a'])
  els.filterModel.value='X-Trail';els.filterModel.onchange();count(1)
  assert(els.generation.options.some(o=>o.value==='X-Trail T31'))
  els.generation.value='X-Trail T31';els.generation.onchange();count(1)

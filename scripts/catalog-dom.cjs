@@ -4,7 +4,7 @@ module.exports=(els,window)=>{
  els.heroSearchInput??=els.filterSearch
  const node=()=>{
   const attrs=new Map()
-  return {dataset:{},style:{},classList:{add(){}},replaceChildren(){},append(){},
+  return {dataset:{},style:{},children:[],classList:{add(){}},replaceChildren(...nodes){this.children=nodes},append(...nodes){this.children.push(...nodes)},
    setAttribute(k,v){attrs.set(k,String(v))},getAttribute(k){return attrs.get(k)??null},
    hasAttribute(k){return attrs.has(k)},removeAttribute(k){attrs.delete(k)},
    toggleAttribute(k,on){if(on)attrs.set(k,'');else attrs.delete(k)}}

@@ -783,8 +783,37 @@ function productHref(href,r){
  if(r.kind&&context.variant)url.searchParams.set('version',context.variant)
  return url.href
 }
+function cardDetail(item){return window.homeCardData?.[item.id]}
+function priceLabel(item){return item.price>0?item.price.toLocaleString('ru')+' ₽':'Цена по запросу'}
+// The homepage uses compact metadata and the common card templates. Other
+// catalog surfaces retain their existing scoped templates.
+function showPhoto(card,photo,productPrefix){
+ if(!photo)return
+ const [webp,avif,width,height,alt,thumb]=photo
+ const root=productPrefix&&!productPrefix.startsWith('../')?'':'../'
+ const picture=document.createElement('picture')
+ if(avif){
+  const source=document.createElement('source')
+  source.type='image/avif';source.srcset=root+avif
+  picture.append(source)
+ }
+ const img=document.createElement('img')
+ Object.assign(img,{width,height,loading:'lazy',alt,src:root+webp})
+ if(thumb)img.setAttribute('data-thumb','')
+ picture.append(img)
+ card.querySelector('.motor-photo').replaceChildren(picture)
+}
 function offerHint(item){
- const card=$('item-'+item.id).content
+ const template=$('item-'+item.id)
+ if(!template&&cardDetail(item)?.photo){
+  const d=cardDetail(item),[webp,,,,,thumb]=d.photo
+  const p=item.kind?deck.dataset.kppPrefix:deck.dataset.prefix
+  const root=p&&!p.startsWith('../')?'':'../'
+  return {href:productHref(p+item.url,item),photo:root+(thumb?webp.replace('assets/','assets/thumbs/'):webp),
+   title:item.kind?item.code+' '+d.drive:item.code,make:item.kind?d.make+' · '+item.kind:d.specs[0],
+   mileage:item.mileage,price:priceLabel(item),status:item.status}
+ }
+ const card=template.content
  const image=card.querySelector('.motor-photo img')
  const src=image.getAttribute('src')
  const summary=card.querySelector('[data-summary]')?.dataset.summary
@@ -811,7 +840,24 @@ function renderCards(grid,index,cards=list.slice(index*pageSize,(index+1)*pageSi
   // A gearbox may have photos before stock is confirmed. Never reuse another variant's offer.
   const template=!r.reference&&$('item-'+r.id)
   const card=cardContent(template||$('kppCard'))
-  if(!template||!r.hasOffer){
+  const detail=!template&&!r.reference&&cardDetail(r)
+  if(detail){
+   const p=deck.dataset.kppPrefix,find=selector=>card.querySelector(selector),href=p+r.url
+   find('h3 a').href=find('.motor-photo').href=find('.more').href=href
+   find('h3 a').textContent=productTitle(r.displayName)
+   find('.motor-id').textContent='Арт. '+r.sku
+   find('.make').textContent=detail.make
+   find('.gear-type').textContent=r.summarySpec
+   find('.gear-drive').textContent=detail.drive
+   find('.gear-origin').textContent=r.origin||'По запросу'
+   find('.gear-mileage').textContent=r.mileage||'По запросу'
+   find('.motor-state').textContent=r.status
+   if(r.status==='В наличии')find('.motor-state').classList.add('ready')
+   find('.motor-location').textContent=detail.warehouse||'Склад уточняется'
+   find('strong').textContent=priceLabel(r)
+   showPhoto(card,detail.photo,p)
+  }
+  if((!template&&!detail)||!r.hasOffer){
    const href=deck.dataset.kppPrefix+r.url+(r.reference?'#fit-title':'')
    const find=selector=>card.querySelector(selector)
    find('h3 a').href=find('.motor-photo').href=find('.more').href=href
@@ -850,12 +896,13 @@ function renderCards(grid,index,cards=list.slice(index*pageSize,(index+1)*pageSi
   button.textContent=r.price>0?'Запросить двигатель':'Запросить цену'
   card=tile
  }
- const compact=r.tile
+ const detail=!template&&cardDetail(r)
+ const compact=r.tile||detail?.specs
  if(compact){
   const href=grid.dataset.prefix+r.url
   const pick=selector=>card.querySelector(selector)
   pick('h3 a').href=pick('.motor-photo').href=pick('.more').href=href
-  pick('h3 a').textContent=engineTitle(r)
+  pick('h3 a').textContent=engineTitle(r,r.code||r[2])
   pick('.motor-id').textContent='Арт. '+sku
   pick('.motor-state').textContent=r.status
   if(r.status==='В наличии')pick('.motor-state').classList.add('ready')
@@ -865,6 +912,7 @@ function renderCards(grid,index,cards=list.slice(index*pageSize,(index+1)*pageSi
   pick('strong').textContent=r.price>0?r.price.toLocaleString('ru')+' ₽':'Цена по запросу'
   for(const [name,value] of Object.entries({volume,mileage:r.mileage,origin,compression}))pick('.'+name).textContent=value||'По запросу'
   pick('button').textContent=r.price>0?'Запросить двигатель':'Запросить цену'
+  showPhoto(card,detail?.photo,grid.dataset.prefix)
  }
  if(!template&&!compact){
  const href=grid.dataset.prefix+r.url,title=card.querySelector('h3 a')
@@ -889,6 +937,7 @@ function renderCards(grid,index,cards=list.slice(index*pageSize,(index+1)*pageSi
 }
 function draw(){
  clearSlide()
+ deck.removeAttribute?.('data-initial')
  deck.replaceChildren()
  renderCards(deck,page)
  updateControls()
@@ -1039,7 +1088,7 @@ function search(historyMode='replace',start=0){
  }
  updateHeading()
  const mode=sort.value
- const ranked=prioritizeOffers(list,mode,item=>$('item-'+item.id)?.content.querySelector('.motor-photo img'),q.value)
+ const ranked=prioritizeOffers(list,mode,item=>cardDetail(item)?.photo||$('item-'+item.id)?.content.querySelector('.motor-photo img'),q.value)
  // Build only the visible hints, from this search's filtered variants.
  window.catalogHints=limit=>{
   // Keep a place for a matching marking even if six other offers match a model.

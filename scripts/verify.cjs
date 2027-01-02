@@ -60,6 +60,8 @@ for(const file of files){
  assert.equal((s.match(/rel="stylesheet"/g)||[]).length,1+Number(knowledge||contacts)+Number(warehouse)+Number(calculator)+Number(directory)+Number(generations)+Number(file==='index.html')+Number(guide),file)
  assert.equal(s.includes('assets/css/home-feature.min.css?v='),file==='index.html',file)
  assert.equal(s.includes('assets/js/home-feature.js?v='),file==='index.html',file)
+ assert.equal(s.includes('assets/js/home-card-data.js?v='),file==='index.html',file)
+ if(file==='index.html')assert(s.includes('assets/js/home-card-data.js?v='+require('node:crypto').hash('sha256',read('assets/js/home-card-data.js')).slice(0,10)))
  assert.equal(s.includes('assets/css/calculator.min.css?v='),calculator,file)
  assert.equal(s.includes('assets/js/calculator.js?v='),calculator,file)
  assert.equal(s.includes('assets/css/brand-directory.min.css?v='),directory,file)

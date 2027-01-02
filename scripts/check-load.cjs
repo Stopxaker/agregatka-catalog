@@ -77,6 +77,49 @@ async function checkHomeImages(page, dense) {
   return photo
 }
 
+// Check the public first page before and after JS binds; the same catalog
+// cards must remain visible and interactive on desktop and phone.
+async function checkHomeCatalog(browser, origin, profile) {
+  const assert = require('node:assert/strict')
+  const {width,height}=profile
+  const desktop=width>=930
+  const snapshot=async page=>page.locator('#dvsGrid > article:visible').evaluateAll(cards=>cards.map(c=>{
+    const text=sel=>c.querySelector(sel)?.textContent.trim()
+    const img=c.querySelector('img')
+    return [c.dataset.sku,c.querySelector('h3 a').getAttribute('href'),text('h3'),text('strong'),text('.motor-state'),
+      text('.motor-location'),text('.volume'),text('.mileage'),text('.motor-models'),img?.getAttribute('src'),img?.alt]
+  }))
+  const open=async js=>{
+    const context=await browser.newContext({viewport:{width,height},javaScriptEnabled:js,isMobile:!desktop,hasTouch:!desktop,locale:'ru-RU'})
+    await context.route('**/*',route=>route.request().method()==='GET'&&route.request().url().startsWith(origin+'/')?route.continue():route.abort())
+    const page=await context.newPage()
+    await page.goto(origin+'/',{waitUntil:'load'})
+    return {context,page}
+  }
+  const staticPage=await open(false),interactive=await open(true)
+  try {
+    await interactive.page.waitForFunction(()=>window.lastCatalogResult&&document.querySelector('#dvsGrid article[data-sku]'))
+    const before=await snapshot(staticPage.page),after=await snapshot(interactive.page)
+    assert.equal(before.length,desktop?12:2,profile.name+' static card count')
+    assert.deepEqual(after,before,profile.name+' initial card parity')
+    const columns=await interactive.page.locator('#dvsGrid').evaluate(node=>getComputedStyle(node).gridTemplateColumns.split(' ').length)
+    assert.equal(columns,desktop?4:2)
+    if(desktop){
+      const page=interactive.page,search=page.locator('#heroSearchInput')
+      await search.fill('a4af')
+      assert.deepEqual(await page.locator('#dvsGrid > article').evaluateAll(cards=>cards.map(c=>c.dataset.sku)),['A4AF3-68760','A4AF3-70060'])
+      await search.fill('CAX')
+      assert.equal(await page.locator('#dvsGrid > article').count(),2)
+      await search.fill('MR20DE')
+      assert.equal(await page.locator('#dvsGrid article[data-sku="DVS-NISSAN-MR20DE"]').count(),1)
+      await page.locator('#dvsGrid .motor-actions button').first().click()
+      assert(await page.locator('#callbackModal').isVisible())
+      // The form is never submitted.
+    }
+    console.log('Home catalog',profile.name,'static/interactive parity',before.length)
+  } finally {await staticPage.context.close();await interactive.context.close()}
+}
+
 async function measure(browser, origin, url, profile, dense = false) {
   const { width, height, mbps, latency } = profile
   const mobile = profile.name === 'mobile'
@@ -163,6 +206,7 @@ async function main() {
   let browser
   try {
     browser = await chromium.launch({ channel: 'chrome', headless: true })
+    for (const profile of profiles) await checkHomeCatalog(browser, origin, profile)
     for (const profile of profiles) for (const url of routes) {
       const samples = []
       for (let i=0; i<3; i++) samples.push(await measure(browser, origin, url, profile))

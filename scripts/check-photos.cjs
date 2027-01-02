@@ -123,7 +123,38 @@ for (const p of products.concat(db.products.filter(p=>p.type==='transmission')))
   assert.equal(schema.description, p.description, page)
   total += images.length
 }
-assert.equal((map.match(/<image:image>/g)||[]).length, total)
+const warehouse = require('./warehouse-photo.cjs')
+
+async function checkWarehouse(home) {
+  const { warehouse: budget } = require('./performance-budget.cjs').limits
+  const sharp = require('sharp')
+  const { base, widths, webp, width, height, alt, share } = warehouse
+  const graph = JSON.parse(home.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph']
+  const page = graph.find(n => n['@type'] === 'WebPage' && n.url === site)
+  const photo = graph.find(n => n['@type'] === 'ImageObject' && n['@id'] === page.primaryImageOfPage['@id'])
+  assert.deepEqual([photo.url, photo.contentUrl, photo.width, photo.height, photo.caption],
+    [site + webp, site + webp, width, height, alt])
+  assert(home.includes('href="' + webp + '"'))
+  for (const [suffix, value] of Object.entries({ '': site + share, ':alt': alt, ':type': 'image/jpeg', ':width': 1200, ':height': 630 }))
+    assert(home.includes('property="og:image' + suffix + '" content="' + value + '"'), 'og:image' + suffix)
+  async function checkFile(file, w, h, codec, max) {
+    const bytes = fs.statSync(file).size
+    assert(bytes > 0 && bytes <= max, file + ' ' + bytes + ' bytes, limit ' + max)
+    const m = await sharp(file).metadata()
+    assert.deepEqual([m.width, m.height, m.format === 'heif' ? m.compression : m.format], [w, h, codec], file)
+  }
+  for (const w of [...widths, width]) {
+    const h = Math.round(w * height / width)
+    const cap = w === width ? budget.full : w <= 768 ? budget.standard : budget.dense
+    await checkFile(base + w + '.avif', w, h, 'av1', cap)
+    await checkFile(base + w + '.webp', w, h, 'webp', budget.webp)
+  }
+  await checkFile(share, 1200, 630, 'jpeg', budget.share)
+}
+checkWarehouse(templates[0]).catch(e => { console.error(e); process.exitCode = 1 })
+
+assert.deepEqual(entries.get(site), [site + warehouse.webp], 'The home page must list the full warehouse photo once')
+assert.equal((map.match(/<image:image>/g)||[]).length, total + 1)
 const files = db.products.flatMap(p => [p.thumbnail,...p.photos,...(p.archivedPhotos || [])]).filter(Boolean)
 assert.deepEqual(new Set(Object.keys(captions)), new Set(files))
 for (const p of db.products.filter(p => p.type !== 'engine')) photosFor(p)

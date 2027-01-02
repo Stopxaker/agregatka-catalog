@@ -25,6 +25,10 @@ function withCalculator(template){
 layout.content=withCalculator(layout.content)
 const knowledge=require('./knowledge.cjs')
 const warehouse=require('./warehouse.cjs')
+const warehousePhoto=require('./warehouse-photo.cjs')
+layout.intro=fill(layout.intro,'warehouseUrl',warehousePhoto.webp)
+layout.intro=fill(layout.intro,'warehousePreview',warehousePhoto.picture(esc))
+layout.intro=fill(layout.intro,'warehouseFull',warehousePhoto.picture(esc,true))
 const addresses=warehouse.warehouses.map(({city,street,name},i)=>
  `<p class="text-xs leading-relaxed text-slate-700 mt-${i?1:2}">${esc(`г. ${city}, ${street} (${name})`)}</p>`
 ).join('')
@@ -252,7 +256,7 @@ urls.push(...generations.paths)
 urls.push(knowledge.directory,...knowledge.articles.map(a=>a.path))
 urls.push(kppDir,...[...gears.brands.keys()].map(b=>kppDir+brandFile(b)),...gears.products.map(p=>kppDir+p.url))
 const pagesByPath=new Map([...products.map(p=>[dir+p.url,p]),...gears.products.map(p=>[kppDir+p.url,p])])
-const sitemap=require('./sitemap.cjs')({site,urls,pagesByPath,esc})
+const sitemap=require('./sitemap.cjs')({site,urls,pagesByPath,esc,homeImage:warehousePhoto.webp})
 save('llms.txt', require('./llms.cjs')({site,brandFile,pagesByPath,articles:knowledge.articles,sections:[
  {title:'Двигатели',dir,brands:directory},
  {title:'Коробки передач',dir:kppDir,brands:gears.brands}

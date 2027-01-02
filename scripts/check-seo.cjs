@@ -12,7 +12,7 @@ assert.equal(urls.length,new Set(urls).size)
  const expected=['','dvigateli/','kpp/','spravochnik/index.html','dostavka.html','kontakty.html','adres-sklada.html','#diagnostics','sitemap.xml'].map(p=>root+p)
  assert(read('index.html').includes('id="diagnostics"'))
  for(const [,url,tags] of sitemap.matchAll(/<url><loc>([^<]+)<\/loc>(.*?)<\/url>/g)){
-  if(url.includes('/marka-')||url.includes('/baza-znaniy/')||tags.includes('<image:image>'))expected.push(url)
+  if(url!==root&&(url.includes('/marka-')||url.includes('/baza-znaniy/')||tags.includes('<image:image>')))expected.push(url)
  }
  assert.deepEqual(links.sort(),expected.sort(),'llms.txt must list articles, canonical brands and products with photos once')
 }

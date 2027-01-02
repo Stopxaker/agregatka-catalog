@@ -4,6 +4,7 @@ const { gzipSync, brotliCompressSync, constants } = require('node:zlib')
 const limits = {
   bytes: { html: 220000, gzip: 41000, brotli: 30000 },
   engineBytes: { html: 300000, gzip: 55000, brotli: 40000 },
+  warehouse: { standard: 80000, dense: 155000, full: 200000, webp: 300000, share: 200000 },
   lcp: 2500
 }
 const pages = [

@@ -40,12 +40,49 @@ async function serve(root, hashes) {
   return server
 }
 
-async function measure(browser, origin, url, profile) {
+// Check actual transfers, including images reused by the catalog and knowledge links.
+async function checkHomeImages(page, dense) {
+  const { base, avif, width, height } = require('./warehouse-photo.cjs')
+  const { src, priority, images } = await page.evaluate(async () => {
+    const cover = document.querySelector('.lb-cover img')
+    await cover.decode()
+    return {
+      src: new URL(cover.currentSrc).pathname, priority: cover.fetchPriority,
+      images: performance.getEntriesByType('resource')
+        .filter(e => e.transferSize && /\.(avif|webp)(\?|$)/i.test(e.name))
+        .map(e => ({ path: new URL(e.name).pathname, bytes: e.encodedBodySize, end: Math.round(e.responseEnd) }))
+    }
+  })
+  const seen = new Set()
+  for (const { path } of images) {
+    const id = path.replace(/\.(avif|webp)$/i, '')
+    if (seen.has(id)) throw Error('Duplicate image transfer: ' + id)
+    seen.add(id)
+  }
+  const photos = images.filter(i => i.path.startsWith('/' + base))
+  if (photos.length !== 1 || photos[0].path !== src || priority !== 'high' || src === '/' + avif)
+    throw Error('Expected one high priority warehouse preview: ' + JSON.stringify(photos))
+  const photo = photos[0]
+  const max = dense ? limits.warehouse.dense : limits.warehouse.standard
+  if (!(photo.bytes > 0 && photo.bytes <= max)) throw Error('Warehouse preview: ' + photo.bytes + ' bytes, limit ' + max)
+  if (dense) {
+    await page.locator('.lb-cover').click()
+    const full = await page.locator('#warehousePhoto[open] img').evaluate(async img => {
+      await img.decode()
+      return [new URL(img.currentSrc).pathname, img.naturalWidth, img.naturalHeight]
+    })
+    if (full[0] !== '/' + avif || full[1] !== width || full[2] !== height)
+      throw Error('Expected full warehouse photo on click: ' + full)
+  }
+  return photo
+}
+
+async function measure(browser, origin, url, profile, dense = false) {
   const { width, height, mbps, latency } = profile
   const mobile = profile.name === 'mobile'
   const context = await browser.newContext({
     viewport: { width, height }, isMobile: mobile, hasTouch: mobile,
-    deviceScaleFactor: mobile ? 2 : 1, locale: 'ru-RU', serviceWorkers: 'block'
+    deviceScaleFactor: (mobile ? 2 : 1) + Number(dense), locale: 'ru-RU', serviceWorkers: 'block'
   })
   try {
     await context.route('**/*', route => {
@@ -80,6 +117,7 @@ async function measure(browser, origin, url, profile) {
         lcp: window.lastPaint, load: nav.loadEventEnd
       }
     })
+    if (url === '/') timing.warehouse = await checkHomeImages(page, dense)
     if (errors.length) throw Error(url + ' ' + errors.join(', '))
     return timing
   } finally {
@@ -139,7 +177,22 @@ async function main() {
       summary.push(line)
       results.push({ url, profile: profile.name, fcp, lcp, load, status, samples })
     }
-    const report = { revision, chrome: browser.version(), limits, profiles, bytes: pageBytes['/'], pageBytes, results }
+    summary.push('', 'Warehouse preview, cold loads', '', '| Profile | File | Bytes | Response end (ms) |', '|---|---|---:|---:|')
+    const warehouse = []
+    for (const profile of profiles) {
+      const { samples } = results.find(r => r.url === '/' && r.profile === profile.name)
+      const normal = { ...samples[0].warehouse, end: median(samples.map(s => s.warehouse.end)) }
+      if (normal.end > limits.lcp) failures.push(profile.name + ' warehouse loaded at ' + normal.end + ' ms')
+      const dense = (await measure(browser, origin, '/', profile, true)).warehouse
+      for (const photo of [normal, dense]) {
+        const name = profile.name + (photo === dense ? ' high DPR' : '')
+        const line = '| ' + [name, path.basename(photo.path), photo.bytes, photo.end].join(' | ') + ' |'
+        console.log(line)
+        summary.push(line)
+        warehouse.push({ profile: name, ...photo })
+      }
+    }
+    const report = { warehouse, revision, chrome: browser.version(), limits, profiles, bytes: pageBytes['/'], pageBytes, results }
     fs.writeFileSync(path.join(folder, 'performance.json'), JSON.stringify(report,null,2))
     if (failures.length) throw Error(failures.join('\n'))
   } finally {

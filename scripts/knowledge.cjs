@@ -121,8 +121,9 @@ const questions = [
 ]
 
 function picture(item, prefix, lazy, esc) {
-  const { width, height } = item.image
-  return `<span class="kb-photo"><img src="${prefix + item.photo}" width="${width}" height="${height}" alt="${esc(item.alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></span>`
+  const { width, height, avif } = item.image
+  const source = avif ? '<source type="image/avif" srcset="' + prefix + avif + '">' : ''
+  return `<picture class="kb-photo">${source}<img src="${prefix + item.photo}" width="${width}" height="${height}" alt="${esc(item.alt)}" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></picture>`
 }
 
 function contact(label, esc) {

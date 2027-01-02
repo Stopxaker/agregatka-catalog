@@ -171,16 +171,9 @@
                     <button type="button">2AZ-FE</button>
                 </div>
             </div>
-            <a class="lb-cover lb-warehouse lb-aisle" href="assets/warehouse/sklad-dvigateley-agregatka-prohod-1788.webp"
+            <a class="lb-cover lb-warehouse lb-aisle" href="{{warehouseUrl}}"
                aria-label="Открыть фото склада целиком" aria-haspopup="dialog" aria-controls="warehousePhoto">
-                <picture>
-                    <source type="image/avif" srcset="assets/warehouse/sklad-dvigateley-agregatka-prohod-640.avif 640w, assets/warehouse/sklad-dvigateley-agregatka-prohod-960.avif 960w, assets/warehouse/sklad-dvigateley-agregatka-prohod-1440.avif 1440w, assets/warehouse/sklad-dvigateley-agregatka-prohod-1788.avif 1788w"
-                            sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1023px) 600px, (max-width: 1360px) 56vw, 780px">
-                    <img src="assets/warehouse/sklad-dvigateley-agregatka-prohod-960.webp"
-                         srcset="assets/warehouse/sklad-dvigateley-agregatka-prohod-640.webp 640w, assets/warehouse/sklad-dvigateley-agregatka-prohod-960.webp 960w, assets/warehouse/sklad-dvigateley-agregatka-prohod-1440.webp 1440w, assets/warehouse/sklad-dvigateley-agregatka-prohod-1788.webp 1788w"
-                         sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1023px) 600px, (max-width: 1360px) 56vw, 780px" width="1788" height="1335"
-                         alt="Ряды контрактных двигателей и погрузчик на складе Agregatka" fetchpriority="high">
-                </picture>
+                {{warehousePreview}}
                 <span class="lb-expand" aria-hidden="true">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg>
                 </span>
@@ -195,10 +188,7 @@
         <button type="button" aria-label="Закрыть фото склада">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
         </button>
-        <picture>
-            <source type="image/avif" srcset="assets/warehouse/sklad-dvigateley-agregatka-prohod-1788.avif">
-            <img src="assets/warehouse/sklad-dvigateley-agregatka-prohod-1788.webp" width="1788" height="1335" loading="lazy" decoding="async" alt="Ряды контрактных двигателей и погрузчик на складе Agregatka">
-        </picture>
+        {{warehouseFull}}
     </dialog>
     <dialog id="vinDialog" aria-labelledby="vinTitle">
         <div class="vin-sheet">

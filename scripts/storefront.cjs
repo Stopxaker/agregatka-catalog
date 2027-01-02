@@ -45,7 +45,21 @@ module.exports=({brands,groups,searchRows,fitments,byUrl,site,esc,dir,gear=false
  const schema=[]
  const brand=[...brands.keys()].find(b=>dir+brandFile(b)===path)
  const guide=path.startsWith('spravochnik/')
- if(home)schema.push({'@type':'WebSite',name:'Agregatka',url:site,inLanguage:'ru-RU',publisher:{'@id':seller(site)['@id']}})
+ if(home){
+  const photo=require('./warehouse-photo.cjs')
+  const publisher={'@id':seller(site)['@id']}
+  const website=site+'#website',image=site+'#warehouse-photo'
+  schema.push(
+   {'@type':'WebSite','@id':website,name:'Agregatka',url:site,inLanguage:'ru-RU',publisher},
+   {'@type':'WebPage','@id':site+'#webpage',url:site,name:html.match(/<title>(.*?)<\/title>/)[1],
+    inLanguage:'ru-RU',isPartOf:{'@id':website},publisher,primaryImageOfPage:{'@id':image}},
+   {'@type':'ImageObject','@id':image,url:site+photo.webp,contentUrl:site+photo.webp,
+    caption:photo.alt,width:photo.width,height:photo.height,encodingFormat:'image/webp'}
+  )
+  const share='<meta property="og:image" content="'+site+photo.share+'"><meta property="og:image:type" content="image/jpeg">'+
+   '<meta property="og:image:alt" content="'+esc(photo.alt)+'"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">'
+  html=html.replace('</head>',share+'</head>')
+ }
  if(home||path==='dostavka.html')schema.push(organization(site))
  if(path==='adres-sklada.html'){
   const {location:w,branches}=require('./warehouse.cjs')
